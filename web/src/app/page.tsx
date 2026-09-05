@@ -1,0 +1,565 @@
+"use client";
+
+import React, { useState, useMemo, useEffect } from "react";
+import rawDataset from "@/data/tu_dortmund_maschinenbau.json";
+import rawCareers from "@/data/career_profiles.json";
+
+import { CurriculumDataset, CareerTarget, Module } from "@/types/curriculum";
+import { Locale, translations } from "@/locales";
+import { Navbar } from "@/components/landing/Navbar";
+import { HeroSection } from "@/components/landing/HeroSection";
+import { AnalysisLoadingModal } from "@/components/landing/AnalysisLoadingModal";
+import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
+import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { PricingSection } from "@/components/landing/PricingSection";
+import { AboutSection } from "@/components/landing/AboutSection";
+import { Footer } from "@/components/landing/Footer";
+import { LegalModal } from "@/components/landing/LegalModal";
+
+import { Header } from "@/components/Header";
+import { CurriculumGraph } from "@/components/CurriculumGraph";
+import { StudyPlanPanel } from "@/components/StudyPlanPanel";
+import { ModuleDetailModal } from "@/components/ModuleDetailModal";
+import { generateOptimalPlan } from "@/utils/planner";
+import { computeGraphLayout, ViewMode, CatalogFilter } from "@/utils/graphLayout";
+import { ArrowLeft } from "lucide-react";
+
+import { AuthProvider, useAuth } from "@/context/AuthContext";
+import { AuthModal } from "@/components/auth/AuthModal";
+import { PremiumUpgradeModal } from "@/components/auth/PremiumUpgradeModal";
+import { IndustryAnalysisModal } from "@/components/industry/IndustryAnalysisModal";
+
+const dataset = rawDataset as unknown as CurriculumDataset;
+const careersData = rawCareers.careers as unknown as CareerTarget[];
+
+function MainApp() {
+  const { user, updatePreferences, upgradePlan } = useAuth();
+  const isPremium = user?.isPremium ?? false;
+
+  // Navigation & Localization - German as Primary Default
+  const [locale, setLocale] = useState<Locale>("de");
+  const t = translations[locale];
+  const [viewMode, setViewMode] = useState<"landing" | "workspace">("landing");
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analyzedFileName, setAnalyzedFileName] = useState("");
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [analysisProgress, setAnalysisProgress] = useState(10);
+  const [analysisStatusText, setAnalysisStatusText] = useState("");
+  const [legalModalType, setLegalModalType] = useState<"impressum" | "datenschutz" | null>(null);
+
+  // Auth & Premium Modals
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
+  const [premiumContext, setPremiumContext] = useState<"career" | "filters" | "general">("general");
+
+  // Dynamic Dataset (Supports newly parsed Modulhandbuch from Gemini)
+  const [currentDataset, setCurrentDataset] = useState<CurriculumDataset>(dataset);
+  const [careers, setCareers] = useState<CareerTarget[]>(careersData);
+  const [isIndustryModalOpen, setIsIndustryModalOpen] = useState(false);
+
+  // Workspace State
+  const profileNames = useMemo(() => Object.keys(currentDataset.profiles), [currentDataset]);
+  const [selectedProfile, setSelectedProfile] = useState<string>("IT in Produktion und Logistik");
+  const [selectedCareerId, setSelectedCareerId] = useState<string>(careersData[0]?.id || "industrial_data_scientist");
+  const [startTurnus, setStartTurnus] = useState<"WiSe" | "SoSe">("WiSe");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
+  const [hoveredModuleId, setHoveredModuleId] = useState<string | null>(null);
+  const [graphViewMode, setGraphViewMode] = useState<ViewMode>("plan");
+  const [catalogFilter, setCatalogFilter] = useState<CatalogFilter>("all");
+
+  // Sync user saved preferences on login
+  useEffect(() => {
+    if (user?.preferences?.selectedProfile && profileNames.includes(user.preferences.selectedProfile)) {
+      setSelectedProfile(user.preferences.selectedProfile);
+    }
+    if (user?.preferences?.selectedCareerId) {
+      setSelectedCareerId(user.preferences.selectedCareerId);
+    }
+    if (user?.preferences?.startTurnus) {
+      setStartTurnus(user.preferences.startTurnus);
+    }
+  }, [user, profileNames]);
+
+  // Keep selectedProfile valid when dataset changes
+  useEffect(() => {
+    if (profileNames.length > 0 && !profileNames.includes(selectedProfile)) {
+      setSelectedProfile(profileNames[0]);
+    }
+  }, [profileNames, selectedProfile]);
+
+  // Require Premium Trigger
+  const handleRequirePremium = (context: "career" | "filters" | "general" = "general") => {
+    setPremiumContext(context);
+    setIsPremiumModalOpen(true);
+  };
+
+  // Safe career change (checks premium)
+  const handleSelectCareer = (careerId: string) => {
+    if (!isPremium) {
+      handleRequirePremium("career");
+      return;
+    }
+    setSelectedCareerId(careerId);
+    updatePreferences({ selectedCareerId: careerId });
+  };
+
+  // Trigger real or demo analysis
+  const handleStartAnalysis = async (fileOrName: File | string) => {
+    setAnalysisError(null);
+    setIsAnalyzing(true);
+
+    if (typeof fileOrName === "string") {
+      // Demo mode with pre-loaded dataset
+      setAnalyzedFileName(fileOrName);
+      setAnalysisStatusText(t.hero.loadingSample);
+      setAnalysisProgress(35);
+      setTimeout(() => setAnalysisProgress(75), 600);
+      setTimeout(() => {
+        setAnalysisProgress(100);
+        setCurrentDataset(dataset);
+        setCareers(careersData);
+        setSelectedProfile("IT in Produktion und Logistik");
+        setSelectedCareerId(careersData[0]?.id || "industrial_data_scientist");
+        setIsAnalyzing(false);
+        setViewMode("workspace");
+      }, 1300);
+      return;
+    }
+
+    // Real PDF upload mode with Gemini Flash API
+    const file = fileOrName;
+    setAnalyzedFileName(file.name);
+    setAnalysisStatusText(
+      locale === "de"
+        ? "PDF wird gescannt und für Gemini vorbereitet..."
+        : locale === "en"
+        ? "Scanning PDF and preparing for Gemini..."
+        : "PDF taranıyor ve Gemini Flash modeline hazırlanıyor..."
+    );
+    setAnalysisProgress(12);
+
+    let progressTimer: NodeJS.Timeout | null = null;
+
+    try {
+      let currentP = 12;
+      progressTimer = setInterval(() => {
+        currentP += Math.max(0.6, (94 - currentP) * 0.05);
+        const rounded = Math.min(94, Math.round(currentP));
+        setAnalysisProgress(rounded);
+
+        if (rounded >= 20 && rounded < 45) {
+          setAnalysisStatusText(
+            locale === "de"
+              ? "Bologna- & ECTS-Regeln und Prüfungsordnung werden analysiert..."
+              : locale === "en"
+              ? "Analyzing Bologna & ECTS rules and examination regulations..."
+              : "Bologna & AKTS kuralları ve sınav yönetmeliği çözümleniyor..."
+          );
+        } else if (rounded >= 45 && rounded < 70) {
+          setAnalysisStatusText(
+            locale === "de"
+              ? "Module, Voraussetzungsketten und Semesterverlauf werden abgebildet..."
+              : locale === "en"
+              ? "Mapping modules, prerequisite chains, and semester flow..."
+              : "Dersler, önkoşul zincirleri ve sömestir akışı haritalanıyor..."
+          );
+        } else if (rounded >= 70 && rounded < 88) {
+          setAnalysisStatusText(
+            locale === "de"
+              ? "Schwerpunktprofile und Karriereziele werden optimiert..."
+              : locale === "en"
+              ? "Balancing specialization profiles and career goals..."
+              : "Uzmanlık profilleri ve kariyer hedefleri dengeleniyor..."
+          );
+        } else if (rounded >= 88) {
+          setAnalysisStatusText(
+            locale === "de"
+              ? "Curriculum-Graph wird gerendert und Studienverlauf erstellt..."
+              : locale === "en"
+              ? "Generating curriculum graph and compiling graduation roadmap..."
+              : "Akış şeması çiziliyor ve mezuniyet rotası derleniyor..."
+          );
+        }
+      }, 700);
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (progressTimer) clearInterval(progressTimer);
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(
+          errData.error ||
+            (locale === "de"
+              ? `Serverfehler (${res.status})`
+              : locale === "en"
+              ? `Server error (${res.status})`
+              : `Sunucu hatası (${res.status})`)
+        );
+      }
+
+      const data = await res.json();
+      if (!data.dataset) {
+        throw new Error(
+          locale === "de"
+            ? "Gültige Curriculum-Daten konnten nicht extrahiert werden."
+            : locale === "en"
+            ? "Could not extract valid curriculum data."
+            : "Geçerli bir müfredat verisi ayrıştırılamadı."
+        );
+      }
+
+      setAnalysisProgress(100);
+      setAnalysisStatusText(
+        locale === "de"
+          ? "Analyse abgeschlossen! Weiterleitung zum Workspace..."
+          : locale === "en"
+          ? "Analysis complete! Redirecting to workspace..."
+          : "Analiz tamamlandı! Çalışma alanına aktarılıyorsunuz..."
+      );
+
+      setTimeout(() => {
+        setCurrentDataset(data.dataset);
+        const newCareers =
+          data.dataset.careers && data.dataset.careers.length > 0
+            ? data.dataset.careers
+            : careersData;
+        setCareers(newCareers);
+        if (newCareers.length > 0) {
+          setSelectedCareerId(newCareers[0].id);
+        }
+        const newProfiles = Object.keys(data.dataset.profiles);
+        if (newProfiles.length > 0) {
+          setSelectedProfile(newProfiles[0]);
+        }
+        setIsAnalyzing(false);
+        setViewMode("workspace");
+      }, 700);
+    } catch (err: any) {
+      if (progressTimer) clearInterval(progressTimer);
+      console.error("Gemini analysis error:", err);
+      setAnalysisError(
+        err.message ||
+          (locale === "de"
+            ? "Beim Analysieren der Datei ist ein Fehler aufgetreten."
+            : locale === "en"
+            ? "An error occurred while analyzing the file."
+            : "Dosya analiz edilirken bir hata oluştu.")
+      );
+    }
+  };
+
+  // Current Career Target
+  const selectedCareer = useMemo(() => {
+    return careers.find((c) => c.id === selectedCareerId) || careers[0] || null;
+  }, [careers, selectedCareerId]);
+
+  // All modules map
+  const allModulesMap = useMemo(() => {
+    const map = new Map<string, Module>();
+    for (const m of currentDataset.core_mandatory) map.set(m.id, m);
+    for (const m of currentDataset.modules) map.set(m.id, m);
+    return map;
+  }, [currentDataset]);
+
+  // Compute Optimal Study Plan
+  const { plan, validation } = useMemo(() => {
+    return generateOptimalPlan(currentDataset, selectedProfile, selectedCareer, startTurnus);
+  }, [currentDataset, selectedProfile, selectedCareer, startTurnus]);
+
+  // Compute 2D Structured Graph Layout
+  const { nodes: layoutNodes, edges: layoutEdges, stats: layoutStats } = useMemo(() => {
+    return computeGraphLayout({
+      dataset: currentDataset,
+      selectedProfile,
+      selectedCareer,
+      startTurnus,
+      plan,
+      viewMode: graphViewMode,
+      catalogFilter,
+      searchQuery,
+      activeModuleId,
+      hoveredModuleId,
+      onSelectModule: (id) => setActiveModuleId(id),
+      locale,
+    });
+  }, [
+    currentDataset,
+    selectedProfile,
+    selectedCareer,
+    startTurnus,
+    plan,
+    graphViewMode,
+    catalogFilter,
+    searchQuery,
+    activeModuleId,
+    hoveredModuleId,
+    locale,
+  ]);
+
+  // Active module object
+  const activeModule = useMemo(() => {
+    return activeModuleId ? allModulesMap.get(activeModuleId) || null : null;
+  }, [activeModuleId, allModulesMap]);
+
+  // Workspace View
+  if (viewMode === "workspace") {
+    return (
+      <div className="flex flex-col h-screen w-screen bg-[#F8F6F0] text-[#121212] overflow-hidden font-sans">
+        {/* Workspace Return Bar */}
+        <div className="bg-[#F8F6F0] border-b border-[#E6E0D2] px-4 py-2 flex items-center justify-between text-xs">
+          <button
+            onClick={() => setViewMode("landing")}
+            className="flex items-center gap-1.5 text-[#444444] hover:text-[#121212] font-medium px-2.5 py-1 rounded-lg hover:bg-[#F1EDE2] transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{t.workspace.backToHome}</span>
+          </button>
+
+          <div className="flex items-center gap-2">
+            <span className="text-[#737373] hidden sm:inline">{t.workspace.activeProgram}:</span>
+            <span className="font-semibold text-[#121212] bg-white px-2.5 py-0.5 rounded-lg border border-[#E6E0D2] truncate max-w-[280px] sm:max-w-md">
+              {currentDataset.program.university} • {currentDataset.program.degree} ({currentDataset.program.version})
+            </span>
+          </div>
+        </div>
+
+        {/* Top Header */}
+        <Header
+          programSubtitle={`${currentDataset.program.university} • ${currentDataset.program.degree}`}
+          profiles={profileNames}
+          selectedProfile={selectedProfile}
+          onSelectProfile={(p) => {
+            setSelectedProfile(p);
+            updatePreferences({ selectedProfile: p });
+          }}
+          careers={careers}
+          selectedCareerId={selectedCareerId}
+          onSelectCareer={handleSelectCareer}
+          startTurnus={startTurnus}
+          onToggleTurnus={(t) => {
+            setStartTurnus(t);
+            updatePreferences({ startTurnus: t });
+          }}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          currentLocale={locale}
+          onLocaleChange={setLocale}
+          t={t}
+          isPremium={isPremium}
+          onRequirePremium={handleRequirePremium}
+          onOpenAuth={() => setIsAuthModalOpen(true)}
+          onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+        />
+
+        {/* Main Content: Graph on left, Plan on right */}
+        <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+          <div className="flex-1 h-full relative">
+            <CurriculumGraph
+              nodes={layoutNodes}
+              edges={layoutEdges}
+              viewMode={graphViewMode}
+              onViewModeChange={setGraphViewMode}
+              catalogFilter={catalogFilter}
+              onCatalogFilterChange={setCatalogFilter}
+              onSelectModule={setActiveModuleId}
+              hoveredModuleId={hoveredModuleId}
+              onHoverModule={setHoveredModuleId}
+              activeModuleId={activeModuleId}
+              activeModule={activeModule}
+              allModulesMap={allModulesMap}
+              stats={layoutStats}
+              t={t}
+              isPremium={isPremium}
+              onRequirePremium={handleRequirePremium}
+            />
+          </div>
+
+          <StudyPlanPanel
+            plan={plan}
+            validation={validation}
+            career={selectedCareer}
+            profileName={selectedProfile}
+            startTurnus={startTurnus}
+            onSelectModule={setActiveModuleId}
+            onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+            t={t}
+          />
+        </div>
+
+        <ModuleDetailModal
+          module={activeModule}
+          onClose={() => setActiveModuleId(null)}
+          t={t}
+        />
+
+        {/* Industry Analysis Modal */}
+        <IndustryAnalysisModal
+          isOpen={isIndustryModalOpen}
+          onClose={() => setIsIndustryModalOpen(false)}
+          currentDataset={currentDataset}
+          careers={careers}
+          selectedCareerId={selectedCareerId}
+          onSelectCareer={handleSelectCareer}
+          selectedProfile={selectedProfile}
+          onSelectProfile={(p) => {
+            setSelectedProfile(p);
+            updatePreferences({ selectedProfile: p });
+          }}
+          plan={plan}
+          isPremium={isPremium}
+          onRequirePremium={handleRequirePremium}
+          onInspectModule={(modId) => setActiveModuleId(modId)}
+          t={t}
+        />
+
+        {/* Auth & Premium Modals in Workspace */}
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          t={t}
+        />
+
+        <PremiumUpgradeModal
+          isOpen={isPremiumModalOpen}
+          onClose={() => setIsPremiumModalOpen(false)}
+          t={t}
+          featureContext={premiumContext}
+          onOpenPricing={() => {
+            setViewMode("landing");
+            setTimeout(() => {
+              const pricingEl = document.getElementById("pricing");
+              pricingEl?.scrollIntoView({ behavior: "smooth" });
+            }, 100);
+          }}
+        />
+      </div>
+    );
+  }
+
+  // Landing Page View
+  return (
+    <div className="min-h-screen bg-[#F8F6F0] text-[#121212] font-sans selection:bg-[#121212] selection:text-white">
+      {/* Navbar */}
+      <Navbar
+        currentLocale={locale}
+        onLocaleChange={setLocale}
+        t={t}
+        onOpenWorkspace={() => setViewMode("workspace")}
+        onOpenLegal={setLegalModalType}
+        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenUpgrade={() => handleRequirePremium("general")}
+        onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+      />
+
+      {/* Hero Section with Dropzone */}
+      <HeroSection
+        t={t}
+        onUploadFile={(file) => handleStartAnalysis(file)}
+        onTryDemo={() => handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf")}
+      />
+
+      {/* How it Works */}
+      <HowItWorksSection t={t} />
+
+      {/* Features Showcase */}
+      <FeaturesSection t={t} />
+
+      {/* Pricing Section */}
+      <PricingSection
+        t={t}
+        onSelectPlan={(planName) => {
+          if (planName.toLowerCase().includes("kostenlos") || planName.toLowerCase().includes("ücretsiz") || planName.toLowerCase().includes("free")) {
+            handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf");
+          } else {
+            upgradePlan("semester");
+            handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf");
+          }
+        }}
+      />
+
+      {/* About Us (featuring Kağan Bağdemir & kaganbagdemir.de) */}
+      <AboutSection t={t} />
+
+      {/* Footer (with Impressum & Datenschutz links) */}
+      <Footer t={t} onOpenLegal={setLegalModalType} />
+
+      {/* Analysis Loading Modal */}
+      {isAnalyzing && (
+        <AnalysisLoadingModal
+          fileName={analyzedFileName}
+          t={t}
+          progress={analysisProgress}
+          statusText={analysisStatusText}
+          errorMessage={analysisError}
+          onCancel={() => setIsAnalyzing(false)}
+          onUseDemoFallback={() => handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf")}
+        />
+      )}
+
+      {/* Legal Modal (Impressum / Datenschutz) */}
+      <LegalModal
+        type={legalModalType}
+        onClose={() => setLegalModalType(null)}
+        t={t}
+      />
+
+      {/* Auth Modal (Sign In / Register / Quick Developer Login) */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        t={t}
+      />
+
+      {/* Premium Upgrade Modal */}
+      <PremiumUpgradeModal
+        isOpen={isPremiumModalOpen}
+        onClose={() => setIsPremiumModalOpen(false)}
+        t={t}
+        featureContext={premiumContext}
+        onOpenPricing={() => {
+          const pricingEl = document.getElementById("pricing");
+          pricingEl?.scrollIntoView({ behavior: "smooth" });
+        }}
+      />
+
+      {/* Industry Analysis Modal (Skill-Gap & Sektör Analizi) */}
+      <IndustryAnalysisModal
+        isOpen={isIndustryModalOpen}
+        onClose={() => setIsIndustryModalOpen(false)}
+        currentDataset={currentDataset}
+        careers={careers}
+        selectedCareerId={selectedCareerId}
+        onSelectCareer={handleSelectCareer}
+        selectedProfile={selectedProfile}
+        onSelectProfile={(p) => {
+          setSelectedProfile(p);
+          updatePreferences({ selectedProfile: p });
+        }}
+        plan={plan}
+        isPremium={isPremium}
+        onRequirePremium={handleRequirePremium}
+        onInspectModule={(modId) => {
+          setViewMode("workspace");
+          setActiveModuleId(modId);
+        }}
+        t={t}
+      />
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <AuthProvider>
+      <MainApp />
+    </AuthProvider>
+  );
+}

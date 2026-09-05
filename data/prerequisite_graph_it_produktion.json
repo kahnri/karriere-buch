@@ -1,0 +1,690 @@
+{
+  "meta": {
+    "profile": "IT in Produktion und Logistik",
+    "node_count": 25,
+    "edge_count": 2
+  },
+  "nodes": [
+    {
+      "id": "MB-124",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 50
+      },
+      "data": {
+        "id": "MB-124",
+        "title": "Unternehmenslogistik und Supply Chain Management",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Henke",
+        "language": "Deutsch",
+        "career_tags": [
+          "Supply Chain Management",
+          "Logistics",
+          "Risk Management"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-128",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 160
+      },
+      "data": {
+        "id": "MB-128",
+        "title": "Industrial Data Science II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Englisch",
+        "career_tags": [
+          "Data Science",
+          "CRISP-DM",
+          "Project Work"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-147",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 270
+      },
+      "data": {
+        "id": "MB-147",
+        "title": "Außerfachliche Kompetenz (Master)",
+        "credits": 4.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Pflicht",
+        "is_mandatory": true,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Soft Skills",
+          "Interdisciplinary"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-32",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 380
+      },
+      "data": {
+        "id": "MB-32",
+        "title": "Simulation & Programmierung von Industrierobotern",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Bickendorf",
+        "language": "Englisch",
+        "career_tags": [
+          "Robotics",
+          "Automation",
+          "Offline Programming"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-401",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 490
+      },
+      "data": {
+        "id": "MB-401",
+        "title": "Fortgeschrittene Methoden in der Zuverlässigkeitstechnik",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Faes",
+        "language": "Englisch",
+        "career_tags": [
+          "Reliability Engineering",
+          "Monte Carlo",
+          "Risk Assessment"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-404",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 600
+      },
+      "data": {
+        "id": "MB-404",
+        "title": "Quantencomputer",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tappertzhofen",
+        "language": "Deutsch",
+        "career_tags": [
+          "Quantum Computing",
+          "Quantum Algorithms",
+          "Future Tech"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-44",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 710
+      },
+      "data": {
+        "id": "MB-44",
+        "title": "Materialflusssimulation",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Discrete Event Simulation",
+          "VDI 3633",
+          "Material Flow"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-55",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 820
+      },
+      "data": {
+        "id": "MB-55",
+        "title": "Planung und Umsetzung von IT-Projekten",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "IT Project Management",
+          "Requirements Engineering",
+          "Git / Version Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-58",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 930
+      },
+      "data": {
+        "id": "MB-58",
+        "title": "Fallstudie Informationssysteme",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Hands-on Software Development",
+          "Case Study",
+          "Prototyping"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-64",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1040
+      },
+      "data": {
+        "id": "MB-64",
+        "title": "Methoden der Zeitwirtschaft",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Deutsch",
+        "career_tags": [
+          "Industrial Engineering",
+          "REFA",
+          "MTM"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-97",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1150
+      },
+      "data": {
+        "id": "MB-97",
+        "title": "Industrielles Informationsmanagement",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Otto",
+        "language": "Deutsch",
+        "career_tags": [
+          "ERP",
+          "MES",
+          "IoT"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-127",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 50
+      },
+      "data": {
+        "id": "MB-127",
+        "title": "Industrial Data Science I",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Englisch",
+        "career_tags": [
+          "Data Science",
+          "Data Mining",
+          "Machine Learning"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-402",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 160
+      },
+      "data": {
+        "id": "MB-402",
+        "title": "Zuverlässigkeit von Systemen und Netzwerken",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Faes",
+        "language": "Englisch",
+        "career_tags": [
+          "System Reliability",
+          "Graph Theory",
+          "FMEA / HAZOP"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-403",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 270
+      },
+      "data": {
+        "id": "MB-403",
+        "title": "Advanced Predictive Control",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Schulze Darup",
+        "language": "Englisch",
+        "career_tags": [
+          "Model Predictive Control (MPC)",
+          "Optimal Control",
+          "Data-driven Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-409",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 380
+      },
+      "data": {
+        "id": "MB-409",
+        "title": "Linear Matrix Inequalities for Systems and Control (LMI)",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Schulze Darup",
+        "language": "Englisch",
+        "career_tags": [
+          "Convex Optimization",
+          "LMIs",
+          "Robust Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-43",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 490
+      },
+      "data": {
+        "id": "MB-43",
+        "title": "Materialflussrechnung",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Kirchheim",
+        "language": "Deutsch",
+        "career_tags": [
+          "Material Flow",
+          "Queueing Theory",
+          "Logistics Analytics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-54",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 600
+      },
+      "data": {
+        "id": "MB-54",
+        "title": "IT-Gestaltung in der Produktion und Logistik",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Software Engineering",
+          "C++",
+          "Agile / Scrum"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-56",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 710
+      },
+      "data": {
+        "id": "MB-56",
+        "title": "Datenanalyse und Wissensrepräsentation in der Produktion und Logistik",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Data Mining",
+          "NoSQL",
+          "Big Data"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-57",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 820
+      },
+      "data": {
+        "id": "MB-57",
+        "title": "Informationsaustausch produzierender Unternehmen",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "SQL",
+          "Enterprise Architecture",
+          "SOA / EAI"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-59",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 930
+      },
+      "data": {
+        "id": "MB-59",
+        "title": "Business Engineering logistischer Systeme",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. A",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Otto",
+        "language": "Deutsch",
+        "career_tags": [
+          "Business Engineering",
+          "Digital Transformation",
+          "Business Models"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-65",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1040
+      },
+      "data": {
+        "id": "MB-65",
+        "title": "Logistik- und Verkehrsmanagement",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Clausen",
+        "language": "Deutsch",
+        "career_tags": [
+          "Transport Logistics",
+          "Traffic Management",
+          "Urban Freight"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-144",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 50
+      },
+      "data": {
+        "id": "MB-144",
+        "title": "Fachlabor Maschinenbau",
+        "credits": 6.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": "1./2.",
+        "catalog": "Pflicht",
+        "is_mandatory": true,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Lab Work",
+          "Experiments",
+          "Practical Engineering"
+        ],
+        "exam": "Teilleistungen"
+      }
+    },
+    {
+      "id": "MB-241",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 160
+      },
+      "data": {
+        "id": "MB-241",
+        "title": "Masterarbeit Maschinenbau",
+        "credits": 30.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": 3,
+        "catalog": "Pflicht",
+        "is_mandatory": true,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Research",
+          "Thesis",
+          "Master"
+        ],
+        "exam": "Teilleistungen"
+      }
+    },
+    {
+      "id": "MB-366",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 270
+      },
+      "data": {
+        "id": "MB-366",
+        "title": "EAR-Modul I",
+        "credits": 5.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": "1./2.",
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch/Englisch",
+        "career_tags": [
+          "Alliance Ruhr",
+          "External Specialization"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-384",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 380
+      },
+      "data": {
+        "id": "MB-384",
+        "title": "EAR-Modul II",
+        "credits": 5.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": "1./2.",
+        "catalog": "Wahlkat. B",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch/Englisch",
+        "career_tags": [
+          "Alliance Ruhr",
+          "External Specialization"
+        ],
+        "exam": "Modulprüfung"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-MB-54-MB-58-1",
+      "source": "MB-54",
+      "target": "MB-58",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-127-MB-128-2",
+      "source": "MB-127",
+      "target": "MB-128",
+      "label": "Voraussetzung",
+      "animated": true,
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+      },
+      "data": {
+        "prerequisite_type": "hard",
+        "is_highlighted": false
+      }
+    }
+  ]
+}

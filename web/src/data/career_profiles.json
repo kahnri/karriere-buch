@@ -1,0 +1,168 @@
+{
+  "careers": [
+    {
+      "id": "industrial_data_scientist",
+      "title": "Industrial Data Scientist / AI Engineer in Manufacturing",
+      "description": "Fokussiert auf Machine Learning, Predictive Maintenance, Datenarchitekturen und Data Mining in industriellen Produktions- und Logistiksystemen.",
+      "recommended_profiles": [
+        "IT in Produktion und Logistik",
+        "Technische Betriebsführung"
+      ],
+      "target_skills": [
+        "Data Science",
+        "Machine Learning",
+        "Python",
+        "Data Mining",
+        "NoSQL",
+        "CRISP-DM",
+        "Big Data",
+        "Predictive Maintenance"
+      ],
+      "priority_modules": [
+        "MB-127",
+        "MB-128",
+        "MB-56",
+        "MB-54",
+        "MB-401",
+        "MB-97",
+        "MB-404"
+      ]
+    },
+    {
+      "id": "robotics_automation_engineer",
+      "title": "Robotics & Automation Specialist",
+      "description": "Entwurf, Offline-Programmierung, Steuerung und Vernetzung von Industrierobotern, Fahrerlosen Transportsystemen (FTS) und automatisierten Zellen.",
+      "recommended_profiles": [
+        "IT in Produktion und Logistik",
+        "Produktionstechnik",
+        "Maschinentechnik"
+      ],
+      "target_skills": [
+        "Robotics",
+        "Automation",
+        "Offline Programming",
+        "PLC / SPS",
+        "Model Predictive Control (MPC)",
+        "Kinematics",
+        "Sensors"
+      ],
+      "priority_modules": [
+        "MB-32",
+        "MB-403",
+        "MB-381",
+        "MB-67",
+        "MB-68",
+        "MB-54"
+      ]
+    },
+    {
+      "id": "cae_simulation_specialist",
+      "title": "Computational Mechanics & CAE Simulation Specialist",
+      "description": "Nichtlineare Finite-Elemente-Methoden, Kontinuumsmechanik, Materialmodellierung, Parameteridentifikation und Strukturoptimierung.",
+      "recommended_profiles": [
+        "Modellierung und Simulation in der Mechanik",
+        "Produktionstechnik"
+      ],
+      "target_skills": [
+        "Nonlinear FEM",
+        "Continuum Mechanics",
+        "CAE / Simulation",
+        "Parameter Identification",
+        "Structural Optimization",
+        "Contact Mechanics"
+      ],
+      "priority_modules": [
+        "MB-50",
+        "MB-51",
+        "MB-48",
+        "MB-49",
+        "MB-61",
+        "MB-130",
+        "MB-52",
+        "MB-53"
+      ]
+    },
+    {
+      "id": "smart_factory_operations_manager",
+      "title": "Smart Factory & Operations Manager",
+      "description": "Ganzheitliche Fabrikplanung, Prozessoptimierung mit Six-Sigma (DMAIC), ergonomische Arbeitssysteme und ereignisdiskrete Simulation.",
+      "recommended_profiles": [
+        "Technische Betriebsführung",
+        "Produktionstechnik"
+      ],
+      "target_skills": [
+        "Factory Planning",
+        "Industrial Engineering",
+        "Six Sigma",
+        "Discrete Event Simulation",
+        "Lean Production",
+        "Operations Management",
+        "Ergonomics"
+      ],
+      "priority_modules": [
+        "MB-39",
+        "MB-40",
+        "MB-41",
+        "MB-44",
+        "MB-35",
+        "MB-60",
+        "MB-64"
+      ]
+    },
+    {
+      "id": "supply_chain_logistics_engineer",
+      "title": "Supply Chain & Logistics Systems Engineer",
+      "description": "Globales Supply Chain Management, automatisierte Förder- und Lagersysteme, Materialflussrechnung, Bestandssteuerung und Distributionslogistik.",
+      "recommended_profiles": [
+        "Technische Betriebsführung",
+        "IT in Produktion und Logistik"
+      ],
+      "target_skills": [
+        "Supply Chain Management",
+        "Material Flow",
+        "Warehouse Logistics",
+        "Procurement",
+        "Queueing Theory",
+        "Distribution Logistics"
+      ],
+      "priority_modules": [
+        "MB-124",
+        "MB-43",
+        "MB-42",
+        "MB-71",
+        "MB-65",
+        "MB-417",
+        "MB-59"
+      ]
+    },
+    {
+      "id": "materials_sustainable_manufacturing",
+      "title": "Advanced Materials & Sustainable Manufacturing Engineer",
+      "description": "Moderne Hochleistungswerkstoffe, Nanomaterialien, Oberflächentechnik, NDT-Qualitätsprüfung und nachhaltige zirkuläre Prozessketten.",
+      "recommended_profiles": [
+        "Werkstofftechnik/Werkstoffprüfung",
+        "Produktionstechnik"
+      ],
+      "target_skills": [
+        "Materials Science",
+        "Surface Engineering",
+        "NDT / ZfP",
+        "Failure Analysis",
+        "Sustainability",
+        "Circularity",
+        "Lightweight Materials"
+      ],
+      "priority_modules": [
+        "MB-413",
+        "MB-38",
+        "MB-37",
+        "MB-36",
+        "MB-76",
+        "MB-77",
+        "MB-415",
+        "MB-34",
+        "MB-104"
+      ]
+    }
+  ]
+}

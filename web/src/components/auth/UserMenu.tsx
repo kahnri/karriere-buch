@@ -1,0 +1,175 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { Translations } from "@/locales";
+
+interface UserMenuProps {
+  t: Translations;
+  onOpenAuth: () => void;
+  onOpenUpgrade?: () => void;
+  compact?: boolean;
+}
+
+export function UserMenu({ t, onOpenAuth, onOpenUpgrade, compact }: UserMenuProps) {
+  const { user, logout, togglePremium } = useAuth();
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // If not logged in, render Sign In button
+  if (!user) {
+    return (
+      <button
+        onClick={onOpenAuth}
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E6E0D2] bg-white hover:bg-[#F8F6F0] text-xs font-bold text-[#121212] transition-colors shadow-2xs cursor-pointer"
+      >
+        <LogIn className="w-3.5 h-3.5 text-[#121212]" />
+        <span>{t.auth.signIn}</span>
+      </button>
+    );
+  }
+
+  const isPro = user.isPremium;
+
+  return (
+    <div className="relative" ref={menuRef}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer ${
+          isPro
+            ? "bg-gradient-to-r from-amber-50 to-white border-amber-300 hover:border-amber-400 shadow-2xs"
+            : "bg-white border-[#E6E0D2] hover:border-[#CCCCCC] shadow-2xs"
+        }`}
+      >
+        {/* Avatar badge */}
+        <div
+          className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold overflow-hidden ${
+            isPro ? "bg-amber-400 text-amber-950 font-black" : "bg-[#121212] text-white"
+          }`}
+        >
+          {user.avatarUrl ? (
+            <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover rounded-lg" />
+          ) : isPro ? (
+            <Crown className="w-3.5 h-3.5" />
+          ) : (
+            user.name.charAt(0).toUpperCase()
+          )}
+        </div>
+
+        {/* User name & Pro Pill */}
+        {!compact && (
+          <div className="hidden sm:flex items-center gap-1.5 text-left">
+            <span className="text-xs font-bold text-[#121212] truncate max-w-[110px]">
+              {user.name}
+            </span>
+            {isPro ? (
+              <span className="text-[9px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 px-1.5 py-0.2 rounded-md">
+                PRO
+              </span>
+            ) : (
+              <span className="text-[9px] font-semibold uppercase bg-[#F1EDE2] text-[#737373] px-1.5 py-0.2 rounded-md">
+                FREE
+              </span>
+            )}
+          </div>
+        )}
+
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-[#737373] transition-transform ${isOpen ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {/* Popover Menu */}
+      {isOpen && (
+        <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-[#E6E0D2] shadow-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 text-left font-sans">
+          {/* User Info Header */}
+          <div className="p-2 border-b border-[#F1EDE2] mb-2 flex items-center gap-2.5">
+            <div
+              className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold overflow-hidden shrink-0 ${
+                isPro ? "bg-amber-400 text-amber-950 font-black" : "bg-[#121212] text-white"
+              }`}
+            >
+              {user.avatarUrl ? (
+                <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover rounded-xl" />
+              ) : isPro ? (
+                <Crown className="w-4 h-4" />
+              ) : (
+                user.name.charAt(0).toUpperCase()
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-bold text-[#121212] truncate">{user.name}</p>
+                {isPro ? (
+                  <span className="text-[9px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 px-1.5 py-0.2 rounded-md flex items-center gap-1">
+                    <Crown className="w-2.5 h-2.5" />
+                    PRO
+                  </span>
+                ) : (
+                  <span className="text-[9px] font-semibold uppercase bg-[#F1EDE2] text-[#737373] px-1.5 py-0.2 rounded-md">
+                    FREE
+                  </span>
+                )}
+              </div>
+              <p className="text-[11px] text-[#737373] font-mono truncate">{user.email}</p>
+            </div>
+          </div>
+
+          {/* Quick Actions */}
+          <div className="space-y-1">
+            {/* If Free, show Upgrade button */}
+            {!isPro && (
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenUpgrade?.();
+                }}
+                className="w-full px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer shadow-2xs"
+              >
+                <Crown className="w-3.5 h-3.5" />
+                <span>{t.userMenu.upgradeToPro}</span>
+              </button>
+            )}
+
+            {/* Developer Free/Pro Toggle for easy testing */}
+            <button
+              onClick={() => {
+                togglePremium();
+              }}
+              className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] text-xs font-medium text-[#444444] flex items-center justify-between transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-2">
+                <Zap className="w-3.5 h-3.5 text-amber-600" />
+                <span>{isPro ? t.userMenu.testToggleFree : t.userMenu.testTogglePro}</span>
+              </div>
+              <span className="text-[9px] font-mono text-[#888888]">⚡ Switch</span>
+            </button>
+
+            {/* Logout */}
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                logout();
+              }}
+              className="w-full px-3 py-2 rounded-xl hover:bg-red-50 text-xs font-semibold text-red-700 flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5 text-red-600" />
+              <span>{t.userMenu.logout}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

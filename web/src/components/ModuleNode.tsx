@@ -1,0 +1,169 @@
+"use client";
+
+import React, { memo } from "react";
+import { Handle, Position, NodeProps } from "@xyflow/react";
+import { Check, Sparkles, AlertTriangle, KeyRound } from "lucide-react";
+
+export interface ModuleNodeData {
+  id: string;
+  title: string;
+  credits: number;
+  turnus: string;
+  semester_recommended: number | string;
+  catalog: string;
+  is_mandatory: boolean;
+  is_highlighted: boolean;
+  isInPlan?: boolean;
+  plannedSemester?: number;
+  prerequisiteCount?: number;
+  prerequisites?: string[];
+  unlocksCount?: number;
+  unlocks?: string[];
+  connectionState?: "normal" | "active" | "predecessor" | "successor" | "dimmed";
+  responsible: string;
+  language: string;
+  career_tags: string[];
+  exam: string;
+  badgeCareer?: string;
+  badgeCore?: string;
+  badgeMandatory?: string;
+  prereqTooltip?: string;
+  unlocksTooltip?: string;
+  onSelectModule?: (id: string) => void;
+  onHoverModule?: (id: string | null) => void;
+  [key: string]: unknown;
+}
+
+function ModuleNodeComponent({ data }: NodeProps) {
+  const nodeData = data as unknown as ModuleNodeData;
+  const isHardMandatory = nodeData.is_mandatory || nodeData.catalog === "Pflicht";
+  const isCareerTarget = nodeData.is_highlighted;
+  const state = nodeData.connectionState || "normal";
+  const isDimmed = state === "dimmed";
+
+  // Indicator color on the left accent edge
+  let accentColor = "bg-[#CBD5E1]"; // default neutral elective
+  if (isHardMandatory) {
+    accentColor = "bg-[#121212]"; // mandatory black
+  } else if (isCareerTarget) {
+    accentColor = "bg-[#F59E0B]"; // career & specialization vibrant amber
+  } else if (nodeData.isInPlan) {
+    accentColor = "bg-[#3B82F6]"; // graduation completion blue
+  }
+
+  // Border & Glow styling based on connection / focus state
+  let containerClasses = "bg-white border border-[#E2DCCF] hover:border-[#121212] shadow-2xs hover:shadow-sm";
+  if (state === "active") {
+    containerClasses = "bg-[#FCFBF9] border-2 border-[#121212] ring-3 ring-[#121212]/15 shadow-md scale-[1.02] z-30";
+  } else if (state === "predecessor") {
+    containerClasses = "bg-amber-50/90 border-2 border-amber-600 ring-3 ring-amber-500/25 shadow-md scale-[1.02] z-20";
+  } else if (state === "successor") {
+    containerClasses = "bg-emerald-50/90 border-2 border-emerald-600 ring-3 ring-emerald-500/25 shadow-md scale-[1.02] z-20";
+  } else if (isHardMandatory) {
+    containerClasses = "bg-white border-1.5 border-[#121212] shadow-2xs";
+  } else if (isCareerTarget) {
+    containerClasses = "bg-[#FFFDF7] border-1.5 border-amber-400 hover:border-amber-600 shadow-2xs";
+  } else if (nodeData.isInPlan) {
+    containerClasses = "bg-white border border-blue-200 hover:border-blue-400 shadow-2xs";
+  }
+
+  return (
+    <div
+      onClick={() => nodeData.onSelectModule?.(nodeData.id)}
+      onMouseEnter={() => nodeData.onHoverModule?.(nodeData.id)}
+      onMouseLeave={() => nodeData.onHoverModule?.(null)}
+      style={{ opacity: isDimmed ? 0.25 : 1 }}
+      className={`relative w-[240px] h-[54px] rounded-xl pl-2.5 pr-2 py-1.5 transition-all duration-150 cursor-pointer select-none text-left font-sans flex items-center gap-2 overflow-hidden ${containerClasses}`}
+      title={`${nodeData.id}: ${nodeData.title} (${nodeData.credits} LP)`}
+    >
+      {/* Left Input Handle (Target) */}
+      <Handle
+        type="target"
+        position={Position.Left}
+        className="!w-2 !h-2 !bg-[#121212] !border !border-white !rounded-full !-left-1"
+      />
+
+      {/* Left Accent Strip */}
+      <div className={`w-1 h-8 rounded-full shrink-0 ${accentColor}`} />
+
+      {/* Main Content (2 lines) */}
+      <div className="flex-1 min-w-0 pr-1">
+        {/* Row 1: ID, Turnus, Credits, Status */}
+        <div className="flex items-center justify-between gap-1 leading-none mb-1">
+          <div className="flex items-center gap-1">
+            <span className="font-mono font-bold text-[11px] text-[#121212] tracking-tight">
+              {nodeData.id}
+            </span>
+            <span className="text-[9px] font-semibold px-1 py-0.2 rounded bg-[#F1EDE2] text-[#444444] border border-[#E6E0D2]">
+              {nodeData.turnus === "WiSe+SoSe" ? "Wi+So" : nodeData.turnus}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            {nodeData.isInPlan && (
+              <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#059669] bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
+                <Check className="w-2.5 h-2.5 stroke-[3]" />
+                <span>{nodeData.plannedSemester ? `S${nodeData.plannedSemester}` : "Plan"}</span>
+              </span>
+            )}
+            {isHardMandatory && !nodeData.isInPlan && (
+              <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-[#121212] text-white">
+                {nodeData.badgeMandatory || "Pflicht"}
+              </span>
+            )}
+            {isCareerTarget && (
+              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-0.5">
+                <Sparkles className="w-2 h-2 text-amber-600" />
+                <span>{nodeData.badgeCareer || "Kariyer"}</span>
+              </span>
+            )}
+            {!isHardMandatory && !isCareerTarget && nodeData.isInPlan && (
+              <span className="text-[9px] font-medium px-1 py-0.2 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                {nodeData.badgeCore || "Bölüm"}
+              </span>
+            )}
+            <span className="font-mono text-[10px] font-bold text-[#121212]">
+              {nodeData.credits} LP
+            </span>
+          </div>
+        </div>
+
+        {/* Row 2: Title & Prereq Indicators */}
+        <div className="flex items-center justify-between gap-1 leading-tight">
+          <h4 className="font-semibold text-[#121212] text-[11px] truncate" title={nodeData.title}>
+            {nodeData.title}
+          </h4>
+
+          {/* Inline Prerequisite / Unlock Pill */}
+          <div className="flex items-center gap-0.5 shrink-0">
+            {Boolean(nodeData.prerequisiteCount && nodeData.prerequisiteCount > 0) && (
+              <span
+                className="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300"
+                title={nodeData.prereqTooltip || `${nodeData.prerequisiteCount} ders önkoşul olarak gereklidir`}
+              >
+                ⚠️{nodeData.prerequisiteCount}
+              </span>
+            )}
+            {Boolean(nodeData.unlocksCount && nodeData.unlocksCount > 0) && (
+              <span
+                className="text-[9px] font-bold px-1 py-0.2 rounded bg-emerald-100 text-emerald-900 border border-emerald-300"
+                title={nodeData.unlocksTooltip || `Bu ders ${nodeData.unlocksCount} ileri dersin önünü açar`}
+              >
+                🔓{nodeData.unlocksCount}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Right Output Handle (Source) */}
+      <Handle
+        type="source"
+        position={Position.Right}
+        className="!w-2 !h-2 !bg-[#121212] !border !border-white !rounded-full !-right-1"
+      />
+    </div>
+  );
+}
+
+export const ModuleNode = memo(ModuleNodeComponent);

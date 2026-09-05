@@ -1,0 +1,2030 @@
+{
+  "meta": {
+    "profile": "All Profiles",
+    "node_count": 71,
+    "edge_count": 11
+  },
+  "nodes": [
+    {
+      "id": "MB-101",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 50
+      },
+      "data": {
+        "id": "MB-101",
+        "title": "Konstruktionslehre I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Bartz",
+        "language": "Deutsch",
+        "career_tags": [
+          "Mechanical Design",
+          "Product Development",
+          "CAD"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-104",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 160
+      },
+      "data": {
+        "id": "MB-104",
+        "title": "Werkstofftechnologie II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tillmann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Materials Technology",
+          "Lightweight Materials",
+          "Aerospace Materials"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-124",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 270
+      },
+      "data": {
+        "id": "MB-124",
+        "title": "Unternehmenslogistik und Supply Chain Management",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Henke",
+        "language": "Deutsch",
+        "career_tags": [
+          "Supply Chain Management",
+          "Logistics",
+          "Risk Management"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-128",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 380
+      },
+      "data": {
+        "id": "MB-128",
+        "title": "Industrial Data Science II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Englisch",
+        "career_tags": [
+          "Data Science",
+          "CRISP-DM",
+          "Project Work"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-147",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 490
+      },
+      "data": {
+        "id": "MB-147",
+        "title": "Außerfachliche Kompetenz (Master)",
+        "credits": 4.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Pflicht",
+        "is_mandatory": true,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Soft Skills",
+          "Interdisciplinary"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-29",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 600
+      },
+      "data": {
+        "id": "MB-29",
+        "title": "Spanende Produktionstechnik I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Biermann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Machining",
+          "CAM",
+          "FE Simulation"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-32",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 710
+      },
+      "data": {
+        "id": "MB-32",
+        "title": "Simulation & Programmierung von Industrierobotern",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Bickendorf",
+        "language": "Englisch",
+        "career_tags": [
+          "Robotics",
+          "Automation",
+          "Offline Programming"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-35",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 820
+      },
+      "data": {
+        "id": "MB-35",
+        "title": "Six-Sigma-Methode",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Quality Management",
+          "Six Sigma",
+          "DMAIC"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-36",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 930
+      },
+      "data": {
+        "id": "MB-36",
+        "title": "Schadensanalyse",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tillmann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Failure Analysis",
+          "Materials Science",
+          "Quality Assurance"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-38",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1040
+      },
+      "data": {
+        "id": "MB-38",
+        "title": "Oberflächentechnik II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tillmann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Surface Engineering",
+          "Coatings",
+          "Tribology"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-381",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1150
+      },
+      "data": {
+        "id": "MB-381",
+        "title": "Distributed and Networked Control",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Englisch",
+        "career_tags": [
+          "Control Systems",
+          "Networked Control",
+          "Multi-Agent Systems"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-39",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1260
+      },
+      "data": {
+        "id": "MB-39",
+        "title": "Fabrikplanung und -betrieb",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Henke",
+        "language": "Deutsch",
+        "career_tags": [
+          "Factory Planning",
+          "Production Logistics",
+          "Layout Optimization"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-40",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1370
+      },
+      "data": {
+        "id": "MB-40",
+        "title": "Arbeitssystemgestaltung I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Deutsch",
+        "career_tags": [
+          "Industrial Engineering",
+          "Ergonomics",
+          "Workplace Design"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-401",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1480
+      },
+      "data": {
+        "id": "MB-401",
+        "title": "Fortgeschrittene Methoden in der Zuverlässigkeitstechnik",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Faes",
+        "language": "Englisch",
+        "career_tags": [
+          "Reliability Engineering",
+          "Monte Carlo",
+          "Risk Assessment"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-404",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1590
+      },
+      "data": {
+        "id": "MB-404",
+        "title": "Quantencomputer",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tappertzhofen",
+        "language": "Deutsch",
+        "career_tags": [
+          "Quantum Computing",
+          "Quantum Algorithms",
+          "Future Tech"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-406",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1700
+      },
+      "data": {
+        "id": "MB-406",
+        "title": "Stochastische Schwingungen",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Faes",
+        "language": "Englisch",
+        "career_tags": [
+          "Stochastic Dynamics",
+          "Vibrations",
+          "Fatigue Analysis"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-417",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1810
+      },
+      "data": {
+        "id": "MB-417",
+        "title": "Distributions- und Handelslogistik",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Clausen",
+        "language": "Deutsch",
+        "career_tags": [
+          "Distribution Logistics",
+          "Network Optimization",
+          "Inventory Management"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-44",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 1920
+      },
+      "data": {
+        "id": "MB-44",
+        "title": "Materialflusssimulation",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Discrete Event Simulation",
+          "VDI 3633",
+          "Material Flow"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-45",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2030
+      },
+      "data": {
+        "id": "MB-45",
+        "title": "Strömungsmaschinen II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Brümmer",
+        "language": "Deutsch",
+        "career_tags": [
+          "Turbomachinery",
+          "Fluid Dynamics",
+          "Thermodynamics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-48",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2140
+      },
+      "data": {
+        "id": "MB-48",
+        "title": "Parameteridentifikation",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Mosler",
+        "language": "Deutsch",
+        "career_tags": [
+          "Optimization",
+          "Computational Mechanics",
+          "Parameter Identification"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-50",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2250
+      },
+      "data": {
+        "id": "MB-50",
+        "title": "Nichtlineare Kontinuumsmechanik",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Mosler",
+        "language": "Deutsch",
+        "career_tags": [
+          "Continuum Mechanics",
+          "Nonlinear Mechanics",
+          "Tensor Calculus"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-52",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2360
+      },
+      "data": {
+        "id": "MB-52",
+        "title": "Ausgewählte Kapitel der computerorientierten Mechanik I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Menzel",
+        "language": "Deutsch",
+        "career_tags": [
+          "Computational Mechanics",
+          "Fracture Mechanics",
+          "Molecular Dynamics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-55",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2470
+      },
+      "data": {
+        "id": "MB-55",
+        "title": "Planung und Umsetzung von IT-Projekten",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "IT Project Management",
+          "Requirements Engineering",
+          "Git / Version Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-58",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2580
+      },
+      "data": {
+        "id": "MB-58",
+        "title": "Fallstudie Informationssysteme",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Hands-on Software Development",
+          "Case Study",
+          "Prototyping"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-61",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2690
+      },
+      "data": {
+        "id": "MB-61",
+        "title": "Advanced Simulation Techniques in Metal Forming I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Menzel",
+        "language": "Deutsch",
+        "career_tags": [
+          "FEM",
+          "Metal Forming Simulation",
+          "Contact Mechanics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-62",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2800
+      },
+      "data": {
+        "id": "MB-62",
+        "title": "Spanende Werkzeugmaschinen I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Biermann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Machine Tools",
+          "Tooling & Fixtures",
+          "Machining"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-64",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 2910
+      },
+      "data": {
+        "id": "MB-64",
+        "title": "Methoden der Zeitwirtschaft",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Deutsch",
+        "career_tags": [
+          "Industrial Engineering",
+          "REFA",
+          "MTM"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-67",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3020
+      },
+      "data": {
+        "id": "MB-67",
+        "title": "Antriebstechnik I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Bartz",
+        "language": "Deutsch",
+        "career_tags": [
+          "Drive Systems",
+          "Pneumatics",
+          "Hydraulics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-69",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3130
+      },
+      "data": {
+        "id": "MB-69",
+        "title": "Ausgewählte Kapitel der mathematischen Modellierung und Simulation I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Buchheim",
+        "language": "Deutsch",
+        "career_tags": [
+          "Mathematical Modeling",
+          "Applied Mathematics",
+          "Optimization"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-70",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3240
+      },
+      "data": {
+        "id": "MB-70",
+        "title": "Ausgewählte Kapitel der mathematischen Modellierung und Simulation II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Buchheim",
+        "language": "Deutsch",
+        "career_tags": [
+          "Mathematical Modeling",
+          "Scientific Computing",
+          "Simulation"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-72",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3350
+      },
+      "data": {
+        "id": "MB-72",
+        "title": "Strömungsmaschinen III",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Brümmer",
+        "language": "Deutsch",
+        "career_tags": [
+          "Hydro Energy",
+          "Turbomachinery",
+          "Renewable Energy"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-75",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3460
+      },
+      "data": {
+        "id": "MB-75",
+        "title": "Analytische und experimentelle Methoden in der Umformtechnik",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Korkolis",
+        "language": "Deutsch",
+        "career_tags": [
+          "Metal Forming",
+          "Slip-line Field Theory",
+          "Experimental Mechanics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-77",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3570
+      },
+      "data": {
+        "id": "MB-77",
+        "title": "Werkstoffe der Verkehrs- und Medizintechnik",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Walther",
+        "language": "Deutsch",
+        "career_tags": [
+          "Biomedical Engineering",
+          "Aerospace Materials",
+          "Automotive Materials"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-97",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3680
+      },
+      "data": {
+        "id": "MB-97",
+        "title": "Industrielles Informationsmanagement",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Otto",
+        "language": "Deutsch",
+        "career_tags": [
+          "ERP",
+          "MES",
+          "IoT"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-98",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3790
+      },
+      "data": {
+        "id": "MB-98",
+        "title": "Umformtechnik I",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Korkolis",
+        "language": "Deutsch",
+        "career_tags": [
+          "Metal Forming",
+          "Manufacturing",
+          "Process Design"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-99",
+      "type": "moduleNode",
+      "position": {
+        "x": 50,
+        "y": 3900
+      },
+      "data": {
+        "id": "MB-99",
+        "title": "Kunststoffverarbeitung II",
+        "credits": 5.0,
+        "turnus": "SoSe",
+        "semester_recommended": 1,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Handge",
+        "language": "Deutsch",
+        "career_tags": [
+          "Plastics Processing",
+          "Injection Molding",
+          "Tool Design"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-127",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 50
+      },
+      "data": {
+        "id": "MB-127",
+        "title": "Industrial Data Science I",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Englisch",
+        "career_tags": [
+          "Data Science",
+          "Data Mining",
+          "Machine Learning"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-130",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 160
+      },
+      "data": {
+        "id": "MB-130",
+        "title": "Advanced Simulation Techniques in Metal Forming II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Korkolis",
+        "language": "Englisch",
+        "career_tags": [
+          "Nonlinear FEM",
+          "Metal Forming Simulation",
+          "Abaqus / Ansys / LS-Dyna"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-28",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 270
+      },
+      "data": {
+        "id": "MB-28",
+        "title": "Spanende Produktionstechnik II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Biermann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Machining",
+          "Manufacturing",
+          "Industry 4.0"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-30",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 380
+      },
+      "data": {
+        "id": "MB-30",
+        "title": "Umformtechnik II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Korkolis",
+        "language": "Deutsch",
+        "career_tags": [
+          "Metal Forming",
+          "Manufacturing",
+          "Process Engineering"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-34",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 490
+      },
+      "data": {
+        "id": "MB-34",
+        "title": "Nanowerkstoffe",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tillmann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Materials Science",
+          "Nanotechnology",
+          "Advanced Materials"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-37",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 600
+      },
+      "data": {
+        "id": "MB-37",
+        "title": "Zerstörungsfreie Werkstoff- und Bauteilprüfung",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Tillmann",
+        "language": "Deutsch",
+        "career_tags": [
+          "NDT / ZfP",
+          "Quality Inspection",
+          "Ultrasonics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-383",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 710
+      },
+      "data": {
+        "id": "MB-383",
+        "title": "Nonlinear Model Predictive Control: Theory and Applications",
+        "credits": 10.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Englisch",
+        "career_tags": [
+          "NMPC",
+          "Optimal Control",
+          "Advanced Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-402",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 820
+      },
+      "data": {
+        "id": "MB-402",
+        "title": "Zuverlässigkeit von Systemen und Netzwerken",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Faes",
+        "language": "Englisch",
+        "career_tags": [
+          "System Reliability",
+          "Graph Theory",
+          "FMEA / HAZOP"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-403",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 930
+      },
+      "data": {
+        "id": "MB-403",
+        "title": "Advanced Predictive Control",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Schulze Darup",
+        "language": "Englisch",
+        "career_tags": [
+          "Model Predictive Control (MPC)",
+          "Optimal Control",
+          "Data-driven Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-409",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1040
+      },
+      "data": {
+        "id": "MB-409",
+        "title": "Linear Matrix Inequalities for Systems and Control (LMI)",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Schulze Darup",
+        "language": "Englisch",
+        "career_tags": [
+          "Convex Optimization",
+          "LMIs",
+          "Robust Control"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-41",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1150
+      },
+      "data": {
+        "id": "MB-41",
+        "title": "Arbeitssystemgestaltung II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Deuse",
+        "language": "Deutsch",
+        "career_tags": [
+          "Industrial Engineering",
+          "Continuous Improvement",
+          "PDCA"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-413",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1260
+      },
+      "data": {
+        "id": "MB-413",
+        "title": "Nachhaltige Werkstoffe und Prozessketten",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Walther",
+        "language": "Deutsch",
+        "career_tags": [
+          "Sustainability",
+          "Circular Economy",
+          "Bionics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-415",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1370
+      },
+      "data": {
+        "id": "MB-415",
+        "title": "Nachhaltigkeit in spanenden Produktionsprozessen",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Biermann",
+        "language": "Deutsch",
+        "career_tags": [
+          "Green Manufacturing",
+          "Tribology",
+          "Machining Sustainability"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-42",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1480
+      },
+      "data": {
+        "id": "MB-42",
+        "title": "Kommissioniersysteme",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Kirchheim",
+        "language": "Deutsch",
+        "career_tags": [
+          "Warehouse Logistics",
+          "Order Picking",
+          "Intralogistics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-43",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1590
+      },
+      "data": {
+        "id": "MB-43",
+        "title": "Materialflussrechnung",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Kirchheim",
+        "language": "Deutsch",
+        "career_tags": [
+          "Material Flow",
+          "Queueing Theory",
+          "Logistics Analytics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-46",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1700
+      },
+      "data": {
+        "id": "MB-46",
+        "title": "Verdrängermaschinen II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Brümmer",
+        "language": "Deutsch",
+        "career_tags": [
+          "Pumps & Compressors",
+          "Fluid Mechanics",
+          "Mechanical Design"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-47",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1810
+      },
+      "data": {
+        "id": "MB-47",
+        "title": "Konstruktionslehre II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Bartz",
+        "language": "Deutsch",
+        "career_tags": [
+          "CAD / Design",
+          "Product Development",
+          "Design for X"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-49",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 1920
+      },
+      "data": {
+        "id": "MB-49",
+        "title": "Finite Inelastizität",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Mosler",
+        "language": "Deutsch",
+        "career_tags": [
+          "Continuum Mechanics",
+          "Inelasticity",
+          "Plasticity"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-51",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2030
+      },
+      "data": {
+        "id": "MB-51",
+        "title": "Nichtlineare Finite-Elemente-Methoden",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Menzel",
+        "language": "Deutsch",
+        "career_tags": [
+          "Nonlinear FEM",
+          "Finite Element Analysis",
+          "Simulation Engineering"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-53",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2140
+      },
+      "data": {
+        "id": "MB-53",
+        "title": "Ausgewählte Kapitel der computerorientierten Mechanik II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Mosler",
+        "language": "Deutsch",
+        "career_tags": [
+          "Structural Optimization",
+          "Topology Optimization",
+          "Computational Mechanics"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-54",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2250
+      },
+      "data": {
+        "id": "MB-54",
+        "title": "IT-Gestaltung in der Produktion und Logistik",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Software Engineering",
+          "C++",
+          "Agile / Scrum"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-56",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2360
+      },
+      "data": {
+        "id": "MB-56",
+        "title": "Datenanalyse und Wissensrepräsentation in der Produktion und Logistik",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "Data Mining",
+          "NoSQL",
+          "Big Data"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-57",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2470
+      },
+      "data": {
+        "id": "MB-57",
+        "title": "Informationsaustausch produzierender Unternehmen",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Rabe",
+        "language": "Deutsch",
+        "career_tags": [
+          "SQL",
+          "Enterprise Architecture",
+          "SOA / EAI"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-59",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2580
+      },
+      "data": {
+        "id": "MB-59",
+        "title": "Business Engineering logistischer Systeme",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Otto",
+        "language": "Deutsch",
+        "career_tags": [
+          "Business Engineering",
+          "Digital Transformation",
+          "Business Models"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-60",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2690
+      },
+      "data": {
+        "id": "MB-60",
+        "title": "Instandhaltungs- und Servicemanagement",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Henke",
+        "language": "Deutsch",
+        "career_tags": [
+          "Smart Maintenance",
+          "Condition Monitoring",
+          "FMEA"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-65",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2800
+      },
+      "data": {
+        "id": "MB-65",
+        "title": "Logistik- und Verkehrsmanagement",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Clausen",
+        "language": "Deutsch",
+        "career_tags": [
+          "Transport Logistics",
+          "Traffic Management",
+          "Urban Freight"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-68",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 2910
+      },
+      "data": {
+        "id": "MB-68",
+        "title": "Antriebstechnik II",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Bartz",
+        "language": "Deutsch",
+        "career_tags": [
+          "Hydraulics",
+          "Powertrain",
+          "Drive Engineering"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-71",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 3020
+      },
+      "data": {
+        "id": "MB-71",
+        "title": "Einkauf und Supply Management",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Henke",
+        "language": "Englisch",
+        "career_tags": [
+          "Procurement",
+          "Strategic Sourcing",
+          "Supply Chain Management"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-73",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 3130
+      },
+      "data": {
+        "id": "MB-73",
+        "title": "Strömungsmaschinen IV",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Brümmer",
+        "language": "Deutsch",
+        "career_tags": [
+          "Wind Energy",
+          "Aerodynamics",
+          "Renewable Power"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-74",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 3240
+      },
+      "data": {
+        "id": "MB-74",
+        "title": "Kunststoffanalytik und -prüfung",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Handge",
+        "language": "Deutsch",
+        "career_tags": [
+          "Polymers",
+          "Materials Testing",
+          "Rheology"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-76",
+      "type": "moduleNode",
+      "position": {
+        "x": 380,
+        "y": 3350
+      },
+      "data": {
+        "id": "MB-76",
+        "title": "Mikroskopie und Mikroanalytik",
+        "credits": 5.0,
+        "turnus": "WiSe",
+        "semester_recommended": 2,
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Walther",
+        "language": "Deutsch",
+        "career_tags": [
+          "Microscopy",
+          "SEM / REM",
+          "Microanalysis"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-144",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 50
+      },
+      "data": {
+        "id": "MB-144",
+        "title": "Fachlabor Maschinenbau",
+        "credits": 6.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": "1./2.",
+        "catalog": "Pflicht",
+        "is_mandatory": true,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Lab Work",
+          "Experiments",
+          "Practical Engineering"
+        ],
+        "exam": "Teilleistungen"
+      }
+    },
+    {
+      "id": "MB-241",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 160
+      },
+      "data": {
+        "id": "MB-241",
+        "title": "Masterarbeit Maschinenbau",
+        "credits": 30.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": 3,
+        "catalog": "Pflicht",
+        "is_mandatory": true,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch",
+        "career_tags": [
+          "Research",
+          "Thesis",
+          "Master"
+        ],
+        "exam": "Teilleistungen"
+      }
+    },
+    {
+      "id": "MB-366",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 270
+      },
+      "data": {
+        "id": "MB-366",
+        "title": "EAR-Modul I",
+        "credits": 5.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": "1./2.",
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch/Englisch",
+        "career_tags": [
+          "Alliance Ruhr",
+          "External Specialization"
+        ],
+        "exam": "Modulprüfung"
+      }
+    },
+    {
+      "id": "MB-384",
+      "type": "moduleNode",
+      "position": {
+        "x": 710,
+        "y": 380
+      },
+      "data": {
+        "id": "MB-384",
+        "title": "EAR-Modul II",
+        "credits": 5.0,
+        "turnus": "WiSe+SoSe",
+        "semester_recommended": "1./2.",
+        "catalog": "Modul",
+        "is_mandatory": false,
+        "is_highlighted": false,
+        "responsible": "Dekan",
+        "language": "Deutsch/Englisch",
+        "career_tags": [
+          "Alliance Ruhr",
+          "External Specialization"
+        ],
+        "exam": "Modulprüfung"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-MB-29-MB-28-1",
+      "source": "MB-29",
+      "target": "MB-28",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-40-MB-41-2",
+      "source": "MB-40",
+      "target": "MB-41",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-50-MB-49-3",
+      "source": "MB-50",
+      "target": "MB-49",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-50-MB-51-4",
+      "source": "MB-50",
+      "target": "MB-51",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-52-MB-53-5",
+      "source": "MB-52",
+      "target": "MB-53",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-54-MB-58-6",
+      "source": "MB-54",
+      "target": "MB-58",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-61-MB-130-7",
+      "source": "MB-61",
+      "target": "MB-130",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-67-MB-68-8",
+      "source": "MB-67",
+      "target": "MB-68",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-98-MB-30-9",
+      "source": "MB-98",
+      "target": "MB-30",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-101-MB-47-10",
+      "source": "MB-101",
+      "target": "MB-47",
+      "label": "Empfohlen",
+      "animated": false,
+      "style": {
+        "stroke": "#6366f1",
+        "strokeWidth": 1.5,
+        "strokeDasharray": "5,5"
+      },
+      "data": {
+        "prerequisite_type": "recommended",
+        "is_highlighted": false
+      }
+    },
+    {
+      "id": "e-MB-127-MB-128-11",
+      "source": "MB-127",
+      "target": "MB-128",
+      "label": "Voraussetzung",
+      "animated": true,
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 2.5,
+        "strokeDasharray": null
+      },
+      "data": {
+        "prerequisite_type": "hard",
+        "is_highlighted": false
+      }
+    }
+  ]
+}
