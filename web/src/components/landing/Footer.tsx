@@ -11,16 +11,16 @@ interface FooterProps {
 
 export function Footer({ t, onOpenLegal }: FooterProps) {
   return (
-    <footer className="border-t border-[#E6E0D2] bg-[#F8F6F0] px-4 lg:px-8 py-10 text-xs text-[#666666] font-sans">
+    <footer className="border-t border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#0D0D0D] px-4 lg:px-8 py-10 text-xs text-[#666666] dark:text-[#A3A3A3] font-sans transition-colors">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-[#121212] flex items-center justify-center text-white">
+          <div className="w-8 h-8 rounded-lg bg-[#121212] dark:bg-white flex items-center justify-center text-white dark:text-[#121212]">
             <GraduationCap className="w-4 h-4" />
           </div>
           <div>
-            <span className="font-bold text-sm text-[#121212]">KarriereBuch</span>
-            <p className="text-[11px] text-[#737373]">{t.footer.desc}</p>
+            <span className="font-bold text-sm text-[#121212] dark:text-white">KarriereBuch</span>
+            <p className="text-[11px] text-[#737373] dark:text-[#888888]">{t.footer.desc}</p>
           </div>
         </div>
 
@@ -28,13 +28,13 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
         <div className="flex flex-wrap items-center justify-center gap-5 text-xs">
           <button
             onClick={() => onOpenLegal("impressum")}
-            className="hover:text-[#121212] transition-colors underline-offset-4 hover:underline"
+            className="hover:text-[#121212] dark:hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
           >
             {t.nav.impressum}
           </button>
           <button
             onClick={() => onOpenLegal("datenschutz")}
-            className="hover:text-[#121212] transition-colors underline-offset-4 hover:underline"
+            className="hover:text-[#121212] dark:hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer"
           >
             {t.nav.datenschutz}
           </button>
@@ -42,17 +42,17 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
             href="https://kaganbagdemir.de"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-[#121212] transition-colors flex items-center gap-1 underline-offset-4 hover:underline font-medium text-[#121212]"
+            className="hover:text-[#121212] dark:hover:text-white transition-colors flex items-center gap-1 underline-offset-4 hover:underline font-medium text-[#121212] dark:text-white"
           >
             <span>kaganbagdemir.de</span>
-            <ExternalLink className="w-3 h-3 text-[#737373]" />
+            <ExternalLink className="w-3 h-3 text-[#737373] dark:text-[#888888]" />
           </a>
         </div>
 
         {/* Copyright */}
         <div className="text-center md:text-right space-y-0.5">
           <p>© {new Date().getFullYear()} KarriereBuch. {t.footer.rights}</p>
-          <p className="text-[11px] text-[#888888] font-mono">{t.footer.demoUni}</p>
+          <p className="text-[11px] text-[#888888] dark:text-[#666666] font-mono">{t.footer.demoUni}</p>
         </div>
       </div>
     </footer>

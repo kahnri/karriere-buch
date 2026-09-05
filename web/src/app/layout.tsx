@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 export const metadata: Metadata = {
   title: "KarriereBuch - KI-Curriculum- & Karriere-Navigator",
@@ -12,9 +13,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#F8F6F0] text-[#121212] font-sans">
-        {children}
+    <html lang="de" suppressHydrationWarning className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-[#F8F6F0] text-[#121212] dark:bg-[#0F0F0F] dark:text-[#F5F5F5] font-sans transition-colors">
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -42,9 +42,9 @@ function ModuleNodeComponent({ data }: NodeProps) {
   const isDimmed = state === "dimmed";
 
   // Indicator color on the left accent edge
-  let accentColor = "bg-[#CBD5E1]"; // default neutral elective
+  let accentColor = "bg-[#CBD5E1] dark:bg-[#475569]"; // default neutral elective
   if (isHardMandatory) {
-    accentColor = "bg-[#121212]"; // mandatory black
+    accentColor = "bg-[#121212] dark:bg-white"; // mandatory black / white
   } else if (isCareerTarget) {
     accentColor = "bg-[#F59E0B]"; // career & specialization vibrant amber
   } else if (nodeData.isInPlan) {
@@ -52,19 +52,19 @@ function ModuleNodeComponent({ data }: NodeProps) {
   }
 
   // Border & Glow styling based on connection / focus state
-  let containerClasses = "bg-white border border-[#E2DCCF] hover:border-[#121212] shadow-2xs hover:shadow-sm";
+  let containerClasses = "bg-white dark:bg-[#1A1A1A] border border-[#E2DCCF] dark:border-[#2D2D2D] hover:border-[#121212] dark:hover:border-[#666666] shadow-2xs hover:shadow-sm";
   if (state === "active") {
-    containerClasses = "bg-[#FCFBF9] border-2 border-[#121212] ring-3 ring-[#121212]/15 shadow-md scale-[1.02] z-30";
+    containerClasses = "bg-[#FCFBF9] dark:bg-[#222222] border-2 border-[#121212] dark:border-white ring-3 ring-[#121212]/15 dark:ring-white/20 shadow-md scale-[1.02] z-30";
   } else if (state === "predecessor") {
-    containerClasses = "bg-amber-50/90 border-2 border-amber-600 ring-3 ring-amber-500/25 shadow-md scale-[1.02] z-20";
+    containerClasses = "bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-600 dark:border-amber-500 ring-3 ring-amber-500/25 shadow-md scale-[1.02] z-20";
   } else if (state === "successor") {
-    containerClasses = "bg-emerald-50/90 border-2 border-emerald-600 ring-3 ring-emerald-500/25 shadow-md scale-[1.02] z-20";
+    containerClasses = "bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-emerald-600 dark:border-emerald-500 ring-3 ring-emerald-500/25 shadow-md scale-[1.02] z-20";
   } else if (isHardMandatory) {
-    containerClasses = "bg-white border-1.5 border-[#121212] shadow-2xs";
+    containerClasses = "bg-white dark:bg-[#1C1C1C] border-1.5 border-[#121212] dark:border-[#444444] shadow-2xs";
   } else if (isCareerTarget) {
-    containerClasses = "bg-[#FFFDF7] border-1.5 border-amber-400 hover:border-amber-600 shadow-2xs";
+    containerClasses = "bg-[#FFFDF7] dark:bg-[#201A12] border-1.5 border-amber-400 dark:border-amber-600/70 hover:border-amber-600 dark:hover:border-amber-400 shadow-2xs";
   } else if (nodeData.isInPlan) {
-    containerClasses = "bg-white border border-blue-200 hover:border-blue-400 shadow-2xs";
+    containerClasses = "bg-white dark:bg-[#151C26] border border-blue-200 dark:border-blue-800/60 hover:border-blue-400 dark:hover:border-blue-500 shadow-2xs";
   }
 
   return (
@@ -80,7 +80,7 @@ function ModuleNodeComponent({ data }: NodeProps) {
       <Handle
         type="target"
         position={Position.Left}
-        className="!w-2 !h-2 !bg-[#121212] !border !border-white !rounded-full !-left-1"
+        className="!w-2 !h-2 !bg-[#121212] dark:!bg-white !border !border-white dark:!border-[#121212] !rounded-full !-left-1"
       />
 
       {/* Left Accent Strip */}
@@ -91,38 +91,38 @@ function ModuleNodeComponent({ data }: NodeProps) {
         {/* Row 1: ID, Turnus, Credits, Status */}
         <div className="flex items-center justify-between gap-1 leading-none mb-1">
           <div className="flex items-center gap-1">
-            <span className="font-mono font-bold text-[11px] text-[#121212] tracking-tight">
+            <span className="font-mono font-bold text-[11px] text-[#121212] dark:text-white tracking-tight">
               {nodeData.id}
             </span>
-            <span className="text-[9px] font-semibold px-1 py-0.2 rounded bg-[#F1EDE2] text-[#444444] border border-[#E6E0D2]">
+            <span className="text-[9px] font-semibold px-1 py-0.2 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#444444] dark:text-[#A3A3A3] border border-[#E6E0D2] dark:border-[#333333]">
               {nodeData.turnus === "WiSe+SoSe" ? "Wi+So" : nodeData.turnus}
             </span>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
             {nodeData.isInPlan && (
-              <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#059669] bg-emerald-50 px-1 py-0.2 rounded border border-emerald-200">
+              <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#059669] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1 py-0.2 rounded border border-emerald-200 dark:border-emerald-800">
                 <Check className="w-2.5 h-2.5 stroke-[3]" />
                 <span>{nodeData.plannedSemester ? `S${nodeData.plannedSemester}` : "Plan"}</span>
               </span>
             )}
             {isHardMandatory && !nodeData.isInPlan && (
-              <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-[#121212] text-white">
+              <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-[#121212] dark:bg-white text-white dark:text-[#121212]">
                 {nodeData.badgeMandatory || "Pflicht"}
               </span>
             )}
             {isCareerTarget && (
-              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-0.5">
-                <Sparkles className="w-2 h-2 text-amber-600" />
+              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center gap-0.5">
+                <Sparkles className="w-2 h-2 text-amber-600 dark:text-amber-400" />
                 <span>{nodeData.badgeCareer || "Kariyer"}</span>
               </span>
             )}
             {!isHardMandatory && !isCareerTarget && nodeData.isInPlan && (
-              <span className="text-[9px] font-medium px-1 py-0.2 rounded bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="text-[9px] font-medium px-1 py-0.2 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {nodeData.badgeCore || "Bölüm"}
               </span>
             )}
-            <span className="font-mono text-[10px] font-bold text-[#121212]">
+            <span className="font-mono text-[10px] font-bold text-[#121212] dark:text-[#E5E5E5]">
               {nodeData.credits} LP
             </span>
           </div>
@@ -130,7 +130,7 @@ function ModuleNodeComponent({ data }: NodeProps) {
 
         {/* Row 2: Title & Prereq Indicators */}
         <div className="flex items-center justify-between gap-1 leading-tight">
-          <h4 className="font-semibold text-[#121212] text-[11px] truncate" title={nodeData.title}>
+          <h4 className="font-semibold text-[#121212] dark:text-[#EDEDED] text-[11px] truncate" title={nodeData.title}>
             {nodeData.title}
           </h4>
 
@@ -138,7 +138,7 @@ function ModuleNodeComponent({ data }: NodeProps) {
           <div className="flex items-center gap-0.5 shrink-0">
             {Boolean(nodeData.prerequisiteCount && nodeData.prerequisiteCount > 0) && (
               <span
-                className="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300"
+                className="text-[9px] font-bold px-1 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700"
                 title={nodeData.prereqTooltip || `${nodeData.prerequisiteCount} ders önkoşul olarak gereklidir`}
               >
                 ⚠️{nodeData.prerequisiteCount}
@@ -146,7 +146,7 @@ function ModuleNodeComponent({ data }: NodeProps) {
             )}
             {Boolean(nodeData.unlocksCount && nodeData.unlocksCount > 0) && (
               <span
-                className="text-[9px] font-bold px-1 py-0.2 rounded bg-emerald-100 text-emerald-900 border border-emerald-300"
+                className="text-[9px] font-bold px-1 py-0.2 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700"
                 title={nodeData.unlocksTooltip || `Bu ders ${nodeData.unlocksCount} ileri dersin önünü açar`}
               >
                 🔓{nodeData.unlocksCount}
@@ -160,7 +160,7 @@ function ModuleNodeComponent({ data }: NodeProps) {
       <Handle
         type="source"
         position={Position.Right}
-        className="!w-2 !h-2 !bg-[#121212] !border !border-white !rounded-full !-right-1"
+        className="!w-2 !h-2 !bg-[#121212] dark:!bg-white !border !border-white dark:!border-[#121212] !rounded-full !-right-1"
       />
     </div>
   );

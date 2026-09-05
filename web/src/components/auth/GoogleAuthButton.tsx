@@ -149,7 +149,7 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
         type="button"
         onClick={handleClick}
         disabled={loading}
-        className="w-full py-2.5 px-4 rounded-xl border border-[#D5D0C5] bg-white hover:bg-[#F8F6F0] hover:border-[#B8B2A5] active:border-[#121212] text-[#1F1F1F] text-xs font-semibold flex items-center justify-center gap-3 shadow-2xs transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60"
+        className="w-full py-2.5 px-4 rounded-xl border border-[#D5D0C5] dark:border-[#333333] bg-white dark:bg-[#202020] hover:bg-[#F8F6F0] dark:hover:bg-[#2A2A2A] hover:border-[#B8B2A5] dark:hover:border-[#555555] active:border-[#121212] dark:active:border-white text-[#1F1F1F] dark:text-[#F5F5F5] text-xs font-semibold flex items-center justify-center gap-3 shadow-2xs transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60"
       >
         {/* Official Google 4-Color "G" Icon */}
         <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -179,9 +179,9 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
       {/* Google Account Selector Modal (Immediate Simulator & Preview) */}
       {showSimModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 font-sans">
-          <div className="relative w-full max-w-sm bg-white border border-[#E6E0D2] rounded-3xl shadow-2xl overflow-hidden text-[#121212]">
+          <div className="relative w-full max-w-sm bg-white dark:bg-[#161616] border border-[#E6E0D2] dark:border-[#2D2D2D] rounded-3xl shadow-2xl overflow-hidden text-[#121212] dark:text-[#F5F5F5] transition-colors">
             {/* Modal Header */}
-            <div className="p-5 pb-4 border-b border-[#E6E0D2] bg-[#F8F6F0] flex items-center justify-between">
+            <div className="p-5 pb-4 border-b border-[#E6E0D2] dark:border-[#2D2D2D] bg-[#F8F6F0] dark:bg-[#1A1A1A] flex items-center justify-between transition-colors">
               <div className="flex items-center gap-2.5">
                 <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -202,16 +202,16 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
                   />
                 </svg>
                 <div>
-                  <h4 className="font-bold text-xs text-[#121212]">
+                  <h4 className="font-bold text-xs text-[#121212] dark:text-white">
                     Google ile KarriereBuch&apos;a Giriş
                   </h4>
-                  <p className="text-[10px] text-[#737373]">Bir hesap seçin</p>
+                  <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">Bir hesap seçin</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSimModal(false)}
-                className="p-1 rounded-lg text-[#737373] hover:text-[#121212] hover:bg-[#EBE7DC] transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-[#737373] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white hover:bg-[#EBE7DC] dark:hover:bg-[#262626] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -219,7 +219,7 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
 
             {/* Modal Body */}
             <div className="p-5 space-y-3">
-              <p className="text-[11px] text-[#666666] leading-relaxed">
+              <p className="text-[11px] text-[#666666] dark:text-[#A3A3A3] leading-relaxed">
                 {t.auth.googleSimModalDesc}
               </p>
 
@@ -235,7 +235,7 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
                   })
                 }
                 disabled={loading}
-                className="w-full p-3 rounded-2xl border border-amber-300 bg-amber-50/50 hover:bg-amber-100/60 transition-all flex items-center justify-between text-left group cursor-pointer shadow-2xs"
+                className="w-full p-3 rounded-2xl border border-amber-300 dark:border-amber-700/60 bg-amber-50/50 dark:bg-amber-950/30 hover:bg-amber-100/60 dark:hover:bg-amber-900/40 transition-all flex items-center justify-between text-left group cursor-pointer shadow-2xs"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#E5322D] to-amber-600 text-white font-black text-xs flex items-center justify-center shadow-xs">
@@ -243,15 +243,15 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-[#121212]">Kağan Bağdemir</span>
+                      <span className="text-xs font-bold text-[#121212] dark:text-white">Kağan Bağdemir</span>
                       <span className="text-[9px] font-black uppercase tracking-wider bg-amber-400 text-amber-950 px-1.5 py-0.2 rounded-md">
                         PRO Dev
                       </span>
                     </div>
-                    <span className="text-[11px] text-[#666666] font-mono">kagan@kaganbagdemir.de</span>
+                    <span className="text-[11px] text-[#666666] dark:text-[#A3A3A3] font-mono">kagan@kaganbagdemir.de</span>
                   </div>
                 </div>
-                <UserCheck className="w-4 h-4 text-amber-700 opacity-80 group-hover:opacity-100" />
+                <UserCheck className="w-4 h-4 text-amber-700 dark:text-amber-400 opacity-80 group-hover:opacity-100" />
               </button>
 
               {/* Account 2: Student Free */}
@@ -266,7 +266,7 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
                   })
                 }
                 disabled={loading}
-                className="w-full p-3 rounded-2xl border border-[#E6E0D2] bg-white hover:bg-[#F8F6F0] transition-all flex items-center justify-between text-left group cursor-pointer shadow-2xs"
+                className="w-full p-3 rounded-2xl border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#202020] hover:bg-[#F8F6F0] dark:hover:bg-[#2A2A2A] transition-all flex items-center justify-between text-left group cursor-pointer shadow-2xs"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center shadow-xs">
@@ -274,17 +274,17 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-[#121212]">Öğrenci Test Hesabı</span>
-                      <span className="text-[9px] font-semibold uppercase bg-[#F1EDE2] text-[#737373] px-1.5 py-0.2 rounded-md">
+                      <span className="text-xs font-bold text-[#121212] dark:text-white">Öğrenci Test Hesabı</span>
+                      <span className="text-[9px] font-semibold uppercase bg-[#F1EDE2] dark:bg-[#2C2C2C] text-[#737373] dark:text-[#A3A3A3] px-1.5 py-0.2 rounded-md">
                         Free
                       </span>
                     </div>
-                    <span className="text-[11px] text-[#666666] font-mono">
+                    <span className="text-[11px] text-[#666666] dark:text-[#A3A3A3] font-mono">
                       ogrenci.karrierebuch@gmail.com
                     </span>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#888888] group-hover:text-[#121212]" />
+                <ArrowRight className="w-4 h-4 text-[#888888] dark:text-[#666666] group-hover:text-[#121212] dark:group-hover:text-white" />
               </button>
 
               {/* Option to use custom email/name */}
@@ -292,46 +292,46 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
                 <button
                   type="button"
                   onClick={() => setShowCustomInput(true)}
-                  className="w-full py-2 px-3 rounded-xl border border-dashed border-[#D5D0C5] hover:border-[#121212] text-xs font-semibold text-[#555555] hover:text-[#121212] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="w-full py-2 px-3 rounded-xl border border-dashed border-[#D5D0C5] dark:border-[#333333] hover:border-[#121212] dark:hover:border-white text-xs font-semibold text-[#555555] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Başka bir Google hesabı gir</span>
                 </button>
               ) : (
-                <form onSubmit={handleCustomSubmit} className="p-3 rounded-2xl bg-[#F8F6F0] border border-[#E6E0D2] space-y-2">
+                <form onSubmit={handleCustomSubmit} className="p-3 rounded-2xl bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] space-y-2">
                   <div>
-                    <label className="text-[10px] font-bold text-[#555555] block mb-0.5">Ad Soyad</label>
+                    <label className="text-[10px] font-bold text-[#555555] dark:text-[#A3A3A3] block mb-0.5">Ad Soyad</label>
                     <input
                       type="text"
                       value={customName}
                       onChange={(e) => setCustomName(e.target.value)}
                       placeholder="Örn: Ayşe Yılmaz"
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#E6E0D2] text-xs text-[#121212] focus:outline-none focus:border-[#121212]"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#161616] border border-[#E6E0D2] dark:border-[#333333] text-xs text-[#121212] dark:text-white focus:outline-none focus:border-[#121212] dark:focus:border-white"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#555555] block mb-0.5">Gmail / Google E-Posta</label>
+                    <label className="text-[10px] font-bold text-[#555555] dark:text-[#A3A3A3] block mb-0.5">Gmail / Google E-Posta</label>
                     <input
                       type="email"
                       value={customEmail}
                       onChange={(e) => setCustomEmail(e.target.value)}
                       placeholder="ad.soyad@gmail.com"
                       required
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-white border border-[#E6E0D2] text-xs text-[#121212] focus:outline-none focus:border-[#121212]"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#161616] border border-[#E6E0D2] dark:border-[#333333] text-xs text-[#121212] dark:text-white focus:outline-none focus:border-[#121212] dark:focus:border-white"
                     />
                   </div>
                   <div className="flex gap-2 pt-1">
                     <button
                       type="button"
                       onClick={() => setShowCustomInput(false)}
-                      className="flex-1 py-1.5 text-xs text-[#666666] hover:text-[#121212] font-semibold"
+                      className="flex-1 py-1.5 text-xs text-[#666666] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white font-semibold cursor-pointer"
                     >
                       İptal
                     </button>
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex-1 py-1.5 rounded-lg bg-[#121212] hover:bg-[#2A2A2A] text-white text-xs font-bold"
+                      className="flex-1 py-1.5 rounded-lg bg-[#121212] dark:bg-white hover:bg-[#2A2A2A] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-xs font-bold cursor-pointer"
                     >
                       Devam Et
                     </button>
@@ -340,8 +340,8 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
               )}
 
               {/* Security note */}
-              <div className="pt-2 flex items-center justify-center gap-1 text-[10px] text-[#888888]">
-                <ShieldCheck className="w-3 h-3 text-emerald-600" />
+              <div className="pt-2 flex items-center justify-center gap-1 text-[10px] text-[#888888] dark:text-[#777777]">
+                <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 <span>Google OAuth 2.0 Güvenli Kimlik Doğrulama</span>
               </div>
             </div>

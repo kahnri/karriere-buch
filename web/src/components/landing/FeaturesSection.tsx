@@ -43,17 +43,17 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
   ];
 
   return (
-    <section id="features" className="py-20 px-4 lg:px-8 border-b border-[#E6E0D2] bg-[#F8F6F0] font-sans">
+    <section id="features" className="py-20 px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#121212] font-sans transition-colors">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">
-          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-[#555555] border border-[#E6E0D2] uppercase tracking-wider">
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] text-[#555555] dark:text-[#A3A3A3] border border-[#E6E0D2] dark:border-[#2E2E2E] uppercase tracking-wider">
             {t.features.badge}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#121212] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#121212] dark:text-white tracking-tight">
             {t.features.title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#666666] max-w-xl mx-auto">{t.features.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#666666] dark:text-[#999999] max-w-xl mx-auto">{t.features.subtitle}</p>
         </div>
 
         {/* Feature Cards Grid */}
@@ -63,13 +63,13 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-[#E6E0D2] space-y-3 hover:border-[#D5CCBA] transition-colors shadow-xs"
+                className="p-6 rounded-2xl bg-white dark:bg-[#181818] border border-[#E6E0D2] dark:border-[#282828] space-y-3 hover:border-[#D5CCBA] dark:hover:border-[#3A3A3A] transition-colors shadow-xs"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#F8F6F0] border border-[#E6E0D2] flex items-center justify-center text-[#121212]">
+                <div className="w-9 h-9 rounded-lg bg-[#F8F6F0] dark:bg-[#222222] border border-[#E6E0D2] dark:border-[#333333] flex items-center justify-center text-[#121212] dark:text-white">
                   <Icon className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-semibold text-[#121212]">{f.title}</h3>
-                <p className="text-xs text-[#555555] leading-relaxed">{f.desc}</p>
+                <h3 className="text-sm font-semibold text-[#121212] dark:text-[#F5F5F5]">{f.title}</h3>
+                <p className="text-xs text-[#555555] dark:text-[#A3A3A3] leading-relaxed">{f.desc}</p>
               </div>
             );
           })}

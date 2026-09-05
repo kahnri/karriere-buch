@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Locale, localeLabels, Translations } from "@/locales";
 import { UserMenu } from "@/components/auth/UserMenu";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface NavbarProps {
   currentLocale: Locale;
@@ -67,7 +68,7 @@ export function Navbar({
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-[#E6E0D2] font-sans h-16 sm:h-[68px] px-4 lg:px-8 flex items-center justify-between shadow-2xs">
+    <nav className="sticky top-0 z-50 bg-white dark:bg-[#121212] border-b border-[#E6E0D2] dark:border-[#262626] font-sans h-16 sm:h-[68px] px-4 lg:px-8 flex items-center justify-between shadow-2xs transition-colors">
       <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between">
         {/* Left Side: Logo & Main Tool Links */}
         <div className="flex items-center gap-6 xl:gap-8">
@@ -76,7 +77,7 @@ export function Navbar({
             <div className="w-8 h-8 rounded-lg bg-[#E5322D] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
               <GraduationCap className="w-5 h-5" />
             </div>
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-[#121212]">
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-[#121212] dark:text-white">
               Karriere<span className="text-[#E5322D]">Buch</span>
             </span>
           </a>
@@ -86,7 +87,7 @@ export function Navbar({
             {/* 1. MÜFREDAT HARİTASI */}
             <button
               onClick={onOpenWorkspace}
-              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] hover:text-[#E5322D] uppercase transition-colors py-2 flex items-center gap-1.5"
+              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] dark:text-[#D1D5DB] hover:text-[#E5322D] dark:hover:text-[#EF4444] uppercase transition-colors py-2 flex items-center gap-1.5 cursor-pointer"
             >
               <span>{t.nav.curriculumMap}</span>
             </button>
@@ -94,7 +95,7 @@ export function Navbar({
             {/* 2. NASIL ÇALIŞIR */}
             <a
               href="#how-it-works"
-              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] hover:text-[#E5322D] uppercase transition-colors py-2"
+              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] dark:text-[#D1D5DB] hover:text-[#E5322D] dark:hover:text-[#EF4444] uppercase transition-colors py-2"
             >
               {t.nav.howItWorks}
             </a>
@@ -102,7 +103,7 @@ export function Navbar({
             {/* 3. ÖZELLİKLER */}
             <a
               href="#features"
-              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] hover:text-[#E5322D] uppercase transition-colors py-2"
+              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] dark:text-[#D1D5DB] hover:text-[#E5322D] dark:hover:text-[#EF4444] uppercase transition-colors py-2"
             >
               {t.nav.features}
             </a>
@@ -110,7 +111,7 @@ export function Navbar({
             {/* 4. FİYATLANDIRMA */}
             <a
               href="#pricing"
-              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] hover:text-[#E5322D] uppercase transition-colors py-2"
+              className="text-[12px] xl:text-[13px] font-bold tracking-wider text-[#333333] dark:text-[#D1D5DB] hover:text-[#E5322D] dark:hover:text-[#EF4444] uppercase transition-colors py-2"
             >
               {t.nav.pricing}
             </a>
@@ -119,8 +120,8 @@ export function Navbar({
             <div className="relative" ref={toolsRef}>
               <button
                 onClick={() => setIsToolsOpen(!isToolsOpen)}
-                className={`text-[12px] xl:text-[13px] font-bold tracking-wider uppercase transition-colors py-2 flex items-center gap-1 ${
-                  isToolsOpen ? "text-[#E5322D]" : "text-[#333333] hover:text-[#E5322D]"
+                className={`text-[12px] xl:text-[13px] font-bold tracking-wider uppercase transition-colors py-2 flex items-center gap-1 cursor-pointer ${
+                  isToolsOpen ? "text-[#E5322D]" : "text-[#333333] dark:text-[#D1D5DB] hover:text-[#E5322D] dark:hover:text-[#EF4444]"
                 }`}
               >
                 <span>{t.nav.allTools}</span>
@@ -129,8 +130,8 @@ export function Navbar({
 
               {/* Tools Dropdown Popover */}
               {isToolsOpen && (
-                <div className="absolute left-0 mt-2 w-72 rounded-xl bg-white border border-[#E6E0D2] shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#888888] border-b border-[#F1EDE2]">
+                <div className="absolute left-0 mt-2 w-72 rounded-xl bg-white dark:bg-[#181818] border border-[#E6E0D2] dark:border-[#2E2E2E] shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#888888] dark:text-[#A3A3A3] border-b border-[#F1EDE2] dark:border-[#2E2E2E]">
                     {t.nav.toolsTitle}
                   </div>
                   <button
@@ -138,24 +139,24 @@ export function Navbar({
                       setIsToolsOpen(false);
                       onOpenWorkspace();
                     }}
-                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] hover:bg-[#F8F6F0] flex items-center gap-2.5 transition-colors"
+                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] hover:bg-[#F8F6F0] dark:hover:bg-[#242424] flex items-center gap-2.5 transition-colors"
                   >
                     <Network className="w-4 h-4 text-[#E5322D]" />
                     <div>
                       <p className="font-bold">{t.nav.curriculumMap}</p>
-                      <p className="text-[11px] text-[#737373] font-normal">{t.nav.curriculumMapDesc}</p>
+                      <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] font-normal">{t.nav.curriculumMapDesc}</p>
                     </div>
                   </button>
 
                   <a
                     href="#how-it-works"
                     onClick={() => setIsToolsOpen(false)}
-                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] hover:bg-[#F8F6F0] flex items-center gap-2.5 transition-colors"
+                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] hover:bg-[#F8F6F0] dark:hover:bg-[#242424] flex items-center gap-2.5 transition-colors"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#121212]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#121212] dark:text-[#F5F5F5]" />
                     <div>
                       <p className="font-bold">{t.nav.rulesValidatorTitle}</p>
-                      <p className="text-[11px] text-[#737373] font-normal">{t.nav.rulesValidatorDesc}</p>
+                      <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] font-normal">{t.nav.rulesValidatorDesc}</p>
                     </div>
                   </a>
 
@@ -165,9 +166,9 @@ export function Navbar({
                         setIsToolsOpen(false);
                         onOpenIndustryAnalysis();
                       }}
-                      className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] hover:bg-[#F8F6F0] flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] hover:bg-[#F8F6F0] dark:hover:bg-[#242424] flex items-center gap-2.5 transition-colors cursor-pointer"
                     >
-                      <BarChart3 className="w-4 h-4 text-amber-600" />
+                      <BarChart3 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                       <div>
                         <div className="flex items-center gap-1.5">
                           <p className="font-bold">{t.industry.navToolTitle}</p>
@@ -175,7 +176,7 @@ export function Navbar({
                             PRO
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#737373] font-normal">{t.industry.navToolDesc}</p>
+                        <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] font-normal">{t.industry.navToolDesc}</p>
                       </div>
                     </button>
                   )}
@@ -183,21 +184,21 @@ export function Navbar({
                   <a
                     href="#pricing"
                     onClick={() => setIsToolsOpen(false)}
-                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] hover:bg-[#F8F6F0] flex items-center gap-2.5 transition-colors"
+                    className="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] hover:bg-[#F8F6F0] dark:hover:bg-[#242424] flex items-center gap-2.5 transition-colors"
                   >
-                    <Calculator className="w-4 h-4 text-[#121212]" />
+                    <Calculator className="w-4 h-4 text-[#121212] dark:text-[#F5F5F5]" />
                     <div>
                       <p className="font-bold">{t.nav.packagesTitle}</p>
-                      <p className="text-[11px] text-[#737373] font-normal">{t.nav.packagesDesc}</p>
+                      <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] font-normal">{t.nav.packagesDesc}</p>
                     </div>
                   </a>
 
-                  <div className="border-t border-[#F1EDE2] my-1"></div>
+                  <div className="border-t border-[#F1EDE2] dark:border-[#2E2E2E] my-1"></div>
 
                   <a
                     href="#about"
                     onClick={() => setIsToolsOpen(false)}
-                    className="w-full px-3.5 py-2 text-left text-xs text-[#555555] hover:bg-[#F8F6F0] flex items-center justify-between"
+                    className="w-full px-3.5 py-2 text-left text-xs text-[#555555] dark:text-[#CCCCCC] hover:bg-[#F8F6F0] dark:hover:bg-[#242424] flex items-center justify-between"
                   >
                     <span>{t.nav.about}</span>
                     <ExternalLink className="w-3 h-3 text-[#888888]" />
@@ -208,7 +209,7 @@ export function Navbar({
                       setIsToolsOpen(false);
                       onOpenLegal("impressum");
                     }}
-                    className="w-full px-3.5 py-1.5 text-left text-xs text-[#737373] hover:bg-[#F8F6F0]"
+                    className="w-full px-3.5 py-1.5 text-left text-xs text-[#737373] dark:text-[#A3A3A3] hover:bg-[#F8F6F0] dark:hover:bg-[#242424]"
                   >
                     {t.nav.impressum}
                   </button>
@@ -218,21 +219,24 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Right Side: Language, CTA Button, Apps Launcher */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Right Side: Theme, Language, CTA Button, Apps Launcher */}
+        <div className="flex items-center gap-2.5 sm:gap-3.5">
+          {/* Theme Switcher */}
+          <ThemeToggle />
+
           {/* Language Switcher (Text Button with Flag) */}
           <div className="relative" ref={langRef}>
             <button
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#333333] hover:text-[#121212] hover:bg-[#F8F6F0] transition-colors"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#333333] dark:text-[#E0E0E0] hover:text-[#121212] dark:hover:text-white hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors cursor-pointer"
             >
               <span className="text-sm">{localeLabels[currentLocale].flag}</span>
               <span className="text-xs uppercase tracking-wider">{currentLocale}</span>
-              <ChevronDown className="w-3 h-3 text-[#737373]" />
+              <ChevronDown className="w-3 h-3 text-[#737373] dark:text-[#A3A3A3]" />
             </button>
 
             {isLangMenuOpen && (
-              <div className="absolute right-0 mt-1.5 w-36 rounded-xl bg-white border border-[#E6E0D2] shadow-xl overflow-hidden py-1 z-50 animate-in fade-in duration-100">
+              <div className="absolute right-0 mt-1.5 w-36 rounded-xl bg-white dark:bg-[#1A1A1A] border border-[#E6E0D2] dark:border-[#2E2E2E] shadow-xl overflow-hidden py-1 z-50 animate-in fade-in duration-100">
                 {(Object.keys(localeLabels) as Locale[]).map((loc) => (
                   <button
                     key={loc}
@@ -240,8 +244,8 @@ export function Navbar({
                       onLocaleChange(loc);
                       setIsLangMenuOpen(false);
                     }}
-                    className={`w-full flex items-center gap-2 px-3 py-2 text-xs text-left hover:bg-[#F8F6F0] transition-colors ${
-                      currentLocale === loc ? "text-[#E5322D] font-bold bg-[#FDF2F2]" : "text-[#555555]"
+                    className={`w-full flex items-center gap-2 px-3 py-2 text-xs text-left hover:bg-[#F8F6F0] dark:hover:bg-[#242424] transition-colors cursor-pointer ${
+                      currentLocale === loc ? "text-[#E5322D] font-bold bg-[#FDF2F2] dark:bg-[#381B1A]" : "text-[#555555] dark:text-[#CCCCCC]"
                     }`}
                   >
                     <span>{localeLabels[loc].flag}</span>

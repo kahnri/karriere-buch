@@ -335,23 +335,23 @@ export function IndustryAnalysisModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 font-sans">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white border border-[#E6E0D2] rounded-3xl shadow-2xl overflow-hidden text-[#121212]">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-white dark:bg-[#141414] border border-[#E6E0D2] dark:border-[#2D2D2D] rounded-3xl shadow-2xl overflow-hidden text-[#121212] dark:text-[#F5F5F5] transition-colors">
         {/* Top Header Bar */}
-        <div className="p-5 sm:p-6 pb-4 border-b border-[#E6E0D2] bg-[#F8F6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-5 sm:p-6 pb-4 border-b border-[#E6E0D2] dark:border-[#2D2D2D] bg-[#F8F6F0] dark:bg-[#1A1A1A] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/90 text-amber-950 flex items-center justify-center shadow-xs border border-amber-300 shrink-0">
               <BarChart3 className="w-5 h-5 text-amber-950" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-extrabold text-base sm:text-lg tracking-tight text-[#121212]">
+                <h2 className="font-extrabold text-base sm:text-lg tracking-tight text-[#121212] dark:text-white">
                   {t.industry.modalTitle}
                 </h2>
                 <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 tracking-wider shadow-2xs">
                   {t.industry.modalBadge}
                 </span>
               </div>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-[#737373] dark:text-[#A3A3A3]">
                 {t.industry.detectedMajorLabel} {currentDataset.program.university} • {currentDataset.program.degree}
               </p>
             </div>
@@ -359,17 +359,17 @@ export function IndustryAnalysisModal({
 
           <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
             {/* Career Switcher in Modal */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-[#E6E0D2] shadow-2xs">
-              <span className="text-[10px] text-[#737373] uppercase font-bold hidden sm:inline">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] shadow-2xs">
+              <span className="text-[10px] text-[#737373] dark:text-[#A3A3A3] uppercase font-bold hidden sm:inline">
                 {t.industry.targetRoleLabel}
               </span>
               <select
                 value={selectedCareerId}
                 onChange={(e) => onSelectCareer(e.target.value)}
-                className="bg-transparent text-xs font-semibold text-[#121212] focus:outline-none cursor-pointer max-w-[170px] truncate"
+                className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer max-w-[170px] truncate"
               >
                 {careers.map((c) => (
-                  <option key={c.id} value={c.id}>
+                  <option key={c.id} value={c.id} className="bg-white dark:bg-[#202020] text-[#121212] dark:text-[#F5F5F5]">
                     {c.title}
                   </option>
                 ))}
@@ -378,24 +378,24 @@ export function IndustryAnalysisModal({
 
             {/* Schwerpunkt Switcher in Modal */}
             {profileNames.length > 0 && (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white border border-[#E6E0D2] shadow-2xs">
-                <span className="text-[10px] text-[#737373] uppercase font-bold hidden sm:inline">
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] shadow-2xs">
+                <span className="text-[10px] text-[#737373] dark:text-[#A3A3A3] uppercase font-bold hidden sm:inline">
                   {t.industry.specializationLabel}
                 </span>
                 {onSelectProfile ? (
                   <select
                     value={activeProfile}
                     onChange={(e) => onSelectProfile(e.target.value)}
-                    className="bg-transparent text-xs font-semibold text-[#121212] focus:outline-none cursor-pointer max-w-[170px] truncate"
+                    className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer max-w-[170px] truncate"
                   >
                     {profileNames.map((p) => (
-                      <option key={p} value={p}>
+                      <option key={p} value={p} className="bg-white dark:bg-[#202020] text-[#121212] dark:text-[#F5F5F5]">
                         {p}
                       </option>
                     ))}
                   </select>
                 ) : (
-                  <span className="text-xs font-semibold text-[#121212] max-w-[170px] truncate">
+                  <span className="text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] max-w-[170px] truncate">
                     {activeProfile}
                   </span>
                 )}
@@ -404,7 +404,7 @@ export function IndustryAnalysisModal({
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl text-[#737373] hover:text-[#121212] hover:bg-[#F1EDE2] transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl text-[#737373] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white hover:bg-[#F1EDE2] dark:hover:bg-[#262626] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -415,8 +415,8 @@ export function IndustryAnalysisModal({
         <div className="relative flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
           {/* FREE TIER LOCKED OVERLAY */}
           {!isPremium && (
-            <div className="absolute inset-0 z-40 bg-white/75 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-200">
-              <div className="max-w-md p-6 rounded-3xl bg-white border-2 border-[#121212] shadow-2xl space-y-5">
+            <div className="absolute inset-0 z-40 bg-white/80 dark:bg-black/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-200">
+              <div className="max-w-md p-6 rounded-3xl bg-white dark:bg-[#1A1A1A] border-2 border-[#121212] dark:border-[#444444] shadow-2xl space-y-5">
                 <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shadow-xs border border-amber-300">
                   <Crown className="w-6 h-6 text-amber-950" />
                 </div>
@@ -425,10 +425,10 @@ export function IndustryAnalysisModal({
                   <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 tracking-wider">
                     {t.premium.badgePro} EXKLUSIV
                   </span>
-                  <h3 className="font-extrabold text-lg text-[#121212] tracking-tight">
+                  <h3 className="font-extrabold text-lg text-[#121212] dark:text-white tracking-tight">
                     {t.industry.lockedTeaserTitle}
                   </h3>
-                  <p className="text-xs text-[#555555] leading-relaxed">
+                  <p className="text-xs text-[#555555] dark:text-[#A3A3A3] leading-relaxed">
                     {t.industry.lockedTeaserDesc}
                   </p>
                 </div>
@@ -436,16 +436,16 @@ export function IndustryAnalysisModal({
                 <div className="space-y-2 pt-2">
                   <button
                     onClick={() => onRequirePremium("general")}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#121212] hover:bg-[#262626] text-white text-xs font-bold transition-all shadow-md active:scale-[0.99] cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#121212] dark:bg-white hover:bg-[#262626] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-xs font-bold transition-all shadow-md active:scale-[0.99] cursor-pointer"
                   >
-                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <Sparkles className="w-4 h-4 text-amber-400 dark:text-amber-500" />
                     <span>{t.industry.unlockBtn}</span>
-                    <ArrowUpRight className="w-4 h-4 text-white/80" />
+                    <ArrowUpRight className="w-4 h-4 text-white/80 dark:text-[#121212]/80" />
                   </button>
 
                   <button
                     onClick={() => upgradePlan("semester")}
-                    className="w-full py-2 text-[11px] font-semibold text-amber-900 hover:text-amber-950 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
+                    className="w-full py-2 text-[11px] font-semibold text-amber-900 dark:text-amber-300 hover:text-amber-950 dark:hover:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg transition-colors cursor-pointer"
                   >
                     {t.industry.devBypass}
                   </button>
