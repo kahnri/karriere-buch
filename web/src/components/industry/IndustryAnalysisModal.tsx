@@ -442,13 +442,6 @@ export function IndustryAnalysisModal({
                     <span>{t.industry.unlockBtn}</span>
                     <ArrowUpRight className="w-4 h-4 text-white/80 dark:text-[#121212]/80" />
                   </button>
-
-                  <button
-                    onClick={() => upgradePlan("semester")}
-                    className="w-full py-2 text-[11px] font-semibold text-amber-900 dark:text-amber-300 hover:text-amber-950 dark:hover:text-amber-200 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg transition-colors cursor-pointer"
-                  >
-                    {t.industry.devBypass}
-                  </button>
                 </div>
               </div>
             </div>

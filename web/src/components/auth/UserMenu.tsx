@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn, FolderOpen, Compass, BookmarkCheck } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, isAuthorizedDeveloper } from "@/context/AuthContext";
 import { Translations } from "@/locales";
 
 interface UserMenuProps {
@@ -186,19 +186,21 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, compa
               </button>
             )}
 
-            {/* Developer Free/Pro Toggle for easy testing */}
-            <button
-              onClick={() => {
-                togglePremium();
-              }}
-              className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
-            >
-              <div className="flex items-center gap-2">
-                <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                <span>{isPro ? t.userMenu.testToggleFree : t.userMenu.testTogglePro}</span>
-              </div>
-              <span className="text-[9px] font-mono text-[#888888] dark:text-[#A3A3A3]">⚡ Switch</span>
-            </button>
+            {/* Developer Free/Pro Toggle (Strictly for authorized developer accounts only) */}
+            {isAuthorizedDeveloper(user.email) && (
+              <button
+                onClick={() => {
+                  togglePremium();
+                }}
+                className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <span>{isPro ? t.userMenu.testToggleFree : t.userMenu.testTogglePro}</span>
+                </div>
+                <span className="text-[9px] font-mono text-[#888888] dark:text-[#A3A3A3]">⚡ Dev Switch</span>
+              </button>
+            )}
 
             {/* Logout */}
             <button

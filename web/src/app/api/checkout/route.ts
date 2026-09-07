@@ -89,14 +89,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 2. Intelligent Simulation Fallback (When STRIPE_SECRET_KEY is not yet entered)
-    // Instant frictionless preview: activates PRO immediately
-    return NextResponse.json({
-      ok: true,
-      url: `${origin}/?upgrade=success&plan=${planConfig.planKey}&simulated=true`,
-      simulated: true,
-      planInfo: planConfig,
-    });
+    // 2. If Stripe is not yet configured, return service unavailable
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Das Online-Zahlungssystem wird derzeit gewartet. Bitte versuchen Sie es später erneut oder kontaktieren Sie support@karrierebuch.app.",
+      },
+      { status: 503 }
+    );
   } catch (err: any) {
     console.error("Checkout API error:", err);
     return NextResponse.json(

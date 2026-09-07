@@ -609,13 +609,11 @@ function MainApp() {
               if (data.url) {
                 window.location.href = data.url;
               } else {
-                upgradePlan(planKey as any);
-                setIsPaymentSuccessOpen(true);
+                alert(data.error || "Zahlungssystem konnte nicht geladen werden.");
               }
-            } catch (err) {
+            } catch (err: any) {
               console.error("Checkout initiation error:", err);
-              upgradePlan(planKey as any);
-              setIsPaymentSuccessOpen(true);
+              alert(err.message || "Fehler beim Laden des Zahlungsanbieters.");
             }
           }
         }}

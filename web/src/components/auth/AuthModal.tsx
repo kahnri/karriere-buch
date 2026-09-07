@@ -14,15 +14,9 @@ interface AuthModalProps {
 }
 
 export function AuthModal({ isOpen, onClose, t }: AuthModalProps) {
-  const { loginAsDeveloper } = useAuth();
   const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
-
-  const handleDeveloperLogin = () => {
-    loginAsDeveloper();
-    onClose();
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 font-sans">
@@ -99,35 +93,7 @@ export function AuthModal({ isOpen, onClose, t }: AuthModalProps) {
             />
           </div>
 
-          {/* Divider */}
-          <div className="relative py-1 flex items-center justify-center">
-            <div className="border-t border-[#E6E0D2] dark:border-[#2D2D2D] w-full" />
-            <span className="bg-white dark:bg-[#161616] px-3 text-[10px] font-mono uppercase text-[#888888] dark:text-[#A3A3A3] absolute">
-              {t.auth.orDeveloper}
-            </span>
-          </div>
-
-          {/* Kağan Bağdemir Developer Fast-Pass */}
-          <button
-            type="button"
-            onClick={handleDeveloperLogin}
-            className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-amber-100/60 dark:from-amber-950/40 dark:to-amber-900/30 border border-amber-300 dark:border-amber-700/60 hover:border-amber-500 dark:hover:border-amber-500 text-amber-950 dark:text-amber-300 text-xs font-bold flex items-center justify-between shadow-2xs hover:shadow-sm transition-all group cursor-pointer"
-          >
-            <div className="flex items-center gap-2 text-left">
-              <span className="w-7 h-7 rounded-lg bg-amber-400/90 text-amber-950 flex items-center justify-center shrink-0 shadow-2xs">
-                <Sparkles className="w-4 h-4" />
-              </span>
-              <div>
-                <p className="leading-tight text-[11px] font-extrabold">{t.auth.quickDevLogin}</p>
-                <p className="text-[10px] text-amber-800 dark:text-amber-400 font-normal">kagan@kaganbagdemir.de • PRO Sınırsız</p>
-              </div>
-            </div>
-            <span className="text-[10px] uppercase font-bold tracking-wider bg-amber-400 text-amber-950 px-2 py-0.5 rounded-md">
-              PRO Giriş
-            </span>
-          </button>
-
-          <p className="text-[10px] text-[#888888] dark:text-[#888888] text-center leading-relaxed">
+          <p className="text-[10px] text-[#888888] dark:text-[#888888] text-center leading-relaxed pt-2">
             {t.auth.termsNote}
           </p>
         </div>

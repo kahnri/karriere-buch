@@ -25,11 +25,6 @@ export function PremiumUpgradeModal({
 
   if (!isOpen) return null;
 
-  const handleInstantBypass = () => {
-    upgradePlan("semester");
-    onClose();
-  };
-
   const handleUpgradeClick = async () => {
     setLoading(true);
     try {
@@ -47,13 +42,11 @@ export function PremiumUpgradeModal({
       if (data.url) {
         window.location.href = data.url;
       } else {
-        upgradePlan("semester");
-        onClose();
+        alert(data.error || "Zahlungssystem konnte nicht geladen werden.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Checkout initiation error:", err);
-      upgradePlan("semester");
-      onClose();
+      alert(err.message || "Fehler beim Laden des Zahlungsanbieters.");
     } finally {
       setLoading(false);
     }
@@ -151,16 +144,6 @@ export function PremiumUpgradeModal({
               <Crown className="w-4 h-4 text-amber-400 dark:text-amber-500" />
               <span>{loading ? "Stripe Checkout wird geladen..." : t.premium.upgradeBtn}</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-
-            {/* Instant Developer / Tester Bypass Button */}
-            <button
-              type="button"
-              onClick={handleInstantBypass}
-              className="w-full py-2.5 px-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100/80 dark:hover:bg-amber-900/50 border border-amber-300 dark:border-amber-700/60 text-amber-950 dark:text-amber-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span>{t.premium.devBypassBtn}</span>
             </button>
           </div>
         </div>

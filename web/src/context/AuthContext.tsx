@@ -5,15 +5,25 @@ import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan } from
 
 const STORAGE_KEY = "karrierebuch_auth_user";
 
+export const AUTHORIZED_PRO_EMAILS: string[] = [
+  "kaganbgd@gmail.com",
+  "kagan@kaganbagdemir.de",
+];
+
+export function isAuthorizedDeveloper(email?: string | null): boolean {
+  if (!email) return false;
+  return AUTHORIZED_PRO_EMAILS.includes(email.trim().toLowerCase());
+}
+
 export const DEVELOPER_USER: User = {
-  id: "usr_kagan_dev",
+  id: "usr_kaganbgd_dev",
   name: "Kağan Bağdemir",
-  email: "kagan@kaganbagdemir.de",
+  email: "kaganbgd@gmail.com",
   avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=Kagan+Bagdemir&backgroundColor=121212",
-  provider: "developer",
+  provider: "google",
   isPremium: true,
-  plan: "semester",
-  planName: "Semester Pass (Pro All-Access)",
+  plan: "master",
+  planName: "Master-Hunter (Developer Lifetime PRO)",
   createdAt: "2026-09-01T10:00:00.000Z",
   preferences: {
     selectedProfile: "IT in Produktion und Logistik",
@@ -34,7 +44,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("karrierbuch_auth_user");
       if (stored) {
-        setUser(JSON.parse(stored));
+        const parsed: User = JSON.parse(stored);
+        // Automatically ensure authorized developer accounts always have lifetime PRO
+        if (isAuthorizedDeveloper(parsed.email)) {
+          parsed.isPremium = true;
+          parsed.plan = "master";
+          parsed.planName = "Master-Hunter (Developer Lifetime PRO)";
+        }
+        setUser(parsed);
       }
     } catch (err) {
       console.warn("Failed to read user from localStorage:", err);
@@ -126,9 +143,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // 2. Simulated/Test profile mode
     if (mockProfile) {
-      const isDev =
-        mockProfile.email.toLowerCase() === DEVELOPER_USER.email.toLowerCase() ||
-        mockProfile.name.toLowerCase().includes("kagan");
+      const isDev = isAuthorizedDeveloper(mockProfile.email);
 
       const simulatedUser: User = {
         id: `usr_g_${Date.now()}`,
@@ -137,8 +152,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         avatarUrl: mockProfile.avatarUrl,
         provider: "google",
         isPremium: isDev,
-        plan: isDev ? "semester" : "free",
-        planName: isDev ? "Semester Pass (Pro All-Access)" : "Kostenlos / Free",
+        plan: isDev ? "master" : "free",
+        planName: isDev ? "Master-Hunter (Developer Lifetime PRO)" : "Kostenlos / Free",
         createdAt: new Date().toISOString(),
         preferences: isDev ? DEVELOPER_USER.preferences : {},
       };
@@ -152,9 +167,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const setAuthenticatedGoogleUser = useCallback(
     (googleUserData: { id: string; name: string; email: string; avatarUrl?: string }) => {
-      const isDev =
-        googleUserData.email.toLowerCase() === DEVELOPER_USER.email.toLowerCase() ||
-        googleUserData.name.toLowerCase().includes("kagan");
+      const isDev = isAuthorizedDeveloper(googleUserData.email);
 
       const authenticatedUser: User = {
         id: googleUserData.id || `usr_g_${Date.now()}`,
@@ -163,8 +176,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         avatarUrl: googleUserData.avatarUrl,
         provider: "google",
         isPremium: isDev,
-        plan: isDev ? "semester" : "free",
-        planName: isDev ? "Semester Pass (Pro All-Access)" : "Kostenlos / Free",
+        plan: isDev ? "master" : "free",
+        planName: isDev ? "Master-Hunter (Developer Lifetime PRO)" : "Kostenlos / Free",
         createdAt: new Date().toISOString(),
         preferences: isDev ? DEVELOPER_USER.preferences : {},
       };
@@ -183,16 +196,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const togglePremium = () => {
-    if (!user) {
-      loginAsDeveloper();
-      return;
-    }
+    if (!user) return;
+    // Strictly restricted to authorized developer accounts
+    if (!isAuthorizedDeveloper(user.email)) return;
 
     const updated: User = {
       ...user,
       isPremium: !user.isPremium,
-      plan: !user.isPremium ? "semester" : "free",
-      planName: !user.isPremium ? "Semester Pass (Pro)" : "Kostenlos / Free",
+      plan: !user.isPremium ? "master" : "free",
+      planName: !user.isPremium ? "Master-Hunter (Developer Lifetime PRO)" : "Kostenlos / Free",
     };
     saveUser(updated);
   };
