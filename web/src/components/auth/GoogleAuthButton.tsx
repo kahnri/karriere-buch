@@ -88,7 +88,7 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
       : t.auth?.googleSignUp || "Mit Google registrieren";
 
   const currentOrigin =
-    typeof window !== "undefined" ? window.location.origin : "http://localhost:3001";
+    typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
   const redirectUri = `${currentOrigin}/api/auth/callback/google`;
 
   return (
