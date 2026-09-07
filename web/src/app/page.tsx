@@ -22,7 +22,7 @@ import { StudyPlanPanel } from "@/components/StudyPlanPanel";
 import { ModuleDetailModal } from "@/components/ModuleDetailModal";
 import { generateOptimalPlan } from "@/utils/planner";
 import { computeGraphLayout, ViewMode, CatalogFilter } from "@/utils/graphLayout";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Network, Calendar } from "lucide-react";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
@@ -67,6 +67,7 @@ function MainApp() {
   const [hoveredModuleId, setHoveredModuleId] = useState<string | null>(null);
   const [graphViewMode, setGraphViewMode] = useState<ViewMode>("plan");
   const [catalogFilter, setCatalogFilter] = useState<CatalogFilter>("all");
+  const [mobileWorkspaceTab, setMobileWorkspaceTab] = useState<"graph" | "plan">("graph");
 
   // Sync user saved preferences on login
   useEffect(() => {
@@ -312,20 +313,20 @@ function MainApp() {
   // Workspace View
   if (viewMode === "workspace") {
     return (
-      <div className="flex flex-col h-screen w-screen bg-[#F8F6F0] dark:bg-[#0D0D0D] text-[#121212] dark:text-[#F5F5F5] overflow-hidden font-sans transition-colors">
+      <div className="flex flex-col h-screen w-full max-w-[100vw] bg-[#F8F6F0] dark:bg-[#0D0D0D] text-[#121212] dark:text-[#F5F5F5] overflow-hidden font-sans transition-colors">
         {/* Workspace Return Bar */}
-        <div className="bg-[#F8F6F0] dark:bg-[#141414] border-b border-[#E6E0D2] dark:border-[#262626] px-4 py-2 flex items-center justify-between text-xs transition-colors">
+        <div className="bg-[#F8F6F0] dark:bg-[#141414] border-b border-[#E6E0D2] dark:border-[#262626] px-3 sm:px-4 py-2 flex items-center justify-between text-xs transition-colors">
           <button
             onClick={() => setViewMode("landing")}
-            className="flex items-center gap-1.5 text-[#444444] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white font-medium px-2.5 py-1 rounded-lg hover:bg-[#F1EDE2] dark:hover:bg-[#262626] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-[#444444] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white font-medium px-2 py-1 rounded-lg hover:bg-[#F1EDE2] dark:hover:bg-[#262626] transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.workspace.backToHome}</span>
           </button>
 
-          <div className="flex items-center gap-2">
-            <span className="text-[#737373] dark:text-[#A3A3A3] hidden sm:inline">{t.workspace.activeProgram}:</span>
-            <span className="font-semibold text-[#121212] dark:text-[#F5F5F5] bg-white dark:bg-[#1C1C1C] px-2.5 py-0.5 rounded-lg border border-[#E6E0D2] dark:border-[#333333] truncate max-w-[280px] sm:max-w-md">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span className="text-[#737373] dark:text-[#A3A3A3] hidden md:inline shrink-0">{t.workspace.activeProgram}:</span>
+            <span className="font-semibold text-[#121212] dark:text-[#F5F5F5] bg-white dark:bg-[#1C1C1C] px-2 sm:px-2.5 py-0.5 rounded-lg border border-[#E6E0D2] dark:border-[#333333] truncate max-w-[200px] xs:max-w-[260px] sm:max-w-md text-[11px] sm:text-xs">
               {currentDataset.program.university} • {currentDataset.program.degree} ({currentDataset.program.version})
             </span>
           </div>
@@ -359,9 +360,35 @@ function MainApp() {
           onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
         />
 
+        {/* Mobile View Switcher Tab for Workspace (Graph vs Study Plan) */}
+        <div className="lg:hidden flex items-center border-b border-[#E6E0D2] dark:border-[#262626] bg-white dark:bg-[#181818] p-1.5 gap-2 shrink-0">
+          <button
+            onClick={() => setMobileWorkspaceTab("graph")}
+            className={`flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+              mobileWorkspaceTab === "graph"
+                ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-xs"
+                : "text-[#666666] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
+            }`}
+          >
+            <Network className="w-3.5 h-3.5" />
+            <span>{t.nav.curriculumMap}</span>
+          </button>
+          <button
+            onClick={() => setMobileWorkspaceTab("plan")}
+            className={`flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+              mobileWorkspaceTab === "plan"
+                ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-xs"
+                : "text-[#666666] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
+            }`}
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            <span>{t.studyPlan?.title || "Studienplan"}</span>
+          </button>
+        </div>
+
         {/* Main Content: Graph on left, Plan on right */}
         <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
-          <div className="flex-1 h-full relative">
+          <div className={`flex-1 h-full relative ${mobileWorkspaceTab === "graph" ? "block" : "hidden lg:block"}`}>
             <CurriculumGraph
               nodes={layoutNodes}
               edges={layoutEdges}
@@ -382,16 +409,18 @@ function MainApp() {
             />
           </div>
 
-          <StudyPlanPanel
-            plan={plan}
-            validation={validation}
-            career={selectedCareer}
-            profileName={selectedProfile}
-            startTurnus={startTurnus}
-            onSelectModule={setActiveModuleId}
-            onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
-            t={t}
-          />
+          <div className={`w-full lg:w-[420px] h-full ${mobileWorkspaceTab === "plan" ? "block" : "hidden lg:block"}`}>
+            <StudyPlanPanel
+              plan={plan}
+              validation={validation}
+              career={selectedCareer}
+              profileName={selectedProfile}
+              startTurnus={startTurnus}
+              onSelectModule={setActiveModuleId}
+              onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+              t={t}
+            />
+          </div>
         </div>
 
         <ModuleDetailModal
@@ -446,7 +475,7 @@ function MainApp() {
 
   // Landing Page View
   return (
-    <div className="min-h-screen bg-[#F8F6F0] dark:bg-[#0D0D0D] text-[#121212] dark:text-[#F5F5F5] font-sans selection:bg-[#121212] dark:selection:bg-[#333333] selection:text-white transition-colors">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#F8F6F0] dark:bg-[#0D0D0D] text-[#121212] dark:text-[#F5F5F5] font-sans selection:bg-[#121212] dark:selection:bg-[#333333] selection:text-white transition-colors">
       {/* Navbar */}
       <Navbar
         currentLocale={locale}

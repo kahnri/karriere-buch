@@ -68,16 +68,16 @@ export function Navbar({
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white dark:bg-[#121212] border-b border-[#E6E0D2] dark:border-[#262626] font-sans h-16 sm:h-[68px] px-4 lg:px-8 flex items-center justify-between shadow-2xs transition-colors">
-      <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between">
+    <nav className="sticky top-0 z-50 bg-white dark:bg-[#121212] border-b border-[#E6E0D2] dark:border-[#262626] font-sans h-16 sm:h-[68px] px-3 sm:px-4 lg:px-8 flex items-center justify-between shadow-2xs transition-colors w-full max-w-[100vw]">
+      <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-2">
         {/* Left Side: Logo & Main Tool Links */}
-        <div className="flex items-center gap-6 xl:gap-8">
+        <div className="flex items-center gap-4 xl:gap-8 min-w-0">
           {/* Logo (iLovePDF Style: Bold Black + Red Accent) */}
           <a href="#" className="flex items-center gap-2 shrink-0 group">
-            <div className="w-8 h-8 rounded-lg bg-[#E5322D] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-5 h-5" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#E5322D] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-[#121212] dark:text-white">
+            <span className="text-lg sm:text-2xl font-black tracking-tight text-[#121212] dark:text-white truncate">
               Karriere<span className="text-[#E5322D]">Buch</span>
             </span>
           </a>
@@ -219,8 +219,8 @@ export function Navbar({
           </div>
         </div>
 
-        {/* Right Side: Theme, Language, CTA Button, Apps Launcher */}
-        <div className="flex items-center gap-2.5 sm:gap-3.5">
+        {/* Right Side: Theme, Language, CTA Button, Apps Launcher, Hamburger */}
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Theme Switcher */}
           <ThemeToggle />
 
@@ -228,10 +228,11 @@ export function Navbar({
           <div className="relative" ref={langRef}>
             <button
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-[#333333] dark:text-[#E0E0E0] hover:text-[#121212] dark:hover:text-white hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-bold text-[#333333] dark:text-[#E0E0E0] hover:text-[#121212] dark:hover:text-white hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors cursor-pointer"
+              aria-label="Sprache wählen"
             >
-              <span className="text-sm">{localeLabels[currentLocale].flag}</span>
-              <span className="text-xs uppercase tracking-wider">{currentLocale}</span>
+              <span className="text-sm leading-none">{localeLabels[currentLocale].flag}</span>
+              <span className="text-xs uppercase tracking-wider hidden sm:inline">{currentLocale}</span>
               <ChevronDown className="w-3 h-3 text-[#737373] dark:text-[#A3A3A3]" />
             </button>
 
@@ -256,7 +257,7 @@ export function Navbar({
             )}
           </div>
 
-          {/* User Menu / Sign In */}
+          {/* User Menu / Sign In (Desktop / Tablet) */}
           {onOpenAuth && (
             <div className="hidden sm:block">
               <UserMenu
@@ -267,20 +268,20 @@ export function Navbar({
             </div>
           )}
 
-          {/* Primary Action Button (Red iLovePDF Style: 'Registrieren' -> 'Çalışma Alanı') */}
+          {/* Primary Action Button (Shown on tablet/desktop, inside mobile drawer for phone) */}
           <button
             onClick={onOpenWorkspace}
-            className="bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-xs sm:text-[13px] tracking-wider uppercase px-4 sm:px-5 py-2.5 rounded-lg shadow-xs transition-all active:scale-[0.98] shrink-0"
+            className="hidden sm:inline-flex items-center bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-xs sm:text-[13px] tracking-wider uppercase px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg shadow-xs transition-all active:scale-[0.98] shrink-0 cursor-pointer"
           >
             {t.nav.openWorkspace}
           </button>
 
-          {/* 9-Dot Apps Launcher (Iconic iLovePDF / Google feature) */}
-          <div className="relative" ref={appsRef}>
+          {/* 9-Dot Apps Launcher (Tablet/Desktop) */}
+          <div className="relative hidden sm:block" ref={appsRef}>
             <button
               onClick={() => setIsAppsGridOpen(!isAppsGridOpen)}
-              className={`p-2 rounded-lg transition-colors ${
-                isAppsGridOpen ? "bg-[#F1EDE2] text-[#121212]" : "text-[#555555] hover:text-[#121212] hover:bg-[#F8F6F0]"
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                isAppsGridOpen ? "bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-white" : "text-[#555555] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white hover:bg-[#F8F6F0] dark:hover:bg-[#222222]"
               }`}
               title={t.nav.toolsTitle}
             >
@@ -289,10 +290,10 @@ export function Navbar({
 
             {/* Apps Grid Popover */}
             {isAppsGridOpen && (
-              <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white border border-[#E6E0D2] shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="flex items-center justify-between pb-3 border-b border-[#F1EDE2] mb-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#121212]">{t.nav.suiteTitle}</span>
-                  <span className="text-[10px] font-mono text-[#888888]">v1.21</span>
+              <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white dark:bg-[#181818] border border-[#E6E0D2] dark:border-[#2E2E2E] shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="flex items-center justify-between pb-3 border-b border-[#F1EDE2] dark:border-[#2E2E2E] mb-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#121212] dark:text-white">{t.nav.suiteTitle}</span>
+                  <span className="text-[10px] font-mono text-[#888888] dark:text-[#A3A3A3]">v1.21</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -301,37 +302,37 @@ export function Navbar({
                       setIsAppsGridOpen(false);
                       onOpenWorkspace();
                     }}
-                    className="p-3 rounded-xl border border-[#E6E0D2] hover:border-[#121212] hover:bg-[#F8F6F0] text-left transition-all group"
+                    className="p-3 rounded-xl border border-[#E6E0D2] dark:border-[#2E2E2E] hover:border-[#121212] dark:hover:border-white hover:bg-[#F8F6F0] dark:hover:bg-[#242424] text-left transition-all group cursor-pointer"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] text-[#121212] flex items-center justify-center mb-2 group-hover:bg-[#121212] group-hover:text-white transition-colors">
+                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] dark:bg-[#2A2A2A] text-[#121212] dark:text-white flex items-center justify-center mb-2 group-hover:bg-[#121212] dark:group-hover:bg-white group-hover:text-white dark:group-hover:text-[#121212] transition-colors">
                       <Network className="w-4 h-4" />
                     </div>
-                    <p className="text-xs font-bold text-[#121212]">{t.nav.curriculumMap}</p>
-                    <p className="text-[10px] text-[#737373]">{t.nav.curriculumMapDesc}</p>
+                    <p className="text-xs font-bold text-[#121212] dark:text-white">{t.nav.curriculumMap}</p>
+                    <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">{t.nav.curriculumMapDesc}</p>
                   </button>
 
                   <a
                     href="#how-it-works"
                     onClick={() => setIsAppsGridOpen(false)}
-                    className="p-3 rounded-xl border border-[#E6E0D2] hover:border-[#121212] hover:bg-[#F8F6F0] text-left transition-all group"
+                    className="p-3 rounded-xl border border-[#E6E0D2] dark:border-[#2E2E2E] hover:border-[#121212] dark:hover:border-white hover:bg-[#F8F6F0] dark:hover:bg-[#242424] text-left transition-all group"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] text-[#121212] flex items-center justify-center mb-2 group-hover:bg-[#121212] group-hover:text-white transition-colors">
+                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] dark:bg-[#2A2A2A] text-[#121212] dark:text-white flex items-center justify-center mb-2 group-hover:bg-[#121212] dark:group-hover:bg-white group-hover:text-white dark:group-hover:text-[#121212] transition-colors">
                       <FileText className="w-4 h-4" />
                     </div>
-                    <p className="text-xs font-bold text-[#121212]">{t.nav.pdfAnalysisTitle}</p>
-                    <p className="text-[10px] text-[#737373]">{t.nav.pdfAnalysisDesc}</p>
+                    <p className="text-xs font-bold text-[#121212] dark:text-white">{t.nav.pdfAnalysisTitle}</p>
+                    <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">{t.nav.pdfAnalysisDesc}</p>
                   </a>
 
                   <a
                     href="#pricing"
                     onClick={() => setIsAppsGridOpen(false)}
-                    className="p-3 rounded-xl border border-[#E6E0D2] hover:border-[#121212] hover:bg-[#F8F6F0] text-left transition-all group"
+                    className="p-3 rounded-xl border border-[#E6E0D2] dark:border-[#2E2E2E] hover:border-[#121212] dark:hover:border-white hover:bg-[#F8F6F0] dark:hover:bg-[#242424] text-left transition-all group"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] text-[#121212] flex items-center justify-center mb-2 group-hover:bg-[#121212] group-hover:text-white transition-colors">
+                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] dark:bg-[#2A2A2A] text-[#121212] dark:text-white flex items-center justify-center mb-2 group-hover:bg-[#121212] dark:group-hover:bg-white group-hover:text-white dark:group-hover:text-[#121212] transition-colors">
                       <Calculator className="w-4 h-4" />
                     </div>
-                    <p className="text-xs font-bold text-[#121212]">{t.nav.pricingTitle}</p>
-                    <p className="text-[10px] text-[#737373]">{t.nav.pricingDesc}</p>
+                    <p className="text-xs font-bold text-[#121212] dark:text-white">{t.nav.pricingTitle}</p>
+                    <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">{t.nav.pricingDesc}</p>
                   </a>
 
                   {onOpenIndustryAnalysis && (
@@ -340,33 +341,33 @@ export function Navbar({
                         setIsAppsGridOpen(false);
                         onOpenIndustryAnalysis();
                       }}
-                      className="p-3 rounded-xl border border-amber-300 bg-amber-50/40 hover:border-amber-400 hover:bg-amber-50 text-left transition-all group cursor-pointer"
+                      className="p-3 rounded-xl border border-amber-300 dark:border-amber-700/60 bg-amber-50/40 dark:bg-amber-950/20 hover:border-amber-400 dark:hover:border-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-left transition-all group cursor-pointer"
                     >
                       <div className="w-7 h-7 rounded-lg bg-amber-400 text-amber-950 flex items-center justify-center mb-2 shadow-2xs">
                         <BarChart3 className="w-4 h-4" />
                       </div>
                       <div className="flex items-center gap-1">
-                        <p className="text-xs font-bold text-[#121212]">{t.industry.navToolTitle}</p>
+                        <p className="text-xs font-bold text-[#121212] dark:text-white">{t.industry.navToolTitle}</p>
                         <span className="text-[7px] font-black uppercase px-1 rounded bg-amber-400 text-amber-950">PRO</span>
                       </div>
-                      <p className="text-[10px] text-[#737373] line-clamp-1">{t.industry.navToolDesc}</p>
+                      <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] line-clamp-1">{t.industry.navToolDesc}</p>
                     </button>
                   )}
 
                   <a
                     href="#about"
                     onClick={() => setIsAppsGridOpen(false)}
-                    className="p-3 rounded-xl border border-[#E6E0D2] hover:border-[#121212] hover:bg-[#F8F6F0] text-left transition-all group"
+                    className="p-3 rounded-xl border border-[#E6E0D2] dark:border-[#2E2E2E] hover:border-[#121212] dark:hover:border-white hover:bg-[#F8F6F0] dark:hover:bg-[#242424] text-left transition-all group"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] text-[#121212] flex items-center justify-center mb-2 group-hover:bg-[#121212] group-hover:text-white transition-colors">
+                    <div className="w-7 h-7 rounded-lg bg-[#F1EDE2] dark:bg-[#2A2A2A] text-[#121212] dark:text-white flex items-center justify-center mb-2 group-hover:bg-[#121212] dark:group-hover:bg-white group-hover:text-white dark:group-hover:text-[#121212] transition-colors">
                       <Sparkles className="w-4 h-4" />
                     </div>
-                    <p className="text-xs font-bold text-[#121212]">{t.nav.aboutTitle}</p>
-                    <p className="text-[10px] text-[#737373]">{t.nav.aboutDesc}</p>
+                    <p className="text-xs font-bold text-[#121212] dark:text-white">{t.nav.aboutTitle}</p>
+                    <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">{t.nav.aboutDesc}</p>
                   </a>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-[#F1EDE2] flex items-center justify-between text-[11px] text-[#737373]">
+                <div className="mt-3 pt-2.5 border-t border-[#F1EDE2] dark:border-[#2E2E2E] flex items-center justify-between text-[11px] text-[#737373] dark:text-[#A3A3A3]">
                   <button onClick={() => { setIsAppsGridOpen(false); onOpenLegal("impressum"); }} className="hover:underline">
                     {t.nav.impressum}
                   </button>
@@ -379,83 +380,120 @@ export function Navbar({
             )}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Hamburger Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-[#333333] hover:text-[#121212]"
+            className="lg:hidden p-2 rounded-lg text-[#333333] dark:text-[#E0E0E0] hover:text-[#121212] dark:hover:text-white hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors cursor-pointer"
+            aria-label="Menü öffnen"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? <X className="w-6 h-6 text-[#E5322D]" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bg-white border-b border-[#E6E0D2] p-5 space-y-4 shadow-xl z-50 animate-in slide-in-from-top-2 duration-150">
-          <div className="space-y-2">
+        <div className="lg:hidden fixed inset-x-0 top-16 bg-white/98 dark:bg-[#141414]/98 backdrop-blur-md border-b border-[#E6E0D2] dark:border-[#262626] p-4 sm:p-5 space-y-4 shadow-2xl z-50 animate-in slide-in-from-top-2 duration-150 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          {/* Primary Action Button at Top of Mobile Drawer */}
+          <button
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onOpenWorkspace();
+            }}
+            className="w-full py-3 px-4 rounded-xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-sm uppercase tracking-wider shadow-md text-center flex items-center justify-center gap-2 transition-all active:scale-[0.99] cursor-pointer"
+          >
+            <Network className="w-4 h-4" />
+            <span>{t.nav.openWorkspace}</span>
+          </button>
+
+          {/* Navigation Links */}
+          <div className="space-y-1 pt-1">
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 onOpenWorkspace();
               }}
-              className="w-full text-left py-2 text-sm font-bold uppercase tracking-wider text-[#121212] border-b border-[#F1EDE2]"
+              className="w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-[#121212] dark:text-white hover:bg-[#F8F6F0] dark:hover:bg-[#222222] flex items-center justify-between transition-colors cursor-pointer"
             >
-              {t.nav.curriculumMap}
+              <span>{t.nav.curriculumMap}</span>
+              <Network className="w-4 h-4 text-[#E5322D]" />
             </button>
             <a
               href="#how-it-works"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2 text-sm font-bold uppercase tracking-wider text-[#333333] border-b border-[#F1EDE2]"
+              className="block py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-[#444444] dark:text-[#D1D5DB] hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors"
             >
               {t.nav.howItWorks}
             </a>
             <a
               href="#features"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2 text-sm font-bold uppercase tracking-wider text-[#333333] border-b border-[#F1EDE2]"
+              className="block py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-[#444444] dark:text-[#D1D5DB] hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors"
             >
               {t.nav.features}
             </a>
             <a
               href="#pricing"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2 text-sm font-bold uppercase tracking-wider text-[#333333] border-b border-[#F1EDE2]"
+              className="block py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-[#444444] dark:text-[#D1D5DB] hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors"
             >
               {t.nav.pricing}
             </a>
+            {onOpenIndustryAnalysis && (
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenIndustryAnalysis();
+                }}
+                className="w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30 flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4" />
+                  <span>{t.industry.navToolTitle}</span>
+                </div>
+                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-400 text-amber-950">
+                  PRO
+                </span>
+              </button>
+            )}
             <a
               href="#about"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2 text-sm font-bold uppercase tracking-wider text-[#333333] border-b border-[#F1EDE2]"
+              className="block py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-[#444444] dark:text-[#D1D5DB] hover:bg-[#F8F6F0] dark:hover:bg-[#222222] transition-colors"
             >
               {t.nav.about}
             </a>
           </div>
 
           {/* Mobile Language Selector */}
-          <div className="flex items-center justify-center gap-2 py-3 border-b border-[#F1EDE2]">
-            {(Object.keys(localeLabels) as Locale[]).map((loc) => (
-              <button
-                key={loc}
-                onClick={() => {
-                  onLocaleChange(loc);
-                  setIsMobileMenuOpen(false);
-                }}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                  currentLocale === loc
-                    ? "bg-[#121212] text-white"
-                    : "bg-[#F8F6F0] text-[#555555] hover:text-[#121212]"
-                }`}
-              >
-                <span>{localeLabels[loc].flag}</span>
-                <span>{localeLabels[loc].label}</span>
-              </button>
-            ))}
+          <div className="pt-2 border-t border-[#F1EDE2] dark:border-[#262626]">
+            <p className="text-[10px] uppercase font-bold text-[#888888] dark:text-[#777777] mb-2 px-1">
+              Sprache / Dil / Language
+            </p>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(Object.keys(localeLabels) as Locale[]).map((loc) => (
+                <button
+                  key={loc}
+                  onClick={() => {
+                    onLocaleChange(loc);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                    currentLocale === loc
+                      ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-xs"
+                      : "bg-[#F8F6F0] dark:bg-[#222222] text-[#555555] dark:text-[#CCCCCC] hover:text-[#121212] dark:hover:text-white"
+                  }`}
+                >
+                  <span className="text-sm leading-none">{localeLabels[loc].flag}</span>
+                  <span className="text-xs uppercase">{loc}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Mobile User Menu / Sign In */}
           {onOpenAuth && (
-            <div className="flex justify-center pb-2">
+            <div className="pt-2 border-t border-[#F1EDE2] dark:border-[#262626] flex justify-center">
               <UserMenu
                 t={t}
                 onOpenAuth={() => {
@@ -470,15 +508,28 @@ export function Navbar({
             </div>
           )}
 
-          <button
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              onOpenWorkspace();
-            }}
-            className="w-full py-3 rounded-lg bg-[#E5322D] text-white font-bold text-sm uppercase tracking-wider shadow-xs text-center"
-          >
-            {t.nav.openWorkspace}
-          </button>
+          {/* Legal Links in Mobile Drawer */}
+          <div className="pt-2 border-t border-[#F1EDE2] dark:border-[#262626] flex items-center justify-center gap-4 text-xs text-[#888888] dark:text-[#777777]">
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenLegal("impressum");
+              }}
+              className="hover:underline cursor-pointer"
+            >
+              {t.nav.impressum}
+            </button>
+            <span>•</span>
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenLegal("datenschutz");
+              }}
+              className="hover:underline cursor-pointer"
+            >
+              {t.nav.datenschutz}
+            </button>
+          </div>
         </div>
       )}
     </nav>

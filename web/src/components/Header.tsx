@@ -50,30 +50,35 @@ export function Header({
   onOpenIndustryAnalysis,
 }: HeaderProps) {
   return (
-    <header className="border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#141414] sticky top-0 z-40 px-4 py-2.5 font-sans transition-colors">
-      <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-        {/* Brand */}
-        <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#121212] dark:bg-white flex items-center justify-center text-white dark:text-[#121212] shadow-xs transition-colors">
-              <GraduationCap className="w-5 h-5 text-white dark:text-[#121212]" />
+    <header className="border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#141414] sticky top-0 z-40 px-3 sm:px-4 py-2 sm:py-2.5 font-sans transition-colors w-full max-w-[100vw]">
+      <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-3">
+        {/* Brand & Mobile Quick Actions */}
+        <div className="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-between md:justify-start">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#121212] dark:bg-white flex items-center justify-center text-white dark:text-[#121212] shadow-xs transition-colors shrink-0">
+              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white dark:text-[#121212]" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-base tracking-tight text-[#121212] dark:text-white">KarriereBuch</span>
-                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#E5E5E5] border border-[#E6E0D2] dark:border-[#333333]">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="font-extrabold text-sm sm:text-base tracking-tight text-[#121212] dark:text-white truncate">KarriereBuch</span>
+                <span className="text-[9px] sm:text-[10px] font-semibold px-1 sm:px-1.5 py-0.2 sm:py-0.5 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#E5E5E5] border border-[#E6E0D2] dark:border-[#333333] shrink-0">
                   v1.21
                 </span>
               </div>
-              <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] truncate max-w-[260px]">{programSubtitle || "Muster-Hochschule • B.Sc. & M.Sc."}</p>
+              <p className="text-[10px] sm:text-[11px] text-[#737373] dark:text-[#A3A3A3] truncate max-w-[180px] xs:max-w-[220px] sm:max-w-[260px]">{programSubtitle || "Muster-Hochschule • B.Sc. & M.Sc."}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
-            {/* Theme Toggle Mobile */}
+          {/* Mobile Right Controls: Theme, Language, User */}
+          <div className="flex items-center gap-1.5 md:hidden shrink-0">
             <ThemeToggle />
 
-            {/* User Menu Mobile */}
+            <LanguageSelector
+              currentLocale={currentLocale}
+              onLocaleChange={onLocaleChange}
+              compact
+            />
+
             {onOpenAuth && (
               <UserMenu
                 t={t}
@@ -82,33 +87,6 @@ export function Header({
                 compact
               />
             )}
-
-            {/* Language Switcher Mobile */}
-            <LanguageSelector
-              currentLocale={currentLocale}
-              onLocaleChange={onLocaleChange}
-              compact
-            />
-
-            {/* Turnus Switch (Mobile) */}
-            <div className="flex items-center bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] rounded-lg p-0.5">
-              <button
-                onClick={() => onToggleTurnus("WiSe")}
-                className={`text-xs px-2 py-1 rounded font-medium transition-colors ${
-                  startTurnus === "WiSe" ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]" : "text-[#737373] dark:text-[#A3A3A3]"
-                }`}
-              >
-                WiSe
-              </button>
-              <button
-                onClick={() => onToggleTurnus("SoSe")}
-                className={`text-xs px-2 py-1 rounded font-medium transition-colors ${
-                  startTurnus === "SoSe" ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]" : "text-[#737373] dark:text-[#A3A3A3]"
-                }`}
-              >
-                SoSe
-              </button>
-            </div>
           </div>
         </div>
 
@@ -204,13 +182,13 @@ export function Header({
             </button>
           )}
 
-          {/* Turnus Switch (Desktop) */}
-          <div className="hidden md:flex items-center gap-1 px-2 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] shadow-2xs">
-            <Calendar className="w-3.5 h-3.5 text-[#737373] dark:text-[#A3A3A3] ml-1" />
-            <span className="text-[11px] text-[#737373] dark:text-[#A3A3A3] mr-1">{t.header.startTerm}:</span>
+          {/* Turnus Switch (Responsive) */}
+          <div className="flex items-center gap-1 px-2 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] shadow-2xs shrink-0">
+            <Calendar className="w-3.5 h-3.5 text-[#737373] dark:text-[#A3A3A3] ml-0.5" />
+            <span className="text-[10px] sm:text-[11px] text-[#737373] dark:text-[#A3A3A3] mr-0.5 hidden xs:inline">{t.header.startTerm}:</span>
             <button
               onClick={() => onToggleTurnus("WiSe")}
-              className={`text-xs px-2 py-1 rounded-lg font-semibold transition-colors ${
+              className={`text-xs px-2 py-0.5 sm:py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
                 startTurnus === "WiSe" ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-2xs" : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
               }`}
             >
@@ -218,7 +196,7 @@ export function Header({
             </button>
             <button
               onClick={() => onToggleTurnus("SoSe")}
-              className={`text-xs px-2 py-1 rounded-lg font-semibold transition-colors ${
+              className={`text-xs px-2 py-0.5 sm:py-1 rounded-lg font-semibold transition-colors cursor-pointer ${
                 startTurnus === "SoSe" ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-2xs" : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
               }`}
             >

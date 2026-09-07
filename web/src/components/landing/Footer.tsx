@@ -11,7 +11,7 @@ interface FooterProps {
 
 export function Footer({ t, onOpenLegal }: FooterProps) {
   return (
-    <footer className="border-t border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#0D0D0D] px-4 lg:px-8 py-10 text-xs text-[#666666] dark:text-[#A3A3A3] font-sans transition-colors">
+    <footer className="border-t border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#0D0D0D] px-3 sm:px-4 lg:px-8 py-8 sm:py-10 text-xs text-[#666666] dark:text-[#A3A3A3] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <div className="flex items-center gap-3">

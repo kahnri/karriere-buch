@@ -40,8 +40,8 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative pt-16 pb-20 px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#0F0F0F] font-sans transition-colors">
-      <div className="max-w-4xl mx-auto text-center space-y-7">
+    <section className="relative pt-10 sm:pt-16 pb-14 sm:pb-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#0F0F0F] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+      <div className="max-w-4xl mx-auto text-center space-y-5 sm:space-y-7">
         {/* Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#1A1A1A] border border-[#E6E0D2] dark:border-[#333333] text-[#444444] dark:text-[#CCCCCC] text-xs font-medium shadow-xs">
           <span className="w-1.5 h-1.5 rounded-full bg-[#121212] dark:bg-white" />
@@ -49,7 +49,7 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
         </div>
 
         {/* Main Slogan */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#121212] dark:text-white leading-tight">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#121212] dark:text-white leading-tight">
           {t.hero.slogan.includes("–") ? (
             <>
               <span>{t.hero.slogan.split("–")[0].trim()}</span>
@@ -106,7 +106,7 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`rounded-2xl p-8 border transition-all cursor-pointer text-center bg-white dark:bg-[#161616] shadow-xs ${
+            className={`rounded-2xl p-5 sm:p-8 border transition-all cursor-pointer text-center bg-white dark:bg-[#161616] shadow-xs ${
               isDragOver
                 ? "border-[#121212] dark:border-white bg-[#F1EDE2] dark:bg-[#222222]"
                 : "border-[#E6E0D2] dark:border-[#2D2D2D] hover:border-[#D5CCBA] dark:hover:border-[#555555]"

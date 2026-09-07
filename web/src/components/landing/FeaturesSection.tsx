@@ -43,7 +43,7 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
   ];
 
   return (
-    <section id="features" className="py-20 px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#121212] font-sans transition-colors">
+    <section id="features" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#121212] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">

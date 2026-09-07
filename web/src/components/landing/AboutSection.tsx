@@ -10,7 +10,7 @@ interface AboutSectionProps {
 
 export function AboutSection({ t }: AboutSectionProps) {
   return (
-    <section id="about" className="py-20 px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#101010] font-sans transition-colors">
+    <section id="about" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#101010] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-4xl mx-auto space-y-10">
         <div className="text-center space-y-2">
           <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] text-[#555555] dark:text-[#A3A3A3] border border-[#E6E0D2] dark:border-[#2E2E2E] uppercase tracking-wider">
