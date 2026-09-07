@@ -29,6 +29,7 @@ interface NavbarProps {
   onOpenLegal: (type: "impressum" | "datenschutz") => void;
   onOpenAuth?: () => void;
   onOpenUpgrade?: () => void;
+  onOpenSavedPlans?: () => void;
   onOpenIndustryAnalysis?: () => void;
 }
 
@@ -40,6 +41,7 @@ export function Navbar({
   onOpenLegal,
   onOpenAuth,
   onOpenUpgrade,
+  onOpenSavedPlans,
   onOpenIndustryAnalysis,
 }: NavbarProps) {
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
@@ -272,6 +274,7 @@ export function Navbar({
                 t={t}
                 onOpenAuth={onOpenAuth}
                 onOpenUpgrade={onOpenUpgrade}
+                onOpenSavedPlans={onOpenSavedPlans}
               />
             </div>
           )}
@@ -530,6 +533,10 @@ export function Navbar({
                 onOpenUpgrade={() => {
                   setIsMobileMenuOpen(false);
                   onOpenUpgrade?.();
+                }}
+                onOpenSavedPlans={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenSavedPlans?.();
                 }}
               />
             </div>

@@ -79,6 +79,16 @@ function MainApp() {
       window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
     }
 
+    // Google OAuth Error notification
+    const authError = searchParams.get("auth_error");
+    if (authError) {
+      console.error("Google Auth Callback Error:", authError);
+      alert(`Google ile oturum açılamadı: ${decodeURIComponent(authError)}`);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("auth_error");
+      window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
+    }
+
     // 2. Stripe Checkout Return
     if (searchParams.get("upgrade") === "success") {
       const planParam = searchParams.get("plan") || "semester";
@@ -561,6 +571,7 @@ function MainApp() {
         onOpenLegal={setLegalModalType}
         onOpenAuth={() => setIsAuthModalOpen(true)}
         onOpenUpgrade={() => handleRequirePremium("general")}
+        onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
         onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
       />
 

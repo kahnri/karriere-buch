@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn, FolderOpen } from "lucide-react";
+import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn, FolderOpen, Compass, BookmarkCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Translations } from "@/locales";
 
@@ -124,6 +124,28 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, compa
                 )}
               </div>
               <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] font-mono truncate">{user.email}</p>
+            </div>
+          </div>
+
+          {/* User Active Preferences & Saved Modulhandbuch Info */}
+          <div className="p-2.5 mb-2 rounded-xl bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#2C2C2C] space-y-1.5 text-[11px]">
+            <div className="flex items-center justify-between text-[#737373] dark:text-[#A3A3A3]">
+              <span className="flex items-center gap-1">
+                <Compass className="w-3 h-3 text-[#121212] dark:text-white" />
+                <span>Uzmanlık / Profil:</span>
+              </span>
+              <span className="font-semibold text-[#121212] dark:text-[#F5F5F5] truncate max-w-[110px]" title={user.preferences?.selectedProfile || "Standart"}>
+                {user.preferences?.selectedProfile || "Standart"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-[#737373] dark:text-[#A3A3A3]">
+              <span className="flex items-center gap-1">
+                <BookmarkCheck className="w-3 h-3 text-[#121212] dark:text-white" />
+                <span>Kayıtlı Planlar:</span>
+              </span>
+              <span className="font-bold text-[#121212] dark:text-[#F5F5F5]">
+                {savedPlans.length} Modül El Kitabı
+              </span>
             </div>
           </div>
 
