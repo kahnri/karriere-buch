@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getAppBaseUrl } from "@/utils/url";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
   const error = req.nextUrl.searchParams.get("error");
-  const origin = req.headers.get("origin") || req.nextUrl.origin || "http://localhost:3000";
+  const origin = getAppBaseUrl(req);
 
   if (error || !code) {
     console.warn("Google OAuth callback error:", error);

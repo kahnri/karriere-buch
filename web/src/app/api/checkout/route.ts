@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getAppBaseUrl } from "@/utils/url";
 
 interface PlanConfig {
   name: string;
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
     const { plan = "semester", email, userId } = body;
 
     const planConfig = PLAN_CONFIGS[plan] || PLAN_CONFIGS.semester;
-    const origin = req.headers.get("origin") || req.nextUrl.origin || "http://localhost:3000";
+    const origin = getAppBaseUrl(req);
 
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 

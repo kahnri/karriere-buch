@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getAppBaseUrl } from "@/utils/url";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  const origin = req.headers.get("origin") || req.nextUrl.origin || "http://localhost:3000";
+  const origin = getAppBaseUrl(req);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
 
   if (!clientId || !clientId.trim()) {
