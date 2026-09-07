@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { PlannedModule, ValidationStatus, CareerTarget } from "@/types/curriculum";
 import { CheckCircle2, AlertTriangle, Calendar, Award, Sparkles, Download, ArrowRight, BarChart3 } from "lucide-react";
 import { Translations } from "@/locales";
+import { ExportPlanModal } from "@/components/export/ExportPlanModal";
 
 interface StudyPlanPanelProps {
   plan: PlannedModule[];
@@ -14,6 +15,7 @@ interface StudyPlanPanelProps {
   onSelectModule: (id: string) => void;
   onOpenIndustryAnalysis?: () => void;
   t?: Translations;
+  locale?: string;
 }
 
 export function StudyPlanPanel({
@@ -25,18 +27,10 @@ export function StudyPlanPanel({
   onSelectModule,
   onOpenIndustryAnalysis,
   t,
+  locale = "de",
 }: StudyPlanPanelProps) {
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const getSemModules = (sem: number) => plan.filter((p) => p.semester === sem);
-
-  const handleExportJSON = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(plan, null, 2));
-    const downloadAnchor = document.createElement("a");
-    downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `KarriereBuch_Plan_${profileName.replace(/\s+/g, "_")}.json`);
-    document.body.appendChild(downloadAnchor);
-    downloadAnchor.click();
-    downloadAnchor.remove();
-  };
 
   return (
     <div className="w-full lg:w-[420px] bg-white dark:bg-[#141414] border-l border-[#E6E0D2] dark:border-[#262626] flex flex-col h-full overflow-hidden text-[#121212] dark:text-[#F5F5F5] font-sans transition-colors">
@@ -48,9 +42,9 @@ export function StudyPlanPanel({
             <h3 className="font-bold text-sm text-[#121212] dark:text-white">{t?.studyPlan?.title || "Kariyer Dönem Planı"}</h3>
           </div>
           <button
-            onClick={handleExportJSON}
-            className="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#F1EDE2] dark:hover:bg-[#2C2C2C] text-[#121212] dark:text-[#F5F5F5] border border-[#E6E0D2] dark:border-[#333333] transition-colors shadow-2xs font-medium cursor-pointer"
-            title={t?.studyPlan?.exportTitle || "Planı JSON Olarak İndir"}
+            onClick={() => setIsExportModalOpen(true)}
+            className="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#F1EDE2] dark:hover:bg-[#2C2C2C] text-[#121212] dark:text-[#F5F5F5] border border-[#E6E0D2] dark:border-[#333333] transition-colors shadow-2xs font-semibold cursor-pointer"
+            title={t?.studyPlan?.exportTitle || "Planı PDF, iCal veya Excel Olarak Dışa Aktar"}
           >
             <Download className="w-3 h-3 text-[#121212] dark:text-[#F5F5F5]" />
             <span>{t?.studyPlan?.exportBtn || "Dışa Aktar"}</span>
@@ -192,6 +186,18 @@ export function StudyPlanPanel({
           });
         })()}
       </div>
+
+      <ExportPlanModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        plan={plan}
+        validation={validation}
+        career={career}
+        profileName={profileName}
+        startTurnus={startTurnus}
+        t={t}
+        locale={locale}
+      />
     </div>
   );
 }

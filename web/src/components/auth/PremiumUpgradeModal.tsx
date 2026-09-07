@@ -21,6 +21,7 @@ export function PremiumUpgradeModal({
   onOpenPricing,
 }: PremiumUpgradeModalProps) {
   const { user, upgradePlan } = useAuth();
+  const [loading, setLoading] = React.useState(false);
 
   if (!isOpen) return null;
 
@@ -29,12 +30,33 @@ export function PremiumUpgradeModal({
     onClose();
   };
 
-  const handleUpgradeClick = () => {
-    if (onOpenPricing) {
-      onOpenPricing();
+  const handleUpgradeClick = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          plan: "semester",
+          email: user?.email,
+          userId: user?.id,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        upgradePlan("semester");
+        onClose();
+      }
+    } catch (err) {
+      console.error("Checkout initiation error:", err);
+      upgradePlan("semester");
+      onClose();
+    } finally {
+      setLoading(false);
     }
-    upgradePlan("semester");
-    onClose();
   };
 
   return (
@@ -123,10 +145,11 @@ export function PremiumUpgradeModal({
             <button
               type="button"
               onClick={handleUpgradeClick}
-              className="w-full py-3 px-4 rounded-xl bg-[#121212] dark:bg-white hover:bg-[#2A2A2A] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer"
+              disabled={loading}
+              className="w-full py-3 px-4 rounded-xl bg-[#121212] dark:bg-white hover:bg-[#2A2A2A] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60"
             >
               <Crown className="w-4 h-4 text-amber-400 dark:text-amber-500" />
-              <span>{t.premium.upgradeBtn}</span>
+              <span>{loading ? "Stripe Checkout wird geladen..." : t.premium.upgradeBtn}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 

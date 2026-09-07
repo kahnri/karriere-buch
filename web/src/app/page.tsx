@@ -28,12 +28,14 @@ import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { PremiumUpgradeModal } from "@/components/auth/PremiumUpgradeModal";
 import { IndustryAnalysisModal } from "@/components/industry/IndustryAnalysisModal";
+import { SavedPlansModal } from "@/components/auth/SavedPlansModal";
+import { PaymentSuccessModal } from "@/components/auth/PaymentSuccessModal";
 
 const dataset = rawDataset as unknown as CurriculumDataset;
 const careersData = rawCareers.careers as unknown as CareerTarget[];
 
 function MainApp() {
-  const { user, updatePreferences, upgradePlan } = useAuth();
+  const { user, updatePreferences, upgradePlan, setAuthenticatedGoogleUser } = useAuth();
   const isPremium = user?.isPremium ?? false;
 
   // Navigation & Localization - German as Primary Default
@@ -50,7 +52,54 @@ function MainApp() {
   // Auth & Premium Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
+  const [isSavedPlansModalOpen, setIsSavedPlansModalOpen] = useState(false);
+  const [isPaymentSuccessOpen, setIsPaymentSuccessOpen] = useState(false);
+  const [successPlanName, setSuccessPlanName] = useState("");
   const [premiumContext, setPremiumContext] = useState<"career" | "filters" | "general">("general");
+
+  // Check for Stripe Checkout return (?upgrade=success) and Google OAuth return (?auth=google_success)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const searchParams = new URLSearchParams(window.location.search);
+
+    // 1. Google OAuth Return
+    if (searchParams.get("auth") === "google_success") {
+      const userParam = searchParams.get("user");
+      if (userParam) {
+        try {
+          const parsedUser = JSON.parse(decodeURIComponent(userParam));
+          setAuthenticatedGoogleUser(parsedUser);
+        } catch (e) {
+          console.error("Failed to parse Google user param:", e);
+        }
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.delete("auth");
+      url.searchParams.delete("user");
+      window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
+    }
+
+    // 2. Stripe Checkout Return
+    if (searchParams.get("upgrade") === "success") {
+      const planParam = searchParams.get("plan") || "semester";
+      const planNames: Record<string, string> = {
+        career: t.pricing.careerTitle,
+        semester: t.pricing.semesterTitle,
+        master: t.pricing.masterTitle,
+      };
+      setSuccessPlanName(planNames[planParam] || t.pricing.semesterTitle);
+      upgradePlan(planParam as any);
+      setIsPaymentSuccessOpen(true);
+
+      // Clean URL query parameters gracefully
+      const url = new URL(window.location.href);
+      url.searchParams.delete("upgrade");
+      url.searchParams.delete("plan");
+      url.searchParams.delete("session_id");
+      url.searchParams.delete("simulated");
+      window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
+    }
+  }, [t, upgradePlan, setAuthenticatedGoogleUser]);
 
   // Dynamic Dataset (Supports newly parsed Modulhandbuch from Gemini)
   const [currentDataset, setCurrentDataset] = useState<CurriculumDataset>(dataset);
@@ -358,6 +407,7 @@ function MainApp() {
           onRequirePremium={handleRequirePremium}
           onOpenAuth={() => setIsAuthModalOpen(true)}
           onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+          onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
         />
 
         {/* Mobile View Switcher Tab for Workspace (Graph vs Study Plan) */}
@@ -419,6 +469,7 @@ function MainApp() {
               onSelectModule={setActiveModuleId}
               onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
               t={t}
+              locale={locale}
             />
           </div>
         </div>
@@ -469,6 +520,31 @@ function MainApp() {
             }, 100);
           }}
         />
+
+        <SavedPlansModal
+          isOpen={isSavedPlansModalOpen}
+          onClose={() => setIsSavedPlansModalOpen(false)}
+          currentPlanData={{
+            plan,
+            profileName: selectedProfile,
+            career: selectedCareer,
+            startTurnus,
+            validation,
+          }}
+          onLoadPlan={(sp) => {
+            if (sp.profileName && profileNames.includes(sp.profileName)) {
+              setSelectedProfile(sp.profileName);
+            }
+            if (sp.careerId) setSelectedCareerId(sp.careerId);
+            if (sp.startTurnus) setStartTurnus(sp.startTurnus);
+            updatePreferences({
+              selectedProfile: sp.profileName,
+              selectedCareerId: sp.careerId,
+              startTurnus: sp.startTurnus,
+            });
+          }}
+          t={t}
+        />
       </div>
     );
   }
@@ -504,12 +580,32 @@ function MainApp() {
       {/* Pricing Section */}
       <PricingSection
         t={t}
-        onSelectPlan={(planName) => {
-          if (planName.toLowerCase().includes("kostenlos") || planName.toLowerCase().includes("ücretsiz") || planName.toLowerCase().includes("free")) {
+        onSelectPlan={async (planKey) => {
+          if (planKey === "free") {
             handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf");
           } else {
-            upgradePlan("semester");
-            handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf");
+            try {
+              const res = await fetch("/api/checkout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  plan: planKey,
+                  email: user?.email,
+                  userId: user?.id,
+                }),
+              });
+              const data = await res.json();
+              if (data.url) {
+                window.location.href = data.url;
+              } else {
+                upgradePlan(planKey as any);
+                setIsPaymentSuccessOpen(true);
+              }
+            } catch (err) {
+              console.error("Checkout initiation error:", err);
+              upgradePlan(planKey as any);
+              setIsPaymentSuccessOpen(true);
+            }
           }
         }}
       />
@@ -579,6 +675,14 @@ function MainApp() {
           setViewMode("workspace");
           setActiveModuleId(modId);
         }}
+        t={t}
+      />
+
+      {/* Payment Success Celebration Modal */}
+      <PaymentSuccessModal
+        isOpen={isPaymentSuccessOpen}
+        onClose={() => setIsPaymentSuccessOpen(false)}
+        planName={successPlanName}
         t={t}
       />
     </div>

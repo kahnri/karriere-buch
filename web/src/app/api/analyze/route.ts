@@ -4,14 +4,20 @@ import { generateDepartmentCareers } from "@/utils/careerGenerator";
 
 export const maxDuration = 120; // 2 minutes max execution time for large PDFs
 
-// Primary and fallback models (token-efficient, high quality, active in 2026)
-const PREFERRED_MODELS = [
-  process.env.GEMINI_MODEL || "gemini-3.5-flash",
-  "gemini-3.5-flash",
-  "gemini-3.7-flash",
-  "gemini-3-flash-preview",
-  "gemini-flash-latest",
-];
+// Primary and fallback models (ultra-resilient fallback chain across Gemini versions)
+const configuredModel = process.env.GEMINI_MODEL;
+const PREFERRED_MODELS = Array.from(
+  new Set(
+    [
+      configuredModel,
+      "gemini-2.5-flash",
+      "gemini-2.0-flash",
+      "gemini-1.5-flash",
+      "gemini-3.5-flash",
+      "gemini-flash-latest",
+    ].filter(Boolean) as string[]
+  )
+);
 
 const CURRICULUM_EXTRACTION_PROMPT = `
 You are an expert academic curriculum parsing engine for European Bologna/ECTS university Modulhandbuch documents.
@@ -20,14 +26,14 @@ Extract the complete curriculum dataset from the provided document.
 Return a strictly valid JSON object conforming to this schema:
 {
   "program": {
-    "university": "University Name",
-    "faculty": "Faculty Name",
-    "degree": "e.g. B.Sc. Maschinenbau or M.Sc. Maschinenbau",
+    "university": "Official University Name (e.g. Technische Universität München, RWTH Aachen, KIT, TU Berlin, TU Dortmund, Universität Stuttgart)",
+    "faculty": "Official Faculty / Department Name",
+    "degree": "e.g. Bachelor of Science (B.Sc.) Informatik, Master of Science (M.Sc.) Maschinenbau",
     "standard_semesters": number, // 6 or 7 for Bachelor; 3 or 4 for Master
     "total_credits": number // 180 or 210 for Bachelor; 90 or 120 for Master
   },
   "profiles": {
-    "[Profile Name]": {
+    "[Specialization / Vertiefungsrichtung Name]": {
       "description": "Short profile summary",
       "requirements": { "Pflicht": 30, "Wahlkatalog A": 30, "Wahlkatalog B": 30 },
       "mandatory_module_ids": ["MODULE_ID"]
@@ -45,11 +51,11 @@ Return a strictly valid JSON object conforming to this schema:
   "modules": [
     {
       "id": "MODULE_ID",
-      "title": "Module Title",
+      "title": "Module Title in German or English",
       "credits": 5.0,
       "turnus": "WiSe" | "SoSe" | "WiSe+SoSe",
       "semester_recommended": 1,
-      "prerequisites": { "hard": ["REQ_MODULE_ID"] },
+      "prerequisites": { "hard": ["REQ_MODULE_ID_OR_TITLE"] },
       "career_tags": ["Tag1", "Tag2"],
       "verwendbarkeit": { "[Profile Name]": "Wahlkatalog A" | "Wahlkatalog B" | "Pflicht" }
     }
@@ -67,16 +73,16 @@ Return a strictly valid JSON object conforming to this schema:
 }
 
 Important Rules:
-1. DETECT DEGREE & SEMESTERS ACCURATELY:
-   - For Bachelor: standard_semesters is 6 (or 7), total_credits is 180 (or 210). Assign modules across semesters 1..6 according to the Studienverlaufsplan. Bachelor thesis goes in final semester.
-   - For Master: standard_semesters is 3 or 4, total_credits is 90 or 120. Master thesis goes in final semester.
+1. DETECT UNIVERSITY & DEGREE ACCURATELY:
+   - Identify the exact university (TUM, RWTH Aachen, KIT, TU Berlin, TU Dortmund, Uni Stuttgart, FAU Erlangen, etc.) from the title page or document headers.
+   - Detect if this is Bachelor (B.Sc. / B.Eng., 6 or 7 semesters, 180 or 210 ECTS) or Master (M.Sc., 3 or 4 semesters, 90 or 120 ECTS).
 2. COMPLETE COVERAGE (DO NOT STOP EARLY):
-   - Extract ALL unique modules from the Studienverlaufsplan / Modultabelle / Modulübersicht (typically 30-50 modules for Bachelor, 18-25 for Master).
-   - Ensure every semester 1, 2, 3, 4, 5, 6 has its modules assigned to 'semester_recommended'. No semester should be left empty!
-3. Keep module definitions concise so the entire curriculum fits cleanly.
-4. Correctly extract prerequisite codes where specified.
-5. FIELD-SPECIFIC CAREERS (4 to 6): Synthesize realistic, in-demand industry roles for this major in Germany/Europe, linking relevant extracted module IDs in 'priority_modules'.
-6. Output ONLY raw JSON without markdown fences.
+   - Extract ALL unique modules from the Studienverlaufsplan / Modultabelle / Modulübersicht (typically 25-50 modules).
+   - Ensure every semester 1..standard_semesters has modules assigned. No semester should be left empty!
+   - Assign the Bachelor or Master Thesis to the final semester.
+3. CONCISE DEFINITIONS:
+   - Keep descriptions concise so the entire curriculum JSON fits cleanly without truncation.
+4. Output ONLY raw JSON without markdown fences.
 `;
 
 /**
@@ -115,6 +121,76 @@ async function uploadToGeminiFilesApi(
 }
 
 /**
+ * Detects German/European university name from text or filename
+ */
+function inferUniversity(text: string, defaultName = "Staatliche Universität in Deutschland"): string {
+  const t = text.toLowerCase();
+  if (t.includes("münchen") || t.includes("tum")) return "Technische Universität München (TUM)";
+  if (t.includes("aachen") || t.includes("rwth")) return "RWTH Aachen University";
+  if (t.includes("karlsruhe") || t.includes("kit")) return "Karlsruher Institut für Technologie (KIT)";
+  if (t.includes("tu dortmund") || t.includes("dortmund")) return "Technische Universität Dortmund";
+  if (t.includes("tu berlin") || t.includes("berlin")) return "Technische Universität Berlin";
+  if (t.includes("stuttgart")) return "Universität Stuttgart";
+  if (t.includes("darmstadt")) return "Technische Universität Darmstadt";
+  if (t.includes("erlangen") || t.includes("fau") || t.includes("nürnberg")) return "Friedrich-Alexander-Universität Erlangen-Nürnberg";
+  if (t.includes("dresden")) return "Technische Universität Dresden";
+  if (t.includes("hannover")) return "Leibniz Universität Hannover";
+  if (t.includes("braunschweig")) return "Technische Universität Braunschweig";
+  if (t.includes("bochum") || t.includes("rub")) return "Ruhr-Universität Bochum";
+  if (t.includes("köln")) return "Universität zu Köln";
+  if (t.includes("hamburg")) return "Universität Hamburg";
+  if (t.includes("freiburg")) return "Albert-Ludwigs-Universität Freiburg";
+  if (t.includes("heidelberg")) return "Universität Heidelberg";
+  if (t.includes("bonn")) return "Rheinische Friedrich-Wilhelms-Universität Bonn";
+  return defaultName;
+}
+
+/**
+ * Detects discipline, faculty, and degree
+ */
+function inferDegreeAndFaculty(
+  text: string,
+  isBachelor: boolean
+): { degree: string; faculty: string; discipline: string } {
+  const t = text.toLowerCase();
+  let major = "Maschinenbau";
+  let faculty = "Fakultät Maschinenbau";
+  let discipline = "me";
+
+  if (t.includes("informatik") || t.includes("computer science") || t.includes("software")) {
+    major = "Informatik";
+    faculty = "Fakultät für Informatik";
+    discipline = "cs";
+  } else if (t.includes("data science") || t.includes("künstliche intelligenz") || t.includes("artificial intelligence")) {
+    major = "Data Science & AI";
+    faculty = "Fakultät für Informatik & Data Science";
+    discipline = "cs";
+  } else if (t.includes("elektro") || t.includes("electrical") || t.includes("elektronik")) {
+    major = "Elektrotechnik & Informationstechnik";
+    faculty = "Fakultät für Elektrotechnik und Informationstechnik";
+    discipline = "ee";
+  } else if (t.includes("wirtschaftsingenieur") || t.includes("industrial engineering")) {
+    major = "Wirtschaftsingenieurwesen";
+    faculty = "Fakultät für Wirtschafts- und Ingenieurwissenschaften";
+    discipline = "industrial_engineering";
+  } else if (t.includes("mechatronik")) {
+    major = "Mechatronik";
+    faculty = "Fakultät für Maschinenbau und Mechatronik";
+    discipline = "ee";
+  } else if (t.includes("bauingenieur") || t.includes("civil")) {
+    major = "Bauingenieurwesen";
+    faculty = "Fakultät für Bauingenieur- und Umweltingenieurwesen";
+    discipline = "civil";
+  }
+
+  const degree = isBachelor
+    ? `Bachelor of Science (B.Sc.) ${major}`
+    : `Master of Science (M.Sc.) ${major}`;
+
+  return { degree, faculty, discipline };
+}
+
+/**
  * Fallback regex extractor if JSON stream is severely corrupted
  */
 function extractModulesViaRegex(text: string, fileName: string): any {
@@ -130,17 +206,28 @@ function extractModulesViaRegex(text: string, fileName: string): any {
       turnus: "WiSe+SoSe",
       semester_recommended: (semCounter % 6) + 1,
       prerequisites: { hard: [], recommended: [], raw: "" },
-      career_tags: ["Mühendislik"],
+      career_tags: ["Ingenieurwesen", "Analyse"],
     });
     semCounter++;
   }
+
+  const combinedContext = `${fileName} ${text.slice(0, 2500)}`;
+  const isBachelor =
+    fileName.toLowerCase().includes("bachelor") ||
+    fileName.toLowerCase().includes("b.sc") ||
+    fileName.toLowerCase().includes("b.eng") ||
+    text.toLowerCase().includes("bachelor");
+
+  const inferred = inferDegreeAndFaculty(combinedContext, isBachelor);
+  const inferredUni = inferUniversity(combinedContext, "Staatliche Universität in Deutschland");
+
   return {
     program: {
-      university: "Üniversite",
-      faculty: "Mühendislik Fakültesi",
-      degree: fileName.toLowerCase().includes("bachelor") ? "B.Sc. Maschinenbau" : "M.Sc. Maschinenbau",
-      standard_semesters: fileName.toLowerCase().includes("bachelor") ? 6 : 3,
-      total_credits: fileName.toLowerCase().includes("bachelor") ? 180 : 90,
+      university: inferredUni,
+      faculty: inferred.faculty,
+      degree: inferred.degree,
+      standard_semesters: isBachelor ? 6 : 3,
+      total_credits: isBachelor ? 180 : 90,
     },
     modules,
   };
@@ -150,15 +237,38 @@ function extractModulesViaRegex(text: string, fileName: string): any {
  * Normalizes dataset to conform strictly to CurriculumDataset interface
  */
 function normalizeCurriculumDataset(parsed: any, fileName: string): CurriculumDataset {
+  const combinedContext = `${fileName} ${JSON.stringify(parsed.program || "")} ${JSON.stringify(parsed.modules?.slice(0, 5) || "")}`;
+
   const isBachelorFile =
     fileName.toLowerCase().includes("bachelor") ||
     fileName.toLowerCase().includes("b.sc") ||
-    fileName.toLowerCase().includes("b.eng");
+    fileName.toLowerCase().includes("b.eng") ||
+    String(parsed.program?.degree || "").toLowerCase().includes("bachelor") ||
+    String(parsed.program?.degree || "").toLowerCase().includes("b.sc") ||
+    String(parsed.program?.degree || "").toLowerCase().includes("b.eng") ||
+    Number(parsed.program?.total_credits) >= 150;
+
+  const inferred = inferDegreeAndFaculty(combinedContext, isBachelorFile);
+  const detectedUni =
+    parsed.program?.university &&
+    !parsed.program.university.toLowerCase().includes("university name") &&
+    !parsed.program.university.toLowerCase().includes("üniversite")
+      ? parsed.program.university
+      : inferUniversity(combinedContext, "Staatliche Universität in Deutschland");
 
   const program: ProgramInfo = {
-    university: parsed.program?.university || "Alman Devlet Üniversitesi",
-    faculty: parsed.program?.faculty || "Mühendislik Fakültesi",
-    degree: parsed.program?.degree || (isBachelorFile ? "B.Sc. Maschinenbau" : "M.Sc. Maschinenbau"),
+    university: detectedUni,
+    faculty:
+      parsed.program?.faculty &&
+      !parsed.program.faculty.toLowerCase().includes("faculty name") &&
+      !parsed.program.faculty.toLowerCase().includes("fakültesi")
+        ? parsed.program.faculty
+        : inferred.faculty,
+    degree:
+      parsed.program?.degree &&
+      !parsed.program.degree.toLowerCase().includes("degree name")
+        ? parsed.program.degree
+        : inferred.degree,
     version: parsed.program?.version || "2024",
     version_date: parsed.program?.version_date || "2024/2025",
     standard_semesters: Number(parsed.program?.standard_semesters) || (isBachelorFile ? 6 : 3),
@@ -167,6 +277,30 @@ function normalizeCurriculumDataset(parsed: any, fileName: string): CurriculumDa
   };
 
   const rawModules: any[] = Array.isArray(parsed.modules) ? parsed.modules : [];
+
+  // Build lookup maps for resilient prerequisite ID resolution
+  const rawIdSet = new Set(rawModules.map((m) => String(m.id || "").trim()));
+  const titleToIdMap = new Map<string, string>();
+  for (const m of rawModules) {
+    if (m.title && m.id) {
+      titleToIdMap.set(String(m.title).trim().toLowerCase(), String(m.id).trim());
+    }
+  }
+
+  const resolvePrereq = (req: string): string => {
+    const trimmed = String(req || "").trim();
+    if (!trimmed) return "";
+    if (rawIdSet.has(trimmed)) return trimmed;
+    const lower = trimmed.toLowerCase();
+    if (titleToIdMap.has(lower)) return titleToIdMap.get(lower)!;
+    for (const [t, id] of titleToIdMap.entries()) {
+      if (t.length >= 4 && (lower.includes(t) || t.includes(lower))) {
+        return id;
+      }
+    }
+    return trimmed;
+  };
+
   const normalizedModules: Module[] = rawModules.map((m, idx) => {
     const id = m.id ? String(m.id).trim() : `MOD-${idx + 1}`;
     const title = m.title ? String(m.title).trim() : `Modül ${idx + 1}`;
@@ -174,8 +308,13 @@ function normalizeCurriculumDataset(parsed: any, fileName: string): CurriculumDa
     const turnus = m.turnus === "SoSe" || m.turnus === "WiSe" ? m.turnus : "WiSe+SoSe";
     const sem = Number(m.semester_recommended) >= 1 ? Number(m.semester_recommended) : ((idx % program.standard_semesters) + 1);
 
-    const hardPrereqs = Array.isArray(m.prerequisites?.hard) ? m.prerequisites.hard : [];
-    const recPrereqs = Array.isArray(m.prerequisites?.recommended) ? m.prerequisites.recommended : [];
+    const hardPrereqs = (Array.isArray(m.prerequisites?.hard) ? m.prerequisites.hard : [])
+      .map(resolvePrereq)
+      .filter((p: string) => Boolean(p) && p !== id);
+
+    const recPrereqs = (Array.isArray(m.prerequisites?.recommended) ? m.prerequisites.recommended : [])
+      .map(resolvePrereq)
+      .filter((p: string) => Boolean(p) && p !== id);
 
     return {
       id,
@@ -211,7 +350,7 @@ function normalizeCurriculumDataset(parsed: any, fileName: string): CurriculumDa
   const coreMandatory: Module[] = !isThesisNeeded
     ? parsed.core_mandatory.map((c: any, idx: number) => ({
         id: c.id || `THESIS-${idx + 1}`,
-        title: c.title || (isBachelorFile ? "Bachelorarbeit" : "Masterarbeit"),
+        title: c.title || (isBachelorFile ? "Bachelorarbeit & Kolloquium" : "Masterarbeit & Kolloquium"),
         credits: Number(c.credits) || (isBachelorFile ? 12 : 30),
         turnus: "WiSe+SoSe" as const,
         language: "Deutsch",
@@ -258,9 +397,9 @@ function normalizeCurriculumDataset(parsed: any, fileName: string): CurriculumDa
         },
       ];
 
-  // Profiles normalization
+  // Profiles normalization (field-tailored fallback if document has fewer than 2 profiles)
   const profiles: Record<string, Profile> = {};
-  if (parsed.profiles && typeof parsed.profiles === "object" && Object.keys(parsed.profiles).length > 0) {
+  if (parsed.profiles && typeof parsed.profiles === "object" && Object.keys(parsed.profiles).length >= 2) {
     for (const [pName, pVal] of Object.entries(parsed.profiles)) {
       const p = pVal as any;
       profiles[pName] = {
@@ -271,12 +410,62 @@ function normalizeCurriculumDataset(parsed: any, fileName: string): CurriculumDa
       };
     }
   } else {
-    profiles["Genel Mühendislik"] = {
-      description: "Genel Bölüm Müfredatı",
-      requirements: { Pflicht: 60, "Wahlkatalog A": 30, "Wahlkatalog B": 30 },
-      available_lp: { "Wahlkatalog A": 60, "Wahlkatalog B": 60 },
-      mandatory_module_ids: [],
+    // Generate specialized tracks tailored to the detected discipline
+    const specializationTracksByDiscipline: Record<string, string[]> = {
+      cs: [
+        "Software Engineering & Cloud Architecture",
+        "Data Science & Artificial Intelligence",
+        "Cybersecurity & Systems",
+      ],
+      ee: [
+        "Automatisierungstechnik & Robotik",
+        "Leistungselektronik & Smart Grid",
+        "Eingebettete Systeme & Mikroelektronik",
+      ],
+      me: [
+        "IT in Produktion und Logistik",
+        "Konstruktion & Leichtbau",
+        "Simulation & Mechatronik",
+      ],
+      industrial_engineering: [
+        "Digitale Fabrik & Supply Chain",
+        "Strategisches Technologiemanagement",
+        "Data-Driven Operations",
+      ],
+      civil: [
+        "Digital Construction & BIM",
+        "Konstruktiver Ingenieurbau & Tragwerke",
+        "Nachhaltiges Bauen & Umwelttechnik",
+      ],
     };
+
+    const tracks = specializationTracksByDiscipline[inferred.discipline] || [
+      "Allgemeines Schwerpunktprofil",
+      "Angewandte Systementwicklung",
+      "Industrielle Digitalisierung",
+    ];
+
+    tracks.forEach((trackName, tIdx) => {
+      profiles[trackName] = {
+        description: `${trackName} Vertiefungsrichtung für ${program.degree}`,
+        requirements: { Pflicht: 30, "Wahlkatalog A": 30, "Wahlkatalog B": 30 },
+        available_lp: { "Wahlkatalog A": 45, "Wahlkatalog B": 45 },
+        mandatory_module_ids: normalizedModules.slice(tIdx * 2, tIdx * 2 + 2).map((m) => m.id),
+      };
+    });
+
+    // Distribute modules across generated profiles in verwendbarkeit
+    const profileNames = Object.keys(profiles);
+    normalizedModules.forEach((m, mIdx) => {
+      if (!m.verwendbarkeit || Object.keys(m.verwendbarkeit).length === 0) {
+        const assignedProfile = profileNames[mIdx % profileNames.length];
+        const secondProfile = profileNames[(mIdx + 1) % profileNames.length];
+        m.verwendbarkeit = {
+          [assignedProfile]: mIdx % 3 === 0 ? "Pflicht" : "Wahlkatalog A",
+          [secondProfile]: "Wahlkatalog B",
+        };
+      }
+    });
   }
 
   // Careers normalization (field-specific)

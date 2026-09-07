@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn } from "lucide-react";
+import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn, FolderOpen } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Translations } from "@/locales";
 
@@ -9,11 +9,12 @@ interface UserMenuProps {
   t: Translations;
   onOpenAuth: () => void;
   onOpenUpgrade?: () => void;
+  onOpenSavedPlans?: () => void;
   compact?: boolean;
 }
 
-export function UserMenu({ t, onOpenAuth, onOpenUpgrade, compact }: UserMenuProps) {
-  const { user, logout, togglePremium } = useAuth();
+export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, compact }: UserMenuProps) {
+  const { user, logout, togglePremium, savedPlans } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -139,6 +140,27 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, compact }: UserMenuProp
               >
                 <Crown className="w-3.5 h-3.5" />
                 <span>{t.userMenu.upgradeToPro}</span>
+              </button>
+            )}
+
+            {/* Saved Plans Action */}
+            {onOpenSavedPlans && (
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenSavedPlans();
+                }}
+                className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <FolderOpen className="w-3.5 h-3.5 text-[#121212] dark:text-white" />
+                  <span>{t.userMenu.savedPlans}</span>
+                </div>
+                {savedPlans.length > 0 && (
+                  <span className="text-[10px] font-mono font-bold bg-[#F1EDE2] dark:bg-[#333333] text-[#121212] dark:text-white px-1.5 py-0.2 rounded-md">
+                    {savedPlans.length}
+                  </span>
+                )}
               </button>
             )}
 

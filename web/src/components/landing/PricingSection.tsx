@@ -12,6 +12,7 @@ interface PricingSectionProps {
 export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
   const plans = [
     {
+      planKey: "free",
       name: t.pricing.freeTitle,
       price: t.pricing.freePrice,
       period: t.pricing.freePeriod,
@@ -23,6 +24,7 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       btnStyle: "bg-[#F8F6F0] dark:bg-[#202020] hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333]",
     },
     {
+      planKey: "career",
       name: t.pricing.careerTitle,
       price: t.pricing.careerPrice,
       period: t.pricing.careerPeriod,
@@ -34,6 +36,7 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       btnStyle: "bg-[#F8F6F0] dark:bg-[#202020] hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333]",
     },
     {
+      planKey: "semester",
       name: t.pricing.semesterTitle,
       price: t.pricing.semesterPrice,
       period: t.pricing.semesterPeriod,
@@ -45,6 +48,7 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       btnStyle: "bg-[#121212] dark:bg-white hover:bg-[#262626] dark:hover:bg-[#EDEDED] text-white dark:text-[#121212] font-medium shadow-xs",
     },
     {
+      planKey: "master",
       name: t.pricing.masterTitle,
       price: t.pricing.masterPrice,
       period: t.pricing.masterPeriod,
@@ -107,7 +111,7 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
 
               <div className="pt-6">
                 <button
-                  onClick={() => onSelectPlan(p.name)}
+                  onClick={() => onSelectPlan(p.planKey)}
                   className={`w-full py-2 rounded-lg text-xs transition-colors cursor-pointer ${p.btnStyle}`}
                 >
                   {p.btnText}

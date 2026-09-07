@@ -1,3 +1,5 @@
+import { PlannedModule } from "./curriculum";
+
 export type PlanType = "free" | "career" | "semester" | "master";
 
 export interface UserPreferences {
@@ -6,12 +8,25 @@ export interface UserPreferences {
   startTurnus?: "WiSe" | "SoSe";
 }
 
+export interface SavedStudyPlan {
+  id: string;
+  name: string;
+  profileName: string;
+  careerTitle?: string;
+  careerId?: string;
+  startTurnus: "WiSe" | "SoSe";
+  totalCredits: number;
+  isValid: boolean;
+  updatedAt: string;
+  plan: PlannedModule[];
+}
+
 export interface User {
   id: string;
   name: string;
   email: string;
   avatarUrl?: string;
-  provider?: "email" | "google" | "developer";
+  provider?: "google" | "developer";
   isPremium: boolean;
   plan: PlanType;
   planName?: string;
@@ -22,12 +37,14 @@ export interface User {
 export interface AuthContextType {
   user: User | null;
   isLoading: boolean;
-  login: (email: string, password?: string) => Promise<boolean>;
-  register: (name: string, email: string, password?: string) => Promise<boolean>;
   loginWithGoogle: (googleCredential?: string, mockProfile?: { name: string; email: string; avatarUrl?: string }) => Promise<boolean>;
+  setAuthenticatedGoogleUser: (googleUser: { id: string; name: string; email: string; avatarUrl?: string }) => void;
   logout: () => void;
   loginAsDeveloper: () => void;
   togglePremium: () => void;
   upgradePlan: (plan: PlanType) => void;
   updatePreferences: (prefs: Partial<UserPreferences>) => void;
+  savedPlans: SavedStudyPlan[];
+  saveCurrentPlan: (name: string, planData: Omit<SavedStudyPlan, "id" | "name" | "updatedAt">) => SavedStudyPlan;
+  deleteSavedPlan: (id: string) => void;
 }

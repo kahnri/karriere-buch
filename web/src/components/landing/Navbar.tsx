@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import {
   GraduationCap,
   ChevronDown,
@@ -72,10 +73,17 @@ export function Navbar({
       <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-2">
         {/* Left Side: Logo & Main Tool Links */}
         <div className="flex items-center gap-4 xl:gap-8 min-w-0">
-          {/* Logo (iLovePDF Style: Bold Black + Red Accent) */}
-          <a href="#" className="flex items-center gap-2 shrink-0 group">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#E5322D] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
+          {/* Logo with custom uploaded brand logo */}
+          <a href="#" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#1A1A1A] flex items-center justify-center">
+              <Image
+                src="/logo.png"
+                alt="KarriereBuch Logo"
+                width={36}
+                height={36}
+                className="w-full h-full object-cover"
+                priority
+              />
             </div>
             <span className="text-lg sm:text-2xl font-black tracking-tight text-[#121212] dark:text-white truncate">
               Karriere<span className="text-[#E5322D]">Buch</span>
@@ -394,6 +402,25 @@ export function Navbar({
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-16 bg-white/98 dark:bg-[#141414]/98 backdrop-blur-md border-b border-[#E6E0D2] dark:border-[#262626] p-4 sm:p-5 space-y-4 shadow-2xl z-50 animate-in slide-in-from-top-2 duration-150 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          {/* Brand header in mobile drawer */}
+          <div className="flex items-center gap-3 pb-3 border-b border-[#F1EDE2] dark:border-[#262626]">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-xs border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#1A1A1A] flex items-center justify-center shrink-0">
+              <Image
+                src="/logo.png"
+                alt="KarriereBuch Logo"
+                width={40}
+                height={40}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <span className="text-lg font-black tracking-tight text-[#121212] dark:text-white">
+                Karriere<span className="text-[#E5322D]">Buch</span>
+              </span>
+              <p className="text-[10px] text-[#737373] dark:text-[#888888] font-medium">Dein Studium. Dein Plan. Deine Zukunft.</p>
+            </div>
+          </div>
+
           {/* Primary Action Button at Top of Mobile Drawer */}
           <button
             onClick={() => {

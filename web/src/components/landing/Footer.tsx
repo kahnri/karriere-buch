@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { GraduationCap, ExternalLink } from "lucide-react";
 import { Translations } from "@/locales";
 
@@ -15,8 +16,14 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-[#121212] dark:bg-white flex items-center justify-center text-white dark:text-[#121212]">
-            <GraduationCap className="w-4 h-4" />
+          <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#1A1A1A] flex items-center justify-center shrink-0">
+            <Image
+              src="/logo.png"
+              alt="KarriereBuch Logo"
+              width={36}
+              height={36}
+              className="w-full h-full object-cover"
+            />
           </div>
           <div>
             <span className="font-bold text-sm text-[#121212] dark:text-white">KarriereBuch</span>

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { User, AuthContextType, PlanType, UserPreferences } from "@/types/auth";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan } from "@/types/auth";
 
 const STORAGE_KEY = "karrierebuch_auth_user";
 
@@ -9,6 +9,8 @@ export const DEVELOPER_USER: User = {
   id: "usr_kagan_dev",
   name: "Kağan Bağdemir",
   email: "kagan@kaganbagdemir.de",
+  avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=Kagan+Bagdemir&backgroundColor=121212",
+  provider: "developer",
   isPremium: true,
   plan: "semester",
   planName: "Semester Pass (Pro All-Access)",
@@ -25,6 +27,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [savedPlans, setSavedPlans] = useState<SavedStudyPlan[]>([]);
 
   // Restore user session from localStorage on mount
   useEffect(() => {
@@ -54,55 +57,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const login = async (email: string, _password?: string): Promise<boolean> => {
-    const trimmedEmail = email.trim().toLowerCase();
-
-    // If logging in with Kağan's email, automatically grant the Pro Developer account
-    if (trimmedEmail === DEVELOPER_USER.email.toLowerCase() || trimmedEmail.includes("kagan")) {
-      saveUser(DEVELOPER_USER);
-      return true;
+  // Load saved plans for current user or guest
+  const loadSavedPlansForUser = useCallback((userId?: string) => {
+    try {
+      const key = `karrierebuch_saved_plans_${userId || "guest"}`;
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        setSavedPlans(JSON.parse(raw));
+      } else {
+        setSavedPlans([]);
+      }
+    } catch (err) {
+      console.warn("Failed to load saved plans:", err);
+      setSavedPlans([]);
     }
+  }, []);
 
-    // Default registered user
-    const loggedUser: User = {
-      id: `usr_${Date.now()}`,
-      name: email.split("@")[0] || "Öğrenci",
-      email: trimmedEmail,
-      isPremium: false,
-      plan: "free",
-      planName: "Kostenlos / Free",
-      createdAt: new Date().toISOString(),
-      preferences: {},
-    };
+  useEffect(() => {
+    loadSavedPlansForUser(user?.id);
+  }, [user?.id, loadSavedPlansForUser]);
 
-    saveUser(loggedUser);
-    return true;
-  };
-
-  const register = async (name: string, email: string, _password?: string): Promise<boolean> => {
-    const trimmedEmail = email.trim().toLowerCase();
-
-    // If developer name or email
-    if (trimmedEmail === DEVELOPER_USER.email.toLowerCase()) {
-      saveUser(DEVELOPER_USER);
-      return true;
-    }
-
-    const newUser: User = {
-      id: `usr_${Date.now()}`,
-      name: name.trim() || email.split("@")[0],
-      email: trimmedEmail,
-      isPremium: false,
-      plan: "free",
-      planName: "Kostenlos / Free",
-      createdAt: new Date().toISOString(),
-      preferences: {},
-    };
-
-    saveUser(newUser);
-    return true;
-  };
-
+  // Google 1-Click Sign-In
   const loginWithGoogle = async (
     googleCredential?: string,
     mockProfile?: { name: string; email: string; avatarUrl?: string }
@@ -149,7 +124,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // 2. Simulated/Test profile mode (instant test before Google Client ID is configured)
+    // 2. Simulated/Test profile mode
     if (mockProfile) {
       const isDev =
         mockProfile.email.toLowerCase() === DEVELOPER_USER.email.toLowerCase() ||
@@ -175,6 +150,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return false;
   };
 
+  const setAuthenticatedGoogleUser = useCallback(
+    (googleUserData: { id: string; name: string; email: string; avatarUrl?: string }) => {
+      const isDev =
+        googleUserData.email.toLowerCase() === DEVELOPER_USER.email.toLowerCase() ||
+        googleUserData.name.toLowerCase().includes("kagan");
+
+      const authenticatedUser: User = {
+        id: googleUserData.id || `usr_g_${Date.now()}`,
+        name: googleUserData.name,
+        email: googleUserData.email,
+        avatarUrl: googleUserData.avatarUrl,
+        provider: "google",
+        isPremium: isDev,
+        plan: isDev ? "semester" : "free",
+        planName: isDev ? "Semester Pass (Pro All-Access)" : "Kostenlos / Free",
+        createdAt: new Date().toISOString(),
+        preferences: isDev ? DEVELOPER_USER.preferences : {},
+      };
+
+      saveUser(authenticatedUser);
+    },
+    []
+  );
+
   const logout = () => {
     saveUser(null);
   };
@@ -185,7 +184,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const togglePremium = () => {
     if (!user) {
-      // If not logged in, log in as developer
       loginAsDeveloper();
       return;
     }
@@ -201,11 +199,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const upgradePlan = (plan: PlanType) => {
     if (!user) {
-      // Create guest converted user with chosen plan
       const converted: User = {
         id: `usr_${Date.now()}`,
-        name: "Pro Öğrenci",
+        name: "Pro Student",
         email: "student@karrierebuch.de",
+        provider: "google",
         isPremium: true,
         plan,
         planName: plan === "career" ? "Kariyer Raporu Pro" : plan === "master" ? "Master Hunter" : "Semester Pass",
@@ -236,19 +234,65 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     saveUser(updated);
   };
 
+  // Study Plan Persistence
+  const saveCurrentPlan = (
+    name: string,
+    planData: Omit<SavedStudyPlan, "id" | "name" | "updatedAt">
+  ): SavedStudyPlan => {
+    const newPlan: SavedStudyPlan = {
+      id: `plan_${Date.now()}`,
+      name: name.trim() || `${planData.profileName} Planı`,
+      ...planData,
+      updatedAt: new Date().toISOString(),
+    };
+
+    // Replace if plan with same name exists, or prepend
+    const existingIndex = savedPlans.findIndex((p) => p.name.toLowerCase() === newPlan.name.toLowerCase());
+    let updated: SavedStudyPlan[];
+    if (existingIndex >= 0) {
+      updated = [...savedPlans];
+      updated[existingIndex] = newPlan;
+    } else {
+      updated = [newPlan, ...savedPlans];
+    }
+
+    setSavedPlans(updated);
+    try {
+      const key = `karrierebuch_saved_plans_${user?.id || "guest"}`;
+      localStorage.setItem(key, JSON.stringify(updated));
+    } catch (e) {
+      console.warn("Failed to persist saved plan:", e);
+    }
+
+    return newPlan;
+  };
+
+  const deleteSavedPlan = (id: string) => {
+    const updated = savedPlans.filter((p) => p.id !== id);
+    setSavedPlans(updated);
+    try {
+      const key = `karrierebuch_saved_plans_${user?.id || "guest"}`;
+      localStorage.setItem(key, JSON.stringify(updated));
+    } catch (e) {
+      console.warn("Failed to delete plan:", e);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
         user,
         isLoading,
-        login,
-        register,
         loginWithGoogle,
+        setAuthenticatedGoogleUser,
         logout,
         loginAsDeveloper,
         togglePremium,
         upgradePlan,
         updatePreferences,
+        savedPlans,
+        saveCurrentPlan,
+        deleteSavedPlan,
       }}
     >
       {children}

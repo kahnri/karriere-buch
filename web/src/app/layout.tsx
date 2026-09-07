@@ -5,6 +5,15 @@ import { ThemeProvider } from "@/context/ThemeContext";
 export const metadata: Metadata = {
   title: "KarriereBuch - KI-Curriculum- & Karriere-Navigator",
   description: "KI-gestützte Modulhandbuch- und Karriereplanung für Bologna- und ECTS-Hochschulen.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", sizes: "64x64", type: "image/png" },
+      { url: "/logo.png", sizes: "1024x1024", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({

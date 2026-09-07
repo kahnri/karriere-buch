@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { CareerTarget } from "@/types/curriculum";
 import { GraduationCap, Briefcase, Compass, Search, Calendar, Lock, Crown, BarChart3 } from "lucide-react";
 import { Locale, Translations } from "@/locales";
@@ -27,6 +28,7 @@ interface HeaderProps {
   onRequirePremium?: (context?: "career" | "filters" | "general") => void;
   onOpenAuth?: () => void;
   onOpenIndustryAnalysis?: () => void;
+  onOpenSavedPlans?: () => void;
 }
 
 export function Header({
@@ -48,6 +50,7 @@ export function Header({
   onRequirePremium,
   onOpenAuth,
   onOpenIndustryAnalysis,
+  onOpenSavedPlans,
 }: HeaderProps) {
   return (
     <header className="border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#141414] sticky top-0 z-40 px-3 sm:px-4 py-2 sm:py-2.5 font-sans transition-colors w-full max-w-[100vw]">
@@ -55,8 +58,15 @@ export function Header({
         {/* Brand & Mobile Quick Actions */}
         <div className="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-between md:justify-start">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#121212] dark:bg-white flex items-center justify-center text-white dark:text-[#121212] shadow-xs transition-colors shrink-0">
-              <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5 text-white dark:text-[#121212]" />
+            <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden shadow-xs border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#1A1A1A] flex items-center justify-center shrink-0">
+              <Image
+                src="/logo.png"
+                alt="KarriereBuch Logo"
+                width={36}
+                height={36}
+                className="w-full h-full object-cover"
+                priority
+              />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -84,6 +94,7 @@ export function Header({
                 t={t}
                 onOpenAuth={onOpenAuth}
                 onOpenUpgrade={() => onRequirePremium?.("general")}
+                onOpenSavedPlans={onOpenSavedPlans}
                 compact
               />
             )}
@@ -236,6 +247,7 @@ export function Header({
                 t={t}
                 onOpenAuth={onOpenAuth}
                 onOpenUpgrade={() => onRequirePremium?.("general")}
+                onOpenSavedPlans={onOpenSavedPlans}
               />
             </div>
           )}
