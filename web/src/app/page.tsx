@@ -12,6 +12,7 @@ import { AnalysisLoadingModal } from "@/components/landing/AnalysisLoadingModal"
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { PricingSection } from "@/components/landing/PricingSection";
+import { FAQSection } from "@/components/landing/FAQSection";
 import { Footer } from "@/components/landing/Footer";
 import { LegalModal } from "@/components/landing/LegalModal";
 
@@ -640,6 +641,9 @@ function MainApp() {
           }
         }}
       />
+
+      {/* Frequently Asked Questions (FAQ for Google Rich Snippets & AI LLM Extraction) */}
+      <FAQSection t={t} />
 
       {/* Footer (with Impressum & Datenschutz links) */}
       <Footer t={t} onOpenLegal={setLegalModalType} />

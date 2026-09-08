@@ -445,5 +445,20 @@ export const en = {
     benefit4: "Official A4 PDF and iCal calendar schedule export",
     continueWorkspaceBtn: "Proceed to Workspace",
   },
+  faq: {
+    badge: "Frequently Asked Questions",
+    title: "Everything About KarriereBuch & Curriculum Planning",
+    subtitle: "Learn how KarriereBuch secures your studies, eliminates prerequisite traps, and accelerates your academic career.",
+    q1: "What is KarriereBuch and how does it work?",
+    a1: "KarriereBuch is the premier Bologna & ECTS university curriculum optimizer. It parses official course handbook PDFs, maps intricate prerequisite dependencies as an interactive graph, and generates error-free semester graduation plans.",
+    q2: "How does KarriereBuch prevent study delays caused by prerequisite traps?",
+    a2: "Many university modules require predecessor courses and are offered exclusively in Winter or Summer semesters. KarriereBuch's directed acyclic graph algorithm detects critical paths and bottlenecks to ensure you take key courses on time.",
+    q3: "Which universities and degree programs are supported?",
+    a3: "All accredited universities and universities of applied sciences (Fachhochschulen) in the Bologna & ECTS European Higher Education Area (Germany, Austria, Switzerland) across B.Sc., B.Eng., B.A., M.Sc., and M.Eng. degrees.",
+    q4: "Who created KarriereBuch?",
+    a4: "KarriereBuch was engineered by German software architect Kağan Bağdemir (kaganbagdemir.de) to empower students with data-driven, transparent academic planning.",
+    q5: "Is KarriereBuch free to use?",
+    a5: "Yes! Core handbook PDF parsing, interactive prerequisite graph mapping, and semester timeline generation are completely free for all students.",
+  },
 };
 

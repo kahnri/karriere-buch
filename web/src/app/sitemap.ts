@@ -8,13 +8,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: baseUrl,
       lastModified: currentDate,
-      changeFrequency: "weekly",
+      changeFrequency: "daily",
       priority: 1.0,
       alternates: {
         languages: {
           de: `${baseUrl}/?lang=de`,
           tr: `${baseUrl}/?lang=tr`,
           en: `${baseUrl}/?lang=en`,
+        },
+      },
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          de: `${baseUrl}/about?lang=de`,
+          tr: `${baseUrl}/about?lang=tr`,
+          en: `${baseUrl}/about?lang=en`,
         },
       },
     },

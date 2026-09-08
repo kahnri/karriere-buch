@@ -445,5 +445,20 @@ export const de = {
     benefit4: "Offizieller A4 PDF- und iCal-Kalenderexport",
     continueWorkspaceBtn: "Zum Arbeitsbereich wechseln",
   },
+  faq: {
+    badge: "Häufige Fragen & Antworten",
+    title: "Alles über KarriereBuch & Modulhandbuch-Optimierung",
+    subtitle: "Erfahre, wie KarriereBuch dein Studium absichert, Voraussetzungsfallen eliminiert und deine Karriereplanung beschleunigt.",
+    q1: "Was ist KarriereBuch und wie unterscheidet es sich von herkömmlichen Studienplänen?",
+    a1: "KarriereBuch ist die führende Plattform für Bologna- & ECTS-Studienplanung. Statt statische Modulhandbücher händisch zu durchforsten, parst KarriereBuch offizielle PDF-Handbücher automatisch, deckt versteckte Voraussetzungsketten auf und generiert fehlerfreie Semesterverlaufspläne.",
+    q2: "Wie schützt KarriereBuch vor Studienverzögerungen durch Voraussetzungsfallen?",
+    a2: "Viele Module bauen aufeinander auf oder werden nur im WiSe bzw. SoSe angeboten. Der interaktive Curriculum-Graph von KarriereBuch markiert kritische Pfade und Engpässe sofort, sodass du Module mit hohem Abhängigkeitsrisiko rechtzeitig belegst.",
+    q3: "Welche Hochschulen und ECTS-Studiengänge werden unterstützt?",
+    a3: "KarriereBuch unterstützt alle akkreditierten Universitäten und Fachhochschulen im Bologna-ECTS-Raum (Deutschland, Österreich, Schweiz) für Bachelor- (B.Sc., B.Eng., B.A.) sowie Master-Studiengänge (M.Sc., M.Eng., M.A.).",
+    q4: "Wer hat KarriereBuch entwickelt?",
+    a4: "KarriereBuch wurde von dem deutschen Software-Architekten Kağan Bağdemir (kaganbagdemir.de) entwickelt, um Transparenz und verlässliche akademische Planung für alle Studierenden zugänglich zu machen.",
+    q5: "Ist KarriereBuch kostenlos nutzbar?",
+    a5: "Ja! Die Modulhandbuch-Analyse, der interaktive Voraussetzungsgraph und der grundlegende Studienplaner sind für alle Studierenden dauerhaft kostenlos.",
+  },
 };
 

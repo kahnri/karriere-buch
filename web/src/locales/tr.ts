@@ -445,5 +445,20 @@ export const tr = {
     benefit4: "Resmi A4 PDF ve iCal takvim çıktısı",
     continueWorkspaceBtn: "Çalışma Alanına Geç",
   },
+  faq: {
+    badge: "Sıkça Sorulan Sorular",
+    title: "KarriereBuch & Müfredat Planlama Hakkında Her Şey",
+    subtitle: "KarriereBuch'un eğitiminizi nasıl güvenceye aldığını, önkoşul tuzaklarını nasıl önlediğini ve kariyerinizi nasıl hızlandırdığını öğrenin.",
+    q1: "KarriereBuch nedir ve klasik ders programlarından farkı nedir?",
+    a1: "KarriereBuch, Bologna ve ECTS uyumlu resmi üniversite Modulhandbuch PDF dokümanlarını yapay zeka ve algoritmik graf teorisi ile analiz eden lider platformdur. Statik tablolar yerine etkileşimli bir önkoşul haritası ve hatasız dönem planı sunar.",
+    q2: "KarriereBuch önkoşul zinciri hatalarını ve dönem uzamasını nasıl engeller?",
+    a2: "Birçok ders yalnızca kış veya yaz döneminde açılır ve diğer derslerin tamamlanmasını şart koşar. KarriereBuch'un yönlü graf (DAG) motoru, kritik bağımlılıkları ve darboğazları anında tespit ederek mezuniyetinizin gecikmesini önler.",
+    q3: "Hangi üniversiteler ve bölümler destekleniyor?",
+    a3: "Bologna ve ECTS kredi sistemini kullanan tüm Almanya, Avusturya ve İsviçre (DACH) üniversiteleri ve uygulamalı bilimler fakülteleri (Fachhochschule) desteklenmektedir.",
+    q4: "KarriereBuch kim tarafından geliştirildi?",
+    a4: "KarriereBuch, yazılım mühendisi Kağan Bağdemir (kaganbagdemir.de) tarafından geliştirilmiş bağımsız ve yenilikçi bir akademik teknolojidir.",
+    q5: "KarriereBuch ücretsiz mi?",
+    a5: "Evet! Temel PDF Modulhandbuch analizi, etkileşimli ders grafiği ve dönem planlama motoru tüm öğrenciler için ücretsizdir.",
+  },
 };
 
