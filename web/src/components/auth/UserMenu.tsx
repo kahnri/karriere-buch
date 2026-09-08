@@ -202,25 +202,6 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, compa
               </button>
             )}
 
-            {/* Quick Switch to Developer Account for Kağan */}
-            {!isAuthorizedDeveloper(user.email) && (
-              <button
-                onClick={() => {
-                  setIsOpen(false);
-                  loginAsDeveloper();
-                }}
-                className="w-full px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs font-bold text-amber-900 dark:text-amber-300 flex items-center justify-between transition-colors cursor-pointer border border-amber-200 dark:border-amber-800"
-              >
-                <div className="flex items-center gap-2">
-                  <Crown className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span>Kağan Bağdemir Hesabına Geç</span>
-                </div>
-                <span className="text-[9px] font-mono bg-amber-200 dark:bg-amber-800 text-amber-950 dark:text-amber-100 px-1.5 py-0.5 rounded-md font-bold">
-                  PRO
-                </span>
-              </button>
-            )}
-
             {/* Logout */}
             <button
               onClick={() => {

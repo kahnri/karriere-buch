@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan, FeatureGate } from "@/types/auth";
 
 const STORAGE_KEY = "karrierebuch_auth_user";
+const ENTITLEMENTS_KEY = "karrierebuch_paid_entitlements";
 
 export const AUTHORIZED_PRO_EMAILS: string[] = [
   "kaganbgd@gmail.com",
@@ -13,6 +14,78 @@ export const AUTHORIZED_PRO_EMAILS: string[] = [
 export function isAuthorizedDeveloper(email?: string | null): boolean {
   if (!email) return false;
   return AUTHORIZED_PRO_EMAILS.includes(email.trim().toLowerCase());
+}
+
+export interface PlanEntitlement {
+  plan: PlanType;
+  isPremium: boolean;
+  planName: string;
+  sessionId?: string;
+  updatedAt: string;
+}
+
+export function getEntitlementForEmail(email?: string | null): PlanEntitlement | null {
+  if (!email || !email.includes("@")) return null;
+  const cleanEmail = email.trim().toLowerCase();
+
+  if (isAuthorizedDeveloper(cleanEmail)) {
+    return {
+      plan: "master",
+      isPremium: true,
+      planName: "Master-Hunter (Developer Lifetime PRO)",
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = localStorage.getItem(ENTITLEMENTS_KEY);
+    if (raw) {
+      const map: Record<string, PlanEntitlement> = JSON.parse(raw);
+      if (map[cleanEmail]) {
+        return map[cleanEmail];
+      }
+    }
+  } catch (e) {
+    console.warn("Failed to read entitlements map:", e);
+  }
+
+  try {
+    const indRaw = localStorage.getItem(`karrierebuch_entitlement_${cleanEmail}`);
+    if (indRaw) {
+      return JSON.parse(indRaw);
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+export function saveEntitlementForEmail(
+  email: string,
+  plan: PlanType,
+  planName: string,
+  sessionId?: string
+) {
+  if (!email || !email.includes("@") || plan === "free") return;
+  const cleanEmail = email.trim().toLowerCase();
+  if (typeof window === "undefined") return;
+
+  try {
+    const raw = localStorage.getItem(ENTITLEMENTS_KEY);
+    const map: Record<string, PlanEntitlement> = raw ? JSON.parse(raw) : {};
+    map[cleanEmail] = {
+      plan,
+      isPremium: true,
+      planName,
+      sessionId,
+      updatedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(ENTITLEMENTS_KEY, JSON.stringify(map));
+    localStorage.setItem(`karrierebuch_entitlement_${cleanEmail}`, JSON.stringify(map[cleanEmail]));
+  } catch (e) {
+    console.warn("Failed to save entitlement for email:", e);
+  }
 }
 
 export const DEVELOPER_USER: User = {
@@ -45,11 +118,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("karrierbuch_auth_user");
       if (stored) {
         const parsed: User = JSON.parse(stored);
-        // Automatically ensure authorized developer accounts always have lifetime PRO
-        if (isAuthorizedDeveloper(parsed.email)) {
+        const email = parsed.email?.trim().toLowerCase();
+
+        // 1. Automatically ensure authorized developer accounts always have lifetime PRO
+        if (isAuthorizedDeveloper(email)) {
           parsed.isPremium = true;
           parsed.plan = "master";
           parsed.planName = "Master-Hunter (Developer Lifetime PRO)";
+        } else {
+          // 2. Check if this email has a recorded paid entitlement
+          const entitlement = getEntitlementForEmail(email);
+          if (entitlement && entitlement.isPremium) {
+            parsed.isPremium = true;
+            parsed.plan = entitlement.plan;
+            parsed.planName = entitlement.planName;
+          } else if (parsed.isPremium && parsed.plan !== "free") {
+            // Seed entitlement for this email so it can never be lost
+            saveEntitlementForEmail(
+              parsed.email,
+              parsed.plan,
+              parsed.planName || "Semester Pass",
+              parsed.stripeSessionId
+            );
+          }
         }
         setUser(parsed);
       }
@@ -124,9 +215,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const data = await res.json();
         const googleUserData = data.user;
 
-        const isDev =
-          googleUserData.email.toLowerCase() === DEVELOPER_USER.email.toLowerCase() ||
-          googleUserData.name.toLowerCase().includes("kagan");
+        const email = googleUserData.email.toLowerCase().trim();
+        const isDev = isAuthorizedDeveloper(email);
+        const storedEntitlement = getEntitlementForEmail(email);
+        const currentActiveWasPro = Boolean(user && user.isPremium && user.plan !== "free");
+
+        const planNames: Record<PlanType, string> = {
+          career: "Karriere-Report (Einmalig)",
+          semester: "Semester-Pass (Pro All-Access)",
+          master: "Master-Hunter (Jahreszugang)",
+          free: "Kostenlos / Free",
+        };
+
+        const isPro = isDev || Boolean(storedEntitlement?.isPremium) || currentActiveWasPro;
+        const plan: PlanType = isDev
+          ? "master"
+          : (storedEntitlement?.plan || (currentActiveWasPro ? user!.plan : "free"));
+
+        const planName = isDev
+          ? "Master-Hunter (Developer Lifetime PRO)"
+          : (storedEntitlement?.planName || (currentActiveWasPro ? (user!.planName || planNames[plan]) : (plan !== "free" ? planNames[plan] : "Kostenlos / Free")));
+
+        const sessionId = storedEntitlement?.sessionId || (currentActiveWasPro ? user?.stripeSessionId : undefined);
 
         const authenticatedUser: User = {
           id: googleUserData.id || `usr_g_${Date.now()}`,
@@ -134,12 +244,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           email: googleUserData.email,
           avatarUrl: googleUserData.avatarUrl,
           provider: "google",
-          isPremium: isDev,
-          plan: isDev ? "semester" : "free",
-          planName: isDev ? "Semester Pass (Pro All-Access)" : "Kostenlos / Free",
+          isPremium: isPro,
+          plan,
+          planName,
           createdAt: new Date().toISOString(),
-          preferences: isDev ? DEVELOPER_USER.preferences : {},
+          preferences: isDev ? DEVELOPER_USER.preferences : (user?.preferences || {}),
+          stripeSessionId: sessionId,
         };
+
+        if (isPro && plan !== "free") {
+          saveEntitlementForEmail(email, plan, planName, sessionId);
+        }
 
         saveUser(authenticatedUser);
         return true;
@@ -151,7 +266,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // 2. Simulated/Test profile mode
     if (mockProfile) {
-      const isDev = isAuthorizedDeveloper(mockProfile.email);
+      const email = mockProfile.email.toLowerCase().trim();
+      const isDev = isAuthorizedDeveloper(email);
+      const storedEntitlement = getEntitlementForEmail(email);
+
+      const isPro = isDev || Boolean(storedEntitlement?.isPremium);
+      const plan: PlanType = isDev ? "master" : (storedEntitlement?.plan || "free");
 
       const simulatedUser: User = {
         id: `usr_g_${Date.now()}`,
@@ -159,11 +279,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         email: mockProfile.email,
         avatarUrl: mockProfile.avatarUrl,
         provider: "google",
-        isPremium: isDev,
-        plan: isDev ? "master" : "free",
-        planName: isDev ? "Master-Hunter (Developer Lifetime PRO)" : "Kostenlos / Free",
+        isPremium: isPro,
+        plan,
+        planName: isDev ? "Master-Hunter (Developer Lifetime PRO)" : (storedEntitlement?.planName || "Kostenlos / Free"),
         createdAt: new Date().toISOString(),
         preferences: isDev ? DEVELOPER_USER.preferences : {},
+        stripeSessionId: storedEntitlement?.sessionId,
       };
 
       saveUser(simulatedUser);
@@ -175,24 +296,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const setAuthenticatedGoogleUser = useCallback(
     (googleUserData: { id: string; name: string; email: string; avatarUrl?: string }) => {
-      const isDev = isAuthorizedDeveloper(googleUserData.email);
+      const email = googleUserData.email.toLowerCase().trim();
+      const isDev = isAuthorizedDeveloper(email);
+
+      const storedEntitlement = getEntitlementForEmail(email);
+      const currentActiveWasPro = Boolean(user && user.isPremium && user.plan !== "free");
+
+      const planNames: Record<PlanType, string> = {
+        career: "Karriere-Report (Einmalig)",
+        semester: "Semester-Pass (Pro All-Access)",
+        master: "Master-Hunter (Jahreszugang)",
+        free: "Kostenlos / Free",
+      };
+
+      const isPro = isDev || Boolean(storedEntitlement?.isPremium) || currentActiveWasPro;
+      const plan: PlanType = isDev
+        ? "master"
+        : (storedEntitlement?.plan || (currentActiveWasPro ? user!.plan : "free"));
+
+      const planName = isDev
+        ? "Master-Hunter (Developer Lifetime PRO)"
+        : (storedEntitlement?.planName || (currentActiveWasPro ? (user!.planName || planNames[plan]) : (plan !== "free" ? planNames[plan] : "Kostenlos / Free")));
+
+      const sessionId = storedEntitlement?.sessionId || (currentActiveWasPro ? user?.stripeSessionId : undefined);
 
       const authenticatedUser: User = {
-        id: googleUserData.id || `usr_g_${Date.now()}`,
+        id: googleUserData.id || user?.id || `usr_g_${Date.now()}`,
         name: googleUserData.name,
         email: googleUserData.email,
         avatarUrl: googleUserData.avatarUrl,
         provider: "google",
-        isPremium: isDev,
-        plan: isDev ? "master" : "free",
-        planName: isDev ? "Master-Hunter (Developer Lifetime PRO)" : "Kostenlos / Free",
-        createdAt: new Date().toISOString(),
-        preferences: isDev ? DEVELOPER_USER.preferences : {},
+        isPremium: isPro,
+        plan,
+        planName,
+        createdAt: user?.createdAt || new Date().toISOString(),
+        preferences: isDev ? DEVELOPER_USER.preferences : (user?.preferences || {}),
+        stripeSessionId: sessionId,
       };
+
+      if (isPro && plan !== "free") {
+        saveEntitlementForEmail(email, plan, planName, sessionId);
+      }
 
       saveUser(authenticatedUser);
     },
-    []
+    [user]
   );
 
   const logout = () => {
@@ -287,6 +435,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         createdAt: new Date().toISOString(),
         stripeSessionId: sessionId,
       };
+      if (plan !== "free") {
+        saveEntitlementForEmail(email, plan, converted.planName || "Semester Pass", sessionId);
+      }
       saveUser(converted);
       return;
     }
@@ -299,6 +450,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       planName: planNames[plan] || "Semester Pass",
       stripeSessionId: sessionId || user.stripeSessionId,
     };
+    if (plan !== "free") {
+      saveEntitlementForEmail(updated.email, plan, updated.planName || "Semester Pass", sessionId);
+    }
     saveUser(updated);
   };
 

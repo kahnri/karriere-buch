@@ -94,20 +94,6 @@ export function AuthModal({ isOpen, onClose, t }: AuthModalProps) {
             />
           </div>
 
-          {/* Quick Developer Account Access for Kağan */}
-          <div className="pt-2 border-t border-[#F1EDE2] dark:border-[#262626]">
-            <button
-              onClick={() => {
-                loginAsDeveloper();
-                onClose();
-              }}
-              className="w-full py-2.5 px-3 rounded-xl border border-amber-300/80 dark:border-amber-700/80 bg-gradient-to-r from-amber-50 to-amber-100/50 dark:from-amber-950/30 dark:to-amber-900/20 hover:from-amber-100 dark:hover:from-amber-900/40 text-xs font-bold text-amber-950 dark:text-amber-200 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-2xs"
-            >
-              <Crown className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              <span>Kağan Bağdemir (Geliştirici Hesabı) ile Giriş Yap</span>
-            </button>
-          </div>
-
           <p className="text-[10px] text-[#888888] dark:text-[#888888] text-center leading-relaxed pt-1">
             {t.auth.termsNote}
           </p>
