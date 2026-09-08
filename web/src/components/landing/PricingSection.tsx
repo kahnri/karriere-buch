@@ -26,8 +26,8 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       features: t.pricing.freeFeatures,
       btnText: t.pricing.freeBtn,
       isPopular: false,
-      cardStyle: "bg-white dark:bg-[#141414] border-[#E6E0D2] dark:border-[#262626]",
-      btnStyle: "bg-[#F8F6F0] dark:bg-[#202020] hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333]",
+      cardStyle: "bg-[#F8F9FB] dark:bg-[#16181F] border border-[#E5E7EB] dark:border-[#262A33] hover:border-[#CBD5E1] dark:hover:border-[#374151] shadow-xs",
+      btnStyle: "bg-white dark:bg-[#1F2430] hover:bg-[#F4F5F8] dark:hover:bg-[#282E3D] text-[#111827] dark:text-white border border-[#E5E7EB] dark:border-[#374151] font-bold shadow-2xs",
     },
     {
       planKey: "career",
@@ -38,8 +38,8 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       features: t.pricing.careerFeatures,
       btnText: t.pricing.careerBtn,
       isPopular: false,
-      cardStyle: "bg-white dark:bg-[#141414] border-[#E6E0D2] dark:border-[#262626]",
-      btnStyle: "bg-[#F8F6F0] dark:bg-[#202020] hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333]",
+      cardStyle: "bg-[#F8F9FB] dark:bg-[#16181F] border border-[#E5E7EB] dark:border-[#262A33] hover:border-[#CBD5E1] dark:hover:border-[#374151] shadow-xs",
+      btnStyle: "bg-white dark:bg-[#1F2430] hover:bg-[#F4F5F8] dark:hover:bg-[#282E3D] text-[#111827] dark:text-white border border-[#E5E7EB] dark:border-[#374151] font-bold shadow-2xs",
     },
     {
       planKey: "semester",
@@ -50,8 +50,8 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       features: t.pricing.semesterFeatures,
       btnText: t.pricing.semesterBtn,
       isPopular: true,
-      cardStyle: "bg-white dark:bg-[#181818] border-2 border-[#121212] dark:border-white shadow-md relative",
-      btnStyle: "bg-[#121212] dark:bg-white hover:bg-[#262626] dark:hover:bg-[#EDEDED] text-white dark:text-[#121212] font-medium shadow-xs",
+      cardStyle: "bg-white dark:bg-[#181B22] border-2 border-[#E5322D] shadow-xl relative z-10",
+      btnStyle: "bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold shadow-md hover:shadow-lg active:scale-[0.99]",
     },
     {
       planKey: "master",
@@ -62,8 +62,8 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       features: t.pricing.masterFeatures,
       btnText: t.pricing.masterBtn,
       isPopular: false,
-      cardStyle: "bg-white dark:bg-[#141414] border-[#E6E0D2] dark:border-[#262626]",
-      btnStyle: "bg-[#F8F6F0] dark:bg-[#202020] hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333]",
+      cardStyle: "bg-[#F8F9FB] dark:bg-[#16181F] border border-[#E5E7EB] dark:border-[#262A33] hover:border-[#CBD5E1] dark:hover:border-[#374151] shadow-xs",
+      btnStyle: "bg-white dark:bg-[#1F2430] hover:bg-[#F4F5F8] dark:hover:bg-[#282E3D] text-[#111827] dark:text-white border border-[#E5E7EB] dark:border-[#374151] font-bold shadow-2xs",
     },
   ];
 
@@ -77,21 +77,21 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
   };
 
   return (
-    <section id="pricing" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F4F0E6] dark:bg-[#0D0D0D] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+    <section id="pricing" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E5E7EB] dark:border-[#262A33] bg-white dark:bg-[#12141A] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">
-          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] text-[#555555] dark:text-[#A3A3A3] border border-[#E6E0D2] dark:border-[#2E2E2E] uppercase tracking-wider">
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F5F8] dark:bg-[#1A1D24] text-[#4B5563] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-[#2D333F] uppercase tracking-wider">
             {t.pricing.badge}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#121212] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-white tracking-tight">
             {t.pricing.title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#666666] dark:text-[#999999] max-w-lg mx-auto">{t.pricing.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#9CA3AF] max-w-lg mx-auto">{t.pricing.subtitle}</p>
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {plans.map((p, idx) => {
             const isCurrentPlan =
               (isDev && p.planKey === "master") ||
@@ -106,7 +106,7 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
                 className={`rounded-2xl p-6 flex flex-col justify-between border transition-all ${p.cardStyle}`}
               >
                 {p.isPopular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#121212] dark:bg-white text-white dark:text-[#121212] text-[10px] font-bold uppercase tracking-wider shadow">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#E5322D] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-md">
                     <span>{t.pricing.popularBadge}</span>
                   </div>
                 )}
@@ -114,25 +114,25 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
                 <div className="space-y-4">
                   <div>
                     <div className="flex items-center justify-between">
-                      <h3 className="font-semibold text-sm text-[#121212] dark:text-white">{p.name}</h3>
+                      <h3 className="font-bold text-sm text-[#111827] dark:text-white">{p.name}</h3>
                       {isCurrentPlan && (
                         <span className="text-[9px] font-bold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 px-1.5 py-0.2 rounded-md">
                           Aktif
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#666666] dark:text-[#A3A3A3] mt-1 min-h-[30px]">{p.desc}</p>
+                    <p className="text-[11px] text-[#4B5563] dark:text-[#9CA3AF] mt-1 min-h-[30px]">{p.desc}</p>
                   </div>
 
-                  <div className="flex items-baseline gap-1.5 pt-2 border-t border-[#E6E0D2] dark:border-[#262626]">
-                    <span className="font-mono text-2xl font-bold text-[#121212] dark:text-white">{p.price}</span>
-                    <span className="text-xs text-[#737373] dark:text-[#888888]">/ {p.period}</span>
+                  <div className="flex items-baseline gap-1.5 pt-2 border-t border-[#E5E7EB] dark:border-[#262A33]">
+                    <span className="font-mono text-2xl font-black text-[#111827] dark:text-white">{p.price}</span>
+                    <span className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">/ {p.period}</span>
                   </div>
 
-                  <ul className="space-y-2.5 pt-3 text-xs text-[#333333] dark:text-[#CCCCCC]">
+                  <ul className="space-y-2.5 pt-3 text-xs text-[#374151] dark:text-[#D1D5DB]">
                     {p.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#121212] dark:text-white shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#E5322D] shrink-0 mt-0.5" />
                         <span className="leading-snug">{feat}</span>
                       </li>
                     ))}

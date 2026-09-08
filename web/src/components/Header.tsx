@@ -29,6 +29,8 @@ interface HeaderProps {
   onOpenAuth?: () => void;
   onOpenIndustryAnalysis?: () => void;
   onOpenSavedPlans?: () => void;
+  onOpenBilling?: () => void;
+  onOpenReferral?: () => void;
 }
 
 export function Header({
@@ -51,6 +53,8 @@ export function Header({
   onOpenAuth,
   onOpenIndustryAnalysis,
   onOpenSavedPlans,
+  onOpenBilling,
+  onOpenReferral,
 }: HeaderProps) {
   return (
     <header className="border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#141414] sticky top-0 z-40 px-3 sm:px-4 py-2 sm:py-2.5 font-sans transition-colors w-full max-w-[100vw]">
@@ -95,6 +99,8 @@ export function Header({
                 onOpenAuth={onOpenAuth}
                 onOpenUpgrade={() => onRequirePremium?.("general")}
                 onOpenSavedPlans={onOpenSavedPlans}
+                onOpenBilling={onOpenBilling}
+                onOpenReferral={onOpenReferral}
                 compact
               />
             )}
@@ -248,6 +254,8 @@ export function Header({
                 onOpenAuth={onOpenAuth}
                 onOpenUpgrade={() => onRequirePremium?.("general")}
                 onOpenSavedPlans={onOpenSavedPlans}
+                onOpenBilling={onOpenBilling}
+                onOpenReferral={onOpenReferral}
               />
             </div>
           )}

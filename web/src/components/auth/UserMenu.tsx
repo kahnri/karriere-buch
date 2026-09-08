@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn, FolderOpen, Compass, BookmarkCheck } from "lucide-react";
+import { User, Crown, LogOut, Sparkles, ChevronDown, Check, Zap, LogIn, FolderOpen, Compass, BookmarkCheck, Receipt, Gift } from "lucide-react";
 import { useAuth, isAuthorizedDeveloper } from "@/context/AuthContext";
 import { Translations } from "@/locales";
 
@@ -10,10 +10,12 @@ interface UserMenuProps {
   onOpenAuth: () => void;
   onOpenUpgrade?: () => void;
   onOpenSavedPlans?: () => void;
+  onOpenBilling?: () => void;
+  onOpenReferral?: () => void;
   compact?: boolean;
 }
 
-export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, compact }: UserMenuProps) {
+export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, onOpenBilling, onOpenReferral, compact }: UserMenuProps) {
   const { user, logout, togglePremium, loginAsDeveloper, savedPlans } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -199,6 +201,46 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, compa
                   <span>{isPro ? t.userMenu.testToggleFree : t.userMenu.testTogglePro}</span>
                 </div>
                 <span className="text-[9px] font-mono text-[#888888] dark:text-[#A3A3A3]">⚡ Dev Switch</span>
+              </button>
+            )}
+
+            {/* Billing & Invoices Action */}
+            {onOpenBilling && (
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenBilling();
+                }}
+                className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <Receipt className="w-3.5 h-3.5 text-[#121212] dark:text-white" />
+                  <span>Abo & Rechnungen</span>
+                </div>
+                {isPro && (
+                  <span className="text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 px-1.5 py-0.2 rounded-md">
+                    Stripe
+                  </span>
+                )}
+              </button>
+            )}
+
+            {/* Referral / Invite Classmates Action */}
+            {onOpenReferral && (
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  onOpenReferral();
+                }}
+                className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <Gift className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Kommilitonen einladen</span>
+                </div>
+                <span className="text-[9px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.2 rounded-md">
+                  Bonus
+                </span>
               </button>
             )}
 

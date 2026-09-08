@@ -30,6 +30,8 @@ import { PremiumUpgradeModal } from "@/components/auth/PremiumUpgradeModal";
 import { IndustryAnalysisModal } from "@/components/industry/IndustryAnalysisModal";
 import { SavedPlansModal } from "@/components/auth/SavedPlansModal";
 import { PaymentSuccessModal } from "@/components/auth/PaymentSuccessModal";
+import { BillingModal } from "@/components/auth/BillingModal";
+import { ReferralModal } from "@/components/referral/ReferralModal";
 
 const dataset = rawDataset as unknown as CurriculumDataset;
 const careersData = rawCareers.careers as unknown as CareerTarget[];
@@ -54,6 +56,8 @@ function MainApp() {
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [isSavedPlansModalOpen, setIsSavedPlansModalOpen] = useState(false);
   const [isPaymentSuccessOpen, setIsPaymentSuccessOpen] = useState(false);
+  const [isBillingModalOpen, setIsBillingModalOpen] = useState(false);
+  const [isReferralModalOpen, setIsReferralModalOpen] = useState(false);
   const [successPlanName, setSuccessPlanName] = useState("");
   const [premiumContext, setPremiumContext] = useState<"career" | "filters" | "general">("general");
 
@@ -435,6 +439,8 @@ function MainApp() {
           onOpenAuth={() => setIsAuthModalOpen(true)}
           onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
           onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
+          onOpenBilling={() => setIsBillingModalOpen(true)}
+          onOpenReferral={() => setIsReferralModalOpen(true)}
         />
 
         {/* Mobile View Switcher Tab for Workspace (Graph vs Study Plan) */}
@@ -578,7 +584,7 @@ function MainApp() {
 
   // Landing Page View
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#F8F6F0] dark:bg-[#0D0D0D] text-[#121212] dark:text-[#F5F5F5] font-sans selection:bg-[#121212] dark:selection:bg-[#333333] selection:text-white transition-colors">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#F4F5F8] dark:bg-[#0F1115] text-[#111827] dark:text-[#F3F4F6] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
       {/* Navbar */}
       <Navbar
         currentLocale={locale}
@@ -709,6 +715,20 @@ function MainApp() {
         isOpen={isPaymentSuccessOpen}
         onClose={() => setIsPaymentSuccessOpen(false)}
         planName={successPlanName}
+        t={t}
+      />
+
+      {/* Subscription & Invoices Billing Modal */}
+      <BillingModal
+        isOpen={isBillingModalOpen}
+        onClose={() => setIsBillingModalOpen(false)}
+        t={t}
+      />
+
+      {/* Viral Student Referral Modal */}
+      <ReferralModal
+        isOpen={isReferralModalOpen}
+        onClose={() => setIsReferralModalOpen(false)}
         t={t}
       />
     </div>

@@ -31,17 +31,17 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
   ];
 
   return (
-    <section id="how-it-works" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F4F0E6] dark:bg-[#0D0D0D] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+    <section id="how-it-works" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E5E7EB] dark:border-[#262A33] bg-white dark:bg-[#12141A] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-5xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">
-          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] text-[#555555] dark:text-[#A3A3A3] border border-[#E6E0D2] dark:border-[#2E2E2E] uppercase tracking-wider">
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F4F5F8] dark:bg-[#1A1D24] text-[#4B5563] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-[#2D333F] uppercase tracking-wider">
             {t.howItWorks.badge}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#121212] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-white tracking-tight">
             {t.howItWorks.title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#666666] dark:text-[#999999] max-w-lg mx-auto">{t.howItWorks.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#9CA3AF] max-w-lg mx-auto">{t.howItWorks.subtitle}</p>
         </div>
 
         {/* Steps Grid */}
@@ -51,20 +51,20 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
             return (
               <div
                 key={idx}
-                className="rounded-2xl p-6 bg-white dark:bg-[#141414] border border-[#E6E0D2] dark:border-[#262626] space-y-4 hover:border-[#D5CCBA] dark:hover:border-[#3A3A3A] transition-colors shadow-xs"
+                className="rounded-2xl p-6 bg-[#F8F9FB] dark:bg-[#16181F] border border-[#E5E7EB] dark:border-[#262A33] space-y-4 hover:border-[#CBD5E1] dark:hover:border-[#374151] transition-all shadow-xs group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#F8F6F0] dark:bg-[#1E1E1E] border border-[#E6E0D2] dark:border-[#333333] flex items-center justify-center text-[#121212] dark:text-white">
+                  <div className="w-11 h-11 rounded-xl bg-white dark:bg-[#1E222B] border border-[#E5E7EB] dark:border-[#262A33] flex items-center justify-center text-[#E5322D] shadow-2xs group-hover:scale-105 transition-transform">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="font-mono text-xl font-bold text-[#A39B8E] dark:text-[#666666]">
+                  <span className="font-mono text-xl font-black text-[#9CA3AF] dark:text-[#4B5563]">
                     {s.num}
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="text-sm font-semibold text-[#121212] dark:text-[#F5F5F5]">{s.title}</h3>
-                  <p className="text-xs text-[#555555] dark:text-[#A3A3A3] leading-relaxed">{s.desc}</p>
+                  <h3 className="text-sm font-bold text-[#111827] dark:text-[#F3F4F6]">{s.title}</h3>
+                  <p className="text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed">{s.desc}</p>
                 </div>
               </div>
             );

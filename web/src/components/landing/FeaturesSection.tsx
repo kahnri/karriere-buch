@@ -43,17 +43,17 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
   ];
 
   return (
-    <section id="features" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#121212] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+    <section id="features" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E5E7EB] dark:border-[#262A33] bg-[#F4F5F8] dark:bg-[#0F1115] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Header */}
         <div className="text-center space-y-2">
-          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1A1A] text-[#555555] dark:text-[#A3A3A3] border border-[#E6E0D2] dark:border-[#2E2E2E] uppercase tracking-wider">
+          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-[#1A1D24] text-[#4B5563] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-[#2D333F] uppercase tracking-wider">
             {t.features.badge}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#121212] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-white tracking-tight">
             {t.features.title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#666666] dark:text-[#999999] max-w-xl mx-auto">{t.features.subtitle}</p>
+          <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#9CA3AF] max-w-xl mx-auto">{t.features.subtitle}</p>
         </div>
 
         {/* Feature Cards Grid */}
@@ -63,13 +63,13 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white dark:bg-[#181818] border border-[#E6E0D2] dark:border-[#282828] space-y-3 hover:border-[#D5CCBA] dark:hover:border-[#3A3A3A] transition-colors shadow-xs"
+                className="p-6 rounded-2xl bg-white dark:bg-[#16181F] border border-[#E5E7EB] dark:border-[#262A33] space-y-3 hover:border-[#CBD5E1] dark:hover:border-[#374151] transition-all shadow-xs group"
               >
-                <div className="w-9 h-9 rounded-lg bg-[#F8F6F0] dark:bg-[#222222] border border-[#E6E0D2] dark:border-[#333333] flex items-center justify-center text-[#121212] dark:text-white">
+                <div className="w-10 h-10 rounded-xl bg-[#F4F5F8] dark:bg-[#1E222B] border border-[#E5E7EB] dark:border-[#262A33] flex items-center justify-center text-[#E5322D] group-hover:scale-105 transition-transform shadow-2xs">
                   <Icon className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-semibold text-[#121212] dark:text-[#F5F5F5]">{f.title}</h3>
-                <p className="text-xs text-[#555555] dark:text-[#A3A3A3] leading-relaxed">{f.desc}</p>
+                <h3 className="text-sm font-bold text-[#111827] dark:text-[#F3F4F6]">{f.title}</h3>
+                <p className="text-xs text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed">{f.desc}</p>
               </div>
             );
           })}
