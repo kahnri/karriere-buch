@@ -304,7 +304,7 @@ export const tr = {
     signIn: "Giriş Yap",
     signUp: "Kayıt Ol",
     welcomeBack: "KarriereBuch'a Hoş Geldiniz",
-    googleSubtitle: "Tek tıkla giriş. Şifreye gerek yok, çalışma planınıza anında erişin.",
+    googleSubtitle: "Kişisel çalışma ve kariyer planınızı yönetmek için oturum açın.",
     benefit1: "Google hesabınızla 1 saniyede otomatik aktivasyon",
     benefit2: "Kişisel sömestir planlarınızı ve tercihlerinizi kalıcı saklama",
     benefit3: "%100 güvenli Google OAuth 2.0 • Şifre saklanmaz, veri gizliliği korunur",

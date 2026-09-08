@@ -304,7 +304,7 @@ export const de = {
     signIn: "Anmelden",
     signUp: "Registrieren",
     welcomeBack: "Willkommen bei KarriereBuch",
-    googleSubtitle: "Ein-Klick-Anmeldung. Kein Passwort nötig, sofortiger Zugriff auf Ihren Studienplan.",
+    googleSubtitle: "Melden Sie sich an, um Ihren persönlichen Studien- und Karriereplan zu verwalten.",
     benefit1: "Automatisches Konto in 1 Sekunde mit Ihrem Google-Profil",
     benefit2: "Persönliche Studienpläne & Fortschritte in der Cloud speichern",
     benefit3: "100% sichere OAuth 2.0-Verschlüsselung • Keine Passwörter gespeichert",

@@ -304,7 +304,7 @@ export const en = {
     signIn: "Sign In",
     signUp: "Sign Up",
     welcomeBack: "Welcome to KarriereBuch",
-    googleSubtitle: "One-click login. No password required, immediate access to your study plan.",
+    googleSubtitle: "Sign in to manage your personalized study and career plan.",
     benefit1: "Instant account activation in 1 second with your Google profile",
     benefit2: "Save personal study plans and career paths in the cloud",
     benefit3: "100% secure OAuth 2.0 encryption • No passwords stored, privacy protected",
