@@ -2,6 +2,14 @@ import { PlannedModule } from "./curriculum";
 
 export type PlanType = "free" | "career" | "semester" | "master";
 
+export type FeatureGate =
+  | "career"
+  | "filters"
+  | "industry"
+  | "master_audit"
+  | "export_pdf"
+  | "unlimited_plans";
+
 export interface UserPreferences {
   selectedProfile?: string;
   selectedCareerId?: string;
@@ -32,6 +40,7 @@ export interface User {
   planName?: string;
   createdAt: string;
   preferences?: UserPreferences;
+  stripeSessionId?: string;
 }
 
 export interface AuthContextType {
@@ -42,7 +51,8 @@ export interface AuthContextType {
   logout: () => void;
   loginAsDeveloper: () => void;
   togglePremium: () => void;
-  upgradePlan: (plan: PlanType) => void;
+  upgradePlan: (plan: PlanType, sessionId?: string) => void;
+  hasFeatureAccess: (feature: FeatureGate) => boolean;
   updatePreferences: (prefs: Partial<UserPreferences>) => void;
   savedPlans: SavedStudyPlan[];
   saveCurrentPlan: (name: string, planData: Omit<SavedStudyPlan, "id" | "name" | "updatedAt">) => SavedStudyPlan;

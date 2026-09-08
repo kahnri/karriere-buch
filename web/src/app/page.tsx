@@ -35,7 +35,7 @@ const dataset = rawDataset as unknown as CurriculumDataset;
 const careersData = rawCareers.careers as unknown as CareerTarget[];
 
 function MainApp() {
-  const { user, updatePreferences, upgradePlan, setAuthenticatedGoogleUser } = useAuth();
+  const { user, updatePreferences, upgradePlan, setAuthenticatedGoogleUser, hasFeatureAccess } = useAuth();
   const isPremium = user?.isPremium ?? false;
 
   // Navigation & Localization - German as Primary Default
@@ -91,15 +91,32 @@ function MainApp() {
 
     // 2. Stripe Checkout Return
     if (searchParams.get("upgrade") === "success") {
+      const sessionId = searchParams.get("session_id");
       const planParam = searchParams.get("plan") || "semester";
       const planNames: Record<string, string> = {
         career: t.pricing.careerTitle,
         semester: t.pricing.semesterTitle,
         master: t.pricing.masterTitle,
       };
-      setSuccessPlanName(planNames[planParam] || t.pricing.semesterTitle);
-      upgradePlan(planParam as any);
-      setIsPaymentSuccessOpen(true);
+
+      // Cryptographically verify session with backend if sessionId is present
+      if (sessionId && sessionId.startsWith("cs_")) {
+        fetch(`/api/checkout/verify?session_id=${encodeURIComponent(sessionId)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.ok && data.paid) {
+              const verifiedPlan = data.plan || planParam;
+              setSuccessPlanName(planNames[verifiedPlan] || t.pricing.semesterTitle);
+              upgradePlan(verifiedPlan as any, sessionId);
+              setIsPaymentSuccessOpen(true);
+            } else {
+              console.warn("Session verification unconfirmed:", data);
+            }
+          })
+          .catch((err) => {
+            console.error("Verification error:", err);
+          });
+      }
 
       // Clean URL query parameters gracefully
       const url = new URL(window.location.href);
@@ -413,7 +430,7 @@ function MainApp() {
           currentLocale={locale}
           onLocaleChange={setLocale}
           t={t}
-          isPremium={isPremium}
+          isPremium={hasFeatureAccess("career")}
           onRequirePremium={handleRequirePremium}
           onOpenAuth={() => setIsAuthModalOpen(true)}
           onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
@@ -464,7 +481,7 @@ function MainApp() {
               allModulesMap={allModulesMap}
               stats={layoutStats}
               t={t}
-              isPremium={isPremium}
+              isPremium={hasFeatureAccess("filters")}
               onRequirePremium={handleRequirePremium}
             />
           </div>
@@ -504,7 +521,7 @@ function MainApp() {
             updatePreferences({ selectedProfile: p });
           }}
           plan={plan}
-          isPremium={isPremium}
+          isPremium={hasFeatureAccess("industry")}
           onRequirePremium={handleRequirePremium}
           onInspectModule={(modId) => setActiveModuleId(modId)}
           t={t}

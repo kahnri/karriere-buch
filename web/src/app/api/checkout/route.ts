@@ -1,65 +1,127 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAppBaseUrl } from "@/utils/url";
 
-interface PlanConfig {
+interface LocalizedPlan {
   name: string;
+  description: string;
   amountCents: number;
   currency: string;
-  description: string;
   planKey: "career" | "semester" | "master";
 }
 
-const PLAN_CONFIGS: Record<string, PlanConfig> = {
-  career: {
-    name: "Karriere-Report (Einmalig)",
-    amountCents: 1900, // 19.00 EUR
-    currency: "eur",
-    description: "Gezielte Moduloptimierung für Ihr Karriereziel & ATS CV-Vorlagen",
-    planKey: "career",
+const LOCALIZED_PLANS: Record<"de" | "tr" | "en", Record<string, LocalizedPlan>> = {
+  de: {
+    career: {
+      name: "Karriere-Report (Einmalig)",
+      description: "Gezielte Moduloptimierung für Ihr Karriereziel, ATS CV-Vorlagen & 3 gespeicherte Pläne",
+      amountCents: 1900,
+      currency: "eur",
+      planKey: "career",
+    },
+    semester: {
+      name: "Semester-Pass (Pro All-Access)",
+      description: "Alle Karriereprofile, Wahl A & B Katalogfilter, DACH-Gehaltsmatrix & unbegrenzte Pläne",
+      amountCents: 2900,
+      currency: "eur",
+      planKey: "semester",
+    },
+    master: {
+      name: "Master-Hunter (Jahreszugang)",
+      description: "Bologna-Konformität, ECTS-Audits, KI-Modulanalysen & Masterbewerbungs-Optimierung für 1 Jahr",
+      amountCents: 4900,
+      currency: "eur",
+      planKey: "master",
+    },
   },
-  semester: {
-    name: "Semester-Pass (Pro All-Access)",
-    amountCents: 2900, // 29.00 EUR
-    currency: "eur",
-    description: "Alle Karriereprofile, Wahl A & B Katalogfilter, Unbegrenzte Plan-Speicherung",
-    planKey: "semester",
+  tr: {
+    career: {
+      name: "Kariyer Raporu (Tek Seferlik)",
+      description: "Hedef mesleğe özel ders sıralaması, ATS CV maddeleri ve 3 adet kayıtlı plan",
+      amountCents: 1900,
+      currency: "eur",
+      planKey: "career",
+    },
+    semester: {
+      name: "Dönemlik Pro Paket (Tüm Erişim)",
+      description: "Tüm kariyer rotaları, Wahl A & B ileri katalog filtreleri, DACH maaş matrisi ve sınırsız plan",
+      amountCents: 2900,
+      currency: "eur",
+      planKey: "semester",
+    },
+    master: {
+      name: "Master & Yurt Dışı Paketi (Yıllık)",
+      description: "1 yıl tam erişim, Bologna ECTS denklik denetimi, sınırsız yapay zeka müfredat analizi",
+      amountCents: 4900,
+      currency: "eur",
+      planKey: "master",
+    },
   },
-  master: {
-    name: "Master-Hunter (Jahreszugang)",
-    amountCents: 4900, // 49.00 EUR
-    currency: "eur",
-    description: "Bologna-Konformität, ECTS-Audits & Masterbewerbungs-Optimierung für 1 Jahr",
-    planKey: "master",
+  en: {
+    career: {
+      name: "Career Report (One-Time)",
+      description: "Targeted course optimization for your dream role, ATS CV bullets & 3 saved plans",
+      amountCents: 1900,
+      currency: "eur",
+      planKey: "career",
+    },
+    semester: {
+      name: "Semester Pass (Pro All-Access)",
+      description: "All career tracks, Wahl A & B catalog filters, DACH salary insights & unlimited plans",
+      amountCents: 2900,
+      currency: "eur",
+      planKey: "semester",
+    },
+    master: {
+      name: "Master Hunter (Annual Access)",
+      description: "1-year full access, Bologna ECTS compliance audit, unlimited AI curriculum analyses",
+      amountCents: 4900,
+      currency: "eur",
+      planKey: "master",
+    },
   },
 };
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const { plan = "semester", email, userId } = body;
+    const { plan = "semester", email, userId, locale = "de" } = body;
 
-    const planConfig = PLAN_CONFIGS[plan] || PLAN_CONFIGS.semester;
+    const selectedLocale = (["de", "tr", "en"].includes(locale) ? locale : "de") as "de" | "tr" | "en";
+    const planConfig =
+      LOCALIZED_PLANS[selectedLocale][plan] || LOCALIZED_PLANS[selectedLocale].semester;
+
     const origin = getAppBaseUrl(req);
-
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
-    // 1. Live Stripe Checkout via Stripe REST API
-    if (stripeSecretKey && stripeSecretKey.trim().startsWith("sk_")) {
+    // 1. Live/Test Stripe Checkout via Stripe REST API
+    if (stripeSecretKey && (stripeSecretKey.trim().startsWith("sk_live_") || stripeSecretKey.trim().startsWith("sk_test_"))) {
       const params = new URLSearchParams();
+      
+      // Supported European payment methods
       params.append("payment_method_types[0]", "card");
+      params.append("payment_method_types[1]", "sepa_debit");
+      params.append("payment_method_types[2]", "klarna");
+
       params.append("line_items[0][price_data][currency]", planConfig.currency);
       params.append("line_items[0][price_data][product_data][name]", planConfig.name);
       params.append("line_items[0][price_data][product_data][description]", planConfig.description);
       params.append("line_items[0][price_data][unit_amount]", planConfig.amountCents.toString());
       params.append("line_items[0][quantity]", "1");
+      
       params.append("mode", "payment");
-      params.append("success_url", `${origin}/?upgrade=success&plan=${planConfig.planKey}&session_id={CHECKOUT_SESSION_ID}`);
+      params.append("billing_address_collection", "auto");
+      params.append(
+        "success_url",
+        `${origin}/?upgrade=success&plan=${planConfig.planKey}&session_id={CHECKOUT_SESSION_ID}`
+      );
       params.append("cancel_url", `${origin}/?upgrade=cancel`);
+      
       params.append("metadata[plan]", planConfig.planKey);
       params.append("metadata[userId]", userId || "guest");
+      params.append("metadata[locale]", selectedLocale);
 
       if (email && email.includes("@")) {
-        params.append("customer_email", email);
+        params.append("customer_email", email.trim());
       }
 
       const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -85,15 +147,17 @@ export async function POST(req: NextRequest) {
         ok: true,
         url: session.url,
         sessionId: session.id,
-        simulated: false,
+        plan: planConfig.planKey,
       });
     }
 
-    // 2. If Stripe is not yet configured, return service unavailable
+    // 2. Stripe is not yet configured with secret key
     return NextResponse.json(
       {
         ok: false,
-        error: "Das Online-Zahlungssystem wird derzeit gewartet. Bitte versuchen Sie es später erneut oder kontaktieren Sie support@karrierebuch.app.",
+        error:
+          "Das Stripe-Zahlungssystem ist auf dem Server noch nicht mit STRIPE_SECRET_KEY konfiguriert. Bitte tragen Sie Ihren Stripe-Schlüssel in Vercel oder .env.local ein.",
+        code: "STRIPE_NOT_CONFIGURED",
       },
       { status: 503 }
     );

@@ -1,15 +1,21 @@
 "use client";
 
-import React from "react";
-import { Check } from "lucide-react";
+import React, { useState } from "react";
+import { Check, Loader2, Crown } from "lucide-react";
 import { Translations } from "@/locales";
+import { useAuth, isAuthorizedDeveloper } from "@/context/AuthContext";
 
 interface PricingSectionProps {
   t: Translations;
-  onSelectPlan: (planName: string) => void;
+  onSelectPlan: (planName: string) => Promise<void> | void;
 }
 
 export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
+  const { user } = useAuth();
+  const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+
+  const isDev = isAuthorizedDeveloper(user?.email);
+
   const plans = [
     {
       planKey: "free",
@@ -61,6 +67,15 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
     },
   ];
 
+  const handlePlanClick = async (planKey: string) => {
+    try {
+      setLoadingPlan(planKey);
+      await onSelectPlan(planKey);
+    } finally {
+      setLoadingPlan(null);
+    }
+  };
+
   return (
     <section id="pricing" className="py-16 sm:py-20 px-3 sm:px-4 lg:px-8 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F4F0E6] dark:bg-[#0D0D0D] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-6xl mx-auto space-y-12">
@@ -77,48 +92,77 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
 
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {plans.map((p, idx) => (
-            <div
-              key={idx}
-              className={`rounded-2xl p-6 flex flex-col justify-between border transition-all ${p.cardStyle}`}
-            >
-              {p.isPopular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#121212] dark:bg-white text-white dark:text-[#121212] text-[10px] font-bold uppercase tracking-wider shadow">
-                  <span>{t.pricing.popularBadge}</span>
-                </div>
-              )}
+          {plans.map((p, idx) => {
+            const isCurrentPlan =
+              (isDev && p.planKey === "master") ||
+              (!isDev && user?.plan === p.planKey) ||
+              (!user && p.planKey === "free");
 
-              <div className="space-y-4">
-                <div>
-                  <h3 className="font-semibold text-sm text-[#121212] dark:text-white">{p.name}</h3>
-                  <p className="text-[11px] text-[#666666] dark:text-[#A3A3A3] mt-1 min-h-[30px]">{p.desc}</p>
+            const isLoading = loadingPlan === p.planKey;
+
+            return (
+              <div
+                key={idx}
+                className={`rounded-2xl p-6 flex flex-col justify-between border transition-all ${p.cardStyle}`}
+              >
+                {p.isPopular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#121212] dark:bg-white text-white dark:text-[#121212] text-[10px] font-bold uppercase tracking-wider shadow">
+                    <span>{t.pricing.popularBadge}</span>
+                  </div>
+                )}
+
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-semibold text-sm text-[#121212] dark:text-white">{p.name}</h3>
+                      {isCurrentPlan && (
+                        <span className="text-[9px] font-bold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 px-1.5 py-0.2 rounded-md">
+                          Aktif
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[#666666] dark:text-[#A3A3A3] mt-1 min-h-[30px]">{p.desc}</p>
+                  </div>
+
+                  <div className="flex items-baseline gap-1.5 pt-2 border-t border-[#E6E0D2] dark:border-[#262626]">
+                    <span className="font-mono text-2xl font-bold text-[#121212] dark:text-white">{p.price}</span>
+                    <span className="text-xs text-[#737373] dark:text-[#888888]">/ {p.period}</span>
+                  </div>
+
+                  <ul className="space-y-2.5 pt-3 text-xs text-[#333333] dark:text-[#CCCCCC]">
+                    {p.features.map((feat, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-[#121212] dark:text-white shrink-0 mt-0.5" />
+                        <span className="leading-snug">{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="flex items-baseline gap-1.5 pt-2 border-t border-[#E6E0D2] dark:border-[#262626]">
-                  <span className="font-mono text-2xl font-bold text-[#121212] dark:text-white">{p.price}</span>
-                  <span className="text-xs text-[#737373] dark:text-[#888888]">/ {p.period}</span>
+                <div className="pt-6">
+                  <button
+                    disabled={isLoading || (isCurrentPlan && p.planKey !== "free")}
+                    onClick={() => handlePlanClick(p.planKey)}
+                    className={`w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 ${p.btnStyle}`}
+                  >
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Checkout...</span>
+                      </>
+                    ) : isCurrentPlan && p.planKey !== "free" ? (
+                      <>
+                        <Crown className="w-3.5 h-3.5 text-amber-500" />
+                        <span>Mevcut Planınız</span>
+                      </>
+                    ) : (
+                      p.btnText
+                    )}
+                  </button>
                 </div>
-
-                <ul className="space-y-2.5 pt-3 text-xs text-[#333333] dark:text-[#CCCCCC]">
-                  {p.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#121212] dark:text-white shrink-0 mt-0.5" />
-                      <span className="leading-snug">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-
-              <div className="pt-6">
-                <button
-                  onClick={() => onSelectPlan(p.planKey)}
-                  className={`w-full py-2 rounded-lg text-xs transition-colors cursor-pointer ${p.btnStyle}`}
-                >
-                  {p.btnText}
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

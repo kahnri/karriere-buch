@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan } from "@/types/auth";
+import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan, FeatureGate } from "@/types/auth";
 
 const STORAGE_KEY = "karrierebuch_auth_user";
 
@@ -209,17 +209,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     saveUser(updated);
   };
 
-  const upgradePlan = (plan: PlanType) => {
+  const hasFeatureAccess = useCallback(
+    (feature: FeatureGate): boolean => {
+      // 1. Authorized developer has permanent lifetime access to everything
+      if (user && isAuthorizedDeveloper(user.email)) return true;
+
+      // 2. Free or unauthenticated users have no access to locked PRO features
+      if (!user || !user.isPremium || user.plan === "free") return false;
+
+      // 3. Plan-specific feature tiers
+      switch (user.plan) {
+        case "master":
+          // Master Hunter has access to everything including master eligibility audits
+          return true;
+        case "semester":
+          // Semester Pass has full career, catalog filters, salary matrix, PDF & unlimited plans
+          return feature !== "master_audit";
+        case "career":
+          // Career Report has target career optimization and PDF export
+          return feature === "career" || feature === "export_pdf";
+        default:
+          return false;
+      }
+    },
+    [user]
+  );
+
+  const upgradePlan = (plan: PlanType, sessionId?: string) => {
+    const planNames: Record<PlanType, string> = {
+      career: "Karriere-Report (Einmalig)",
+      semester: "Semester-Pass (Pro All-Access)",
+      master: "Master-Hunter (Jahreszugang)",
+      free: "Kostenlos / Free",
+    };
+
     if (!user) {
       const converted: User = {
         id: `usr_${Date.now()}`,
         name: "Pro Student",
-        email: "student@karrierebuch.de",
+        email: "student@karrierebuch.app",
         provider: "google",
-        isPremium: true,
+        isPremium: plan !== "free",
         plan,
-        planName: plan === "career" ? "Kariyer Raporu Pro" : plan === "master" ? "Master Hunter" : "Semester Pass",
+        planName: planNames[plan] || "Semester Pass",
         createdAt: new Date().toISOString(),
+        stripeSessionId: sessionId,
       };
       saveUser(converted);
       return;
@@ -227,9 +261,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const updated: User = {
       ...user,
-      isPremium: true,
+      isPremium: plan !== "free",
       plan,
-      planName: plan === "career" ? "Kariyer Raporu Pro" : plan === "master" ? "Master Hunter" : "Semester Pass",
+      planName: planNames[plan] || "Semester Pass",
+      stripeSessionId: sessionId || user.stripeSessionId,
     };
     saveUser(updated);
   };
@@ -301,6 +336,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         loginAsDeveloper,
         togglePremium,
         upgradePlan,
+        hasFeatureAccess,
         updatePreferences,
         savedPlans,
         saveCurrentPlan,

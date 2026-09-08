@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
-import { X, Sparkles, Check, Crown, ShieldAlert, ArrowRight, Zap } from "lucide-react";
+import React, { useState } from "react";
+import { X, Sparkles, Check, Crown, ArrowRight, Loader2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Translations } from "@/locales";
+import { PlanType } from "@/types/auth";
 
 interface PremiumUpgradeModalProps {
   isOpen: boolean;
@@ -18,12 +19,37 @@ export function PremiumUpgradeModal({
   onClose,
   t,
   featureContext = "general",
-  onOpenPricing,
 }: PremiumUpgradeModalProps) {
-  const { user, upgradePlan } = useAuth();
-  const [loading, setLoading] = React.useState(false);
+  const { user } = useAuth();
+  const [selectedPlan, setSelectedPlan] = useState<PlanType>("semester");
+  const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
+
+  const planOptions = [
+    {
+      key: "career" as PlanType,
+      title: t.pricing.careerTitle,
+      price: t.pricing.careerPrice,
+      period: t.pricing.careerPeriod,
+      badge: "Fokus",
+    },
+    {
+      key: "semester" as PlanType,
+      title: t.pricing.semesterTitle,
+      price: t.pricing.semesterPrice,
+      period: t.pricing.semesterPeriod,
+      badge: "Bestseller",
+      isPopular: true,
+    },
+    {
+      key: "master" as PlanType,
+      title: t.pricing.masterTitle,
+      price: t.pricing.masterPrice,
+      period: t.pricing.masterPeriod,
+      badge: "1 Jahr",
+    },
+  ];
 
   const handleUpgradeClick = async () => {
     setLoading(true);
@@ -32,7 +58,7 @@ export function PremiumUpgradeModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          plan: "semester",
+          plan: selectedPlan,
           email: user?.email,
           userId: user?.id,
         }),
@@ -115,6 +141,47 @@ export function PremiumUpgradeModal({
             </p>
           )}
 
+          {/* Plan Selector Options */}
+          <div className="space-y-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3] block text-left">
+              Plan Seçin:
+            </span>
+            <div className="grid grid-cols-3 gap-2.5">
+              {planOptions.map((opt) => {
+                const isSelected = selectedPlan === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setSelectedPlan(opt.key)}
+                    className={`p-3 rounded-2xl border text-left transition-all relative cursor-pointer ${
+                      isSelected
+                        ? "border-[#121212] dark:border-white bg-[#F8F6F0] dark:bg-[#262626] shadow-xs"
+                        : "border-[#E6E0D2] dark:border-[#333333] hover:border-[#CCCCCC] dark:hover:border-[#555555] bg-white dark:bg-[#1A1A1A]"
+                    }`}
+                  >
+                    {opt.isPopular && (
+                      <span className="absolute -top-2 right-2 px-1.5 py-0.2 rounded-md bg-amber-400 text-amber-950 text-[8px] font-black uppercase tracking-wider shadow-2xs">
+                        {opt.badge}
+                      </span>
+                    )}
+                    <p className="text-[11px] font-bold text-[#121212] dark:text-white truncate">
+                      {opt.title}
+                    </p>
+                    <div className="mt-1 flex items-baseline gap-0.5">
+                      <span className="text-sm font-extrabold font-mono text-[#121212] dark:text-white">
+                        {opt.price}
+                      </span>
+                      <span className="text-[9px] text-[#737373] dark:text-[#888888]">
+                        /{opt.period}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Benefits List */}
           <div className="space-y-2 text-left">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3]">
@@ -141,9 +208,18 @@ export function PremiumUpgradeModal({
               disabled={loading}
               className="w-full py-3 px-4 rounded-xl bg-[#121212] dark:bg-white hover:bg-[#2A2A2A] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60"
             >
-              <Crown className="w-4 h-4 text-amber-400 dark:text-amber-500" />
-              <span>{loading ? "Stripe Checkout wird geladen..." : t.premium.upgradeBtn}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              {loading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
+                  <span>Stripe Checkout wird geladen...</span>
+                </>
+              ) : (
+                <>
+                  <Crown className="w-4 h-4 text-amber-400 dark:text-amber-500" />
+                  <span>{t.premium.upgradeBtn}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </>
+              )}
             </button>
           </div>
         </div>
