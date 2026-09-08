@@ -34,7 +34,7 @@ export interface User {
   name: string;
   email: string;
   avatarUrl?: string;
-  provider?: "google" | "developer";
+  provider?: "google" | "developer" | "stripe";
   isPremium: boolean;
   plan: PlanType;
   planName?: string;
@@ -51,7 +51,7 @@ export interface AuthContextType {
   logout: () => void;
   loginAsDeveloper: () => void;
   togglePremium: () => void;
-  upgradePlan: (plan: PlanType, sessionId?: string) => void;
+  upgradePlan: (plan: PlanType, sessionId?: string, customerEmail?: string, customerName?: string) => void;
   hasFeatureAccess: (feature: FeatureGate) => boolean;
   updatePreferences: (prefs: Partial<UserPreferences>) => void;
   savedPlans: SavedStudyPlan[];

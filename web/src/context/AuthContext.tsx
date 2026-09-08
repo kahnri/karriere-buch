@@ -78,7 +78,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const loadSavedPlansForUser = useCallback((userId?: string) => {
     try {
       const key = `karrierebuch_saved_plans_${userId || "guest"}`;
-      const raw = localStorage.getItem(key);
+      let raw = localStorage.getItem(key);
+      if (!raw && userId && userId !== "guest") {
+        // Carry over plans created as a guest prior to login or payment
+        const guestRaw = localStorage.getItem("karrierebuch_saved_plans_guest");
+        if (guestRaw) {
+          raw = guestRaw;
+          localStorage.setItem(key, guestRaw);
+        }
+      }
       if (raw) {
         setSavedPlans(JSON.parse(raw));
       } else {
@@ -235,7 +243,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [user]
   );
 
-  const upgradePlan = (plan: PlanType, sessionId?: string) => {
+  const upgradePlan = (
+    plan: PlanType,
+    sessionId?: string,
+    customerEmail?: string,
+    customerName?: string
+  ) => {
     const planNames: Record<PlanType, string> = {
       career: "Karriere-Report (Einmalig)",
       semester: "Semester-Pass (Pro All-Access)",
@@ -243,12 +256,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       free: "Kostenlos / Free",
     };
 
+    const effectiveEmail = (customerEmail || user?.email || "").trim();
+
+    // 1. If payment or login belongs to authorized developer (kaganbgd@gmail.com), ALWAYS restore developer account!
+    if (isAuthorizedDeveloper(effectiveEmail)) {
+      const devUser: User = {
+        ...DEVELOPER_USER,
+        isPremium: true,
+        plan: "master",
+        planName: "Master-Hunter (Developer Lifetime PRO)",
+        stripeSessionId: sessionId || user?.stripeSessionId,
+      };
+      saveUser(devUser);
+      return;
+    }
+
+    // 2. If no user was logged in, create real user profile from Stripe customer data
     if (!user) {
+      const email = customerEmail && customerEmail.includes("@") ? customerEmail.trim() : "kullanici@karrierebuch.app";
+      const name = customerName?.trim() || (email.includes("@") ? email.split("@")[0] : "KarriereBuch Pro");
       const converted: User = {
         id: `usr_${Date.now()}`,
-        name: "Pro Student",
-        email: "student@karrierebuch.app",
-        provider: "google",
+        name,
+        email,
+        avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=121212`,
+        provider: "stripe",
         isPremium: plan !== "free",
         plan,
         planName: planNames[plan] || "Semester Pass",
@@ -259,6 +291,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    // 3. User was already logged in - upgrade their active account directly
     const updated: User = {
       ...user,
       isPremium: plan !== "free",

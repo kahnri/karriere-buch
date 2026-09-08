@@ -107,7 +107,7 @@ function MainApp() {
             if (data.ok && data.paid) {
               const verifiedPlan = data.plan || planParam;
               setSuccessPlanName(planNames[verifiedPlan] || t.pricing.semesterTitle);
-              upgradePlan(verifiedPlan as any, sessionId);
+              upgradePlan(verifiedPlan as any, sessionId, data.customerEmail, data.customerName);
               setIsPaymentSuccessOpen(true);
             } else {
               console.warn("Session verification unconfirmed:", data);
