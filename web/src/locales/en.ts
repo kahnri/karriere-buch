@@ -38,7 +38,7 @@ export const en = {
     dropzoneSubtitle: "Upload your official handbook (B.Sc., B.Eng., M.Sc., M.Eng., max. 50 MB)",
     dropzoneBtn: "Select PDF files",
     dropzoneNote: "or drop PDF here",
-    tryDemoBtn: "Sample Curriculum Demo",
+    tryDemoBtn: "Sample PDF report",
     demoNote: "Test instantly with pre-loaded curriculum template",
     trustBologna: "Bachelor & Master (ECTS) Compliant",
     trustPrereqs: "No Prerequisite Traps",

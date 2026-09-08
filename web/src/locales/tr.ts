@@ -38,7 +38,7 @@ export const tr = {
     dropzoneSubtitle: "Resmi Modulhandbuch dosyanızı yükleyin (B.Sc., B.Eng., M.Sc., M.Eng., maks. 50 MB)",
     dropzoneBtn: "PDF Dosyalarını Seçin",
     dropzoneNote: "veya PDF'yi buraya sürükleyin",
-    tryDemoBtn: "Örnek Müfredat Demosu",
+    tryDemoBtn: "Örnek PDF raporu",
     demoNote: "Hazır şablon üzerinden anında test edin",
     trustBologna: "Bachelor & Master (ECTS) Uyumlu",
     trustPrereqs: "Önkoşul Hatalarına Son",

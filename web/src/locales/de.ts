@@ -38,7 +38,7 @@ export const de = {
     dropzoneSubtitle: "Laden Sie Ihr offizielle Modulhandbuch hoch (B.Sc., B.Eng., M.Sc., M.Eng., max. 50 MB)",
     dropzoneBtn: "PDF-Dateien auswählen",
     dropzoneNote: "oder PDF hierher ziehen",
-    tryDemoBtn: "Muster-Curriculum Demo",
+    tryDemoBtn: "Muster-PDF-Bericht testen",
     demoNote: "Sofort mit vorbereitetem Muster-Curriculum testen",
     trustBologna: "Bachelor & Master (ECTS) konform",
     trustPrereqs: "Keine Voraussetzungsfallen",

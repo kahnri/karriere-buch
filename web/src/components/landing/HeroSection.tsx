@@ -73,33 +73,37 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
           {t.hero.subtitle}
         </p>
 
-        {/* iLovePDF Iconic Hero CTA Block */}
-        <div className="pt-2 sm:pt-4 space-y-3">
-          <div className="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
+        {/* Hero CTA Block */}
+        <div className="pt-2 sm:pt-4 space-y-4">
+          <div className="flex items-center justify-center">
             {/* Giant Red Action Button */}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-lg sm:text-2xl px-8 sm:px-14 py-4 sm:py-6 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-[0.98] inline-flex items-center justify-center gap-3 cursor-pointer"
+              className="bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-lg sm:text-2xl px-10 sm:px-16 py-4 sm:py-5 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-[0.98] inline-flex items-center justify-center cursor-pointer"
             >
               <span>{t.hero.dropzoneBtn}</span>
             </button>
-
-            {/* Companion Round Demo Button (just like iLovePDF's companion cloud buttons) */}
-            <button
-              type="button"
-              onClick={onTryDemo}
-              title={t.hero.tryDemoBtn}
-              className="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-full bg-[#E5322D] hover:bg-[#D42A25] text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer group"
-            >
-              <FileText className="w-6 h-6 sm:w-7 sm:h-7 group-hover:scale-110 transition-transform" />
-            </button>
           </div>
 
-          {/* Helper caption: oder PDF hierher ziehen */}
-          <p className="text-xs sm:text-sm text-[#71717A] dark:text-[#9CA3AF] font-medium pt-1">
-            {t.hero.dropzoneNote}
-          </p>
+          {/* Subtext and Clickable Sample PDF Link */}
+          <div className="space-y-2">
+            <p className="text-xs sm:text-sm text-[#71717A] dark:text-[#9CA3AF] font-medium">
+              {t.hero.dropzoneNote}
+            </p>
+
+            <div>
+              <button
+                type="button"
+                onClick={onTryDemo}
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#E5322D] hover:text-[#D42A25] font-semibold underline underline-offset-4 transition-colors cursor-pointer group"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>{t.hero.tryDemoBtn}</span>
+                <span className="group-hover:translate-x-0.5 transition-transform">→</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Minimalist Trust Points (Clean, Non-bloated) */}
