@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Translations } from "@/locales";
 import {
@@ -14,6 +14,12 @@ import {
   Zap,
 } from "lucide-react";
 
+declare global {
+  interface Window {
+    google?: any;
+  }
+}
+
 interface GoogleAuthButtonProps {
   mode: "signin" | "signup";
   t: Translations;
@@ -22,15 +28,98 @@ interface GoogleAuthButtonProps {
 }
 
 export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButtonProps) {
-  const { loginAsDeveloper } = useAuth();
+  const { loginAsDeveloper, setAuthenticatedGoogleUser } = useAuth();
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [isGsiRendered, setIsGsiRendered] = useState(false);
   const [inputClientId, setInputClientId] = useState("");
   const [inputClientSecret, setInputClientSecret] = useState("");
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
+  const googleBtnContainerRef = useRef<HTMLDivElement>(null);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+
+  // Process verified Google token from popup response
+  const handleCredentialResponse = async (response: any) => {
+    if (!response?.credential) return;
+    setLoading(true);
+    try {
+      const res = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential: response.credential }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Google-Anmeldung fehlgeschlagen.");
+      }
+
+      setAuthenticatedGoogleUser(data.user);
+      onSuccess();
+    } catch (err: any) {
+      console.error("GIS Sign-in error:", err);
+      onError?.(err.message || "Google ile oturum açılamadı.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Initialize official Google Identity Services (Popup Mode - Zero URL redirects)
+  useEffect(() => {
+    if (!clientId || clientId.trim().length <= 10) return;
+
+    let isMounted = true;
+
+    const setupGoogleGsi = () => {
+      if (typeof window === "undefined" || !window.google?.accounts?.id) return false;
+
+      try {
+        window.google.accounts.id.initialize({
+          client_id: clientId.trim(),
+          callback: handleCredentialResponse,
+          ux_mode: "popup",
+          auto_select: false,
+          cancel_on_tap_outside: true,
+        });
+
+        if (googleBtnContainerRef.current && isMounted) {
+          googleBtnContainerRef.current.innerHTML = "";
+          window.google.accounts.id.renderButton(googleBtnContainerRef.current, {
+            type: "standard",
+            theme: "outline",
+            size: "large",
+            text: mode === "signin" ? "signin_with" : "signup_with",
+            shape: "rectangular",
+            logo_alignment: "left",
+            width: 380,
+          });
+          setIsGsiRendered(true);
+        }
+        return true;
+      } catch (e) {
+        console.warn("Failed to initialize GIS:", e);
+        return false;
+      }
+    };
+
+    if (!setupGoogleGsi()) {
+      const interval = setInterval(() => {
+        if (setupGoogleGsi()) {
+          clearInterval(interval);
+        }
+      }, 250);
+      return () => {
+        isMounted = false;
+        clearInterval(interval);
+      };
+    }
+
+    return () => {
+      isMounted = false;
+    };
+  }, [clientId, mode]);
 
   const handleCopy = (text: string, fieldName: string) => {
     navigator.clipboard.writeText(text);
@@ -38,13 +127,14 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const handleClick = () => {
-    if (clientId && clientId.trim().length > 10) {
-      // Real Google OAuth 2.0 Web Redirect
-      setLoading(true);
-      window.location.href = "/api/auth/google/login";
-    } else {
-      // Prompt user to provide Client ID for real Google integration
+  const handleClickFallback = () => {
+    if (window.google?.accounts?.id) {
+      try {
+        window.google.accounts.id.prompt();
+      } catch (e) {
+        console.warn("Prompt error:", e);
+      }
+    } else if (!clientId || clientId.trim().length <= 10) {
       setShowConfigModal(true);
     }
   };
@@ -74,8 +164,7 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
         throw new Error(data.error || "Client ID kaydedilemedi.");
       }
 
-      // Config saved! Immediately trigger real Google OAuth login redirect
-      window.location.href = "/api/auth/google/login";
+      window.location.reload();
     } catch (err: any) {
       setSaveError(err.message || "Bir hata oluştu.");
       setLoading(false);
@@ -93,33 +182,43 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
 
   return (
     <>
-      <button
-        type="button"
-        onClick={handleClick}
-        disabled={loading}
-        className="w-full py-3 px-4 rounded-2xl border border-[#D5D0C5] dark:border-[#333333] bg-white dark:bg-[#1E1E1E] hover:bg-[#F8F6F0] dark:hover:bg-[#282828] hover:border-[#B8B2A5] dark:hover:border-[#555555] active:border-[#121212] dark:active:border-white text-[#121212] dark:text-white text-xs font-bold flex items-center justify-center gap-3 shadow-xs hover:shadow-sm transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60"
-      >
-        {/* Official Google 4-Color "G" Icon */}
-        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-          <path
-            fill="#4285F4"
-            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-          />
-          <path
-            fill="#34A853"
-            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.15C3.25 21.36 7.31 24 12 24z"
-          />
-          <path
-            fill="#FBBC05"
-            d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.26C.46 8.16 0 9.97 0 12s.46 3.84 1.26 5.42l4.02-3.15z"
-          />
-          <path
-            fill="#EA4335"
-            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.64 1.26 6.58l4.02 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
-          />
-        </svg>
-        <span>{loading ? "Google yönlendiriliyor..." : buttonText}</span>
-      </button>
+      <div className="w-full flex flex-col items-center justify-center">
+        {/* Official Google GSI Rendered Button Container */}
+        <div
+          ref={googleBtnContainerRef}
+          className={`w-full flex justify-center ${isGsiRendered ? "block" : "hidden"}`}
+        />
+
+        {/* Fallback button when GSI is loading or if script is blocked */}
+        {!isGsiRendered && (
+          <button
+            type="button"
+            onClick={handleClickFallback}
+            disabled={loading}
+            className="w-full py-3 px-4 rounded-2xl border border-[#D5D0C5] dark:border-[#333333] bg-white dark:bg-[#1E1E1E] hover:bg-[#F8F6F0] dark:hover:bg-[#282828] hover:border-[#B8B2A5] dark:hover:border-[#555555] active:border-[#121212] dark:active:border-white text-[#121212] dark:text-white text-xs font-bold flex items-center justify-center gap-3 shadow-xs hover:shadow-sm transition-all active:scale-[0.99] cursor-pointer disabled:opacity-60"
+          >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.15C3.25 21.36 7.31 24 12 24z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.26C.46 8.16 0 9.97 0 12s.46 3.84 1.26 5.42l4.02-3.15z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.64 1.26 6.58l4.02 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
+              />
+            </svg>
+            <span>{loading ? "Google ile bağlanıyor..." : buttonText}</span>
+          </button>
+        )}
+      </div>
 
       {/* Real Google OAuth 2.0 Credentials Setup Modal */}
       {showConfigModal && (

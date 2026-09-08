@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 
@@ -23,6 +24,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="de" suppressHydrationWarning className="h-full antialiased">
+      <head>
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+      </head>
       <body className="min-h-full flex flex-col bg-[#F8F6F0] text-[#121212] dark:bg-[#0F0F0F] dark:text-[#F5F5F5] font-sans transition-colors">
         <ThemeProvider>
           {children}
