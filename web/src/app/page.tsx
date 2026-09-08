@@ -12,7 +12,6 @@ import { AnalysisLoadingModal } from "@/components/landing/AnalysisLoadingModal"
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { PricingSection } from "@/components/landing/PricingSection";
-import { AboutSection } from "@/components/landing/AboutSection";
 import { Footer } from "@/components/landing/Footer";
 import { LegalModal } from "@/components/landing/LegalModal";
 
@@ -641,9 +640,6 @@ function MainApp() {
           }
         }}
       />
-
-      {/* About Us (featuring Kağan Bağdemir & kaganbagdemir.de) */}
-      <AboutSection t={t} />
 
       {/* Footer (with Impressum & Datenschutz links) */}
       <Footer t={t} onOpenLegal={setLegalModalType} />

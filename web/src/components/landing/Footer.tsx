@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { GraduationCap, ExternalLink } from "lucide-react";
 import { Translations } from "@/locales";
 
@@ -35,6 +36,12 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
 
         {/* Legal & Developer Links */}
         <div className="flex flex-wrap items-center justify-center gap-5 text-xs">
+          <Link
+            href="/about"
+            className="hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors underline-offset-4 hover:underline"
+          >
+            {t.nav.about}
+          </Link>
           <button
             onClick={() => onOpenLegal("impressum")}
             className="hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors underline-offset-4 hover:underline cursor-pointer"
