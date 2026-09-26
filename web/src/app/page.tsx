@@ -545,6 +545,7 @@ function MainApp() {
           isOpen={isPremiumModalOpen}
           onClose={() => setIsPremiumModalOpen(false)}
           t={t}
+          locale={locale}
           featureContext={premiumContext}
           onOpenPricing={() => {
             setViewMode("landing");
@@ -630,6 +631,7 @@ function MainApp() {
                   plan: planKey,
                   email: user?.email,
                   userId: user?.id,
+                  locale: locale,
                 }),
               });
               const data = await res.json();
@@ -684,6 +686,7 @@ function MainApp() {
         isOpen={isPremiumModalOpen}
         onClose={() => setIsPremiumModalOpen(false)}
         t={t}
+        locale={locale}
         featureContext={premiumContext}
         onOpenPricing={() => {
           const pricingEl = document.getElementById("pricing");

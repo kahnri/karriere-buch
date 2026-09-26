@@ -39,10 +39,11 @@ export async function GET(req: NextRequest) {
     }
 
     // Check payment status
-    const isPaid = sessionData.payment_status === "paid";
+    const isPaid = sessionData.payment_status === "paid" || sessionData.status === "complete";
     const plan = sessionData.metadata?.plan || "semester";
     const customerEmail = sessionData.customer_details?.email || sessionData.customer_email || "";
     const customerName = sessionData.customer_details?.name || "";
+    const customerId = sessionData.customer || "";
 
     return NextResponse.json({
       ok: true,
@@ -50,6 +51,7 @@ export async function GET(req: NextRequest) {
       plan,
       customerEmail,
       customerName,
+      customerId,
       amountTotal: sessionData.amount_total,
       currency: sessionData.currency,
     });

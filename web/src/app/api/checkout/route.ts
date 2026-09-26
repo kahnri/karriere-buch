@@ -14,21 +14,21 @@ const LOCALIZED_PLANS: Record<"de" | "tr" | "en", Record<string, LocalizedPlan>>
     career: {
       name: "Karriere-Report (Einmalig)",
       description: "Gezielte Moduloptimierung für Ihr Karriereziel, ATS CV-Vorlagen & 3 gespeicherte Pläne",
-      amountCents: 1900,
+      amountCents: 999,
       currency: "eur",
       planKey: "career",
     },
     semester: {
       name: "Semester-Pass (Pro All-Access)",
       description: "Alle Karriereprofile, Wahl A & B Katalogfilter, DACH-Gehaltsmatrix & unbegrenzte Pläne",
-      amountCents: 2900,
+      amountCents: 999,
       currency: "eur",
       planKey: "semester",
     },
     master: {
       name: "Master-Hunter (Jahreszugang)",
       description: "Bologna-Konformität, ECTS-Audits, KI-Modulanalysen & Masterbewerbungs-Optimierung für 1 Jahr",
-      amountCents: 4900,
+      amountCents: 999,
       currency: "eur",
       planKey: "master",
     },
@@ -37,21 +37,21 @@ const LOCALIZED_PLANS: Record<"de" | "tr" | "en", Record<string, LocalizedPlan>>
     career: {
       name: "Kariyer Raporu (Tek Seferlik)",
       description: "Hedef mesleğe özel ders sıralaması, ATS CV maddeleri ve 3 adet kayıtlı plan",
-      amountCents: 1900,
+      amountCents: 999,
       currency: "eur",
       planKey: "career",
     },
     semester: {
       name: "Dönemlik Pro Paket (Tüm Erişim)",
       description: "Tüm kariyer rotaları, Wahl A & B ileri katalog filtreleri, DACH maaş matrisi ve sınırsız plan",
-      amountCents: 2900,
+      amountCents: 999,
       currency: "eur",
       planKey: "semester",
     },
     master: {
       name: "Master & Yurt Dışı Paketi (Yıllık)",
       description: "1 yıl tam erişim, Bologna ECTS denklik denetimi, sınırsız yapay zeka müfredat analizi",
-      amountCents: 4900,
+      amountCents: 999,
       currency: "eur",
       planKey: "master",
     },
@@ -60,21 +60,21 @@ const LOCALIZED_PLANS: Record<"de" | "tr" | "en", Record<string, LocalizedPlan>>
     career: {
       name: "Career Report (One-Time)",
       description: "Targeted course optimization for your dream role, ATS CV bullets & 3 saved plans",
-      amountCents: 1900,
+      amountCents: 999,
       currency: "eur",
       planKey: "career",
     },
     semester: {
       name: "Semester Pass (Pro All-Access)",
       description: "All career tracks, Wahl A & B catalog filters, DACH salary insights & unlimited plans",
-      amountCents: 2900,
+      amountCents: 999,
       currency: "eur",
       planKey: "semester",
     },
     master: {
       name: "Master Hunter (Annual Access)",
       description: "1-year full access, Bologna ECTS compliance audit, unlimited AI curriculum analyses",
-      amountCents: 4900,
+      amountCents: 999,
       currency: "eur",
       planKey: "master",
     },
@@ -110,6 +110,9 @@ export async function POST(req: NextRequest) {
       
       params.append("mode", "payment");
       params.append("billing_address_collection", "auto");
+      params.append("customer_creation", "always");
+      params.append("allow_promotion_codes", "true");
+      params.append("locale", selectedLocale);
       params.append(
         "success_url",
         `${origin}/?upgrade=success&plan=${planConfig.planKey}&session_id={CHECKOUT_SESSION_ID}`

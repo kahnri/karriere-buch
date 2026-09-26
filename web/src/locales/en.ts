@@ -119,7 +119,7 @@ export const en = {
     ],
     careerBtn: "Get Report",
     semesterTitle: "Semester Pass",
-    semesterPrice: "€19.99",
+    semesterPrice: "€9.99",
     semesterPeriod: "Semester / 6 Months",
     semesterDesc: "For active Bachelor and Master students requiring continuous optimization throughout their degree.",
     semesterFeatures: [
@@ -131,7 +131,7 @@ export const en = {
     semesterBtn: "Select Semester Pass",
     popularBadge: "Most Popular",
     masterTitle: "Master & Career Hunter",
-    masterPrice: "€24.99",
+    masterPrice: "€9.99",
     masterPeriod: "One-time",
     masterDesc: "For students transitioning from Bachelor to Master or applying to European graduate schools.",
     masterFeatures: [

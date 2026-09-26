@@ -10,6 +10,7 @@ interface PremiumUpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
   t: Translations;
+  locale?: string;
   featureContext?: "career" | "filters" | "general";
   onOpenPricing?: () => void;
 }
@@ -18,6 +19,7 @@ export function PremiumUpgradeModal({
   isOpen,
   onClose,
   t,
+  locale = "de",
   featureContext = "general",
 }: PremiumUpgradeModalProps) {
   const { user } = useAuth();
@@ -61,6 +63,7 @@ export function PremiumUpgradeModal({
           plan: selectedPlan,
           email: user?.email,
           userId: user?.id,
+          locale: locale,
         }),
       });
 

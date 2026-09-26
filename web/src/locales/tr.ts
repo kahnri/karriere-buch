@@ -119,7 +119,7 @@ export const tr = {
     ],
     careerBtn: "Rapor Al",
     semesterTitle: "Dönemlik Geçiş",
-    semesterPrice: "€19.99",
+    semesterPrice: "€9.99",
     semesterPeriod: "Dönemlik / 6 Ay",
     semesterDesc: "Dönem boyunca tüm ders ve sınav senaryolarını simüle etmek isteyen aktif Bachelor & Master öğrencileri için.",
     semesterFeatures: [
@@ -131,7 +131,7 @@ export const tr = {
     semesterBtn: "Dönemlik Planı Seç",
     popularBadge: "En Çok Tercih Edilen",
     masterTitle: "Master & Kariyer Hunter",
-    masterPrice: "€24.99",
+    masterPrice: "€9.99",
     masterPeriod: "Tek seferlik",
     masterDesc: "Bachelor'dan Master'a geçiş yapacaklar veya Avrupa'da farklı bir üniversitede Master hedefleyenler için.",
     masterFeatures: [

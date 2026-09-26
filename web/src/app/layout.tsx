@@ -130,19 +130,19 @@ const jsonLdSchema = {
         {
           "@type": "Offer",
           name: "Karriere-Paket",
-          price: "19",
+          price: "9.99",
           priceCurrency: "EUR",
         },
         {
           "@type": "Offer",
           name: "Semester-Paket",
-          price: "29",
+          price: "9.99",
           priceCurrency: "EUR",
         },
         {
           "@type": "Offer",
           name: "Master-Hunter",
-          price: "49",
+          price: "9.99",
           priceCurrency: "EUR",
         },
       ],

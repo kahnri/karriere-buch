@@ -119,7 +119,7 @@ export const de = {
     ],
     careerBtn: "Report anfordern",
     semesterTitle: "Semester Pass",
-    semesterPrice: "€19.99",
+    semesterPrice: "€9.99",
     semesterPeriod: "Semester / 6 Monate",
     semesterDesc: "Für aktive Bachelor- & Masterstudierende, die während des gesamten Semesters flexibel simulieren wollen.",
     semesterFeatures: [
@@ -131,7 +131,7 @@ export const de = {
     semesterBtn: "Semester-Pass wählen",
     popularBadge: "Am beliebtesten",
     masterTitle: "Master & Career Hunter",
-    masterPrice: "€24.99",
+    masterPrice: "€9.99",
     masterPeriod: "Einmalig",
     masterDesc: "Für den Übergang vom Bachelor zum Master oder für einen Hochschulwechsel im In- und Ausland.",
     masterFeatures: [

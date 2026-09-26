@@ -64,12 +64,6 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
       )}
 
       <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 relative z-10">
-        {/* Human / Student Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 dark:bg-[#201E1C] text-stone-700 dark:text-stone-300 border border-stone-200/90 dark:border-stone-800 text-xs font-medium tracking-tight shadow-2xs">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>{t.hero.badge}</span>
-        </div>
-
         {/* Main Headline (Authentic, Confident, Human) */}
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#1C1917] dark:text-white leading-[1.12]">
           {t.hero.slogan}

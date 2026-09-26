@@ -35,9 +35,9 @@ export function BillingModal({ isOpen, onClose, t }: BillingModalProps) {
 
   // Financial breakdown calculation based on active tier
   const planPrices: Record<string, { total: number; nameDe: string; nameTr: string; nameEn: string }> = {
-    career: { total: 19, nameDe: "Karriere-Report (Einmalig)", nameTr: "Kariyer Raporu", nameEn: "Career Report" },
-    semester: { total: 29, nameDe: "Semester-Pass (Pro All-Access)", nameTr: "Dönemlik Pro Paket", nameEn: "Semester Pass" },
-    master: { total: 49, nameDe: "Master-Hunter (Jahreszugang)", nameTr: "Master & Yurt Dışı Paketi", nameEn: "Master Hunter" },
+    career: { total: 9.99, nameDe: "Karriere-Report (Einmalig)", nameTr: "Kariyer Raporu", nameEn: "Career Report" },
+    semester: { total: 9.99, nameDe: "Semester-Pass (Pro All-Access)", nameTr: "Dönemlik Pro Paket", nameEn: "Semester Pass" },
+    master: { total: 9.99, nameDe: "Master-Hunter (Jahreszugang)", nameTr: "Master & Yurt Dışı Paketi", nameEn: "Master Hunter" },
     free: { total: 0, nameDe: "Kostenloser Basis-Zugang", nameTr: "Ücretsiz Plan", nameEn: "Free Access" },
   };
 
