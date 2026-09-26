@@ -30,7 +30,7 @@ export default function AboutPage() {
   const t = translations[locale];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F8] dark:bg-[#0F1115] text-[#111827] dark:text-[#F3F4F6] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
       <Navbar
         currentLocale={locale}
         onLocaleChange={handleLocaleChange}

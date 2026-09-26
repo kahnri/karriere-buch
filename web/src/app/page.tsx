@@ -11,6 +11,7 @@ import { HeroSection } from "@/components/landing/HeroSection";
 import { AnalysisLoadingModal } from "@/components/landing/AnalysisLoadingModal";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { FounderStorySection } from "@/components/landing/FounderStorySection";
 import { PricingSection } from "@/components/landing/PricingSection";
 import { FAQSection } from "@/components/landing/FAQSection";
 import { Footer } from "@/components/landing/Footer";
@@ -584,7 +585,7 @@ function MainApp() {
 
   // Landing Page View
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#F4F5F8] dark:bg-[#0F1115] text-[#111827] dark:text-[#F3F4F6] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
       {/* Navbar */}
       <Navbar
         currentLocale={locale}
@@ -610,6 +611,9 @@ function MainApp() {
 
       {/* Features Showcase */}
       <FeaturesSection t={t} />
+
+      {/* Founder Story & Student Mission */}
+      <FounderStorySection t={t} />
 
       {/* Pricing Section */}
       <PricingSection

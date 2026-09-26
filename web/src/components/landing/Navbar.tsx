@@ -52,12 +52,12 @@ export function Navbar({
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 dark:bg-[#12141A]/95 backdrop-blur-md border-b border-[#E5E7EB] dark:border-[#262A33] font-sans h-16 sm:h-[68px] px-3 sm:px-6 lg:px-8 flex items-center justify-between shadow-2xs transition-colors w-full max-w-[100vw]">
+    <nav className="sticky top-0 z-50 bg-[#FAF9F5]/95 dark:bg-[#141312]/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 font-sans h-16 sm:h-[68px] px-3 sm:px-6 lg:px-8 flex items-center justify-between shadow-2xs transition-colors w-full max-w-[100vw]">
       <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-4">
         
         {/* Left Side: Brand Logo Only */}
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform border border-[#E5E7EB] dark:border-[#333742] bg-white dark:bg-[#1A1D24] flex items-center justify-center">
+          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1E1C1A] flex items-center justify-center">
             <Image
               src="/logo.png"
               alt="KarriereBuch Logo"
@@ -67,7 +67,7 @@ export function Navbar({
               priority
             />
           </div>
-          <span className="text-lg sm:text-xl font-black tracking-tight text-[#111827] dark:text-white truncate">
+          <span className="text-lg sm:text-xl font-black tracking-tight text-[#1C1917] dark:text-white truncate">
             Karriere<span className="text-[#E5322D]">Buch</span>
           </span>
         </Link>

@@ -13,11 +13,11 @@ interface FooterProps {
 
 export function Footer({ t, onOpenLegal }: FooterProps) {
   return (
-    <footer className="border-t border-[#E5E7EB] dark:border-[#262A33] bg-white dark:bg-[#12141A] px-3 sm:px-4 lg:px-8 py-8 sm:py-10 text-xs text-[#4B5563] dark:text-[#9CA3AF] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+    <footer className="border-t border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] px-4 sm:px-6 lg:px-8 py-10 sm:py-12 text-xs text-stone-500 dark:text-stone-400 font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-[#E5E7EB] dark:border-[#333742] bg-white dark:bg-[#1A1D24] flex items-center justify-center shrink-0">
+          <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1E1C1A] flex items-center justify-center shrink-0">
             <Image
               src="/logo.png"
               alt="KarriereBuch Logo"
@@ -27,10 +27,10 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
             />
           </div>
           <div>
-            <span className="font-extrabold text-sm text-[#111827] dark:text-white">
+            <span className="font-extrabold text-sm text-[#1C1917] dark:text-white">
               Karriere<span className="text-[#E5322D]">Buch</span>
             </span>
-            <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">{t.footer.desc}</p>
+            <p className="text-[11px] text-stone-500 dark:text-stone-400">{t.footer.desc}</p>
           </div>
         </div>
 

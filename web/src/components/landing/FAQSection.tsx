@@ -24,18 +24,18 @@ export function FAQSection({ t }: FAQSectionProps) {
   };
 
   return (
-    <section id="faq" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB] dark:border-[#262A33] bg-white dark:bg-[#12141A] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
-      <div className="max-w-4xl mx-auto space-y-12">
+    <section id="faq" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+      <div className="max-w-4xl mx-auto space-y-14">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F5F8] dark:bg-[#1A1D24] text-[#4B5563] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-[#2D333F] text-xs font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-[#1E1C1A] text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-stone-800 text-xs font-mono font-semibold uppercase tracking-wider shadow-2xs">
             <HelpCircle className="w-3.5 h-3.5 text-[#E5322D]" />
             <span>{t.faq.badge}</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#111827] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#1C1917] dark:text-white tracking-tight">
             {t.faq.title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#4B5563] dark:text-[#9CA3AF] max-w-xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 max-w-xl mx-auto leading-relaxed">
             {t.faq.subtitle}
           </p>
         </div>
@@ -47,7 +47,7 @@ export function FAQSection({ t }: FAQSectionProps) {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-[#E5E7EB] dark:border-[#262A33] bg-[#F8F9FB] dark:bg-[#16181F] overflow-hidden transition-all shadow-2xs"
+                className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1A1918] overflow-hidden transition-all shadow-2xs"
               >
                 <button
                   type="button"
@@ -55,7 +55,7 @@ export function FAQSection({ t }: FAQSectionProps) {
                   className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-sm sm:text-base font-bold text-[#111827] dark:text-white leading-snug">
+                  <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-white leading-snug">
                     {item.q}
                   </span>
                   <ChevronDown
@@ -66,7 +66,7 @@ export function FAQSection({ t }: FAQSectionProps) {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-xs sm:text-sm text-[#4B5563] dark:text-[#9CA3AF] leading-relaxed border-t border-[#E5E7EB]/50 dark:border-[#262A33]/50 animate-in fade-in duration-150">
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed border-t border-stone-100 dark:border-stone-800/80 animate-in fade-in duration-150">
                     <p>{item.a}</p>
                   </div>
                 )}
