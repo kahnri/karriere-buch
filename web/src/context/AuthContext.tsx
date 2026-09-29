@@ -30,9 +30,9 @@ export function getEntitlementForEmail(email?: string | null): PlanEntitlement |
 
   if (isAuthorizedDeveloper(cleanEmail)) {
     return {
-      plan: "master",
+      plan: "pro",
       isPremium: true,
-      planName: "Master-Hunter (Developer Lifetime PRO)",
+      planName: "KarriereBuch PRO (Developer Lifetime)",
       updatedAt: new Date().toISOString(),
     };
   }
@@ -95,8 +95,8 @@ export const DEVELOPER_USER: User = {
   avatarUrl: "https://api.dicebear.com/7.x/initials/svg?seed=Kagan+Bagdemir&backgroundColor=121212",
   provider: "google",
   isPremium: true,
-  plan: "master",
-  planName: "Master-Hunter (Developer Lifetime PRO)",
+  plan: "pro",
+  planName: "KarriereBuch PRO (Developer Lifetime)",
   createdAt: "2026-09-01T10:00:00.000Z",
   preferences: {
     selectedProfile: "IT in Produktion und Logistik",
@@ -123,21 +123,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         // 1. Automatically ensure authorized developer accounts always have lifetime PRO
         if (isAuthorizedDeveloper(email)) {
           parsed.isPremium = true;
-          parsed.plan = "master";
-          parsed.planName = "Master-Hunter (Developer Lifetime PRO)";
+          parsed.plan = "pro";
+          parsed.planName = "KarriereBuch PRO (Developer Lifetime)";
         } else {
           // 2. Check if this email has a recorded paid entitlement
           const entitlement = getEntitlementForEmail(email);
           if (entitlement && entitlement.isPremium) {
             parsed.isPremium = true;
-            parsed.plan = entitlement.plan;
-            parsed.planName = entitlement.planName;
+            parsed.plan = (entitlement.plan === "free" ? "free" : "pro") as PlanType;
+            parsed.planName = entitlement.planName || "KarriereBuch PRO (All-Access)";
           } else if (parsed.isPremium && parsed.plan !== "free") {
+            parsed.plan = "pro";
+            parsed.planName = parsed.planName || "KarriereBuch PRO (All-Access)";
             // Seed entitlement for this email so it can never be lost
             saveEntitlementForEmail(
               parsed.email,
-              parsed.plan,
-              parsed.planName || "Semester Pass",
+              "pro",
+              parsed.planName,
               parsed.stripeSessionId
             );
           }
@@ -221,19 +223,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const currentActiveWasPro = Boolean(user && user.isPremium && user.plan !== "free");
 
         const planNames: Record<PlanType, string> = {
-          career: "Karriere-Report (Einmalig)",
-          semester: "Semester-Pass (Pro All-Access)",
-          master: "Master-Hunter (Jahreszugang)",
+          pro: "KarriereBuch PRO (All-Access)",
           free: "Kostenlos / Free",
         };
 
         const isPro = isDev || Boolean(storedEntitlement?.isPremium) || currentActiveWasPro;
         const plan: PlanType = isDev
-          ? "master"
+          ? "pro"
           : (storedEntitlement?.plan || (currentActiveWasPro ? user!.plan : "free"));
 
         const planName = isDev
-          ? "Master-Hunter (Developer Lifetime PRO)"
+          ? "KarriereBuch PRO (Developer Lifetime)"
           : (storedEntitlement?.planName || (currentActiveWasPro ? (user!.planName || planNames[plan]) : (plan !== "free" ? planNames[plan] : "Kostenlos / Free")));
 
         const sessionId = storedEntitlement?.sessionId || (currentActiveWasPro ? user?.stripeSessionId : undefined);
@@ -271,7 +271,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const storedEntitlement = getEntitlementForEmail(email);
 
       const isPro = isDev || Boolean(storedEntitlement?.isPremium);
-      const plan: PlanType = isDev ? "master" : (storedEntitlement?.plan || "free");
+      const plan: PlanType = isDev ? "pro" : (storedEntitlement?.plan || "free");
 
       const simulatedUser: User = {
         id: `usr_g_${Date.now()}`,
@@ -281,7 +281,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         provider: "google",
         isPremium: isPro,
         plan,
-        planName: isDev ? "Master-Hunter (Developer Lifetime PRO)" : (storedEntitlement?.planName || "Kostenlos / Free"),
+        planName: isDev ? "KarriereBuch PRO (Developer Lifetime)" : (storedEntitlement?.planName || (plan === "pro" ? "KarriereBuch PRO (All-Access)" : "Kostenlos / Free")),
         createdAt: new Date().toISOString(),
         preferences: isDev ? DEVELOPER_USER.preferences : {},
         stripeSessionId: storedEntitlement?.sessionId,
@@ -303,19 +303,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const currentActiveWasPro = Boolean(user && user.isPremium && user.plan !== "free");
 
       const planNames: Record<PlanType, string> = {
-        career: "Karriere-Report (Einmalig)",
-        semester: "Semester-Pass (Pro All-Access)",
-        master: "Master-Hunter (Jahreszugang)",
+        pro: "KarriereBuch PRO (All-Access)",
         free: "Kostenlos / Free",
       };
 
       const isPro = isDev || Boolean(storedEntitlement?.isPremium) || currentActiveWasPro;
       const plan: PlanType = isDev
-        ? "master"
+        ? "pro"
         : (storedEntitlement?.plan || (currentActiveWasPro ? user!.plan : "free"));
 
       const planName = isDev
-        ? "Master-Hunter (Developer Lifetime PRO)"
+        ? "KarriereBuch PRO (Developer Lifetime)"
         : (storedEntitlement?.planName || (currentActiveWasPro ? (user!.planName || planNames[plan]) : (plan !== "free" ? planNames[plan] : "Kostenlos / Free")));
 
       const sessionId = storedEntitlement?.sessionId || (currentActiveWasPro ? user?.stripeSessionId : undefined);
@@ -359,8 +357,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const updated: User = {
       ...user,
       isPremium: !user.isPremium,
-      plan: !user.isPremium ? "master" : "free",
-      planName: !user.isPremium ? "Master-Hunter (Developer Lifetime PRO)" : "Kostenlos / Free",
+      plan: !user.isPremium ? "pro" : "free",
+      planName: !user.isPremium ? "KarriereBuch PRO (Developer Lifetime)" : "Kostenlos / Free",
     };
     saveUser(updated);
   };
@@ -373,20 +371,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // 2. Free or unauthenticated users have no access to locked PRO features
       if (!user || !user.isPremium || user.plan === "free") return false;
 
-      // 3. Plan-specific feature tiers
-      switch (user.plan) {
-        case "master":
-          // Master Hunter has access to everything including master eligibility audits
-          return true;
-        case "semester":
-          // Semester Pass has full career, catalog filters, salary matrix, PDF & unlimited plans
-          return feature !== "master_audit";
-        case "career":
-          // Career Report has target career optimization and PDF export
-          return feature === "career" || feature === "export_pdf";
-        default:
-          return false;
-      }
+      // 3. Any paid plan (KarriereBuch PRO) has full access to all features
+      return true;
     },
     [user]
   );
@@ -398,9 +384,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     customerName?: string
   ) => {
     const planNames: Record<PlanType, string> = {
-      career: "Karriere-Report (Einmalig)",
-      semester: "Semester-Pass (Pro All-Access)",
-      master: "Master-Hunter (Jahreszugang)",
+      pro: "KarriereBuch PRO (All-Access)",
       free: "Kostenlos / Free",
     };
 
@@ -411,8 +395,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const devUser: User = {
         ...DEVELOPER_USER,
         isPremium: true,
-        plan: "master",
-        planName: "Master-Hunter (Developer Lifetime PRO)",
+        plan: "pro",
+        planName: "KarriereBuch PRO (Developer Lifetime)",
         stripeSessionId: sessionId || user?.stripeSessionId,
       };
       saveUser(devUser);
@@ -431,12 +415,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         provider: "stripe",
         isPremium: plan !== "free",
         plan,
-        planName: planNames[plan] || "Semester Pass",
+        planName: planNames[plan] || "KarriereBuch PRO (All-Access)",
         createdAt: new Date().toISOString(),
         stripeSessionId: sessionId,
       };
       if (plan !== "free") {
-        saveEntitlementForEmail(email, plan, converted.planName || "Semester Pass", sessionId);
+        saveEntitlementForEmail(email, plan, converted.planName || "KarriereBuch PRO (All-Access)", sessionId);
       }
       saveUser(converted);
       return;
@@ -447,11 +431,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       ...user,
       isPremium: plan !== "free",
       plan,
-      planName: planNames[plan] || "Semester Pass",
+      planName: planNames[plan] || "KarriereBuch PRO (All-Access)",
       stripeSessionId: sessionId || user.stripeSessionId,
     };
     if (plan !== "free") {
-      saveEntitlementForEmail(updated.email, plan, updated.planName || "Semester Pass", sessionId);
+      saveEntitlementForEmail(updated.email, plan, updated.planName || "KarriereBuch PRO (All-Access)", sessionId);
     }
     saveUser(updated);
   };

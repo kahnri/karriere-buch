@@ -97,12 +97,6 @@ function MainApp() {
     // 2. Stripe Checkout Return
     if (searchParams.get("upgrade") === "success") {
       const sessionId = searchParams.get("session_id");
-      const planParam = searchParams.get("plan") || "semester";
-      const planNames: Record<string, string> = {
-        career: t.pricing.careerTitle,
-        semester: t.pricing.semesterTitle,
-        master: t.pricing.masterTitle,
-      };
 
       // Cryptographically verify session with backend if sessionId is present
       if (sessionId && sessionId.startsWith("cs_")) {
@@ -110,9 +104,8 @@ function MainApp() {
           .then((res) => res.json())
           .then((data) => {
             if (data.ok && data.paid) {
-              const verifiedPlan = data.plan || planParam;
-              setSuccessPlanName(planNames[verifiedPlan] || t.pricing.semesterTitle);
-              upgradePlan(verifiedPlan as any, sessionId, data.customerEmail, data.customerName);
+              setSuccessPlanName(t.pricing.proTitle);
+              upgradePlan("pro", sessionId, data.customerEmail, data.customerName);
               setIsPaymentSuccessOpen(true);
             } else {
               console.warn("Session verification unconfirmed:", data);

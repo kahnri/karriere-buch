@@ -129,21 +129,10 @@ const jsonLdSchema = {
         },
         {
           "@type": "Offer",
-          name: "Karriere-Paket",
+          name: "KarriereBuch PRO (All-Access)",
           price: "9.99",
           priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          name: "Semester-Paket",
-          price: "9.99",
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          name: "Master-Hunter",
-          price: "9.99",
-          priceCurrency: "EUR",
+          description: "Vollständiger Zugriff auf alle Karriereprofile, DACH-Gehaltsmatrix, Wahlfilter, Bologna ECTS-Audits und unbegrenzte Studienpläne.",
         },
       ],
     },

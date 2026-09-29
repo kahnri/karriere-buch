@@ -23,35 +23,9 @@ export function PremiumUpgradeModal({
   featureContext = "general",
 }: PremiumUpgradeModalProps) {
   const { user } = useAuth();
-  const [selectedPlan, setSelectedPlan] = useState<PlanType>("semester");
   const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
-
-  const planOptions = [
-    {
-      key: "career" as PlanType,
-      title: t.pricing.careerTitle,
-      price: t.pricing.careerPrice,
-      period: t.pricing.careerPeriod,
-      badge: "Fokus",
-    },
-    {
-      key: "semester" as PlanType,
-      title: t.pricing.semesterTitle,
-      price: t.pricing.semesterPrice,
-      period: t.pricing.semesterPeriod,
-      badge: "Bestseller",
-      isPopular: true,
-    },
-    {
-      key: "master" as PlanType,
-      title: t.pricing.masterTitle,
-      price: t.pricing.masterPrice,
-      period: t.pricing.masterPeriod,
-      badge: "1 Jahr",
-    },
-  ];
 
   const handleUpgradeClick = async () => {
     setLoading(true);
@@ -60,7 +34,7 @@ export function PremiumUpgradeModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          plan: selectedPlan,
+          plan: "pro",
           email: user?.email,
           userId: user?.id,
           locale: locale,
@@ -144,44 +118,28 @@ export function PremiumUpgradeModal({
             </p>
           )}
 
-          {/* Plan Selector Options */}
-          <div className="space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#737373] dark:text-[#A3A3A3] block text-left">
-              Plan Seçin:
+          {/* Single PRO Plan Card */}
+          <div className="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-500/5 border-2 border-[#E5322D] text-left relative overflow-hidden">
+            <span className="absolute -top-0.5 right-3 px-2 py-0.5 rounded-b-md bg-[#E5322D] text-white text-[9px] font-black uppercase tracking-wider shadow-xs">
+              {t.pricing.popularBadge}
             </span>
-            <div className="grid grid-cols-3 gap-2.5">
-              {planOptions.map((opt) => {
-                const isSelected = selectedPlan === opt.key;
-                return (
-                  <button
-                    key={opt.key}
-                    type="button"
-                    onClick={() => setSelectedPlan(opt.key)}
-                    className={`p-3 rounded-2xl border text-left transition-all relative cursor-pointer ${
-                      isSelected
-                        ? "border-[#121212] dark:border-white bg-[#F8F6F0] dark:bg-[#262626] shadow-xs"
-                        : "border-[#E6E0D2] dark:border-[#333333] hover:border-[#CCCCCC] dark:hover:border-[#555555] bg-white dark:bg-[#1A1A1A]"
-                    }`}
-                  >
-                    {opt.isPopular && (
-                      <span className="absolute -top-2 right-2 px-1.5 py-0.2 rounded-md bg-amber-400 text-amber-950 text-[8px] font-black uppercase tracking-wider shadow-2xs">
-                        {opt.badge}
-                      </span>
-                    )}
-                    <p className="text-[11px] font-bold text-[#121212] dark:text-white truncate">
-                      {opt.title}
-                    </p>
-                    <div className="mt-1 flex items-baseline gap-0.5">
-                      <span className="text-sm font-extrabold font-mono text-[#121212] dark:text-white">
-                        {opt.price}
-                      </span>
-                      <span className="text-[9px] text-[#737373] dark:text-[#888888]">
-                        /{opt.period}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
+            <div className="flex items-start justify-between">
+              <div>
+                <h4 className="text-sm font-extrabold text-[#121212] dark:text-white">
+                  {t.pricing.proTitle}
+                </h4>
+                <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5">
+                  {t.pricing.proDesc}
+                </p>
+              </div>
+              <div className="text-right shrink-0 pl-3">
+                <span className="text-xl font-black font-mono text-[#E5322D]">
+                  {t.pricing.proPrice}
+                </span>
+                <span className="block text-[10px] text-stone-500 dark:text-stone-400">
+                  / {t.pricing.proPeriod}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -191,15 +149,27 @@ export function PremiumUpgradeModal({
               {t.premium.featureListTitle}
             </h4>
             <div className="grid grid-cols-1 gap-2">
-              {t.premium.features.map((feat, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#2D2D2D] text-xs text-[#262626] dark:text-[#E5E5E5]"
-                >
-                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span className="font-medium leading-snug">{feat}</span>
-                </div>
-              ))}
+              {t.pricing.proFeatures?.length ? (
+                t.pricing.proFeatures.map((feat, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#2D2D2D] text-xs text-[#262626] dark:text-[#E5E5E5]"
+                  >
+                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <span className="font-medium leading-snug">{feat}</span>
+                  </div>
+                ))
+              ) : (
+                t.premium.features.map((feat, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#2D2D2D] text-xs text-[#262626] dark:text-[#E5E5E5]"
+                  >
+                    <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <span className="font-medium leading-snug">{feat}</span>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 
@@ -214,12 +184,12 @@ export function PremiumUpgradeModal({
               {loading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
-                  <span>Stripe Checkout wird geladen...</span>
+                  <span>Stripe Checkout...</span>
                 </>
               ) : (
                 <>
                   <Crown className="w-4 h-4 text-amber-400 dark:text-amber-500" />
-                  <span>{t.premium.upgradeBtn}</span>
+                  <span>{t.pricing.proBtn || t.premium.upgradeBtn}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </>
               )}

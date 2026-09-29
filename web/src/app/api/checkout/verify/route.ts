@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
 
     // Check payment status
     const isPaid = sessionData.payment_status === "paid" || sessionData.status === "complete";
-    const plan = sessionData.metadata?.plan || "semester";
+    const plan = sessionData.metadata?.plan || "pro";
     const customerEmail = sessionData.customer_details?.email || sessionData.customer_email || "";
     const customerName = sessionData.customer_details?.name || "";
     const customerId = sessionData.customer || "";

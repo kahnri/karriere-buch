@@ -49,18 +49,12 @@ export function SavedPlansModal({
     e.preventDefault();
     if (!currentPlanData) return;
 
-    const maxPlans =
-      user?.plan === "master" || user?.plan === "semester" || (user && isAuthorizedDeveloper(user.email))
-        ? Infinity
-        : user?.plan === "career"
-        ? 3
-        : 1;
+    const isProUser = Boolean(user?.isPremium && user.plan !== "free") || Boolean(user && isAuthorizedDeveloper(user.email));
+    const maxPlans = isProUser ? Infinity : 1;
 
     if (savedPlans.length >= maxPlans) {
       alert(
-        user?.plan === "career"
-          ? "Karriere-Report planınızla en fazla 3 çalışma planı saklayabilirsiniz. Sınırsız plan kaydetmek için Semester-Pass paketine yükseltebilirsiniz."
-          : "Ücretsiz hesapla en fazla 1 adet çalışma planı saklayabilirsiniz. Sınırsız plan kaydetmek için Pro pakete yükseltebilirsiniz."
+        "Ücretsiz hesapla en fazla 1 adet çalışma planı saklayabilirsiniz. Sınırsız plan kaydetmek için KarriereBuch PRO'ya yükseltebilirsiniz."
       );
       return;
     }

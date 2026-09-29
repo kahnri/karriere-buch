@@ -30,40 +30,16 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
       btnStyle: "bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700 font-bold shadow-2xs",
     },
     {
-      planKey: "career",
-      name: t.pricing.careerTitle,
-      price: t.pricing.careerPrice,
-      period: t.pricing.careerPeriod,
-      desc: t.pricing.careerDesc,
-      features: t.pricing.careerFeatures,
-      btnText: t.pricing.careerBtn,
-      isPopular: false,
-      cardStyle: "bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 shadow-xs",
-      btnStyle: "bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700 font-bold shadow-2xs",
-    },
-    {
-      planKey: "semester",
-      name: t.pricing.semesterTitle,
-      price: t.pricing.semesterPrice,
-      period: t.pricing.semesterPeriod,
-      desc: t.pricing.semesterDesc,
-      features: t.pricing.semesterFeatures,
-      btnText: t.pricing.semesterBtn,
+      planKey: "pro",
+      name: t.pricing.proTitle,
+      price: t.pricing.proPrice,
+      period: t.pricing.proPeriod,
+      desc: t.pricing.proDesc,
+      features: t.pricing.proFeatures,
+      btnText: t.pricing.proBtn,
       isPopular: true,
       cardStyle: "bg-white dark:bg-[#1A1918] border-2 border-[#E5322D] shadow-xl relative z-10",
       btnStyle: "bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold shadow-md hover:shadow-lg active:scale-[0.99]",
-    },
-    {
-      planKey: "master",
-      name: t.pricing.masterTitle,
-      price: t.pricing.masterPrice,
-      period: t.pricing.masterPeriod,
-      desc: t.pricing.masterDesc,
-      features: t.pricing.masterFeatures,
-      btnText: t.pricing.masterBtn,
-      isPopular: false,
-      cardStyle: "bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 shadow-xs",
-      btnStyle: "bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 border border-stone-200 dark:border-stone-700 font-bold shadow-2xs",
     },
   ];
 
@@ -90,13 +66,13 @@ export function PricingSection({ t, onSelectPlan }: PricingSectionProps) {
           <p className="text-xs sm:text-sm text-stone-500 dark:text-stone-400 max-w-lg mx-auto leading-relaxed">{t.pricing.subtitle}</p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        {/* Pricing Cards Grid (Free vs Pro All-Access) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto">
           {plans.map((p, idx) => {
             const isCurrentPlan =
-              (isDev && p.planKey === "master") ||
-              (!isDev && user?.plan === p.planKey) ||
-              (!user && p.planKey === "free");
+              (isDev && p.planKey === "pro") ||
+              (!isDev && user?.isPremium && p.planKey === "pro") ||
+              (!user?.isPremium && p.planKey === "free");
 
             const isLoading = loadingPlan === p.planKey;
 

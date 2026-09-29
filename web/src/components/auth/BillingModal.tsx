@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useAuth, isAuthorizedDeveloper } from "@/context/AuthContext";
 import { Translations } from "@/locales";
+import { PlanType } from "@/types/auth";
 
 interface BillingModalProps {
   isOpen: boolean;
@@ -33,15 +34,12 @@ export function BillingModal({ isOpen, onClose, t }: BillingModalProps) {
   const isDev = isAuthorizedDeveloper(user.email);
   const isPro = user.isPremium && user.plan !== "free";
 
-  // Financial breakdown calculation based on active tier
-  const planPrices: Record<string, { total: number; nameDe: string; nameTr: string; nameEn: string }> = {
-    career: { total: 9.99, nameDe: "Karriere-Report (Einmalig)", nameTr: "Kariyer Raporu", nameEn: "Career Report" },
-    semester: { total: 9.99, nameDe: "Semester-Pass (Pro All-Access)", nameTr: "Dönemlik Pro Paket", nameEn: "Semester Pass" },
-    master: { total: 9.99, nameDe: "Master-Hunter (Jahreszugang)", nameTr: "Master & Yurt Dışı Paketi", nameEn: "Master Hunter" },
+  const planPrices: Record<PlanType, { total: number; nameDe: string; nameTr: string; nameEn: string }> = {
+    pro: { total: 9.99, nameDe: "KarriereBuch PRO (All-Access)", nameTr: "KarriereBuch PRO (Tam Erişim)", nameEn: "KarriereBuch PRO (All-Access)" },
     free: { total: 0, nameDe: "Kostenloser Basis-Zugang", nameTr: "Ücretsiz Plan", nameEn: "Free Access" },
   };
 
-  const currentTier = planPrices[user.plan] || planPrices.semester;
+  const currentTier = planPrices[user.plan] || planPrices.pro;
   const grossTotal = isDev ? 0 : currentTier.total;
   const vatRate = 0.19; // 19% German MwSt.
   const netAmount = (grossTotal / (1 + vatRate)).toFixed(2);

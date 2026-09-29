@@ -6,89 +6,40 @@ interface LocalizedPlan {
   description: string;
   amountCents: number;
   currency: string;
-  planKey: "career" | "semester" | "master";
+  planKey: "pro";
 }
 
-const LOCALIZED_PLANS: Record<"de" | "tr" | "en", Record<string, LocalizedPlan>> = {
+const PRO_PLAN_CONFIG: Record<"de" | "tr" | "en", LocalizedPlan> = {
   de: {
-    career: {
-      name: "Karriere-Report (Einmalig)",
-      description: "Gezielte Moduloptimierung für Ihr Karriereziel, ATS CV-Vorlagen & 3 gespeicherte Pläne",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "career",
-    },
-    semester: {
-      name: "Semester-Pass (Pro All-Access)",
-      description: "Alle Karriereprofile, Wahl A & B Katalogfilter, DACH-Gehaltsmatrix & unbegrenzte Pläne",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "semester",
-    },
-    master: {
-      name: "Master-Hunter (Jahreszugang)",
-      description: "Bologna-Konformität, ECTS-Audits, KI-Modulanalysen & Masterbewerbungs-Optimierung für 1 Jahr",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "master",
-    },
+    name: "KarriereBuch PRO (All-Access)",
+    description: "Vollständiger Zugriff auf alle Karriereprofile, DACH-Gehaltsmatrix, Wahlfilter & ECTS-Audits",
+    amountCents: 999,
+    currency: "eur",
+    planKey: "pro",
   },
   tr: {
-    career: {
-      name: "Kariyer Raporu (Tek Seferlik)",
-      description: "Hedef mesleğe özel ders sıralaması, ATS CV maddeleri ve 3 adet kayıtlı plan",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "career",
-    },
-    semester: {
-      name: "Dönemlik Pro Paket (Tüm Erişim)",
-      description: "Tüm kariyer rotaları, Wahl A & B ileri katalog filtreleri, DACH maaş matrisi ve sınırsız plan",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "semester",
-    },
-    master: {
-      name: "Master & Yurt Dışı Paketi (Yıllık)",
-      description: "1 yıl tam erişim, Bologna ECTS denklik denetimi, sınırsız yapay zeka müfredat analizi",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "master",
-    },
+    name: "KarriereBuch PRO (Tam Erişim)",
+    description: "Tüm kariyer rotaları, sektör analizleri, DACH maaş matrisi ve Bologna ECTS denetimi",
+    amountCents: 999,
+    currency: "eur",
+    planKey: "pro",
   },
   en: {
-    career: {
-      name: "Career Report (One-Time)",
-      description: "Targeted course optimization for your dream role, ATS CV bullets & 3 saved plans",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "career",
-    },
-    semester: {
-      name: "Semester Pass (Pro All-Access)",
-      description: "All career tracks, Wahl A & B catalog filters, DACH salary insights & unlimited plans",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "semester",
-    },
-    master: {
-      name: "Master Hunter (Annual Access)",
-      description: "1-year full access, Bologna ECTS compliance audit, unlimited AI curriculum analyses",
-      amountCents: 999,
-      currency: "eur",
-      planKey: "master",
-    },
+    name: "KarriereBuch PRO (All-Access)",
+    description: "Complete access to all career tracks, DACH salary matrix, catalog filters & ECTS audits",
+    amountCents: 999,
+    currency: "eur",
+    planKey: "pro",
   },
 };
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const { plan = "semester", email, userId, locale = "de" } = body;
+    const { email, userId, locale = "de" } = body;
 
     const selectedLocale = (["de", "tr", "en"].includes(locale) ? locale : "de") as "de" | "tr" | "en";
-    const planConfig =
-      LOCALIZED_PLANS[selectedLocale][plan] || LOCALIZED_PLANS[selectedLocale].semester;
+    const planConfig = PRO_PLAN_CONFIG[selectedLocale];
 
     const origin = getAppBaseUrl(req);
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;

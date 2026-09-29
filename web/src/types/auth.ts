@@ -1,6 +1,6 @@
 import { PlannedModule } from "./curriculum";
 
-export type PlanType = "free" | "career" | "semester" | "master";
+export type PlanType = "free" | "pro";
 
 export type FeatureGate =
   | "career"
