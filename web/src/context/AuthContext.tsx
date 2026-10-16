@@ -1,10 +1,12 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan, FeatureGate } from "@/types/auth";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
+import { User, AuthContextType, PlanType, UserPreferences, SavedStudyPlan, FeatureGate, InvitedFriend } from "@/types/auth";
 
 const STORAGE_KEY = "karrierebuch_auth_user";
 const ENTITLEMENTS_KEY = "karrierebuch_paid_entitlements";
+const REFERRED_BY_KEY = "karrierebuch_referred_by";
+const GUEST_REF_CODE_KEY = "karrierebuch_guest_ref_code";
 
 export const AUTHORIZED_PRO_EMAILS: string[] = [
   "kaganbgd@gmail.com",
@@ -111,10 +113,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [savedPlans, setSavedPlans] = useState<SavedStudyPlan[]>([]);
+  const [invitedFriends, setInvitedFriends] = useState<InvitedFriend[]>([]);
+  const [referredByCode, setReferredByCode] = useState<string | null>(null);
+  const [guestRefCode, setGuestRefCode] = useState<string>("kb-student");
 
-  // Restore user session from localStorage on mount
+  // Restore user session and referral tracking from localStorage on mount
   useEffect(() => {
     try {
+      // 0. Check for incoming ?ref= parameter in URL
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const incomingRef = params.get("ref")?.trim();
+        if (incomingRef) {
+          localStorage.setItem(REFERRED_BY_KEY, incomingRef);
+          setReferredByCode(incomingRef);
+        } else {
+          const savedRef = localStorage.getItem(REFERRED_BY_KEY);
+          if (savedRef) setReferredByCode(savedRef);
+        }
+
+        // Ensure guest has a persistent referral code
+        let savedGuestCode = localStorage.getItem(GUEST_REF_CODE_KEY);
+        if (!savedGuestCode) {
+          savedGuestCode = `kb-${Math.random().toString(36).substring(2, 7)}`;
+          localStorage.setItem(GUEST_REF_CODE_KEY, savedGuestCode);
+        }
+        setGuestRefCode(savedGuestCode);
+      }
+
       const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("karrierbuch_auth_user");
       if (stored) {
         const parsed: User = JSON.parse(stored);
@@ -496,6 +522,108 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // Compute clean referral code for current user or guest
+  const referralCode = useMemo(() => {
+    if (user?.email) {
+      const prefix = user.email
+        .split("@")[0]
+        .replace(/[^a-z0-9]/gi, "")
+        .toLowerCase()
+        .slice(0, 10);
+      return `kb-${prefix || "stud"}`;
+    }
+    return guestRefCode;
+  }, [user?.email, guestRefCode]);
+
+  // Load invited friends list for user or guest
+  useEffect(() => {
+    try {
+      const key = `karrierebuch_referrals_${user?.id || "guest"}`;
+      let raw = localStorage.getItem(key);
+      if (!raw && user?.id && user.id !== "guest") {
+        const guestRaw = localStorage.getItem("karrierebuch_referrals_guest");
+        if (guestRaw) {
+          raw = guestRaw;
+          localStorage.setItem(key, guestRaw);
+        }
+      }
+      if (raw) {
+        setInvitedFriends(JSON.parse(raw));
+      } else {
+        setInvitedFriends([]);
+      }
+    } catch (e) {
+      console.warn("Failed to load referrals:", e);
+      setInvitedFriends([]);
+    }
+  }, [user?.id]);
+
+  // Record an invited friend (via email invite, WhatsApp share, Telegram share, or simulation)
+  const recordReferralInvite = useCallback(
+    (identifier: string, status: "invited" | "joined" = "joined") => {
+      const cleanId = identifier.trim();
+      if (!cleanId) return;
+
+      setInvitedFriends((prev) => {
+        // Avoid exact duplicate email invites
+        if (prev.some((f) => f.identifier.toLowerCase() === cleanId.toLowerCase())) {
+          return prev;
+        }
+        const newEntry: InvitedFriend = {
+          id: `ref_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          identifier: cleanId,
+          invitedAt: new Date().toISOString(),
+          status,
+        };
+        const updated = [newEntry, ...prev];
+        try {
+          const key = `karrierebuch_referrals_${user?.id || "guest"}`;
+          localStorage.setItem(key, JSON.stringify(updated));
+        } catch (e) {
+          console.warn("Failed to save referral:", e);
+        }
+        return updated;
+      });
+    },
+    [user?.id]
+  );
+
+  // Claim 1-Month PRO Semester-Pass when 2+ classmates are invited
+  const claimReferralReward = useCallback((): boolean => {
+    if (invitedFriends.length < 2) return false;
+
+    const rewardPlanName = "KarriereBuch PRO (Empfehlungs-Bonus • 1 Monat)";
+
+    if (user) {
+      const updated: User = {
+        ...user,
+        isPremium: true,
+        plan: "pro",
+        planName: isAuthorizedDeveloper(user.email)
+          ? "KarriereBuch PRO (Developer Lifetime)"
+          : rewardPlanName,
+      };
+      saveEntitlementForEmail(user.email, "pro", updated.planName || rewardPlanName, "ref_bonus_2_friends");
+      saveUser(updated);
+      return true;
+    } else {
+      // Guest user claiming reward -> create a local Student PRO session
+      const guestProUser: User = {
+        id: `usr_ref_${Date.now()}`,
+        name: "Studierende/r (Empfehlungs-Bonus)",
+        email: `${referralCode}@karrierebuch.app`,
+        provider: "google",
+        isPremium: true,
+        plan: "pro",
+        planName: rewardPlanName,
+        createdAt: new Date().toISOString(),
+      };
+      saveEntitlementForEmail(guestProUser.email, "pro", rewardPlanName, "ref_bonus_2_friends");
+      saveUser(guestProUser);
+      return true;
+    }
+  }, [invitedFriends.length, user, referralCode]);
+
   return (
     <AuthContext.Provider
       value={{
@@ -512,6 +640,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         savedPlans,
         saveCurrentPlan,
         deleteSavedPlan,
+        referralCode,
+        invitedFriends,
+        referredByCode,
+        recordReferralInvite,
+        claimReferralReward,
       }}
     >
       {children}

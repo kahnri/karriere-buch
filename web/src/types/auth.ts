@@ -29,6 +29,13 @@ export interface SavedStudyPlan {
   plan: PlannedModule[];
 }
 
+export interface InvitedFriend {
+  id: string;
+  identifier: string; // email or channel
+  invitedAt: string;
+  status: "invited" | "joined";
+}
+
 export interface User {
   id: string;
   name: string;
@@ -41,6 +48,9 @@ export interface User {
   createdAt: string;
   preferences?: UserPreferences;
   stripeSessionId?: string;
+  referralCode?: string;
+  referralCount?: number;
+  referredBy?: string;
 }
 
 export interface AuthContextType {
@@ -57,4 +67,10 @@ export interface AuthContextType {
   savedPlans: SavedStudyPlan[];
   saveCurrentPlan: (name: string, planData: Omit<SavedStudyPlan, "id" | "name" | "updatedAt">) => SavedStudyPlan;
   deleteSavedPlan: (id: string) => void;
+  referralCode: string;
+  invitedFriends: InvitedFriend[];
+  referredByCode: string | null;
+  recordReferralInvite: (identifier: string, status?: "invited" | "joined") => void;
+  claimReferralReward: () => boolean;
 }
+

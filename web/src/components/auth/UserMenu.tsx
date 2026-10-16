@@ -16,7 +16,7 @@ interface UserMenuProps {
 }
 
 export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, onOpenBilling, onOpenReferral, compact }: UserMenuProps) {
-  const { user, logout, togglePremium, loginAsDeveloper, savedPlans } = useAuth();
+  const { user, logout, togglePremium, savedPlans, invitedFriends } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -204,27 +204,6 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, onOpe
               </button>
             )}
 
-            {/* Billing & Invoices Action */}
-            {onOpenBilling && (
-              <button
-                onClick={() => {
-                  setIsOpen(false);
-                  onOpenBilling();
-                }}
-                className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-2">
-                  <Receipt className="w-3.5 h-3.5 text-[#121212] dark:text-white" />
-                  <span>Abo & Rechnungen</span>
-                </div>
-                {isPro && (
-                  <span className="text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 px-1.5 py-0.2 rounded-md">
-                    Stripe
-                  </span>
-                )}
-              </button>
-            )}
-
             {/* Referral / Invite Classmates Action */}
             {onOpenReferral && (
               <button
@@ -232,14 +211,14 @@ export function UserMenu({ t, onOpenAuth, onOpenUpgrade, onOpenSavedPlans, onOpe
                   setIsOpen(false);
                   onOpenReferral();
                 }}
-                className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center justify-between transition-colors cursor-pointer"
+                className="w-full px-3 py-2 rounded-xl bg-amber-50/70 hover:bg-amber-100/80 dark:bg-amber-950/30 dark:hover:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/50 text-xs font-bold text-[#121212] dark:text-[#F5F5F5] flex items-center justify-between transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <Gift className="w-3.5 h-3.5 text-amber-500" />
                   <span>Kommilitonen einladen</span>
                 </div>
-                <span className="text-[9px] font-bold bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.2 rounded-md">
-                  Bonus
+                <span className="text-[9px] font-extrabold bg-amber-400 text-amber-950 px-1.5 py-0.2 rounded-md">
+                  {Math.min(invitedFriends?.length || 0, 2)}/2 Bonus
                 </span>
               </button>
             )}

@@ -23,7 +23,7 @@ import { StudyPlanPanel } from "@/components/StudyPlanPanel";
 import { ModuleDetailModal } from "@/components/ModuleDetailModal";
 import { generateOptimalPlan } from "@/utils/planner";
 import { computeGraphLayout, ViewMode, CatalogFilter } from "@/utils/graphLayout";
-import { ArrowLeft, Network, Calendar } from "lucide-react";
+import { ArrowLeft, Network, Calendar, Gift, X } from "lucide-react";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
@@ -38,8 +38,9 @@ const dataset = rawDataset as unknown as CurriculumDataset;
 const careersData = rawCareers.careers as unknown as CareerTarget[];
 
 function MainApp() {
-  const { user, updatePreferences, upgradePlan, setAuthenticatedGoogleUser, hasFeatureAccess } = useAuth();
+  const { user, updatePreferences, upgradePlan, setAuthenticatedGoogleUser, hasFeatureAccess, referredByCode } = useAuth();
   const isPremium = user?.isPremium ?? false;
+  const [dismissedRefBanner, setDismissedRefBanner] = useState(false);
 
   // Navigation & Localization - German as Primary Default
   const [locale, setLocale] = useState<Locale>("de");
@@ -573,6 +574,19 @@ function MainApp() {
           }}
           t={t}
         />
+
+        <BillingModal
+          isOpen={isBillingModalOpen}
+          onClose={() => setIsBillingModalOpen(false)}
+          t={t}
+        />
+
+        <ReferralModal
+          isOpen={isReferralModalOpen}
+          onClose={() => setIsReferralModalOpen(false)}
+          t={t}
+          locale={locale}
+        />
       </div>
     );
   }
@@ -580,6 +594,29 @@ function MainApp() {
   // Landing Page View
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
+      {/* Incoming Referral Welcome Banner (?ref=...) */}
+      {referredByCode && !dismissedRefBanner && (
+        <div className="bg-gradient-to-r from-amber-400 via-amber-300 to-orange-400 text-amber-950 px-4 py-2 text-xs font-bold flex items-center justify-between gap-3 shadow-xs">
+          <div className="max-w-[1600px] mx-auto flex items-center justify-center gap-2 flex-1 text-center">
+            <Gift className="w-4 h-4 shrink-0" />
+            <span>
+              {locale === "tr"
+                ? `🎉 Bir dönem arkadaşın (${referredByCode}) seni KarriereBuch'a davet etti! Modül el kitabını yükle veya demoyu dene.`
+                : locale === "en"
+                ? `🎉 A classmate (${referredByCode}) invited you to KarriereBuch! Upload your module handbook or try the demo.`
+                : `🎉 Du wurdest von einem Kommilitonen (${referredByCode}) eingeladen! Lade dein Modulhandbuch hoch oder starte die Demo.`}
+            </span>
+          </div>
+          <button
+            onClick={() => setDismissedRefBanner(true)}
+            className="p-1 rounded-lg hover:bg-black/10 transition-colors cursor-pointer shrink-0"
+            aria-label="Banner schließen"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Navbar */}
       <Navbar
         currentLocale={locale}
@@ -591,6 +628,8 @@ function MainApp() {
         onOpenUpgrade={() => handleRequirePremium("general")}
         onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
         onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+        onOpenReferral={() => setIsReferralModalOpen(true)}
+        onOpenBilling={() => setIsBillingModalOpen(true)}
       />
 
       {/* Hero Section with Dropzone */}
@@ -730,6 +769,7 @@ function MainApp() {
         isOpen={isReferralModalOpen}
         onClose={() => setIsReferralModalOpen(false)}
         t={t}
+        locale={locale}
       />
     </div>
   );

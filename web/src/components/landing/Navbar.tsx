@@ -8,6 +8,7 @@ import {
   Menu,
   X,
   Network,
+  Gift,
 } from "lucide-react";
 import { Locale, localeLabels, Translations } from "@/locales";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -23,6 +24,8 @@ interface NavbarProps {
   onOpenUpgrade?: () => void;
   onOpenSavedPlans?: () => void;
   onOpenIndustryAnalysis?: () => void;
+  onOpenReferral?: () => void;
+  onOpenBilling?: () => void;
 }
 
 export function Navbar({
@@ -34,6 +37,8 @@ export function Navbar({
   onOpenAuth,
   onOpenUpgrade,
   onOpenSavedPlans,
+  onOpenReferral,
+  onOpenBilling,
 }: NavbarProps) {
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -138,6 +143,24 @@ export function Navbar({
             )}
           </div>
 
+          {/* Referral / Invite Classmates Button (Visible to all students) */}
+          {onOpenReferral && (
+            <button
+              onClick={onOpenReferral}
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/80 dark:from-amber-950/40 dark:to-orange-950/20 hover:from-amber-100 hover:to-orange-100 dark:hover:from-amber-900/50 dark:hover:to-orange-900/30 border border-amber-300/80 dark:border-amber-700/60 text-amber-950 dark:text-amber-300 text-xs font-extrabold transition-all shadow-2xs cursor-pointer shrink-0"
+              title="Kommilitonen einladen & 1 Monat PRO gratis sichern"
+            >
+              <Gift className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span>
+                {currentLocale === "tr"
+                  ? "Arkadaşını Davet Et"
+                  : currentLocale === "en"
+                  ? "Invite Friends"
+                  : "Kommilitonen einladen"}
+              </span>
+            </button>
+          )}
+
           {/* User Menu / Profile (Desktop & Tablet) */}
           {onOpenAuth && (
             <div className="hidden sm:block">
@@ -146,6 +169,8 @@ export function Navbar({
                 onOpenAuth={onOpenAuth}
                 onOpenUpgrade={onOpenUpgrade}
                 onOpenSavedPlans={onOpenSavedPlans}
+                onOpenReferral={onOpenReferral}
+                onOpenBilling={onOpenBilling}
               />
             </div>
           )}
@@ -183,6 +208,26 @@ export function Navbar({
             <Network className="w-4 h-4" />
             <span>{t.nav.openWorkspace}</span>
           </button>
+
+          {/* Mobile Referral CTA */}
+          {onOpenReferral && (
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenReferral();
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/20 border border-amber-300 dark:border-amber-700/60 text-amber-950 dark:text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Gift className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <span>
+                {currentLocale === "tr"
+                  ? "🎁 Arkadaşını Davet Et (1 Ay PRO Kazan)"
+                  : currentLocale === "en"
+                  ? "🎁 Invite Classmates (Get 1 Month PRO)"
+                  : "🎁 Kommilitonen einladen (1 Monat PRO gratis)"}
+              </span>
+            </button>
+          )}
 
           {/* Navigation Links */}
           <div className="space-y-1 pt-1">
@@ -232,6 +277,14 @@ export function Navbar({
                 onOpenSavedPlans={() => {
                   setIsMobileMenuOpen(false);
                   onOpenSavedPlans?.();
+                }}
+                onOpenReferral={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenReferral?.();
+                }}
+                onOpenBilling={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenBilling?.();
                 }}
               />
             </div>

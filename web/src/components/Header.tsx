@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { CareerTarget } from "@/types/curriculum";
-import { GraduationCap, Briefcase, Compass, Search, Calendar, Lock, Crown, BarChart3 } from "lucide-react";
+import { GraduationCap, Briefcase, Compass, Search, Calendar, Lock, Crown, BarChart3, Gift } from "lucide-react";
 import { Locale, Translations } from "@/locales";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -83,8 +83,18 @@ export function Header({
             </div>
           </div>
 
-          {/* Mobile Right Controls: Theme, Language, User */}
+          {/* Mobile Right Controls: Referral, Theme, Language, User */}
           <div className="flex items-center gap-1.5 md:hidden shrink-0">
+            {onOpenReferral && (
+              <button
+                onClick={onOpenReferral}
+                className="p-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 text-amber-700 dark:text-amber-400 cursor-pointer"
+                title="Kommilitonen einladen"
+              >
+                <Gift className="w-4 h-4" />
+              </button>
+            )}
+
             <ThemeToggle />
 
             <LanguageSelector
@@ -240,6 +250,20 @@ export function Header({
               onLocaleChange={onLocaleChange}
             />
           </div>
+
+          {/* Desktop Referral Button */}
+          {onOpenReferral && (
+            <button
+              onClick={onOpenReferral}
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 border border-amber-300 dark:border-amber-700/60 text-amber-950 dark:text-amber-300 text-xs font-bold transition-colors cursor-pointer shrink-0 shadow-2xs"
+              title="Kommilitonen einladen & 1 Monat PRO gratis sichern"
+            >
+              <Gift className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span className="hidden xl:inline">
+                {currentLocale === "tr" ? "Davet Et" : currentLocale === "en" ? "Invite" : "Einladen"}
+              </span>
+            </button>
+          )}
 
           {/* Desktop Theme Toggle */}
           <div className="hidden md:block">
