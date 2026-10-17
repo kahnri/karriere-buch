@@ -684,7 +684,10 @@ function MainApp() {
       />
 
       {/* Frequently Asked Questions (FAQ for Google Rich Snippets & AI LLM Extraction) */}
-      <FAQSection t={t} />
+      <FAQSection
+        t={t}
+        onTryDemo={() => handleStartAnalysis("Muster_Curriculum_MSc_Maschinenbau.pdf")}
+      />
 
       {/* Footer (with Impressum & Datenschutz links) */}
       <Footer t={t} onOpenLegal={setLegalModalType} />
