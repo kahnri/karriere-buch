@@ -498,6 +498,7 @@ function MainApp() {
               onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
               t={t}
               locale={locale}
+              storageKey={`${currentDataset.program.university}_${currentDataset.program.degree}`}
             />
           </div>
         </div>
@@ -505,6 +506,8 @@ function MainApp() {
         <ModuleDetailModal
           module={activeModule}
           onClose={() => setActiveModuleId(null)}
+          onSelectModule={setActiveModuleId}
+          allModulesMap={allModulesMap}
           t={t}
         />
 

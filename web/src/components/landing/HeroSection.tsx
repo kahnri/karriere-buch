@@ -138,40 +138,93 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
                 </span>
               </div>
               <div className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-stone-200/60 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
-                100% automatische Erkennung
+                Klicke rechts auf ein Modul zum Vergleichen
               </div>
             </div>
 
             {/* Split Comparison View */}
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-stone-200 dark:divide-stone-800">
-              {/* Left: The Bureaucratic University PDF */}
-              <div className="p-5 sm:p-6 space-y-3 bg-stone-50/30 dark:bg-[#161514]">
-                <div className="flex items-center justify-between text-xs font-mono text-stone-500 dark:text-stone-400">
-                  <span className="flex items-center gap-1.5 font-bold text-stone-700 dark:text-stone-300">
-                    <BookOpen className="w-3.5 h-3.5 text-stone-400" />
-                    {t.hero.previewPdfTitle}
-                  </span>
-                  <span>Seite 84 / 148</span>
-                </div>
-
-                <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-800/80 bg-white dark:bg-[#1E1C1A] font-mono text-[11px] leading-relaxed text-stone-700 dark:text-stone-300 space-y-2">
-                  <div className="text-stone-400 text-[10px] pb-1 border-b border-stone-100 dark:border-stone-800 flex justify-between">
-                    <span>MODUL-ID: M-INF-204</span>
-                    <span>PO 2024 / B.Sc.</span>
-                  </div>
-                  <p className="font-bold text-stone-900 dark:text-white">
-                    Höhere Mathematik II (Differentialgleichungen & Vektoranalysis)
-                  </p>
-                  <p className="text-[10px] text-stone-600 dark:text-stone-400">
-                    8 ECTS • Turnus: Nur im Sommersemester (SoSe)
-                  </p>
-                  <div className="p-2 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-[10px] text-amber-800 dark:text-amber-300 flex items-start gap-1.5">
-                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Zulassungsvoraussetzung gem. §8 Abs. 2:</strong> Bestehen der Modulprüfung &quot;Höhere Mathematik I&quot;.
+              {/* Left: The Bureaucratic University PDF (Synchronized with selected node) */}
+              <div className="p-5 sm:p-6 space-y-3 bg-stone-50/30 dark:bg-[#161514] flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs font-mono text-stone-500 dark:text-stone-400">
+                    <span className="flex items-center gap-1.5 font-bold text-stone-700 dark:text-stone-300">
+                      <BookOpen className="w-3.5 h-3.5 text-stone-400" />
+                      {t.hero.previewPdfTitle}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-stone-200/70 dark:bg-stone-800 text-[11px] font-bold">
+                      {activePreviewStep === 1
+                        ? "Seite 42 / 148"
+                        : activePreviewStep === 2
+                        ? "Seite 84 / 148"
+                        : "Seite 119 / 148"}
                     </span>
                   </div>
+
+                  {activePreviewStep === 1 && (
+                    <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-800/80 bg-white dark:bg-[#1E1C1A] font-mono text-[11px] leading-relaxed text-stone-700 dark:text-stone-300 space-y-2 transition-all">
+                      <div className="text-stone-400 text-[10px] pb-1 border-b border-stone-100 dark:border-stone-800 flex justify-between">
+                        <span>MODUL-ID: M-INF-101</span>
+                        <span>PO 2024 / B.Sc.</span>
+                      </div>
+                      <p className="font-bold text-stone-900 dark:text-white">
+                        Höhere Mathematik I (Lineare Algebra & Analysis I)
+                      </p>
+                      <p className="text-[10px] text-stone-600 dark:text-stone-400">
+                        8 ECTS • Turnus: Nur im Wintersemester (WiSe) • Pflichtmodul
+                      </p>
+                      <div className="p-2 rounded bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-[10px] text-stone-700 dark:text-stone-300">
+                        <strong>Verwendbarkeit gem. §6:</strong> Basismodul für Höhere Mathematik II sowie alle quantitativen Vertiefungsmodule.
+                      </div>
+                    </div>
+                  )}
+
+                  {activePreviewStep === 2 && (
+                    <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-800/80 bg-white dark:bg-[#1E1C1A] font-mono text-[11px] leading-relaxed text-stone-700 dark:text-stone-300 space-y-2 transition-all">
+                      <div className="text-stone-400 text-[10px] pb-1 border-b border-stone-100 dark:border-stone-800 flex justify-between">
+                        <span>MODUL-ID: M-INF-204</span>
+                        <span>PO 2024 / B.Sc.</span>
+                      </div>
+                      <p className="font-bold text-stone-900 dark:text-white">
+                        Höhere Mathematik II (Differentialgleichungen & Vektoranalysis)
+                      </p>
+                      <p className="text-[10px] text-stone-600 dark:text-stone-400">
+                        8 ECTS • Turnus: Nur im Sommersemester (SoSe)
+                      </p>
+                      <div className="p-2 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-[10px] text-amber-800 dark:text-amber-300 flex items-start gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>
+                          <strong>Zulassungsvoraussetzung gem. §8 Abs. 2:</strong> Bestehen der Modulprüfung &quot;Höhere Mathematik I&quot;.
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {activePreviewStep === 3 && (
+                    <div className="p-4 rounded-xl border border-stone-200 dark:border-stone-800/80 bg-white dark:bg-[#1E1C1A] font-mono text-[11px] leading-relaxed text-stone-700 dark:text-stone-300 space-y-2 transition-all">
+                      <div className="text-stone-400 text-[10px] pb-1 border-b border-stone-100 dark:border-stone-800 flex justify-between">
+                        <span>MODUL-ID: M-PRO-312</span>
+                        <span>PO 2024 / Wahlpflicht</span>
+                      </div>
+                      <p className="font-bold text-stone-900 dark:text-white">
+                        Maschinelles Lernen in der Produktion (Industrial AI)
+                      </p>
+                      <p className="text-[10px] text-stone-600 dark:text-stone-400">
+                        6 ECTS • Turnus: WiSe • Schwerpunkt: IT in Produktion & Logistik
+                      </p>
+                      <div className="p-2 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-[10px] text-amber-800 dark:text-amber-300 flex items-start gap-1.5">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>
+                          <strong>Voraussetzung gem. §11:</strong> Erfolgreicher Abschluss von &quot;Höhere Mathematik II&quot; (M-INF-204).
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
+
+                <p className="text-[11px] text-stone-500 dark:text-stone-400 pt-2">
+                  Statt 148 Seiten nach Paragraphen zu durchsuchen, erkennt KarriereBuch jede Regel automatisch.
+                </p>
               </div>
 
               {/* Right: What KarriereBuch Turns It Into (Interactive Graph Preview) */}
@@ -187,10 +240,10 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
                 </div>
 
                 {/* Interactive Node Pills */}
-                <div className="space-y-2 pt-1">
+                <div className="space-y-1.5 pt-1">
                   <div
                     onClick={() => setActivePreviewStep(1)}
-                    className={`p-3 rounded-xl border text-xs transition-all cursor-pointer flex items-center justify-between ${
+                    className={`p-2.5 rounded-xl border text-xs transition-all cursor-pointer flex items-center justify-between ${
                       activePreviewStep === 1
                         ? "border-[#E5322D] bg-rose-50/50 dark:bg-rose-950/20 shadow-2xs"
                         : "border-stone-200 dark:border-stone-800 hover:border-stone-300 bg-stone-50/50 dark:bg-[#161514]"
@@ -200,19 +253,19 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
                       <span className="w-5 h-5 rounded-md bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold">✓</span>
                       <div>
                         <p className="font-bold text-stone-900 dark:text-white">1. Höhere Mathematik I</p>
-                        <p className="text-[10px] text-stone-500">8 ECTS • WiSe • Bestanden</p>
+                        <p className="text-[10px] text-stone-500">8 ECTS • 1. Sem (WiSe) • Bestanden (1,7)</p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Voraussetzung erfüllt</span>
+                    <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Erfüllt</span>
                   </div>
 
                   <div className="flex justify-center">
-                    <span className="text-xs font-mono text-stone-400">↓ schaltet frei</span>
+                    <span className="text-[10px] font-mono text-stone-400">↓ schaltet frei</span>
                   </div>
 
                   <div
                     onClick={() => setActivePreviewStep(2)}
-                    className={`p-3 rounded-xl border text-xs transition-all cursor-pointer flex items-center justify-between ${
+                    className={`p-2.5 rounded-xl border text-xs transition-all cursor-pointer flex items-center justify-between ${
                       activePreviewStep === 2
                         ? "border-[#E5322D] bg-rose-50/50 dark:bg-rose-950/20 shadow-2xs"
                         : "border-stone-200 dark:border-stone-800 hover:border-stone-300 bg-stone-50/50 dark:bg-[#161514]"
@@ -222,13 +275,49 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
                       <span className="w-5 h-5 rounded-md bg-[#E5322D] text-white flex items-center justify-center text-[10px] font-bold">2</span>
                       <div>
                         <p className="font-bold text-stone-900 dark:text-white">2. Höhere Mathematik II</p>
-                        <p className="text-[10px] text-stone-500">8 ECTS • Nur SoSe • Ideal für 2. Semester</p>
+                        <p className="text-[10px] text-stone-500">8 ECTS • 2. Sem (Nur SoSe)</p>
                       </div>
                     </div>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300">
                       Keine Wartezeit
                     </span>
                   </div>
+
+                  <div className="flex justify-center">
+                    <span className="text-[10px] font-mono text-stone-400">↓ schaltet frei</span>
+                  </div>
+
+                  <div
+                    onClick={() => setActivePreviewStep(3)}
+                    className={`p-2.5 rounded-xl border text-xs transition-all cursor-pointer flex items-center justify-between ${
+                      activePreviewStep === 3
+                        ? "border-[#E5322D] bg-rose-50/50 dark:bg-rose-950/20 shadow-2xs"
+                        : "border-stone-200 dark:border-stone-800 hover:border-stone-300 bg-stone-50/50 dark:bg-[#161514]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-md bg-amber-500 text-white flex items-center justify-center text-[10px] font-bold">3</span>
+                      <div>
+                        <p className="font-bold text-stone-900 dark:text-white">3. Maschinelles Lernen in der Produktion</p>
+                        <p className="text-[10px] text-stone-500">6 ECTS • 3. Sem (WiSe) • ✨ KI-Karrierepfad</p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300">
+                      Top-Match
+                    </span>
+                  </div>
+                </div>
+
+                {/* Direct Action into Live Workspace */}
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={onTryDemo}
+                    className="w-full py-2 px-3 rounded-xl bg-stone-100 dark:bg-[#22201E] hover:bg-stone-200/80 dark:hover:bg-[#2B2825] text-stone-800 dark:text-stone-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>Kompletten Studienplan interaktiv öffnen</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#E5322D]" />
+                  </button>
                 </div>
               </div>
             </div>
