@@ -9,6 +9,11 @@ import {
   X,
   Network,
   Gift,
+  Calculator,
+  GraduationCap,
+  MessageSquare,
+  FileText,
+  Sparkles,
 } from "lucide-react";
 import { Locale, localeLabels, Translations } from "@/locales";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -41,15 +46,20 @@ export function Navbar({
   onOpenBilling,
 }: NavbarProps) {
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
+  const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const langRef = useRef<HTMLDivElement>(null);
+  const toolsRef = useRef<HTMLDivElement>(null);
 
-  // Close language menu when clicking outside
+  // Close dropdown menus when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (langRef.current && !langRef.current.contains(event.target as Node)) {
         setIsLangMenuOpen(false);
+      }
+      if (toolsRef.current && !toolsRef.current.contains(event.target as Node)) {
+        setIsToolsMenuOpen(false);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
@@ -58,10 +68,12 @@ export function Navbar({
 
   return (
     <nav className="sticky top-0 z-50 bg-[#FAF9F5]/95 dark:bg-[#141312]/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 font-sans h-16 sm:h-[68px] px-3 sm:px-6 lg:px-8 flex items-center justify-between shadow-2xs transition-colors w-full max-w-[100vw]">
-      <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between gap-4">
-        
-        {/* Left Side: Brand Logo Only */}
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+      <div className="max-w-[1520px] w-full mx-auto flex items-center justify-between gap-4">
+        {/* Left Side: Brand Logo */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0 group"
+        >
           <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden shadow-xs group-hover:scale-105 transition-transform border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1E1C1A] flex items-center justify-center">
             <Image
               src="/logo.png"
@@ -77,40 +89,107 @@ export function Navbar({
           </span>
         </Link>
 
-        {/* Center: Clean navigation links */}
-        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
-          <Link
-            href="/#how-it-works"
-            className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
-          >
-            {t.nav.howItWorks}
-          </Link>
+        {/* Center: Clean 4-item navigation with Tools Popover */}
+        <div className="hidden lg:flex items-center gap-7 whitespace-nowrap">
           <Link
             href="/#features"
             className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
           >
             {t.nav.features}
           </Link>
-          <Link
-            href="/rechner"
-            className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
-          >
-            {currentLocale === "tr"
-              ? "ECTS Hesaplayıcı"
-              : currentLocale === "en"
-              ? "ECTS Calculator"
-              : "ECTS-Rechner"}
-          </Link>
-          <Link
-            href="/hochschulen"
-            className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
-          >
-            {currentLocale === "tr"
-              ? "Üniversiteler"
-              : currentLocale === "en"
-              ? "Universities"
-              : "Hochschulen"}
-          </Link>
+
+          {/* Studientools & Hochschulen Dropdown */}
+          <div className="relative" ref={toolsRef}>
+            <button
+              type="button"
+              onClick={() => setIsToolsMenuOpen(!isToolsMenuOpen)}
+              className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2 cursor-pointer"
+            >
+              <span>
+                {currentLocale === "tr"
+                  ? "Araçlar & Üniversiteler"
+                  : currentLocale === "en"
+                  ? "Tools & Universities"
+                  : "Studientools & Hochschulen"}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                  isToolsMenuOpen ? "rotate-180 text-[#E5322D]" : ""
+                }`}
+              />
+            </button>
+
+            {isToolsMenuOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-80 rounded-2xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 shadow-2xl p-2 z-50 animate-in fade-in duration-100 space-y-1">
+                <Link
+                  href="/rechner"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-[#FDF2F2] dark:bg-[#381B1A] text-[#E5322D] flex items-center justify-center shrink-0 mt-0.5">
+                    <Calculator className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      {currentLocale === "tr"
+                        ? "ECTS & Not Hesaplayıcı"
+                        : currentLocale === "en"
+                        ? "ECTS & Grade Calculator"
+                        : "ECTS- & Notenrechner"}
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      {currentLocale === "tr"
+                        ? "Ağırlıklı not ortalaması, haftalık iş yükü ve 300-ECTS kontrolü"
+                        : currentLocale === "en"
+                        ? "Weighted GPA, weekly workload & 300-ECTS Master check"
+                        : "Gewichtete Note, Workload mit Werkstudentenjob & BAföG-Check"}
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/hochschulen"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-amber-100/80 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <GraduationCap className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      {currentLocale === "tr"
+                        ? "DACH Üniversiteler Rehberi"
+                        : currentLocale === "en"
+                        ? "DACH Universities Directory"
+                        : "DACH Hochschulen (12 Unis)"}
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      TU Dortmund, RWTH, TUM, KIT, FH Dortmund, ETH Zürich, TU Wien
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/#how-it-works"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <FileText className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      {t.nav.howItWorks}
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      {t.nav.curriculumMapDesc}
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            )}
+          </div>
+
           <Link
             href="/forum"
             className="text-xs xl:text-sm font-extrabold text-[#1C1917] dark:text-white hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2 inline-flex items-center gap-1.5"
@@ -120,12 +199,14 @@ export function Navbar({
               DE
             </span>
           </Link>
+
           <Link
             href="/#pricing"
             className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
           >
             {t.nav.pricing}
           </Link>
+
           <Link
             href="/about"
             className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
@@ -134,21 +215,29 @@ export function Navbar({
           </Link>
         </div>
 
-        {/* Right Side: Theme Switcher, Language Selector, User Menu, Primary CTA, Hamburger */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Right Side: Compact Controls */}
+        <div className="flex items-center gap-2 shrink-0">
           {/* Theme Switcher */}
           <ThemeToggle />
 
-          {/* Language Selector placed on the RIGHT */}
+          {/* Language Selector */}
           <div className="relative shrink-0" ref={langRef}>
             <button
               onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#374151] dark:text-[#D1D5DB] hover:text-[#111827] dark:hover:text-white hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] border border-[#E5E7EB] dark:border-[#262A33] transition-colors cursor-pointer shadow-2xs"
               aria-label="Sprache wählen / Dil seçin"
             >
-              <span className="text-base leading-none">{localeLabels[currentLocale].flag}</span>
-              <span className="text-xs uppercase tracking-wider font-extrabold">{currentLocale}</span>
-              <ChevronDown className={`w-3 h-3 text-[#9CA3AF] transition-transform duration-150 ${isLangMenuOpen ? "rotate-180 text-[#E5322D]" : ""}`} />
+              <span className="text-base leading-none">
+                {localeLabels[currentLocale].flag}
+              </span>
+              <span className="text-xs uppercase tracking-wider font-extrabold">
+                {currentLocale}
+              </span>
+              <ChevronDown
+                className={`w-3 h-3 text-[#9CA3AF] transition-transform duration-150 ${
+                  isLangMenuOpen ? "rotate-180 text-[#E5322D]" : ""
+                }`}
+              />
             </button>
 
             {isLangMenuOpen && (
@@ -161,7 +250,9 @@ export function Navbar({
                       setIsLangMenuOpen(false);
                     }}
                     className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs text-left hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors cursor-pointer ${
-                      currentLocale === loc ? "text-[#E5322D] font-bold bg-[#FDF2F2] dark:bg-[#381B1A]" : "text-[#4B5563] dark:text-[#D1D5DB]"
+                      currentLocale === loc
+                        ? "text-[#E5322D] font-bold bg-[#FDF2F2] dark:bg-[#381B1A]"
+                        : "text-[#4B5563] dark:text-[#D1D5DB]"
                     }`}
                   >
                     <span className="text-sm">{localeLabels[loc].flag}</span>
@@ -172,25 +263,25 @@ export function Navbar({
             )}
           </div>
 
-          {/* Referral / Invite Classmates Button (Visible to all students) */}
+          {/* Compact Referral Pill */}
           {onOpenReferral && (
             <button
               onClick={onOpenReferral}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/80 dark:from-amber-950/40 dark:to-orange-950/20 hover:from-amber-100 hover:to-orange-100 dark:hover:from-amber-900/50 dark:hover:to-orange-900/30 border border-amber-300/80 dark:border-amber-700/60 text-amber-950 dark:text-amber-300 text-xs font-extrabold transition-all shadow-2xs cursor-pointer shrink-0"
+              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/80 dark:from-amber-950/40 dark:to-orange-950/20 hover:from-amber-100 hover:to-orange-100 dark:hover:from-amber-900/50 dark:hover:to-orange-900/30 border border-amber-300/80 dark:border-amber-700/60 text-amber-950 dark:text-amber-300 text-xs font-extrabold transition-all shadow-2xs cursor-pointer shrink-0"
               title="Kommilitonen einladen & 1 Monat PRO gratis sichern"
             >
               <Gift className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span>
+              <span className="hidden xl:inline">
                 {currentLocale === "tr"
-                  ? "Arkadaşını Davet Et"
+                  ? "1 Ay PRO"
                   : currentLocale === "en"
-                  ? "Invite Friends"
-                  : "Kommilitonen einladen"}
+                  ? "Free PRO"
+                  : "Gratis PRO"}
               </span>
             </button>
           )}
 
-          {/* User Menu / Profile (Desktop & Tablet) */}
+          {/* User Menu / Profile */}
           {onOpenAuth && (
             <div className="hidden sm:block">
               <UserMenu
@@ -204,10 +295,10 @@ export function Navbar({
             </div>
           )}
 
-          {/* Clean Primary CTA Button */}
+          {/* Primary CTA Button */}
           <button
             onClick={onOpenWorkspace}
-            className="hidden sm:inline-flex items-center bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-xs hover:shadow-md transition-all active:scale-[0.98] shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center bg-[#E5322D] hover:bg-[#D42A25] text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-xs hover:shadow-md transition-all active:scale-[0.98] shrink-0 cursor-pointer whitespace-nowrap"
           >
             {t.nav.openWorkspace}
           </button>
@@ -218,7 +309,11 @@ export function Navbar({
             className="lg:hidden p-2 rounded-xl text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] border border-transparent hover:border-[#E5E7EB] dark:hover:border-[#262A33] transition-colors cursor-pointer"
             aria-label="Menü öffnen"
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5 text-[#E5322D]" /> : <Menu className="w-5 h-5" />}
+            {isMobileMenuOpen ? (
+              <X className="w-5 h-5 text-[#E5322D]" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
@@ -261,11 +356,40 @@ export function Navbar({
           {/* Navigation Links */}
           <div className="space-y-1 pt-1">
             <Link
-              href="/#how-it-works"
+              href="/forum"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-extrabold text-[#E5322D] bg-[#FDF2F2]/60 dark:bg-[#381B1A]/40 transition-colors"
             >
-              {t.nav.howItWorks}
+              <span>Studierenden-Forum (DE)</span>
+              <MessageSquare className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/rechner"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              <span>
+                {currentLocale === "tr"
+                  ? "ECTS & Not Hesaplayıcı"
+                  : currentLocale === "en"
+                  ? "ECTS & Grade Calculator"
+                  : "ECTS- & Notenrechner"}
+              </span>
+              <Calculator className="w-4 h-4 text-stone-400" />
+            </Link>
+            <Link
+              href="/hochschulen"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              <span>
+                {currentLocale === "tr"
+                  ? "Üniversiteler (DACH)"
+                  : currentLocale === "en"
+                  ? "Universities (DACH)"
+                  : "Hochschulen (DACH)"}
+              </span>
+              <GraduationCap className="w-4 h-4 text-stone-400" />
             </Link>
             <Link
               href="/#features"
@@ -275,33 +399,11 @@ export function Navbar({
               {t.nav.features}
             </Link>
             <Link
-              href="/rechner"
+              href="/#how-it-works"
               onClick={() => setIsMobileMenuOpen(false)}
               className="block py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
             >
-              {currentLocale === "tr"
-                ? "ECTS & Not Hesaplayıcı"
-                : currentLocale === "en"
-                ? "ECTS & Grade Calculator"
-                : "ECTS- & Notenrechner"}
-            </Link>
-            <Link
-              href="/hochschulen"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
-            >
-              {currentLocale === "tr"
-                ? "Üniversiteler (DACH)"
-                : currentLocale === "en"
-                ? "Universities (DACH)"
-                : "Hochschulen (DACH)"}
-            </Link>
-            <Link
-              href="/forum"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block py-2.5 px-3 rounded-lg text-sm font-extrabold text-[#E5322D] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
-            >
-              Studierenden-Forum (DE)
+              {t.nav.howItWorks}
             </Link>
             <Link
               href="/#pricing"

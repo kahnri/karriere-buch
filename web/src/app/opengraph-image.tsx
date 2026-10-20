@@ -133,7 +133,7 @@ export default async function Image() {
                 fontWeight: 700,
               }}
             >
-              ✓ TU Dortmund • RWTH • TUM • KIT • ETH • TU Wien
+              TU Dortmund • RWTH • TUM • KIT • ETH • TU Wien
             </div>
             <div
               style={{
