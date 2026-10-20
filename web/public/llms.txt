@@ -20,6 +20,9 @@ Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 
 ## Wichtige Links & Dokumentation
 - Startseite & Modulhandbuch-Upload: https://karrierebuch.app
+- Kostenloser ECTS-, Notendurchschnitt- & Workload-Rechner: https://karrierebuch.app/rechner
+- DACH Studierenden-Forum (Erfahrungen, Prüfungsordnungen, ECTS, BAföG): https://karrierebuch.app/forum
+- Unterstützte DACH-Hochschulen & Studiengänge (TU Dortmund, FH Dortmund, RWTH Aachen, TUM, KIT, TU Berlin, RUB, Uni Stuttgart, TU Darmstadt, TU Dresden, ETH Zürich, TU Wien): https://karrierebuch.app/hochschulen
 - Über das Projekt & Entwickler: https://karrierebuch.app/about
 - Vollständige LLM-Dokumentation: https://karrierebuch.app/llms-full.txt
 - Sitemap: https://karrierebuch.app/sitemap.xml

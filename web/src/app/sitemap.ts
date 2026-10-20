@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
+import { FORUM_THREADS } from "@/data/forum_posts";
+import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://karrierebuch.app";
   const currentDate = new Date();
 
-  return [
+  const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: currentDate,
@@ -17,6 +19,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
           en: `${baseUrl}/?lang=en`,
         },
       },
+    },
+    {
+      url: `${baseUrl}/rechner`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/forum`,
+      lastModified: currentDate,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/hochschulen`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
@@ -32,4 +52,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
   ];
+
+  const forumRoutes: MetadataRoute.Sitemap = FORUM_THREADS.map((thread) => ({
+    url: `${baseUrl}/forum/${thread.slug}`,
+    lastModified: new Date(thread.lastActivityAt),
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  const universityRoutes: MetadataRoute.Sitemap = SEO_UNIVERSITIES.map(
+    (uni) => ({
+      url: `${baseUrl}/hochschulen/${uni.slug}`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    })
+  );
+
+  return [...staticRoutes, ...forumRoutes, ...universityRoutes];
 }

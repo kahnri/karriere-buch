@@ -92,6 +92,35 @@ export function Navbar({
             {t.nav.features}
           </Link>
           <Link
+            href="/rechner"
+            className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
+          >
+            {currentLocale === "tr"
+              ? "ECTS Hesaplayıcı"
+              : currentLocale === "en"
+              ? "ECTS Calculator"
+              : "ECTS-Rechner"}
+          </Link>
+          <Link
+            href="/hochschulen"
+            className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
+          >
+            {currentLocale === "tr"
+              ? "Üniversiteler"
+              : currentLocale === "en"
+              ? "Universities"
+              : "Hochschulen"}
+          </Link>
+          <Link
+            href="/forum"
+            className="text-xs xl:text-sm font-extrabold text-[#1C1917] dark:text-white hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2 inline-flex items-center gap-1.5"
+          >
+            <span>Forum</span>
+            <span className="px-1.5 py-0.5 text-[9px] font-black uppercase rounded-md bg-[#FDF2F2] dark:bg-[#381B1A] text-[#E5322D] border border-[#E5322D]/30">
+              DE
+            </span>
+          </Link>
+          <Link
             href="/#pricing"
             className="text-xs xl:text-sm font-semibold text-[#4B5563] dark:text-[#9CA3AF] hover:text-[#E5322D] dark:hover:text-[#EF4444] transition-colors py-2"
           >
@@ -244,6 +273,35 @@ export function Navbar({
               className="block py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
             >
               {t.nav.features}
+            </Link>
+            <Link
+              href="/rechner"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              {currentLocale === "tr"
+                ? "ECTS & Not Hesaplayıcı"
+                : currentLocale === "en"
+                ? "ECTS & Grade Calculator"
+                : "ECTS- & Notenrechner"}
+            </Link>
+            <Link
+              href="/hochschulen"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              {currentLocale === "tr"
+                ? "Üniversiteler (DACH)"
+                : currentLocale === "en"
+                ? "Universities (DACH)"
+                : "Hochschulen (DACH)"}
+            </Link>
+            <Link
+              href="/forum"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-2.5 px-3 rounded-lg text-sm font-extrabold text-[#E5322D] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              Studierenden-Forum (DE)
             </Link>
             <Link
               href="/#pricing"

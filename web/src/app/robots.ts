@@ -1,11 +1,22 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const allowedPaths = [
+    "/",
+    "/forum",
+    "/hochschulen",
+    "/rechner",
+    "/about",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/llms-full.txt",
+  ];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/about", "/llms.txt", "/llms-full.txt"],
+        allow: allowedPaths,
         disallow: ["/api/", "/_next/"],
       },
       {
@@ -20,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot-Extended",
           "cohere-ai",
         ],
-        allow: ["/", "/about", "/llms.txt", "/llms-full.txt"],
+        allow: allowedPaths,
         disallow: ["/api/"],
       },
     ],
