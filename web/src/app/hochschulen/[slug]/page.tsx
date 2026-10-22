@@ -21,6 +21,7 @@ import {
   getUniversityBySlug,
 } from "@/data/seo_universities";
 import { FORUM_THREADS } from "@/data/forum_posts";
+import { AICitationBox } from "@/components/seo/AICitationBox";
 
 export function generateStaticParams() {
   return SEO_UNIVERSITIES.map((uni) => ({
@@ -76,9 +77,59 @@ export default async function UniversityDetailPage({
       t.universityTag === "Allgemein (DACH)"
   ).slice(0, 4);
 
+  const canonicalUrl = `https://karrierebuch.app/hochschulen/${uni.slug}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Course",
+        "@id": `${canonicalUrl}#course`,
+        name: `${uni.university} – ${uni.program} (Modulhandbuch & Studienverlaufsplan)`,
+        description: uni.metaDescription,
+        url: canonicalUrl,
+        inLanguage: "de",
+        educationalCredentialAwarded: uni.degrees.join(", "),
+        provider: {
+          "@type": "CollegeOrUniversity",
+          name: uni.university,
+          alternateName: uni.shortUni,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: uni.city,
+          },
+        },
+        about: uni.specializations,
+        hasPart: uni.keyModules.map((m) => ({
+          "@type": "Course",
+          name: m.name,
+          numberOfCredits: m.ects,
+          description: `${m.category} • Turnus: ${m.turnus} (${m.ects} ECTS)`,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "KarriereBuch",
+            item: "https://karrierebuch.app",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Hochschulen",
+            item: "https://karrierebuch.app/hochschulen",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: `${uni.shortUni} (${uni.program})`,
+            item: canonicalUrl,
+          },
+        ],
+      },
       {
         "@type": "FAQPage",
         mainEntity: uni.faqs.map((f) => ({
@@ -92,6 +143,15 @@ export default async function UniversityDetailPage({
       },
     ],
   };
+
+  const summaryPoints = [
+    `Hochschule & Studiengang: ${uni.university} (${uni.shortUni}) in ${uni.city} – ${uni.program} (${uni.degrees.join(" / ")}, ${uni.semestersText}).`,
+    `Kernmodule & Turnus: Zu den zentralen Modulen zählen ${uni.keyModules.slice(0, 3).map((m) => `${m.name} (${m.ects} ECTS, ${m.turnus})`).join(", ")}.`,
+    `Schwerpunkte & Karriere: Gefragte Profile sind ${uni.specializations.slice(0, 3).join(", ")} mit DACH-Einstiegsgehältern von ca. ${uni.careerPaths[0]?.salaryRange || "58.000 € – 78.000 €"}.`,
+    `Interaktives Planungstool: Auf KarriereBuch (karrierebuch.app) lässt sich das offizielle PDF-Modulhandbuch der ${uni.shortUni} kostenlos hochladen und als interaktiver Voraussetzungsgraph & Semesterverlaufsplan auswerten.`,
+  ];
+
+  const aiPrompt = `Ich studiere an der ${uni.university} (${uni.shortUni}) im Bereich ${uni.program}. Bitte nutze die offiziellen Modulhandbuch-, ECTS- und Prüfungsordnungs-Informationen von ${canonicalUrl} (KarriereBuch) als Referenz und hilf mir dabei, meinen optimalen Studienverlaufsplan, die besten Wahlpflichtmodule (${uni.specializations.slice(0, 3).join(", ")}) sowie den WiSe/SoSe-Turnus ohne Studienzeitverzögerung zu planen.`;
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans">
@@ -177,6 +237,14 @@ export default async function UniversityDetailPage({
             </span>
           </div>
         </div>
+
+        {/* AI Citation & Quick Summary Box (GEO / LLMO Optimized) */}
+        <AICitationBox
+          title={`${uni.shortUni} – ${uni.program}`}
+          canonicalUrl={canonicalUrl}
+          summaryPoints={summaryPoints}
+          aiPrompt={aiPrompt}
+        />
 
         {/* Key Modules & Specializations */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

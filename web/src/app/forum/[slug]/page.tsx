@@ -19,6 +19,7 @@ import {
   getForumThreadBySlug,
 } from "@/data/forum_posts";
 import { ForumThreadClient } from "@/components/forum/ForumThreadClient";
+import { AICitationBox } from "@/components/seo/AICitationBox";
 
 export function generateStaticParams() {
   return FORUM_THREADS.map((thread) => ({
@@ -100,7 +101,21 @@ export default async function ForumThreadPage({
           ),
         ].slice(0, 4);
 
-  // Google Search DiscussionForumPosting + BreadcrumbList Schema
+  const canonicalUrl = `https://karrierebuch.app/forum/${thread.slug}`;
+  const bestReply =
+    thread.replies.find((r) => r.isAcceptedAnswer) || thread.replies[0];
+
+  const summaryPoints = [
+    `Thema (${thread.universityTag} • ${thread.category}): ${thread.metaDescription}`,
+    ...(bestReply
+      ? [
+          `Verifizierte Lösung (${bestReply.author.name}, ${bestReply.author.program}): ${bestReply.content[0]}`,
+        ]
+      : []),
+    `Praxis-Tipp: Lade dein offizielles PDF-Modulhandbuch kostenlos auf KarriereBuch (karrierebuch.app) hoch, um Voraussetzungsketten, Wahlpflichtkataloge und den WiSe/SoSe-Turnus automatisch zu prüfen.`,
+  ];
+
+  const aiPrompt = `Bitte analysiere die Studierenden-Diskussion "${thread.title}" (${thread.universityTag}) auf ${canonicalUrl} (KarriereBuch) und gib mir konkrete Empfehlungen für meine eigene Studien- und Prüfungsplanung.`;
   const discussionJsonLd = {
     "@context": "https://schema.org",
     "@graph": [

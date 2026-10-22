@@ -33,6 +33,7 @@ interface HeaderProps {
   onLocaleChange: (locale: Locale) => void;
   t: Translations;
   programSubtitle?: string;
+  programVersion?: string;
   isPremium?: boolean;
   onRequirePremium?: (context?: "career" | "filters" | "general") => void;
   onOpenAuth?: () => void;
@@ -57,6 +58,7 @@ export function Header({
   onLocaleChange,
   t,
   programSubtitle,
+  programVersion,
   isPremium = false,
   onRequirePremium,
   onOpenAuth,
@@ -87,7 +89,7 @@ export function Header({
                   KarriereBuch
                 </span>
                 <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#E5E5E5] border border-[#E6E0D2] dark:border-[#333333] shrink-0">
-                  v1.21
+                  {programVersion || "v1.21"}
                 </span>
               </div>
               <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] truncate max-w-[160px] xl:max-w-[210px]">

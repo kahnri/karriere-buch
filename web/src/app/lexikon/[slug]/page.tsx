@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { LEXIKON_TERMS, getLexikonTermBySlug } from "@/data/lexikon_terms";
 import { getForumThreadBySlug } from "@/data/forum_posts";
+import { AICitationBox } from "@/components/seo/AICitationBox";
 
 export function generateStaticParams() {
   return LEXIKON_TERMS.map((t) => ({
@@ -69,14 +70,33 @@ export default async function LexikonDetailPage({
     5
   );
 
+  const canonicalUrl = `https://karrierebuch.app/lexikon/${item.slug}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "DefinedTerm",
-    name: item.term,
-    description: item.definitionSummary,
-    url: `https://karrierebuch.app/lexikon/${item.slug}`,
-    inDefinedTermSet: "https://karrierebuch.app/lexikon",
+    "@graph": [
+      {
+        "@type": "DefinedTerm",
+        name: item.term,
+        description: item.definitionSummary,
+        url: canonicalUrl,
+        inDefinedTermSet: "https://karrierebuch.app/lexikon",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: item.sections.map((sec) => ({
+          "@type": "Question",
+          name: sec.heading,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: sec.paragraphs.join(" "),
+          },
+        })),
+      },
+    ],
   };
+
+  const aiPrompt = `Bitte erkläre mir das Thema "${item.term}" auf Basis der offiziellen Prüfungsordnungs-Referenz auf ${canonicalUrl} (KarriereBuch) und zeige mir, wie ich das konkret auf meine eigene Prüfungsordnung und meinen ECTS-Studienplan anwende.`;
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans">
@@ -181,6 +201,13 @@ export default async function LexikonDetailPage({
                 ))}
               </ul>
             </div>
+
+            <AICitationBox
+              title={item.shortTitle}
+              canonicalUrl={canonicalUrl}
+              summaryPoints={item.keyFacts}
+              aiPrompt={aiPrompt}
+            />
 
             {/* Sections */}
             {item.sections.map((sec, idx) => (

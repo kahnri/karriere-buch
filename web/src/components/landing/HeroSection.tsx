@@ -52,7 +52,7 @@ export function HeroSection({ t, onUploadFile, onTryDemo }: HeroSectionProps) {
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
-        accept=".pdf"
+        accept=".pdf,.json"
         className="hidden"
       />
 

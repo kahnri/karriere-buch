@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo } from "react";
 import { Module } from "@/types/curriculum";
-import { X, Clock, Award, BookOpen, AlertCircle, CheckCircle2, User, Building, Layers, ArrowRight, GitBranch } from "lucide-react";
+import { X, Clock, Award, BookOpen, AlertCircle, CheckCircle2, User, Building, Layers, ArrowRight, GitBranch, Calendar, Plus, Trash2 } from "lucide-react";
 import { Translations } from "@/locales";
 
 interface ModuleDetailModalProps {
@@ -12,6 +12,10 @@ interface ModuleDetailModalProps {
   onSelectModule?: (modId: string) => void;
   allModulesMap?: Map<string, Module>;
   t?: Translations;
+  plannedSemester?: number | null;
+  standardSemesters?: number;
+  onAddOrMoveInPlan?: (module: Module, semester: number) => void;
+  onRemoveFromPlan?: (moduleId: string) => void;
 }
 
 export function ModuleDetailModal({
@@ -20,6 +24,10 @@ export function ModuleDetailModal({
   onSelectModule,
   allModulesMap,
   t,
+  plannedSemester = null,
+  standardSemesters = 6,
+  onAddOrMoveInPlan,
+  onRemoveFromPlan,
 }: ModuleDetailModalProps) {
   useEffect(() => {
     if (!module) return;
@@ -87,9 +95,13 @@ export function ModuleDetailModal({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="p-3 rounded-xl bg-[#F8F6F0] dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#2D2D2D] flex items-center gap-2.5">
               <User className="w-4 h-4 text-[#121212] dark:text-[#E5E5E5] shrink-0" />
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3]">{t?.moduleModal?.responsible || "Sorumlu"}</p>
-                <p className="font-semibold text-[#121212] dark:text-white text-xs">Prof. {module.responsible}</p>
+                <p className="font-semibold text-[#121212] dark:text-white text-xs truncate">
+                  {/^(prof|dr\.|lehrstuhl|prüfung|modul|dozent|studien)/i.test(module.responsible || "")
+                    ? module.responsible
+                    : `Prof. ${module.responsible}`}
+                </p>
               </div>
             </div>
 
@@ -267,7 +279,61 @@ export function ModuleDetailModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-[#E6E0D2] dark:border-[#2D2D2D] bg-[#F8F6F0] dark:bg-[#1A1A1A] flex justify-end transition-colors">
+        <div className="p-4 border-t border-[#E6E0D2] dark:border-[#2D2D2D] bg-[#F8F6F0] dark:bg-[#1A1A1A] flex flex-wrap items-center justify-between gap-2 transition-colors">
+          {onAddOrMoveInPlan ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {plannedSemester ? (
+                <>
+                  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-xs font-bold text-emerald-900 dark:text-emerald-300">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>Studienplan:</span>
+                    <select
+                      value={plannedSemester}
+                      onChange={(e) => onAddOrMoveInPlan(module, Number(e.target.value))}
+                      className="bg-transparent font-mono font-extrabold focus:outline-none cursor-pointer"
+                    >
+                      {Array.from({ length: Math.max(3, standardSemesters) }, (_, i) => i + 1).map((s) => (
+                        <option key={s} value={s} className="bg-white dark:bg-[#1C1C1C] text-[#121212] dark:text-white">
+                          {s}. Semester
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {onRemoveFromPlan && !module.id.toLowerCase().includes("thesis") && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onRemoveFromPlan(module.id);
+                        onClose();
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#222222] hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-[#E6E0D2] dark:border-[#333333] text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Aus Plan entfernen</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const targetSem =
+                      Number(module.semester_recommended) >= 1 && Number(module.semester_recommended) <= standardSemesters
+                        ? Number(module.semester_recommended)
+                        : 1;
+                    onAddOrMoveInPlan(module, targetSem);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Zum Studienplan hinzufügen ({Number(module.semester_recommended) || 1}. Sem.)</span>
+                </button>
+              )}
+            </div>
+          ) : (
+            <div />
+          )}
+
           <button
             onClick={onClose}
             className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#121212] dark:bg-white text-white dark:text-[#121212] hover:bg-[#262626] dark:hover:bg-[#E5E5E5] transition-colors shadow-xs cursor-pointer"

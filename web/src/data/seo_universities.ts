@@ -561,6 +561,269 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
       },
     ],
   },
+  {
+    slug: "tu-braunschweig-maschinenbau-informatik",
+    university: "Technische Universität Braunschweig",
+    shortUni: "TU Braunschweig",
+    city: "Braunschweig (Niedersachsen)",
+    program: "Maschinenbau, Luft- & Raumfahrttechnik & Informatik",
+    degrees: ["B.Sc. (180 ECTS)", "M.Sc. (120 ECTS)"],
+    ectsText: "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "TU Braunschweig Modulhandbuch & Studienverlaufsplan (Maschinenbau / Informatik) | KarriereBuch",
+    metaDescription:
+      "TU Braunschweig Modulhandbuch (PDF) online analysieren: Vertiefungen in Luft- und Raumfahrttechnik, Fahrzeugtechnik und Informatik fehlerfrei mit ECTS-Graphen planen.",
+    heroBadge: "TU Braunschweig • TU9 Traditionsuniversität",
+    heroTitle: "TU Braunschweig: Modulhandbuch, Vertiefungen & Studienverlaufsplan",
+    heroSubtitle:
+      "Visualisiere das Modulhandbuch der TU Braunschweig für Maschinenbau, Wirtschaftsingenieurwesen oder Informatik: Prüfe WiSe/SoSe-Turnus, Wahlpflichtkataloge und Voraussetzungen für deine Thesis.",
+    keyModules: [
+      { name: "Ingenieurmathematik I–III & Numerik", ects: 24, turnus: "WiSe / SoSe", category: "Grundlagen" },
+      { name: "Technische Mechanik (Statik, Festigkeitslehre, Kinetik)", ects: 21, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Maschinenelemente & Konstruktionsmethodik", ects: 16, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Algorithmen, Programmierung & Eingebettete Systeme", ects: 18, turnus: "WiSe / SoSe", category: "Informatik / Systemtechnik" },
+    ],
+    specializations: [
+      "Luft- und Raumfahrttechnik (Aerospace Engineering)",
+      "Kraftfahrzeugtechnik & Autonome Mobilität",
+      "Mechatronik, Robotik & Produktionssysteme",
+      "Software Engineering & Künstliche Intelligenz",
+    ],
+    careerPaths: [
+      { role: "Automotive & Autonomous Driving R&D Engineer", salaryRange: "62.000 € – 80.000 €", demand: "Sehr hoch" },
+      { role: "Aerospace Systems & Flight Control Engineer", salaryRange: "61.000 € – 79.000 €", demand: "Hoch" },
+    ],
+    pitfalls: [
+      "Vertiefungsrichtungen im Bachelor und Master setzen spezifische Wahlpflichtkombinationen und Laborpraktika voraus.",
+      "Einige Spezialvorlesungen der Luft- und Raumfahrttechnik werden nur einmal jährlich im Wintersemester angeboten.",
+    ],
+    faqs: [
+      {
+        question: "Wie plane ich meine Vertiefungsrichtung an der TU Braunschweig mit KarriereBuch?",
+        answer:
+          "Lade dein offizielles PDF-Modulhandbuch der TU Braunschweig auf karrierebuch.app hoch. Der Algorithmus zeigt dir sofort alle Pflicht- und Wahlmodule deiner Vertiefung inkl. Turnus (WiSe/SoSe) an.",
+      },
+    ],
+  },
+  {
+    slug: "uni-hannover-maschinenbau-informatik",
+    university: "Leibniz Universität Hannover (LUH)",
+    shortUni: "Uni Hannover (LUH)",
+    city: "Hannover (Niedersachsen)",
+    program: "Maschinenbau, Elektrotechnik & Informatik",
+    degrees: ["B.Sc. (180 ECTS)", "M.Sc. (120 ECTS)"],
+    ectsText: "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "Leibniz Uni Hannover (LUH) Modulhandbuch & Studienplan | KarriereBuch",
+    metaDescription:
+      "Leibniz Universität Hannover (LUH) Modulhandbuch analysieren: Kompetenzfelder, ECTS-Regeln, WiSe/SoSe-Turnus und Studienverlaufsplan für Maschinenbau & Informatik.",
+    heroBadge: "Leibniz Universität Hannover • TU9",
+    heroTitle: "Leibniz Uni Hannover (LUH): Modulhandbuch & Kompetenzfelder planen",
+    heroSubtitle:
+      "Behalte im Modulkatalog der Leibniz Universität Hannover den Überblick: Visualisiere Grundlagenmodule, Kompetenzfelder, Studienarbeiten und Master-Spezialisierungen.",
+    keyModules: [
+      { name: "Mathematik I–III für Ingenieure / Informatik", ects: 24, turnus: "WiSe / SoSe", category: "Grundlagen" },
+      { name: "Technische Mechanik I–IV", ects: 24, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Konstruktionslehre I–III & CAD", ects: 18, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Studienarbeit & Bachelor-/Masterarbeit", ects: 30, turnus: "Jedes Semester", category: "Forschung / Abschluss" },
+    ],
+    specializations: [
+      "Produktionstechnik & Optische Technologien",
+      "Mechatronik, Robotik & Regelungstechnik",
+      "Energie- und Verfahrenstechnik",
+      "Data Science & Verteilte Systeme",
+    ],
+    careerPaths: [
+      { role: "Production & Photonics Systems Engineer", salaryRange: "60.000 € – 77.000 €", demand: "Sehr hoch" },
+      { role: "Robotics & Industrial AI Engineer", salaryRange: "62.000 € – 80.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Vor der Anmeldung zur Studienarbeit bzw. Bachelorarbeit müssen definierte Mindest-ECTS aus den Grundlagenmodulen vorliegen.",
+      "Kompetenzfelder erfordern eine genaue Zuordnung von Pflicht- und Wahlkompetenzmodulen laut Prüfungsordnung.",
+    ],
+    faqs: [
+      {
+        question: "Kann ich den offiziellen Modulkatalog der Leibniz Uni Hannover (LUH) als PDF analysieren?",
+        answer:
+          "Ja, KarriereBuch liest die offiziellen PDF-Modulkataloge der LUH automatisch ein und erstellt daraus deinen interaktiven Voraussetzungsgraphen.",
+      },
+    ],
+  },
+  {
+    slug: "uni-duisburg-essen-ingenieurwissenschaften-informatik",
+    university: "Universität Duisburg-Essen (UDE)",
+    shortUni: "Uni Duisburg-Essen",
+    city: "Duisburg / Essen (NRW)",
+    program: "Maschinenbau, Wirtschaftsingenieurwesen & Angewandte Informatik",
+    degrees: ["B.Sc. (180 / 210 ECTS)", "M.Sc. (90 / 120 ECTS)"],
+    ectsText: "180–210 ECTS (Bachelor) / 90–120 ECTS (Master)",
+    semestersText: "6–7 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+    metaTitle: "Uni Duisburg-Essen (UDE) Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    metaDescription:
+      "Universität Duisburg-Essen (UDE) Modulhandbuch online planen: ECTS-Voraussetzungen, Ergänzungsbereiche E1–E3, Vertiefungen und Studienverlaufsplan für Ingenieure & Informatik.",
+    heroBadge: "Uni Duisburg-Essen (UDE) • Universitätsallianz Ruhr",
+    heroTitle: "Uni Duisburg-Essen (UDE): Modulhandbuch & ECTS-Studienplan",
+    heroSubtitle:
+      "Plane dein Studium an der Universität Duisburg-Essen (Campus Duisburg & Essen) ohne Semesterverlust: Prüfe Voraussetzungsketten, E1–E3 Ergänzungsbereiche und deine optimale Vertiefung.",
+    keyModules: [
+      { name: "Höhere Mathematik I–III", ects: 24, turnus: "WiSe / SoSe", category: "Grundlagen" },
+      { name: "Technische Mechanik & Thermodynamik", ects: 22, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Programmierung, Datenbanken & Softwaretechnik", ects: 20, turnus: "WiSe / SoSe", category: "Informatik" },
+      { name: "Ergänzungsbereich (E1 Sprach-/Schlüsselkompetenzen, E2/E3 Studium liberale)", ects: 12, turnus: "Jedes Semester", category: "Übergreifend" },
+    ],
+    specializations: [
+      "Allgemeiner Maschinenbau & Mechatronik",
+      "Energie- und Verfahrenstechnik",
+      "Schiffs- und Meerestechnik / Logistik",
+      "Embedded Systems & Artificial Intelligence",
+    ],
+    careerPaths: [
+      { role: "Automation & Process Engineer (Ruhrgebiet / NRW)", salaryRange: "58.000 € – 75.000 €", demand: "Sehr hoch" },
+      { role: "Software & Cloud Solutions Engineer", salaryRange: "60.000 € – 78.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Vergessen der ECTS-Kontingente aus den Ergänzungsbereichen E1, E2 und E3 bis kurz vor der Thesis-Anmeldung.",
+      "Turnus-Abhängigkeiten zwischen Winter- und Sommersemester bei einem Studienstart zum Sommersemester.",
+    ],
+    faqs: [
+      {
+        question: "Unterstützt KarriereBuch die Modulhandbücher der Uni Duisburg-Essen (UDE)?",
+        answer:
+          "Ja! Lade dein UDE-Modulhandbuch als PDF auf karrierebuch.app hoch, um Pflichtmodule, Wahlpflichtkataloge und E1–E3-Credits übersichtlich pro Semester zu planen.",
+      },
+    ],
+  },
+  {
+    slug: "uni-paderborn-informatik-maschinenbau",
+    university: "Universität Paderborn (UPB)",
+    shortUni: "Uni Paderborn",
+    city: "Paderborn (NRW)",
+    program: "Informatik, Wirtschaftsinformatik & Maschinenbau",
+    degrees: ["B.Sc. (180 ECTS)", "M.Sc. (120 ECTS)"],
+    ectsText: "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "Uni Paderborn (UPB) Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    metaDescription:
+      "Universität Paderborn (UPB) Modulhandbuch auswerten: Studienplan für Informatik, Wirtschaftsinformatik und Maschinenbau (PAUL) als interaktiven ECTS-Graphen planen.",
+    heroBadge: "Universität Paderborn • IT- & Ingenieur-Standort OWL",
+    heroTitle: "Uni Paderborn (UPB): Modulhandbuch & Studienplan-Navigator",
+    heroSubtitle:
+      "Analysiere dein PDF-Modulhandbuch der Universität Paderborn: Optimiere deine Semesterplanung für PAUL, erkenne Voraussetzungsketten und wähle die besten Schwerpunktgebiete.",
+    keyModules: [
+      { name: "Modellierung, Programmierung & Datenstrukturen", ects: 20, turnus: "WiSe / SoSe", category: "Informatik-Kern" },
+      { name: "Mathematik für Informatiker / Ingenieure", ects: 22, turnus: "WiSe / SoSe", category: "Grundlagen" },
+      { name: "Technische Mechanik, Werkstoffkunde & Maschinenelemente", ects: 26, turnus: "WiSe / SoSe", category: "Maschinenbau-Kern" },
+      { name: "Projektgruppe (PG) & Abschlussarbeit", ects: 30, turnus: "Jedes Semester", category: "Projekt / Abschluss" },
+    ],
+    specializations: [
+      "Software Engineering & Cyber-Physical Systems",
+      "Data Science, High Performance Computing & AI",
+      "Leichtbau, Kunststofftechnik & Additive Fertigung",
+      "Mechatronik & Intelligente Technische Systeme (it's OWL)",
+    ],
+    careerPaths: [
+      { role: "Intelligent Technical Systems (R&D) Engineer", salaryRange: "60.000 € – 78.000 €", demand: "Sehr hoch" },
+      { role: "Software Architect & AI Engineer", salaryRange: "62.000 € – 80.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Die zweisemestrige Projektgruppe (PG) in der Informatik erfordert eine rechtzeitige Erfüllung der Grundlagen-Voraussetzungen.",
+      "Abstimmung von Nebenfach- bzw. Wahlpflichtkatalogen laut aktueller Prüfungsordnung.",
+    ],
+    faqs: [
+      {
+        question: "Kann ich mein UPB-Modulhandbuch für die Planung neben PAUL nutzen?",
+        answer:
+          "Ja, KarriereBuch ergänzt das Campus-System perfekt, indem es dir langfristig über alle 6 bzw. 4 Semester zeigt, welche Module aufeinander aufbauen.",
+      },
+    ],
+  },
+  {
+    slug: "fh-aachen-maschinenbau-informatik",
+    university: "FH Aachen (University of Applied Sciences)",
+    shortUni: "FH Aachen",
+    city: "Aachen / Jülich (NRW)",
+    program: "Maschinenbau, Luft- und Raumfahrttechnik, Elektrotechnik & Informatik",
+    degrees: ["B.Eng. / B.Sc. (180 / 210 ECTS)", "M.Eng. / M.Sc. (90 / 120 ECTS)"],
+    ectsText: "180–210 ECTS (Bachelor) / 90–120 ECTS (Master)",
+    semestersText: "6–7 Semester (Bachelor) / 3–4 Semester (Master)",
+    metaTitle: "FH Aachen Modulhandbuch & Studienverlaufsplan (Maschinenbau / Informatik) | KarriereBuch",
+    metaDescription:
+      "FH Aachen Modulhandbuch (PDF) online planen: Kernstudium, Praxissemester, Wahlkataloge und ECTS-Voraussetzungen für Maschinenbau, Luftfahrttechnik & Informatik.",
+    heroBadge: "FH Aachen • Top-Hochschule für Angewandte Wissenschaften",
+    heroTitle: "FH Aachen: Modulhandbuch, Praxissemester & ECTS-Studienplan",
+    heroSubtitle:
+      "Strukturiere dein Studium an der FH Aachen: Behalte Mindest-ECTS-Hürden für höhere Semester, das Praxissemester bzw. Auslandssemester und deine Wahlmodule im Griff.",
+    keyModules: [
+      { name: "Höhere Mathematik I–III & Physik", ects: 22, turnus: "WiSe / SoSe", category: "Grundlagen" },
+      { name: "Technische Mechanik, Konstruktion & Thermodynamik", ects: 26, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Grundlagen der Informatik, Softwaretechnik & Netze", ects: 20, turnus: "WiSe / SoSe", category: "Informatik" },
+      { name: "Praxissemester / Praxisprojekt & Bachelorarbeit", ects: 30, turnus: "Jedes Semester", category: "Praxis & Abschluss" },
+    ],
+    specializations: [
+      "Luft- und Raumfahrttechnik & Triebwerkstechnik",
+      "Fahrzeug- und Antriebstechnik",
+      "Produktions- und Automatisierungstechnik",
+      "Embedded Systems, Cyber Security & Cloud Computing",
+    ],
+    careerPaths: [
+      { role: "Praxisnahe R&D- & Entwicklungsingenieur/in (Automotive / Aerospace)", salaryRange: "58.000 € – 76.000 €", demand: "Sehr hoch" },
+      { role: "Embedded & Full-Stack Software Engineer", salaryRange: "60.000 € – 78.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Für die Zulassung zu bestimmten Modulen ab dem 3./4. Semester sowie zum Praxissemester gelten klare Mindest-ECTS-Grenzen aus dem Grundstudium.",
+    ],
+    faqs: [
+      {
+        question: "Wie prüfe ich an der FH Aachen, ob ich genug ECTS für das Praxissemester habe?",
+        answer:
+          "Nutze den kostenlosen ECTS-Rechner auf karrierebuch.app/rechner oder lade dein PDF-Modulhandbuch der FH Aachen direkt auf der Startseite hoch.",
+      },
+    ],
+  },
+  {
+    slug: "hochschule-muenchen-ingenieurwissenschaften-informatik",
+    university: "Hochschule München (HM)",
+    shortUni: "Hochschule München (HM)",
+    city: "München (Bayern)",
+    program: "Maschinenbau, Fahrzeugtechnik, Wirtschaftsingenieurwesen & Informatik",
+    degrees: ["B.Eng. / B.Sc. (210 ECTS)", "M.Eng. / M.Sc. (90 ECTS)"],
+    ectsText: "210 ECTS (Bachelor inkl. Praxissemester) / 90 ECTS (Master)",
+    semestersText: "7 Semester (Bachelor) / 3 Semester (Master)",
+    metaTitle: "Hochschule München (HM) Modulhandbuch & Studienplan (210 ECTS) | KarriereBuch",
+    metaDescription:
+      "Hochschule München (HM) Modulhandbuch und Studien- und Prüfungsordnung (SPO) planen: 210-ECTS-Bachelor, praktisches Studiensemester, AW-Fächer und Wahlmodule.",
+    heroBadge: "Hochschule München (HM) • Bayern (210 ECTS Bachelor)",
+    heroTitle: "Hochschule München (HM): Modulhandbuch, SPO & 210-ECTS-Planer",
+    heroSubtitle:
+      "Plane dein 7-semestriges Bachelorstudium (210 ECTS) oder deinen Master an der Hochschule München fehlerfrei: Prüfe Vorrückensgrenzen laut SPO, das praktische Studiensemester und AW-Module.",
+    keyModules: [
+      { name: "Ingenieurmathematik, Physik & Technische Mechanik", ects: 25, turnus: "WiSe / SoSe", category: "Grundstudium" },
+      { name: "Maschinenelemente, Fertigungstechnik & Fahrzeugtechnik", ects: 25, turnus: "WiSe / SoSe", category: "Hauptstudium" },
+      { name: "Software Engineering, Datenbanken & KI", ects: 20, turnus: "WiSe / SoSe", category: "Informatik" },
+      { name: "Praktisches Studiensemester, AW-Fächer & Bachelorarbeit", ects: 42, turnus: "Jedes Semester", category: "Praxis, AW & Abschluss" },
+    ],
+    specializations: [
+      "Fahrzeugtechnik, Elektromobilität & Luftfahrt",
+      "Robotik, Mechatronik & Smart Production",
+      "Software Engineering, Cloud & IT-Security",
+      "Digital Engineering & Technologiemanagement",
+    ],
+    careerPaths: [
+      { role: "Automotive & Mobility Systems Engineer (Raum München)", salaryRange: "64.000 € – 82.000 €", demand: "Extrem hoch" },
+      { role: "Cloud & AI Software Engineer (München)", salaryRange: "66.000 € – 85.000 €", demand: "Extrem hoch" },
+    ],
+    pitfalls: [
+      "Bayerische Prüfungsordnungen (RaPO / SPO der HM) beinhalten strikte Fristen für Grundlagen- und Orientierungsprüfungen sowie Vorrückensregelungen ins Hauptstudium und ins praktische Studiensemester.",
+      "Allgemeinwissenschaftliche Wahlpflichtfächer (AW-Fächer) müssen rechtzeitig vor dem Abschluss eingeplant werden.",
+    ],
+    faqs: [
+      {
+        question: "Unterstützt KarriereBuch auch 7-semestrige Bachelor-Studiengänge mit 210 ECTS wie an der HM?",
+        answer:
+          "Ja! Sowohl der KI-Modulhandbuch-Navigator als auch der kostenlose ECTS-Rechner (/rechner) unterstützen 210-ECTS-Bachelorstudiengänge mit integriertem Praxissemester.",
+      },
+    ],
+  },
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {
