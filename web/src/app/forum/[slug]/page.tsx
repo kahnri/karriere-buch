@@ -109,7 +109,7 @@ export default async function ForumThreadPage({
     `Thema (${thread.universityTag} • ${thread.category}): ${thread.metaDescription}`,
     ...(bestReply
       ? [
-          `Verifizierte Lösung (${bestReply.author.name}, ${bestReply.author.program}): ${bestReply.content[0]}`,
+          `Verifizierte Lösung (${bestReply.author.name}, ${bestReply.author.role} – ${bestReply.author.university}): ${bestReply.content[0]}`,
         ]
       : []),
     `Praxis-Tipp: Lade dein offizielles PDF-Modulhandbuch kostenlos auf KarriereBuch (karrierebuch.app) hoch, um Voraussetzungsketten, Wahlpflichtkataloge und den WiSe/SoSe-Turnus automatisch zu prüfen.`,
@@ -298,7 +298,14 @@ export default async function ForumThreadPage({
         {/* Two Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Thread + Replies (8 cols) */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 space-y-6">
+            <AICitationBox
+              title={thread.title}
+              canonicalUrl={canonicalUrl}
+              summaryPoints={summaryPoints}
+              aiPrompt={aiPrompt}
+              badgeText="KI-Kurzfassung & Verifizierte Lösung (TL;DR)"
+            />
             <ForumThreadClient thread={thread} />
           </div>
 

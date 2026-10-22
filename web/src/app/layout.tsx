@@ -220,6 +220,13 @@ export default function RootLayout({
   return (
     <html lang="de" suppressHydrationWarning className="h-full antialiased">
       <head>
+        <link rel="llms-txt" href="https://karrierebuch.app/llms.txt" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="https://karrierebuch.app/llms-full.txt"
+          title="KarriereBuch Full LLM & AI Knowledge Base"
+        />
         <script src="https://accounts.google.com/gsi/client" async defer></script>
         <script
           type="application/ld+json"
