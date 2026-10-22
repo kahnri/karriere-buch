@@ -1,4 +1,11 @@
-import { CurriculumDataset, CareerTarget, Module, PlannedModule, ValidationStatus } from "@/types/curriculum";
+import {
+  CurriculumDataset,
+  CareerTarget,
+  Module,
+  PlannedModule,
+  ValidationStatus,
+  PlanConflict,
+} from "@/types/curriculum";
 
 /**
  * Strictly verifies whether a module is eligible for a specific Schwerpunkt (profile).
@@ -466,25 +473,194 @@ export function generateOptimalPlan(
     return a.semester - b.semester || a.module_id.localeCompare(b.module_id);
   });
 
-  const finalTotalCredits = Object.values(semCredits).reduce((sum, v) => sum + v, 0);
-  const pflichtCredits = plan
-    .filter((p) => p.catalog.includes("Pflicht"))
-    .reduce((sum, p) => sum + p.module.credits, 0);
-  const careerCredits = plan
-    .filter((p) => p.is_priority_career)
-    .reduce((sum, p) => sum + p.module.credits, 0);
-  const completionCredits = finalTotalCredits - pflichtCredits - careerCredits;
+  const validation = validateStudyPlan(plan, dataset, activeProfileName, career, startTurnus);
+
+  return { plan, validation };
+}
+
+/**
+ * Live Regulation, Turnus, Prerequisite & Workload Validator for both AI-generated and user-customized plans.
+ */
+export function validateStudyPlan(
+  plan: PlannedModule[],
+  dataset: CurriculumDataset,
+  profileName: string,
+  career: CareerTarget | null,
+  startTurnus: "WiSe" | "SoSe",
+  locale: string = "de"
+): ValidationStatus {
+  const degreeStr = (dataset.program?.degree || "").toLowerCase();
+  const isBachelor =
+    degreeStr.includes("bachelor") ||
+    degreeStr.includes("b.sc") ||
+    degreeStr.includes("b.eng") ||
+    (dataset.program?.total_credits && dataset.program.total_credits > 130);
+
+  const fallbackSemesters = isBachelor
+    ? dataset.program?.total_credits && dataset.program.total_credits > 180
+      ? 7
+      : 6
+    : dataset.program?.total_credits && dataset.program.total_credits >= 120
+    ? 4
+    : 3;
+
+  const standardSemesters = Math.max(
+    3,
+    Number(dataset.program?.standard_semesters) || fallbackSemesters,
+    ...plan.map((p) => p.semester)
+  );
+  const targetTotal =
+    Number(dataset.program?.total_credits) || (isBachelor ? 180 : standardSemesters === 4 ? 120 : 90);
+
+  const allModulesMap = new Map<string, Module>();
+  for (const m of dataset.core_mandatory || []) allModulesMap.set(m.id, m);
+  for (const m of dataset.modules || []) allModulesMap.set(m.id, m);
+
+  const titleToId = new Map<string, string>();
+  for (const m of allModulesMap.values()) {
+    titleToId.set(m.title.toLowerCase().trim(), m.id);
+  }
+
+  const resolvePrereqId = (req: string): string => {
+    if (allModulesMap.has(req)) return req;
+    const reqLower = req.toLowerCase().trim();
+    if (titleToId.has(reqLower)) return titleToId.get(reqLower)!;
+    for (const [title, id] of titleToId.entries()) {
+      if ((title.length >= 4 && reqLower.includes(title)) || (reqLower.length >= 4 && title.includes(reqLower))) {
+        return id;
+      }
+    }
+    return req;
+  };
+
+  const semCredits: Record<number, number> = {};
+  for (let s = 1; s <= standardSemesters; s++) {
+    semCredits[s] = 0;
+  }
+
+  const plannedById = new Map<string, PlannedModule>();
+  for (const p of plan) {
+    plannedById.set(p.module_id, p);
+    semCredits[p.semester] = (semCredits[p.semester] || 0) + (Number(p.module.credits) || 0);
+  }
 
   const errors: string[] = [];
   const warnings: string[] = [];
+  const conflicts: PlanConflict[] = [];
 
-  if (finalTotalCredits < (targetTotal - 15)) {
-    warnings.push(`Toplam AKTS ${finalTotalCredits}/${targetTotal}. Müfredattaki tüm modüller plana dahil edildi.`);
+  // 1. Check Turnus & Prerequisite constraints per planned module
+  for (const p of plan) {
+    const mod = p.module;
+    const sem = p.semester;
+    const semTurnus = getSemesterTurnus(startTurnus, sem);
+    const modTurnus = (mod.turnus || "WiSe+SoSe").trim();
+
+    if (
+      modTurnus !== "WiSe+SoSe" &&
+      modTurnus !== "" &&
+      !modTurnus.includes("+") &&
+      !modTurnus.includes("/") &&
+      modTurnus !== semTurnus
+    ) {
+      const msg =
+        locale === "tr"
+          ? `${mod.id} (${mod.title}) yalnızca ${modTurnus} döneminde açılıyor, ancak ${sem}. dönem (${semTurnus}) içine yerleştirilmiş.`
+          : locale === "en"
+          ? `${mod.id} (${mod.title}) is only offered in ${modTurnus}, but is scheduled in Semester ${sem} (${semTurnus}).`
+          : `${mod.id} (${mod.title}) wird nur im ${modTurnus} angeboten, ist aber im ${sem}. Semester (${semTurnus}) eingeplant.`;
+      warnings.push(msg);
+      conflicts.push({
+        type: "turnus",
+        severity: "warning",
+        moduleId: mod.id,
+        semester: sem,
+        message: msg,
+      });
+    }
+
+    for (const rawReq of mod.prerequisites?.hard || []) {
+      const reqId = resolvePrereqId(rawReq);
+      if (!allModulesMap.has(reqId)) continue;
+      const reqMod = allModulesMap.get(reqId)!;
+      const reqPlanned = plannedById.get(reqId);
+
+      if (!reqPlanned) {
+        const msg =
+          locale === "tr"
+            ? `${mod.id} için zorunlu önkoşul olan ${reqMod.id} (${reqMod.title}) planda yer almıyor.`
+            : locale === "en"
+            ? `Required prerequisite ${reqMod.id} (${reqMod.title}) for ${mod.id} is missing from the plan.`
+            : `Pflichtvoraussetzung ${reqMod.id} (${reqMod.title}) für ${mod.id} fehlt im Studienplan.`;
+        errors.push(msg);
+        conflicts.push({
+          type: "prereq_missing",
+          severity: "error",
+          moduleId: mod.id,
+          semester: sem,
+          message: msg,
+        });
+      } else if (reqPlanned.semester >= sem) {
+        const msg =
+          locale === "tr"
+            ? `Önkoşul hatası: ${mod.id} (${sem}. Dönem), zorunlu önkoşulu olan ${reqMod.id} (${reqPlanned.semester}. Dönem) dersinden sonra alınmalıdır.`
+            : locale === "en"
+            ? `Prerequisite order error: ${mod.id} (Sem ${sem}) must be taken after its prerequisite ${reqMod.id} (Sem ${reqPlanned.semester}).`
+            : `Reihenfolgefehler: ${mod.id} (${sem}. Sem.) muss nach der Voraussetzung ${reqMod.id} (${reqPlanned.semester}. Sem.) belegt werden.`;
+        errors.push(msg);
+        conflicts.push({
+          type: "prereq_order",
+          severity: "error",
+          moduleId: mod.id,
+          semester: sem,
+          message: msg,
+        });
+      }
+    }
   }
 
-  const validation: ValidationStatus = {
-    isValid: errors.length === 0 && finalTotalCredits >= (targetTotal - 15),
+  // 2. Check semester workload overload
+  for (let s = 1; s <= standardSemesters; s++) {
+    const lp = semCredits[s] || 0;
+    if (lp > 36) {
+      const msg =
+        locale === "tr"
+          ? `${s}. Dönem iş yükü çok yüksek (${lp} AKTS > 36 AKTS).`
+          : locale === "en"
+          ? `Semester ${s} workload is very high (${lp} ECTS > 36 ECTS).`
+          : `${s}. Semester hat eine sehr hohe Arbeitslast (${lp} LP > 36 LP).`;
+      warnings.push(msg);
+      conflicts.push({
+        type: "overload",
+        severity: "warning",
+        semester: s,
+        message: msg,
+      });
+    }
+  }
+
+  const finalTotalCredits = Object.values(semCredits).reduce((sum, v) => sum + v, 0);
+  const pflichtCredits = plan
+    .filter((p) => p.catalog.toLowerCase().includes("pflicht"))
+    .reduce((sum, p) => sum + p.module.credits, 0);
+  const careerCredits = plan
+    .filter((p) => p.is_priority_career && !p.catalog.toLowerCase().includes("pflicht"))
+    .reduce((sum, p) => sum + p.module.credits, 0);
+  const completionCredits = Math.max(0, finalTotalCredits - pflichtCredits - careerCredits);
+
+  if (finalTotalCredits < targetTotal - 10) {
+    const msg =
+      locale === "tr"
+        ? `Toplam kredi hedefi henüz tamamlanmadı (${finalTotalCredits} / ${targetTotal} AKTS).`
+        : locale === "en"
+        ? `Total credit target not yet reached (${finalTotalCredits} / ${targetTotal} ECTS).`
+        : `Gesamt-ECTS noch unter Zielwert (${finalTotalCredits} / ${targetTotal} LP).`;
+    warnings.push(msg);
+  }
+
+  return {
+    isValid: errors.length === 0 && finalTotalCredits >= targetTotal - 15,
     totalCredits: finalTotalCredits,
+    targetCredits: targetTotal,
     creditsBySemester: semCredits,
     creditsByCatalog: {
       pflicht: pflichtCredits,
@@ -493,7 +669,55 @@ export function generateOptimalPlan(
     },
     errors,
     warnings,
+    conflicts,
   };
+}
 
-  return { plan, validation };
+/**
+ * Returns all eligible handbook modules that are NOT currently in the student's plan,
+ * sorted by relevance to the active profile and career goal.
+ */
+export function getAvailableModulesForPlan(
+  dataset: CurriculumDataset,
+  profileName: string,
+  career: CareerTarget | null,
+  currentPlan: PlannedModule[]
+): Array<{ module: Module; catalog: string; isCareerPriority: boolean; score: number }> {
+  const plannedIds = new Set(currentPlan.map((p) => p.module_id));
+  const availableProfileNames = Object.keys(dataset.profiles || {});
+  const activeProfileName = dataset.profiles?.[profileName]
+    ? profileName
+    : availableProfileNames[0] || "";
+  const profile = dataset.profiles?.[activeProfileName];
+  const mandatoryIds = new Set<string>([
+    ...(dataset.core_mandatory || []).map((m) => m.id),
+    ...(profile?.mandatory_module_ids || []),
+  ]);
+
+  const allModules = [...(dataset.core_mandatory || []), ...(dataset.modules || [])];
+  const results: Array<{ module: Module; catalog: string; isCareerPriority: boolean; score: number }> = [];
+
+  for (const mod of allModules) {
+    if (plannedIds.has(mod.id)) continue;
+    if (!isModuleEligibleForProfile(mod, activeProfileName, dataset)) continue;
+
+    const isMand = mandatoryIds.has(mod.id);
+    const careerScore = scoreModule(mod, career);
+    const isCareerPriority = (career?.priority_modules?.includes(mod.id) ?? false) || careerScore >= 20;
+    const cat = isMand
+      ? "Pflichtkatalog"
+      : isCareerPriority
+      ? "Uzmanlık & Kariyer"
+      : mod.verwendbarkeit?.[activeProfileName] || "Wahlmodul";
+
+    results.push({
+      module: mod,
+      catalog: cat,
+      isCareerPriority,
+      score: (isMand ? 200 : 0) + (isCareerPriority ? 80 : 0) + careerScore,
+    });
+  }
+
+  results.sort((a, b) => b.score - a.score || a.module.id.localeCompare(b.module.id));
+  return results;
 }

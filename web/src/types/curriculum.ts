@@ -66,12 +66,34 @@ export interface CareerTarget {
   top_certifications?: string[];
 }
 
+export interface ExtractionQualityReport {
+  confidenceScore: number;
+  totalModulesExtracted: number;
+  mandatoryCount: number;
+  electiveCount: number;
+  prerequisiteEdgesCount: number;
+  hardPrereqCount: number;
+  recommendedPrereqCount: number;
+  inferredSequentialCount: number;
+  profilesDetectedCount: number;
+  careersGeneratedCount: number;
+  semestersCovered: number[];
+  extractionTimeMs?: number;
+  modelUsed?: string;
+  cached?: boolean;
+  fileName?: string;
+  analyzedAt?: string;
+  highlights: string[];
+  warnings: string[];
+}
+
 export interface CurriculumDataset {
   program: ProgramInfo;
   core_mandatory: Module[];
   profiles: Record<string, Profile>;
   modules: Module[];
   careers?: CareerTarget[];
+  qualityReport?: ExtractionQualityReport;
 }
 
 export interface PlannedModule {
@@ -80,11 +102,21 @@ export interface PlannedModule {
   catalog: string;
   module: Module;
   is_priority_career?: boolean;
+  is_custom?: boolean;
+}
+
+export interface PlanConflict {
+  type: "turnus" | "prereq_order" | "prereq_missing" | "overload" | "underload";
+  severity: "error" | "warning";
+  moduleId?: string;
+  semester?: number;
+  message: string;
 }
 
 export interface ValidationStatus {
   isValid: boolean;
   totalCredits: number;
+  targetCredits?: number;
   creditsBySemester: Record<number, number>;
   creditsByCatalog: {
     pflicht: number;
@@ -93,4 +125,5 @@ export interface ValidationStatus {
   };
   errors: string[];
   warnings: string[];
+  conflicts?: PlanConflict[];
 }

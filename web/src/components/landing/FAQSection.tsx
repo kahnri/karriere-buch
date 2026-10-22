@@ -87,6 +87,93 @@ export function FAQSection({ t, onTryDemo }: FAQSectionProps) {
           })}
         </div>
 
+        {/* Free Student Tools & Calculators Grid (High-CTR SEO Hub) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <Link
+            href="/rechner"
+            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
+          >
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
+                Kostenloses Tool
+              </span>
+              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                ECTS- & Notenrechner
+              </h3>
+              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                Gewichtete Abschlussnote, Workload in Stunden & 300-ECTS-Check.
+              </p>
+            </div>
+            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+              <span>Zum Rechner</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </Link>
+
+          <Link
+            href="/gehaltsrechner"
+            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
+          >
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                IG Metall & DACH
+              </span>
+              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                Einstiegsgehalt-Rechner
+              </h3>
+              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                EG 9–15 nach Bundesland & „Lohnt sich der Master?“-Rechner.
+              </p>
+            </div>
+            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+              <span>Gehalt prüfen</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </Link>
+
+          <Link
+            href="/vorlagen"
+            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
+          >
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                Sofort-Generator
+              </span>
+              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                Prüfungsamt & Thesis Vorlagen
+              </h3>
+              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                Muster-Mails für Bachelor-/Masterarbeit, Klausureinsicht & MEP.
+              </p>
+            </div>
+            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+              <span>Vorlage kopieren</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </Link>
+
+          <Link
+            href="/lexikon"
+            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
+          >
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">
+                Wissen A–Z
+              </span>
+              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                Bologna & PO Lexikon
+              </h3>
+              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                GOP, STEOP, Turnus, Wahlpflichtkataloge & Freiversuch erklärt.
+              </p>
+            </div>
+            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+              <span>Zum Lexikon</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </Link>
+        </div>
+
         {/* Community Forum Showcase Box (SEO Internal Linking Hub) */}
         <div className="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 shadow-xs space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

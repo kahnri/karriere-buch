@@ -212,14 +212,30 @@ export function ForumThreadClient({ thread }: ForumThreadClientProps) {
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={handleShare}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-800 text-xs font-bold text-stone-600 dark:text-stone-400 hover:text-[#E5322D] cursor-pointer"
-          >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>{copied ? "Link kopiert!" : "Thread teilen"}</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const msg = `💬 Spannende Diskussion im Studierenden-Forum (${thread.universityTag}): "${thread.title}" – https://karrierebuch.app/forum/${thread.slug}`;
+                window.open(
+                  `https://wa.me/?text=${encodeURIComponent(msg)}`,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer transition-all"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleShare}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 dark:border-stone-800 text-xs font-bold text-stone-600 dark:text-stone-400 hover:text-[#E5322D] cursor-pointer"
+            >
+              <span>{copied ? "✓ Kopiert!" : "Link kopieren"}</span>
+            </button>
+          </div>
         </div>
       </article>
 

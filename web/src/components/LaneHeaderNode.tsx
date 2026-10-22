@@ -10,13 +10,14 @@ export interface LaneHeaderData {
   targetCredits: number;
   moduleCount: number;
   subtitle: string;
+  isFinalSemester?: boolean;
   width?: number;
   [key: string]: unknown;
 }
 
 function LaneHeaderNodeComponent({ data }: NodeProps) {
   const laneData = data as unknown as LaneHeaderData;
-  const isMasterThesis = laneData.semester === 3;
+  const isFinal = Boolean(laneData.isFinalSemester);
 
   return (
     <div
@@ -27,7 +28,7 @@ function LaneHeaderNodeComponent({ data }: NodeProps) {
         <div className="flex items-center gap-1.5">
           <div
             className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-extrabold ${
-              isMasterThesis
+              isFinal
                 ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]"
                 : "bg-[#F1EDE2] dark:bg-[#2A2A2A] text-[#121212] dark:text-[#F5F5F5] border border-[#E6E0D2] dark:border-[#3E3E3E]"
             }`}

@@ -124,7 +124,7 @@ export function Navbar({
                 <Link
                   href="/rechner"
                   onClick={() => setIsToolsMenuOpen(false)}
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#FDF2F2] dark:bg-[#381B1A] text-[#E5322D] flex items-center justify-center shrink-0 mt-0.5">
                     <Calculator className="w-4 h-4" />
@@ -138,11 +138,43 @@ export function Navbar({
                         : "ECTS- & Notenrechner"}
                     </div>
                     <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
-                      {currentLocale === "tr"
-                        ? "Ağırlıklı not ortalaması, haftalık iş yükü ve 300-ECTS kontrolü"
-                        : currentLocale === "en"
-                        ? "Weighted GPA, weekly workload & 300-ECTS Master check"
-                        : "Gewichtete Note, Workload mit Werkstudentenjob & BAföG-Check"}
+                      Gewichtete Note, Workload mit Werkstudentenjob & BAföG
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/gehaltsrechner"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      IG Metall & DACH Gehaltsrechner
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      Einstiegsgehalt (B.Sc. vs. M.Sc.) & Master-Amortisation
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/vorlagen"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center shrink-0 mt-0.5">
+                    <FileText className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      Prüfungsamt- & Thesis-Vorlagen
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      Muster-Mails für Abschlussarbeit, Klausureinsicht & MEP
                     </p>
                   </div>
                 </Link>
@@ -150,18 +182,14 @@ export function Navbar({
                 <Link
                   href="/hochschulen"
                   onClick={() => setIsToolsMenuOpen(false)}
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-amber-100/80 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
                     <GraduationCap className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
-                      {currentLocale === "tr"
-                        ? "DACH Üniversiteler Rehberi"
-                        : currentLocale === "en"
-                        ? "DACH Universities Directory"
-                        : "DACH Hochschulen (12 Unis)"}
+                      DACH Hochschulen (12 Unis)
                     </div>
                     <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
                       TU Dortmund, RWTH, TUM, KIT, FH Dortmund, ETH Zürich, TU Wien
@@ -170,19 +198,19 @@ export function Navbar({
                 </Link>
 
                 <Link
-                  href="/#how-it-works"
+                  href="/lexikon"
                   onClick={() => setIsToolsMenuOpen(false)}
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
                 >
                   <div className="w-8 h-8 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center shrink-0 mt-0.5">
-                    <FileText className="w-4 h-4" />
+                    <Network className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
-                      {t.nav.howItWorks}
+                      Studien- & PO-Lexikon (A–Z)
                     </div>
                     <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
-                      {t.nav.curriculumMapDesc}
+                      GOP, STEOP, Turnus, 300-ECTS-Regel & Freiversuch erklärt
                     </p>
                   </div>
                 </Link>

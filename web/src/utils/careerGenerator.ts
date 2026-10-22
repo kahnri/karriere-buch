@@ -249,6 +249,67 @@ const FIELD_TEMPLATES: Record<string, FieldCareerTemplate[]> = {
     },
   ],
 
+  business_econ: [
+    {
+      id: "corporate_finance_ma_analyst",
+      title: "Corporate Finance & M&A Strategy Analyst",
+      description: "Unternehmensbewertung, Financial Modeling, Kapitalmarktanalysen und Begleitung strategischer Transaktionen im DACH-Finanzsektor.",
+      target_skills: ["Financial Modeling", "Corporate Finance", "Valuation (DCF/LBO)", "IFRS / Accounting", "Risk Analysis", "Capital Markets"],
+      keywords: ["finanz", "finance", "accounting", "bilanz", "investition", "kapitalmarkt", "controlling", "steuer", "banking"],
+      market_demand_level: "Very High",
+      salary_range_dach: "€65.000 - €88.000 / Jahr",
+      hiring_locations: ["Frankfurt", "Zürich", "München", "Düsseldorf", "Wien"],
+      top_certifications: ["CFA (Chartered Financial Analyst)", "CIMA", "Financial Risk Manager (FRM)"],
+    },
+    {
+      id: "strategy_management_consultant",
+      title: "Strategy & Digital Business Consultant",
+      description: "Entwicklung datengetriebener Wachstumsstrategien, Reorganisation und digitale Geschäftsmodellinnovation für internationale Konzerne.",
+      target_skills: ["Strategy Consulting", "Business Analytics", "Market Strategy", "Change Management", "KPI Systems", "Presentation"],
+      keywords: ["strategie", "management", "organisation", "marketing", "unternehmensführung", "business", "volkswirtschaft", "mikroökonomie"],
+      market_demand_level: "Very High",
+      salary_range_dach: "€66.000 - €85.000 / Jahr",
+      hiring_locations: ["München", "Frankfurt", "Düsseldorf", "Berlin", "Zürich"],
+      top_certifications: ["Lean Six Sigma Green Belt", "Scrum Product Owner (PSPO)", "SAP S/4HANA Financial"],
+    },
+    {
+      id: "business_intelligence_data_lead",
+      title: "Business Intelligence & Quantitative Analytics Lead",
+      description: "Ökonometrische Modellierung, Pricing-Strategien, Customer Analytics und BI-Architekturen an der Schnittstelle von Wirtschaft und Daten.",
+      target_skills: ["Econometrics", "Business Intelligence", "SQL / Python", "Statistical Modeling", "PowerBI / Tableau", "Forecasting"],
+      keywords: ["statistik", "ökonometrie", "wirtschaftsinformatik", "analytics", "daten", "empirisch", "marktforschung"],
+      market_demand_level: "High",
+      salary_range_dach: "€58.000 - €75.000 / Jahr",
+      hiring_locations: ["Berlin", "München", "Hamburg", "Köln", "Zürich"],
+      top_certifications: ["Microsoft Power BI Data Analyst", "Google Business Intelligence", "Tableau Certified"],
+    },
+  ],
+
+  natural_sciences: [
+    {
+      id: "quantitative_research_scientist",
+      title: "Quantitative Modeling & R&D Data Scientist",
+      description: "Mathematische Modellierung, komplexe Simulationen, Quanten- & Algorithmenentwicklung für Hightech-Forschung, FinTech und Industrie.",
+      target_skills: ["Mathematical Modeling", "Numerical Simulation", "Python / C++", "Stochastics", "Optimization", "Statistical Physics"],
+      keywords: ["mathematik", "physik", "numerik", "stochastik", "quanten", "analysis", "modellierung", "simulation", "theoretisch"],
+      market_demand_level: "Very High",
+      salary_range_dach: "€62.000 - €80.000 / Jahr",
+      hiring_locations: ["München", "Zürich", "Frankfurt", "Heidelberg", "Berlin"],
+      top_certifications: ["Quant / Actuarial (DAV)", "AWS Machine Learning", "Python Scientific Computing"],
+    },
+    {
+      id: "biotech_pharma_process_lead",
+      title: "Biotech, Pharma & Chemical Process Specialist",
+      description: "Forschung, Prozessentwicklung, Analytik und GMP-konforme Skalierung in der chemischen, pharmazeutischen und biotechnologischen Industrie.",
+      target_skills: ["Process Development", "Analytical Chemistry", "GMP / GLP", "Spectroscopy", "Bioprocess Engineering", "Lab Automation"],
+      keywords: ["chemie", "biologie", "biotechnologie", "organisch", "anorganisch", "analytik", "thermodynamik", "labor", "reaktion"],
+      market_demand_level: "High",
+      salary_range_dach: "€58.000 - €76.000 / Jahr",
+      hiring_locations: ["Basel", "Ludwigshafen", "Leverkusen", "München", "Frankfurt"],
+      top_certifications: ["GMP Compliance Specialist", "Six Sigma Green Belt", "Project Management Professional (PMP)"],
+    },
+  ],
+
   general_stem: [
     {
       id: "rd_systems_engineer",
@@ -279,7 +340,7 @@ const FIELD_TEMPLATES: Record<string, FieldCareerTemplate[]> = {
  * Detects the academic discipline category from degree, faculty, and course catalog
  */
 function detectDiscipline(program: ProgramInfo, modules: Module[]): string {
-  const text = `${program.degree} ${program.faculty} ${modules.map((m) => m.title).join(" ")}`.toLowerCase();
+  const text = `${program.degree} ${program.faculty} ${modules.slice(0, 15).map((m) => m.title).join(" ")}`.toLowerCase();
 
   if (
     text.includes("informatik") ||
@@ -293,6 +354,27 @@ function detectDiscipline(program: ProgramInfo, modules: Module[]): string {
   }
 
   if (
+    text.includes("wirtschaftsingenieur") ||
+    text.includes("industrial engineering") ||
+    text.includes("technologiemanagement")
+  ) {
+    return "industrial_engineering";
+  }
+
+  if (
+    text.includes("betriebswirtschaft") ||
+    text.includes("volkswirtschaft") ||
+    text.includes("business administration") ||
+    text.includes("economics") ||
+    text.includes("finance") ||
+    text.includes("bwl") ||
+    text.includes("vwl") ||
+    text.includes("management &")
+  ) {
+    return "business_econ";
+  }
+
+  if (
     text.includes("elektro") ||
     text.includes("electrical") ||
     text.includes("elektronik") ||
@@ -300,15 +382,6 @@ function detectDiscipline(program: ProgramInfo, modules: Module[]): string {
     text.includes("mechatronik")
   ) {
     return "ee";
-  }
-
-  if (
-    text.includes("wirtschaftsingenieur") ||
-    text.includes("industrial engineering") ||
-    text.includes("management") ||
-    text.includes("logistik")
-  ) {
-    return "industrial_engineering";
   }
 
   if (
@@ -325,9 +398,28 @@ function detectDiscipline(program: ProgramInfo, modules: Module[]): string {
     text.includes("mechanical") ||
     text.includes("produktion") ||
     text.includes("werkstoff") ||
-    text.includes("fahrzeug")
+    text.includes("fahrzeug") ||
+    text.includes("luft-") ||
+    text.includes("aerospace")
   ) {
     return "me";
+  }
+
+  if (
+    text.includes("physik") ||
+    text.includes("physics") ||
+    text.includes("chemie") ||
+    text.includes("chemistry") ||
+    text.includes("biologie") ||
+    text.includes("biotechnologie") ||
+    text.includes("mathematik") ||
+    text.includes("mathematics")
+  ) {
+    return "natural_sciences";
+  }
+
+  if (text.includes("management") || text.includes("logistik")) {
+    return "industrial_engineering";
   }
 
   return "general_stem";

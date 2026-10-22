@@ -59,7 +59,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
           <div className="lg:col-span-3 space-y-2.5">
             <h4 className="font-extrabold text-xs uppercase tracking-wider text-[#1C1917] dark:text-white flex items-center gap-1.5">
               <Calculator className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span>Bologna & ECTS Tools</span>
+              <span>Kostenlose Studientools</span>
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
@@ -77,18 +77,26 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href="/rechner"
-                  className="hover:text-[#E5322D] transition-colors"
+                  href="/gehaltsrechner"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
                 >
-                  Workload-Rechner (Studium + Werkstudent)
+                  IG Metall & DACH Einstiegsgehalt-Rechner
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/rechner"
+                  href="/vorlagen"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  300-ECTS Master-Check & BAföG-Hürde
+                  Prüfungsamt- & Thesis-Vorlagen (Muster)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/lexikon"
+                  className="hover:text-[#E5322D] transition-colors"
+                >
+                  Studien- & Prüfungsordnungs-Lexikon (A–Z)
                 </Link>
               </li>
               <li>

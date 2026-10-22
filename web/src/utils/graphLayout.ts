@@ -1,5 +1,5 @@
 import { Node, Edge, MarkerType } from "@xyflow/react";
-import { CurriculumDataset, CareerTarget, PlannedModule, Module } from "@/types/curriculum";
+import { CurriculumDataset, CareerTarget, PlannedModule, Module, PlanConflict } from "@/types/curriculum";
 import { ModuleNodeData } from "@/components/ModuleNode";
 import { LaneHeaderData } from "@/components/LaneHeaderNode";
 import { Locale } from "@/locales";
@@ -20,6 +20,9 @@ export interface LayoutOptions {
   hoveredModuleId: string | null;
   onSelectModule: (id: string) => void;
   locale?: Locale;
+  completedModules?: Set<string>;
+  moduleGrades?: Record<string, string>;
+  conflicts?: PlanConflict[];
 }
 
 export interface LayoutResult {
@@ -110,6 +113,9 @@ export function computeGraphLayout({
   hoveredModuleId,
   onSelectModule,
   locale = "de",
+  completedModules,
+  moduleGrades,
+  conflicts,
 }: LayoutOptions): LayoutResult {
   // Detect Degree Type
   const degreeStr = (dataset.program?.degree || "").toLowerCase();
@@ -125,7 +131,8 @@ export function computeGraphLayout({
 
   const standardSemesters = Math.max(
     3,
-    Number(dataset.program?.standard_semesters) || fallbackSemesters
+    Number(dataset.program?.standard_semesters) || fallbackSemesters,
+    ...plan.map((p) => p.semester)
   );
   const targetTotal =
     Number(dataset.program?.total_credits) || (isBachelor ? 180 : (standardSemesters === 4 ? 120 : 90));
@@ -133,6 +140,19 @@ export function computeGraphLayout({
   const allModulesMap = new Map<string, Module>();
   for (const m of dataset.core_mandatory || []) allModulesMap.set(m.id, m);
   for (const m of dataset.modules || []) allModulesMap.set(m.id, m);
+  // Also include any custom modules added to the plan
+  for (const p of plan) {
+    if (p.module && !allModulesMap.has(p.module_id)) {
+      allModulesMap.set(p.module_id, p.module);
+    }
+  }
+
+  const conflictByModuleId = new Map<string, string>();
+  for (const c of conflicts || []) {
+    if (c.moduleId && !conflictByModuleId.has(c.moduleId)) {
+      conflictByModuleId.set(c.moduleId, c.message);
+    }
+  }
 
   const availableProfileNames = Object.keys(dataset.profiles || {});
   const activeProfileName = dataset.profiles?.[selectedProfile]
@@ -396,8 +416,9 @@ export function computeGraphLayout({
         title: `${s}. SEMESTER`,
         semester: s,
         turnus: semTurnus,
-        targetCredits: viewMode === "plan" ? Math.round(targetTotal / standardSemesters) : semCredits,
+        targetCredits: semCredits > 0 ? semCredits : Math.round(targetTotal / standardSemesters),
         moduleCount: (semesterBuckets[s] || []).length,
+        isFinalSemester: isFinalSem,
         subtitle: isFinalSem
           ? (locale === "en"
               ? (isBachelor ? "Bachelor Thesis & Graduation" : "Master Thesis & Graduation")
@@ -422,6 +443,10 @@ export function computeGraphLayout({
     const isCareer = careerPrioritySet.has(id);
     const inPlan = planMap.has(id);
     const plannedSem = planMap.get(id)?.semester;
+    const isCompleted = completedModules?.has(id) ?? false;
+    const grade = moduleGrades?.[id];
+    const conflictMsg = conflictByModuleId.get(id);
+    const hasConflict = Boolean(conflictMsg);
 
     const catalogStr = isMandatory
       ? "Pflicht"
@@ -474,6 +499,10 @@ export function computeGraphLayout({
         is_highlighted: isCareer,
         isInPlan: inPlan,
         plannedSemester: plannedSem,
+        isCompleted,
+        grade,
+        hasConflict,
+        conflictMessage: conflictMsg,
         prerequisiteCount: prList.length,
         prerequisites: prList,
         unlocksCount: unList.length,

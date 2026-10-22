@@ -15,6 +15,10 @@ export interface ModuleNodeData {
   is_highlighted: boolean;
   isInPlan?: boolean;
   plannedSemester?: number;
+  isCompleted?: boolean;
+  grade?: string;
+  hasConflict?: boolean;
+  conflictMessage?: string;
   prerequisiteCount?: number;
   prerequisites?: string[];
   unlocksCount?: number;
@@ -38,12 +42,18 @@ function ModuleNodeComponent({ data }: NodeProps) {
   const nodeData = data as unknown as ModuleNodeData;
   const isHardMandatory = nodeData.is_mandatory || nodeData.catalog === "Pflicht";
   const isCareerTarget = nodeData.is_highlighted;
+  const isCompleted = Boolean(nodeData.isCompleted);
+  const hasConflict = Boolean(nodeData.hasConflict);
   const state = nodeData.connectionState || "normal";
   const isDimmed = state === "dimmed";
 
   // Indicator color on the left accent edge
   let accentColor = "bg-[#CBD5E1] dark:bg-[#475569]"; // default neutral elective
-  if (isHardMandatory) {
+  if (hasConflict) {
+    accentColor = "bg-[#DC2626]"; // conflict red
+  } else if (isCompleted) {
+    accentColor = "bg-[#10B981]"; // passed emerald
+  } else if (isHardMandatory) {
     accentColor = "bg-[#121212] dark:bg-white"; // mandatory black / white
   } else if (isCareerTarget) {
     accentColor = "bg-[#F59E0B]"; // career & specialization vibrant amber
@@ -59,6 +69,10 @@ function ModuleNodeComponent({ data }: NodeProps) {
     containerClasses = "bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-600 dark:border-amber-500 ring-3 ring-amber-500/25 shadow-md scale-[1.02] z-20";
   } else if (state === "successor") {
     containerClasses = "bg-emerald-50/90 dark:bg-emerald-950/40 border-2 border-emerald-600 dark:border-emerald-500 ring-3 ring-emerald-500/25 shadow-md scale-[1.02] z-20";
+  } else if (hasConflict) {
+    containerClasses = "bg-rose-50/80 dark:bg-rose-950/30 border-1.5 border-rose-500 dark:border-rose-500 shadow-2xs";
+  } else if (isCompleted) {
+    containerClasses = "bg-emerald-50/60 dark:bg-emerald-950/25 border-1.5 border-emerald-400 dark:border-emerald-700 shadow-2xs";
   } else if (isHardMandatory) {
     containerClasses = "bg-white dark:bg-[#1C1C1C] border-1.5 border-[#121212] dark:border-[#444444] shadow-2xs";
   } else if (isCareerTarget) {
@@ -100,24 +114,37 @@ function ModuleNodeComponent({ data }: NodeProps) {
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            {nodeData.isInPlan && (
+            {hasConflict && (
+              <span
+                className="flex items-center gap-0.5 text-[9px] font-bold text-white bg-rose-600 px-1 py-0.2 rounded"
+                title={nodeData.conflictMessage || "Konflikt im Studienplan"}
+              >
+                <AlertTriangle className="w-2.5 h-2.5" />
+              </span>
+            )}
+            {isCompleted ? (
+              <span className="flex items-center gap-0.5 text-[9px] font-bold text-white bg-emerald-600 px-1 py-0.2 rounded shadow-2xs">
+                <Check className="w-2.5 h-2.5 stroke-[3]" />
+                <span>{nodeData.grade ? nodeData.grade : nodeData.plannedSemester ? `S${nodeData.plannedSemester}` : "✓"}</span>
+              </span>
+            ) : nodeData.isInPlan ? (
               <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#059669] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1 py-0.2 rounded border border-emerald-200 dark:border-emerald-800">
                 <Check className="w-2.5 h-2.5 stroke-[3]" />
                 <span>{nodeData.plannedSemester ? `S${nodeData.plannedSemester}` : "Plan"}</span>
               </span>
-            )}
-            {isHardMandatory && !nodeData.isInPlan && (
+            ) : null}
+            {isHardMandatory && !nodeData.isInPlan && !isCompleted && (
               <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-[#121212] dark:bg-white text-white dark:text-[#121212]">
                 {nodeData.badgeMandatory || "Pflicht"}
               </span>
             )}
-            {isCareerTarget && (
+            {isCareerTarget && !isCompleted && (
               <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center gap-0.5">
                 <Sparkles className="w-2 h-2 text-amber-600 dark:text-amber-400" />
                 <span>{nodeData.badgeCareer || "Kariyer"}</span>
               </span>
             )}
-            {!isHardMandatory && !isCareerTarget && nodeData.isInPlan && (
+            {!isHardMandatory && !isCareerTarget && nodeData.isInPlan && !isCompleted && (
               <span className="text-[9px] font-medium px-1 py-0.2 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
                 {nodeData.badgeCore || "Bölüm"}
               </span>

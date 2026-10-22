@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { FORUM_THREADS } from "@/data/forum_posts";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
+import { LEXIKON_TERMS } from "@/data/lexikon_terms";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://karrierebuch.app";
@@ -25,6 +26,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/gehaltsrechner`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/vorlagen`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/lexikon`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/forum`,
@@ -69,5 +88,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticRoutes, ...forumRoutes, ...universityRoutes];
+  const lexikonRoutes: MetadataRoute.Sitemap = LEXIKON_TERMS.map((term) => ({
+    url: `${baseUrl}/lexikon/${term.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...forumRoutes,
+    ...universityRoutes,
+    ...lexikonRoutes,
+  ];
 }
