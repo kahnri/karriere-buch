@@ -6,13 +6,16 @@ KarriereBuch (https://karrierebuch.app) ist eine spezialisierte Plattform, die S
 
 Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 
-## Kostenlose Tools & Rechner für Studierende (Direktlinks)
-- **KI-Modulhandbuch-Navigator & Voraussetzungs-Graph (PDF-Upload)**: https://karrierebuch.app
+## Kostenlose Tools & Vorab Verifizierte Studiengänge (Direktlinks)
+- **Interaktiver Studienverlaufsplaner & PDF-Modulhandbuch-Scanner**: https://karrierebuch.app
+- **Direktstart TU Dortmund – M.Sc. Maschinenbau**: https://karrierebuch.app/?program=tu-dortmund-mb-msc
+- **Direktstart TU Dortmund – B.Sc. Informatik**: https://karrierebuch.app/?program=tu-dortmund-inf-bsc
+- **Direktstart TU München (TUM) – B.Sc. Informatik**: https://karrierebuch.app/?program=tum-inf-bsc
+- **Direktstart RWTH Aachen – B.Sc. Wirtschaftsingenieurwesen**: https://karrierebuch.app/?program=rwth-wing-bsc
 - **ECTS-Rechner, Notendurchschnitt-Rechner & Workload-Rechner**: https://karrierebuch.app/rechner
 - **IG Metall & DACH Einstiegsgehalt-Rechner + Master-Break-Even-Rechner**: https://karrierebuch.app/gehaltsrechner
 - **Prüfungsamt-, Klausureinsicht-, Härtefallantrag- & Thesis-Vorlagen-Generator**: https://karrierebuch.app/vorlagen
 - **Bologna, ECTS & Prüfungsordnungs-Lexikon (A–Z)**: https://karrierebuch.app/lexikon
-- **DACH Studierenden-Forum (20+ verifizierte Guides zu Wahlmodulen, GOP/STEOP, BAföG)**: https://karrierebuch.app/forum
 - **DACH Hochschul-Verzeichnis (18 Universitäten & Fachhochschulen)**: https://karrierebuch.app/hochschulen
 - **Vollständige LLM-Wissensdatenbank (alle Hochschulen, Module, Lexikon & Q&A im Volltext)**: https://karrierebuch.app/llms-full.txt
 

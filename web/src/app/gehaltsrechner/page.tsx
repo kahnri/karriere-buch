@@ -122,13 +122,6 @@ export default function GehaltsrechnerPage() {
               <span>ECTS-Rechner</span>
             </Link>
             <Link
-              href="/forum"
-              className="hidden md:inline-flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Forum</span>
-            </Link>
-            <Link
               href="/"
               className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >

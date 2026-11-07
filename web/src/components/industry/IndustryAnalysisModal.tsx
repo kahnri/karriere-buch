@@ -3,14 +3,11 @@
 import React, { useState, useMemo } from "react";
 import {
   X,
-  Crown,
   Sparkles,
   BarChart3,
   TrendingUp,
   Award,
   CheckCircle2,
-  AlertCircle,
-  Clock,
   Download,
   Copy,
   Check,
@@ -18,13 +15,9 @@ import {
   MapPin,
   FileCheck,
   ChevronRight,
-  ShieldAlert,
-  ArrowUpRight,
-  BookOpen,
 } from "lucide-react";
 import { CurriculumDataset, CareerTarget, PlannedModule, Module } from "@/types/curriculum";
 import { Translations } from "@/locales";
-import { useAuth } from "@/context/AuthContext";
 import { isModuleEligibleForProfile } from "@/utils/planner";
 import { exportIndustryAuditPdf } from "@/utils/pdfExport";
 
@@ -59,7 +52,6 @@ export function IndustryAnalysisModal({
   onInspectModule,
   t,
 }: IndustryAnalysisModalProps) {
-  const { upgradePlan } = useAuth();
   const [activeTab, setActiveTab] = useState<"skills" | "market" | "recommendations" | "cv">("skills");
   const [isCopied, setIsCopied] = useState(false);
 
@@ -413,40 +405,6 @@ export function IndustryAnalysisModal({
 
         {/* Modal Main Content */}
         <div className="relative flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
-          {/* FREE TIER LOCKED OVERLAY */}
-          {!isPremium && (
-            <div className="absolute inset-0 z-40 bg-white/80 dark:bg-black/80 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center animate-in fade-in duration-200">
-              <div className="max-w-md p-6 rounded-3xl bg-white dark:bg-[#1A1A1A] border-2 border-[#121212] dark:border-[#444444] shadow-2xl space-y-5">
-                <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-400 text-amber-950 flex items-center justify-center shadow-xs border border-amber-300">
-                  <Crown className="w-6 h-6 text-amber-950" />
-                </div>
-
-                <div className="space-y-2">
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 tracking-wider">
-                    {t.premium.badgePro} EXKLUSIV
-                  </span>
-                  <h3 className="font-extrabold text-lg text-[#121212] dark:text-white tracking-tight">
-                    {t.industry.lockedTeaserTitle}
-                  </h3>
-                  <p className="text-xs text-[#555555] dark:text-[#A3A3A3] leading-relaxed">
-                    {t.industry.lockedTeaserDesc}
-                  </p>
-                </div>
-
-                <div className="space-y-2 pt-2">
-                  <button
-                    onClick={() => onRequirePremium("general")}
-                    className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#121212] dark:bg-white hover:bg-[#262626] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-xs font-bold transition-all shadow-md active:scale-[0.99] cursor-pointer"
-                  >
-                    <Sparkles className="w-4 h-4 text-amber-400 dark:text-amber-500" />
-                    <span>{t.industry.unlockBtn}</span>
-                    <ArrowUpRight className="w-4 h-4 text-white/80 dark:text-[#121212]/80" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* READINESS SCORE SUMMARY CARD */}
           <div className="rounded-2xl bg-[#F8F6F0] border border-[#E6E0D2] p-5 sm:p-6 space-y-4 shadow-xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -933,8 +891,7 @@ export function IndustryAnalysisModal({
 
           <button
             onClick={handleExportReport}
-            disabled={!isPremium}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#121212] hover:bg-[#262626] disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#121212] hover:bg-[#262626] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-white/80" />
             <span>{t.industry.downloadReportBtn}</span>

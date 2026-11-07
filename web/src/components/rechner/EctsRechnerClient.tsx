@@ -716,10 +716,10 @@ export function EctsRechnerClient() {
               </div>
 
               <Link
-                href="/forum"
+                href="/"
                 className="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all"
               >
-                <span>Erfahrungsberichte im Forum lesen →</span>
+                <span>Im interaktiven Studienplaner prüfen →</span>
               </Link>
             </div>
           </div>

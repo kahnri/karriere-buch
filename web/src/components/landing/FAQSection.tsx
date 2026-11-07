@@ -2,16 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ChevronDown,
-  HelpCircle,
-  ArrowRight,
-  Sparkles,
-  MessageSquare,
-  ThumbsUp,
-} from "lucide-react";
+import { ChevronDown, HelpCircle, ArrowRight, Sparkles } from "lucide-react";
 import { Translations } from "@/locales";
-import { FORUM_THREADS } from "@/data/forum_posts";
 
 interface FAQSectionProps {
   t: Translations;
@@ -19,7 +11,7 @@ interface FAQSectionProps {
 }
 
 export function FAQSection({ t, onTryDemo }: FAQSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0); // First item open by default
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqItems = [
     { q: t.faq.q1, a: t.faq.a1 },
@@ -33,10 +25,11 @@ export function FAQSection({ t, onTryDemo }: FAQSectionProps) {
     setOpenIndex(openIndex === idx ? null : idx);
   };
 
-  const featuredThreads = FORUM_THREADS.slice(0, 4);
-
   return (
-    <section id="faq" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+    <section
+      id="faq"
+      className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden"
+    >
       <div className="max-w-4xl mx-auto space-y-14">
         {/* Header */}
         <div className="text-center space-y-3">
@@ -87,7 +80,7 @@ export function FAQSection({ t, onTryDemo }: FAQSectionProps) {
           })}
         </div>
 
-        {/* Free Student Tools & Calculators Grid (High-CTR SEO Hub) */}
+        {/* Free Student Calculators & Helpers Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           <Link
             href="/rechner"
@@ -174,71 +167,18 @@ export function FAQSection({ t, onTryDemo }: FAQSectionProps) {
           </Link>
         </div>
 
-        {/* Community Forum Showcase Box (SEO Internal Linking Hub) */}
-        <div className="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E5322D]">
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>DACH Studierenden-Forum</span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-black text-[#1C1917] dark:text-white">
-                Aktuelle Diskussionen zu Modulhandbüchern & Prüfungsordnungen
-              </h3>
-            </div>
-            <Link
-              href="/forum"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FAF9F5] dark:bg-[#141312] border border-stone-200 dark:border-stone-700 text-xs font-extrabold text-[#1C1917] dark:text-white hover:border-[#E5322D] hover:text-[#E5322D] transition-all shrink-0"
-            >
-              <span>Alle {FORUM_THREADS.length} Threads im Forum</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {featuredThreads.map((thread) => (
-              <Link
-                key={thread.slug}
-                href={`/forum/${thread.slug}`}
-                className="group p-4 rounded-2xl bg-[#FAF9F5] dark:bg-[#141312] border border-stone-200/80 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold">
-                    <span className="px-2 py-0.5 rounded-md bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700">
-                      {thread.universityTag}
-                    </span>
-                    <span className="text-stone-400">
-                      {thread.replies.length} Antworten
-                    </span>
-                  </div>
-                  <h4 className="text-xs sm:text-sm font-extrabold text-[#1C1917] dark:text-stone-100 group-hover:text-[#E5322D] transition-colors line-clamp-2 leading-snug">
-                    {thread.title}
-                  </h4>
-                </div>
-                <div className="flex items-center justify-between text-[11px] text-stone-500 pt-1">
-                  <span>Von {thread.author.name}</span>
-                  <span className="inline-flex items-center gap-1 font-bold text-[#E5322D]">
-                    <ThumbsUp className="w-3 h-3" />
-                    {thread.upvotes}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-
         {/* Final Bottom Call-to-Action Card */}
         <div className="rounded-3xl p-8 sm:p-10 bg-[#1C1917] dark:bg-[#1E1C1A] text-white border border-stone-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left max-w-xl">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Bereit für deinen stressfreien Studienplan?</span>
+              <span>100% Kostenlos • Werbefrei • Ohne Account</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-              Schluss mit 150 Seiten Prüfungsordnung-Chaos.
+              Schluss mit 150 Seiten Prüfungsordnungs-Chaos.
             </h3>
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-              Teste den interaktiven Studienplan-Workspace jetzt direkt im Browser oder lade dein eigenes Modulhandbuch als PDF hoch.
+              Starte direkt mit einem verifizierten Studiengang (0 Sek.) oder lade das Modulhandbuch deiner Fakultät als PDF rein.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">

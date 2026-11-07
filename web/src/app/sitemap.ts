@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
-import { FORUM_THREADS } from "@/data/forum_posts";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
+import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://karrierebuch.app";
@@ -46,59 +46,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/forum`,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
-    {
       url: `${baseUrl}/hochschulen`,
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/llms.txt`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/llms-full.txt`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
       url: `${baseUrl}/about`,
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.8,
-      alternates: {
-        languages: {
-          de: `${baseUrl}/about?lang=de`,
-          tr: `${baseUrl}/about?lang=tr`,
-          en: `${baseUrl}/about?lang=en`,
-        },
-      },
     },
   ];
 
-  const forumRoutes: MetadataRoute.Sitemap = FORUM_THREADS.map((thread) => ({
-    url: `${baseUrl}/forum/${thread.slug}`,
-    lastModified: new Date(thread.lastActivityAt),
+  const programRoutes: MetadataRoute.Sitemap = VERIFIED_PROGRAMS.map((prog) => ({
+    url: `${baseUrl}/?program=${prog.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly",
+    priority: 0.95,
+  }));
+
+  const universityRoutes: MetadataRoute.Sitemap = SEO_UNIVERSITIES.map((uni) => ({
+    url: `${baseUrl}/hochschulen/${uni.slug}`,
+    lastModified: currentDate,
     changeFrequency: "weekly",
     priority: 0.85,
   }));
-
-  const universityRoutes: MetadataRoute.Sitemap = SEO_UNIVERSITIES.map(
-    (uni) => ({
-      url: `${baseUrl}/hochschulen/${uni.slug}`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    })
-  );
 
   const lexikonRoutes: MetadataRoute.Sitemap = LEXIKON_TERMS.map((term) => ({
     url: `${baseUrl}/lexikon/${term.slug}`,
@@ -109,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...forumRoutes,
+    ...programRoutes,
     ...universityRoutes,
     ...lexikonRoutes,
   ];

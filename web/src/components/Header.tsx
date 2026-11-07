@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { CareerTarget } from "@/types/curriculum";
 import {
@@ -8,10 +8,9 @@ import {
   Compass,
   Search,
   Calendar,
-  Lock,
-  Crown,
   BarChart3,
-  Gift,
+  Share2,
+  Check,
 } from "lucide-react";
 import { Locale, Translations } from "@/locales";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -34,13 +33,10 @@ interface HeaderProps {
   t: Translations;
   programSubtitle?: string;
   programVersion?: string;
-  isPremium?: boolean;
-  onRequirePremium?: (context?: "career" | "filters" | "general") => void;
   onOpenAuth?: () => void;
   onOpenIndustryAnalysis?: () => void;
   onOpenSavedPlans?: () => void;
-  onOpenBilling?: () => void;
-  onOpenReferral?: () => void;
+  shareUrl?: string;
 }
 
 export function Header({
@@ -59,14 +55,32 @@ export function Header({
   t,
   programSubtitle,
   programVersion,
-  isPremium = false,
-  onRequirePremium,
   onOpenAuth,
   onOpenIndustryAnalysis,
   onOpenSavedPlans,
-  onOpenBilling,
-  onOpenReferral,
+  shareUrl,
 }: HeaderProps) {
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  const handleShareLink = async () => {
+    const urlToShare = shareUrl || (typeof window !== "undefined" ? window.location.href : "https://karrierebuch.app");
+    try {
+      if (navigator.share && typeof window !== "undefined" && window.innerWidth < 768) {
+        await navigator.share({
+          title: `KarriereBuch • ${programSubtitle || "Studienplaner"}`,
+          text: `Interaktiver Studien- & Voraussetzungsplaner für ${programSubtitle || "unseren Studiengang"} (kostenlos & ohne Anmeldung):`,
+          url: urlToShare,
+        });
+        return;
+      }
+      await navigator.clipboard.writeText(urlToShare);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2500);
+    } catch {
+      // Fallback ignore
+    }
+  };
+
   return (
     <header className="border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#141414] sticky top-0 z-40 px-3 sm:px-4 py-2 font-sans transition-colors w-full max-w-[100vw]">
       <div className="max-w-[1700px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
@@ -89,26 +103,24 @@ export function Header({
                   KarriereBuch
                 </span>
                 <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#E5E5E5] border border-[#E6E0D2] dark:border-[#333333] shrink-0">
-                  {programVersion || "v1.21"}
+                  {programVersion || "PO"}
                 </span>
               </div>
-              <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] truncate max-w-[160px] xl:max-w-[210px]">
-                {programSubtitle || "Muster-Hochschule • B.Sc. & M.Sc."}
+              <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] truncate max-w-[160px] xl:max-w-[230px]">
+                {programSubtitle || "TU Dortmund • M.Sc. Maschinenbau"}
               </p>
             </div>
           </div>
 
           {/* Mobile Right Controls */}
           <div className="flex items-center gap-1.5 lg:hidden shrink-0">
-            {onOpenReferral && (
-              <button
-                onClick={onOpenReferral}
-                className="p-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700/60 text-amber-700 dark:text-amber-400 cursor-pointer"
-                title="Kommilitonen einladen"
-              >
-                <Gift className="w-4 h-4" />
-              </button>
-            )}
+            <button
+              onClick={handleShareLink}
+              className="p-1.5 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] text-[#121212] dark:text-white cursor-pointer"
+              title={currentLocale === "tr" ? "Bölüm linkini paylaş" : "Direktlink teilen"}
+            >
+              {copiedShare ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
+            </button>
 
             <ThemeToggle />
 
@@ -122,10 +134,7 @@ export function Header({
               <UserMenu
                 t={t}
                 onOpenAuth={onOpenAuth}
-                onOpenUpgrade={() => onRequirePremium?.("general")}
                 onOpenSavedPlans={onOpenSavedPlans}
-                onOpenBilling={onOpenBilling}
-                onOpenReferral={onOpenReferral}
                 compact
               />
             )}
@@ -134,7 +143,7 @@ export function Header({
 
         {/* Center & Right Controls: Compact Single-Row on Desktop */}
         <div className="flex flex-wrap lg:flex-nowrap items-center justify-end gap-2 w-full lg:w-auto">
-          {/* Profile Select */}
+          {/* Profile / Schwerpunkt Select */}
           <div className="relative flex-1 sm:flex-initial min-w-0">
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] hover:border-[#D5CCBA] dark:hover:border-[#555555] transition-colors shadow-2xs">
               <Compass className="w-3.5 h-3.5 text-[#121212] dark:text-[#E5E5E5] shrink-0" />
@@ -145,7 +154,7 @@ export function Header({
                 <select
                   value={selectedProfile}
                   onChange={(e) => onSelectProfile(e.target.value)}
-                  className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer pr-3 max-w-[140px] xl:max-w-[180px] truncate block"
+                  className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer pr-3 max-w-[145px] xl:max-w-[190px] truncate block"
                 >
                   {profiles.map((p) => (
                     <option
@@ -161,83 +170,42 @@ export function Header({
             </div>
           </div>
 
-          {/* Career Target Select */}
+          {/* Career Target Select (100% Unlocked & Free) */}
           <div className="relative flex-1 sm:flex-initial min-w-0">
-            <div
-              onClick={() => {
-                if (!isPremium) {
-                  onRequirePremium?.("career");
-                }
-              }}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition-all shadow-2xs ${
-                !isPremium
-                  ? "bg-gradient-to-r from-amber-50/70 to-amber-100/40 dark:from-amber-950/30 dark:to-amber-900/20 border-amber-300 dark:border-amber-700/60 hover:border-amber-400 cursor-pointer"
-                  : "bg-white dark:bg-[#1C1C1C] border-[#E6E0D2] dark:border-[#333333]"
-              }`}
-            >
-              <Briefcase
-                className={`w-3.5 h-3.5 shrink-0 ${
-                  !isPremium
-                    ? "text-amber-700 dark:text-amber-400"
-                    : "text-[#121212] dark:text-[#E5E5E5]"
-                }`}
-              />
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] hover:border-[#D5CCBA] dark:hover:border-[#555555] transition-colors shadow-2xs">
+              <Briefcase className="w-3.5 h-3.5 text-[#E5322D] shrink-0" />
               <div className="text-left min-w-0">
-                <div className="flex items-center gap-1">
-                  <p className="text-[8px] text-[#737373] dark:text-[#A3A3A3] uppercase font-bold leading-none">
-                    {t.header.targetCareer}
-                  </p>
-                  {!isPremium ? (
-                    <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase px-1 py-0.2 rounded bg-amber-400 text-amber-950">
-                      <Lock className="w-2 h-2" />
-                      PRO
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-0.5 text-[8px] font-bold uppercase px-1 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300">
-                      <Crown className="w-2 h-2 text-amber-600 dark:text-amber-400" />
-                      PRO
-                    </span>
-                  )}
-                </div>
-
-                {isPremium ? (
-                  <select
-                    value={selectedCareerId}
-                    onChange={(e) => onSelectCareer(e.target.value)}
-                    className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer pr-3 max-w-[140px] xl:max-w-[175px] truncate block"
-                  >
-                    {careers.map((c) => (
-                      <option
-                        key={c.id}
-                        value={c.id}
-                        className="bg-white dark:bg-[#1C1C1C] text-[#121212] dark:text-[#F5F5F5]"
-                      >
-                        {c.title}
-                      </option>
-                    ))}
-                  </select>
-                ) : (
-                  <div className="text-xs font-bold text-amber-950 dark:text-amber-300 max-w-[135px] xl:max-w-[165px] truncate cursor-pointer">
-                    {careers.find((c) => c.id === selectedCareerId)?.title ||
-                      "Karriere-Ziel"}
-                  </div>
-                )}
+                <p className="text-[8px] text-[#737373] dark:text-[#A3A3A3] uppercase font-bold leading-none">
+                  {t.header.targetCareer}
+                </p>
+                <select
+                  value={selectedCareerId}
+                  onChange={(e) => onSelectCareer(e.target.value)}
+                  className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer pr-3 max-w-[145px] xl:max-w-[190px] truncate block"
+                >
+                  {careers.map((c) => (
+                    <option
+                      key={c.id}
+                      value={c.id}
+                      className="bg-white dark:bg-[#1C1C1C] text-[#121212] dark:text-[#F5F5F5]"
+                    >
+                      {c.title}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </div>
 
-          {/* Industry Market Analysis Button (Compact) */}
+          {/* Industry Skill-Gap & Job Market Button (100% Free) */}
           {onOpenIndustryAnalysis && (
             <button
               onClick={onOpenIndustryAnalysis}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-amber-950 text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1C1C1C] hover:bg-[#F1EDE2] dark:hover:bg-[#262626] border border-[#E6E0D2] dark:border-[#333333] text-[#121212] dark:text-[#F5F5F5] text-xs font-bold transition-all shadow-2xs active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
               title={t.industry.modalTitle}
             >
-              <BarChart3 className="w-3.5 h-3.5 text-amber-950" />
+              <BarChart3 className="w-3.5 h-3.5 text-[#E5322D]" />
               <span className="hidden xl:inline">{t.industry.navToolTitle}</span>
-              <span className="text-[8px] font-black uppercase px-1 py-0.2 rounded bg-amber-950 text-amber-300">
-                PRO
-              </span>
             </button>
           )}
 
@@ -278,23 +246,41 @@ export function Header({
             />
           </div>
 
-          {/* Desktop Right Utilities (Compact) */}
+          {/* Desktop Right Utilities */}
           <div className="hidden lg:flex items-center gap-1.5 shrink-0">
+            <button
+              onClick={handleShareLink}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#F1EDE2] dark:bg-[#1C1C1C] dark:hover:bg-[#262626] border border-[#E6E0D2] dark:border-[#333333] text-[#121212] dark:text-[#F5F5F5] text-xs font-bold transition-colors cursor-pointer shrink-0 shadow-2xs"
+              title={
+                currentLocale === "tr"
+                  ? "WhatsApp / Fachschaft grubunda paylaşmak için direkt linki kopyala"
+                  : currentLocale === "en"
+                  ? "Copy direct program link to share with classmates"
+                  : "Direktlink für WhatsApp / Kommilitonen kopieren"
+              }
+            >
+              {copiedShare ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-400">
+                    {currentLocale === "tr" ? "Kopyalandı!" : currentLocale === "en" ? "Copied!" : "Kopiert!"}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-3.5 h-3.5 text-[#E5322D]" />
+                  <span>
+                    {currentLocale === "tr" ? "Paylaş" : currentLocale === "en" ? "Share" : "Teilen"}
+                  </span>
+                </>
+              )}
+            </button>
+
             <LanguageSelector
               currentLocale={currentLocale}
               onLocaleChange={onLocaleChange}
               compact
             />
-
-            {onOpenReferral && (
-              <button
-                onClick={onOpenReferral}
-                className="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 border border-amber-300 dark:border-amber-700/60 text-amber-700 dark:text-amber-400 transition-colors cursor-pointer shrink-0 shadow-2xs"
-                title="Kommilitonen einladen & 1 Monat PRO gratis sichern"
-              >
-                <Gift className="w-3.5 h-3.5" />
-              </button>
-            )}
 
             <ThemeToggle />
 
@@ -302,11 +288,7 @@ export function Header({
               <UserMenu
                 t={t}
                 onOpenAuth={onOpenAuth}
-                onOpenUpgrade={() => onRequirePremium?.("general")}
                 onOpenSavedPlans={onOpenSavedPlans}
-                onOpenBilling={onOpenBilling}
-                onOpenReferral={onOpenReferral}
-                compact
               />
             )}
           </div>

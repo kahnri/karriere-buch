@@ -13,7 +13,6 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { LEXIKON_TERMS, getLexikonTermBySlug } from "@/data/lexikon_terms";
-import { getForumThreadBySlug } from "@/data/forum_posts";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 
 export function generateStaticParams() {
@@ -60,10 +59,6 @@ export default async function LexikonDetailPage({
   if (!item) {
     notFound();
   }
-
-  const relatedThread = item.relatedForumSlug
-    ? getForumThreadBySlug(item.relatedForumSlug)
-    : undefined;
 
   const otherTerms = LEXIKON_TERMS.filter((t) => t.slug !== item.slug).slice(
     0,
@@ -245,24 +240,24 @@ export default async function LexikonDetailPage({
 
           {/* Sidebar (4 cols) */}
           <aside className="lg:col-span-4 space-y-6">
-            {relatedThread && (
-              <div className="p-6 rounded-3xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 space-y-3">
-                <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E5322D]">
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Passende Diskussion im Forum</span>
-                </div>
-                <h3 className="text-sm font-black leading-snug">
-                  {relatedThread.title}
-                </h3>
-                <Link
-                  href={`/forum/${relatedThread.slug}`}
-                  className="block text-xs font-extrabold text-[#E5322D] hover:underline pt-1"
-                >
-                  Erfahrungsberichte lesen ({relatedThread.replies.length}{" "}
-                  Antworten) →
-                </Link>
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 space-y-3">
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E5322D]">
+                <Sparkles className="w-4 h-4" />
+                <span>100% Kostenloses Tool</span>
               </div>
-            )}
+              <h3 className="text-sm font-black leading-snug">
+                Voraussetzungen & Turnus interaktiv planen
+              </h3>
+              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                Starte direkt mit einem verifizierten Studiengang (TU Dortmund, TUM, RWTH) oder importiere dein eigenes Modulhandbuch.
+              </p>
+              <Link
+                href="/"
+                className="block text-xs font-extrabold text-[#E5322D] hover:underline pt-1"
+              >
+                Zum interaktiven Studienplaner →
+              </Link>
+            </div>
 
             <div className="p-6 rounded-3xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 space-y-3">
               <h3 className="text-sm font-black">Weitere Lexikon-Begriffe</h3>

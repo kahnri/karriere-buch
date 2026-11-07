@@ -31,7 +31,6 @@ import {
   AlertTriangle,
   ArrowRight,
   Filter,
-  Lock,
 } from "lucide-react";
 import { Translations } from "@/locales";
 
@@ -210,41 +209,25 @@ export function CurriculumGraph({
           </span>
           {(
             [
-              { id: "all", label: t?.graph?.filterAll || "Tümü", isLocked: false },
-              { id: "mandatory", label: t?.graph?.filterMandatory || "Zorunlu (Pflicht)", isLocked: false },
-              { id: "career", label: t?.graph?.filterCareer || "Kariyer Önerisi", isLocked: true },
-              { id: "wahl_a", label: t?.graph?.filterWahlA || "Wahl A", isLocked: true },
-              { id: "wahl_b", label: t?.graph?.filterWahlB || "Wahl B", isLocked: true },
+              { id: "all", label: t?.graph?.filterAll || "Tümü" },
+              { id: "mandatory", label: t?.graph?.filterMandatory || "Zorunlu (Pflicht)" },
+              { id: "career", label: t?.graph?.filterCareer || "Kariyer Önerisi" },
+              { id: "wahl_a", label: t?.graph?.filterWahlA || "Wahl A" },
+              { id: "wahl_b", label: t?.graph?.filterWahlB || "Wahl B" },
             ] as const
-          ).map((filter) => {
-            const isFilterLocked = filter.isLocked && !isPremium;
-            return (
-              <button
-                key={filter.id}
-                onClick={() => {
-                  if (isFilterLocked) {
-                    onRequirePremium?.("filters");
-                  } else {
-                    onCatalogFilterChange(filter.id);
-                  }
-                }}
-                className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1 cursor-pointer ${
-                  catalogFilter === filter.id && !isFilterLocked
-                    ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] font-semibold"
-                    : isFilterLocked
-                    ? "text-[#737373] dark:text-[#A3A3A3] hover:text-amber-800 dark:hover:text-amber-300 hover:bg-amber-50/70 dark:hover:bg-amber-950/40"
-                    : "text-[#555555] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A]"
-                }`}
-              >
-                <span>{filter.label}</span>
-                {isFilterLocked && (
-                  <span className="p-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300" title="Pro Özellik">
-                    <Lock className="w-2.5 h-2.5" />
-                  </span>
-                )}
-              </button>
-            );
-          })}
+          ).map((filter) => (
+            <button
+              key={filter.id}
+              onClick={() => onCatalogFilterChange(filter.id)}
+              className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-all flex items-center gap-1 cursor-pointer ${
+                catalogFilter === filter.id
+                  ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] font-semibold"
+                  : "text-[#555555] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A]"
+              }`}
+            >
+              <span>{filter.label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Stats & Actions */}

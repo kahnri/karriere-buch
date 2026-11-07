@@ -13,7 +13,7 @@ import {
   ArrowRight,
   FolderOpen,
 } from "lucide-react";
-import { useAuth, isAuthorizedDeveloper } from "@/context/AuthContext";
+import { useAuth } from "@/context/AuthContext";
 import { SavedStudyPlan } from "@/types/auth";
 import { PlannedModule, ValidationStatus, CareerTarget } from "@/types/curriculum";
 import { Translations } from "@/locales";
@@ -48,16 +48,6 @@ export function SavedPlansModal({
   const handleSaveCurrent = (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentPlanData) return;
-
-    const isProUser = Boolean(user?.isPremium && user.plan !== "free") || Boolean(user && isAuthorizedDeveloper(user.email));
-    const maxPlans = isProUser ? Infinity : 1;
-
-    if (savedPlans.length >= maxPlans) {
-      alert(
-        "Ücretsiz hesapla en fazla 1 adet çalışma planı saklayabilirsiniz. Sınırsız plan kaydetmek için KarriereBuch PRO'ya yükseltebilirsiniz."
-      );
-      return;
-    }
 
     const defaultName = `${currentPlanData.profileName}${currentPlanData.career ? ` • ${currentPlanData.career.title}` : ""}`;
     const planName = newPlanName.trim() || defaultName;

@@ -122,17 +122,10 @@ const jsonLdSchema = {
       offers: [
         {
           "@type": "Offer",
-          name: "Kostenlos",
+          name: "100% Kostenlos für alle Studierenden",
           price: "0",
           priceCurrency: "EUR",
-          description: "Kostenlose Modulhandbuch-Analyse und interaktiver Curriculum-Graph für alle Studierenden.",
-        },
-        {
-          "@type": "Offer",
-          name: "KarriereBuch PRO (All-Access)",
-          price: "9.99",
-          priceCurrency: "EUR",
-          description: "Vollständiger Zugriff auf alle Karriereprofile, DACH-Gehaltsmatrix, Wahlfilter, Bologna ECTS-Audits und unbegrenzte Studienpläne.",
+          description: "Vorab verifizierte Studiengänge (TU Dortmund, TUM, RWTH Aachen), eigener PDF-Modulhandbuch-Scanner, interaktiver Curriculum-Graph, Wahlkatalog-Filter und DACH-Gehaltsanalyse komplett kostenlos und ohne Anmeldung.",
         },
       ],
     },

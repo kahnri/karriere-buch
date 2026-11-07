@@ -390,17 +390,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const hasFeatureAccess = useCallback(
-    (feature: FeatureGate): boolean => {
-      // 1. Authorized developer has permanent lifetime access to everything
-      if (user && isAuthorizedDeveloper(user.email)) return true;
-
-      // 2. Free or unauthenticated users have no access to locked PRO features
-      if (!user || !user.isPremium || user.plan === "free") return false;
-
-      // 3. Any paid plan (KarriereBuch PRO) has full access to all features
+    (_feature: FeatureGate): boolean => {
+      // Community tool: 100% free & unlocked for all students without paywalls
       return true;
     },
-    [user]
+    []
   );
 
   const upgradePlan = (

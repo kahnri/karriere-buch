@@ -3,7 +3,6 @@ import { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   const allowedPaths = [
     "/",
-    "/forum",
     "/hochschulen",
     "/rechner",
     "/gehaltsrechner",

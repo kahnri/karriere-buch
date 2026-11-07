@@ -20,7 +20,7 @@ import {
   SEO_UNIVERSITIES,
   getUniversityBySlug,
 } from "@/data/seo_universities";
-import { FORUM_THREADS } from "@/data/forum_posts";
+import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 
 export function generateStaticParams() {
@@ -69,13 +69,6 @@ export default async function UniversityDetailPage({
   if (!uni) {
     notFound();
   }
-
-  const matchingThreads = FORUM_THREADS.filter(
-    (t) =>
-      t.relatedUniSlug === uni.slug ||
-      t.universityTag.toLowerCase().includes(uni.shortUni.toLowerCase()) ||
-      t.universityTag === "Allgemein (DACH)"
-  ).slice(0, 4);
 
   const canonicalUrl = `https://karrierebuch.app/hochschulen/${uni.slug}`;
 
@@ -179,13 +172,6 @@ export default async function UniversityDetailPage({
           </Link>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/forum"
-              className="hidden sm:inline-flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Forum</span>
-            </Link>
             <Link
               href="/hochschulen"
               className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
@@ -334,29 +320,29 @@ export default async function UniversityDetailPage({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-black flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-[#E5322D]" />
-                <span>Erfahrungsberichte im Studierenden-Forum</span>
+                <Sparkles className="w-5 h-5 text-[#E5322D]" />
+                <span>Sofort verfügbare Live-Studienpläne</span>
               </h2>
               <Link
-                href="/forum"
+                href="/"
                 className="text-xs font-extrabold text-[#E5322D] hover:underline"
               >
-                Zum Forum →
+                Alle ansehen →
               </Link>
             </div>
             <div className="space-y-3">
-              {matchingThreads.map((t) => (
+              {VERIFIED_PROGRAMS.map((prog) => (
                 <Link
-                  key={t.slug}
-                  href={`/forum/${t.slug}`}
+                  key={prog.slug}
+                  href={`/?program=${prog.slug}`}
                   className="block p-3.5 rounded-2xl bg-[#FAF9F5] dark:bg-[#141312] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all group"
                 >
                   <div className="flex items-center justify-between text-[10px] font-bold text-stone-500 mb-1">
-                    <span>{t.universityTag}</span>
-                    <span>{t.replies.length} Antworten</span>
+                    <span>{prog.badge}</span>
+                    <span className="text-emerald-600 dark:text-emerald-400">0 Sek. Direktstart</span>
                   </div>
                   <p className="text-xs font-extrabold group-hover:text-[#E5322D] transition-colors">
-                    {t.title}
+                    {prog.shortLabel}
                   </p>
                 </Link>
               ))}
