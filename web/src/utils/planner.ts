@@ -190,12 +190,17 @@ export function generateOptimalPlan(
 
   // 1. Schedule Core Mandatory Modules (Thesis, Lab, Skills, etc.)
   for (const coreMod of dataset.core_mandatory || []) {
+    const titleLower = coreMod.title.toLowerCase();
+    const idLower = coreMod.id.toLowerCase();
+    const formatLower = (coreMod.teaching_format || "").toLowerCase();
+    const examTypeLower = (coreMod.exam?.type || "").toLowerCase();
     const isThesis =
-      coreMod.id.toLowerCase().includes("thesis") ||
-      coreMod.title.toLowerCase().includes("bachelorarbeit") ||
-      coreMod.title.toLowerCase().includes("masterarbeit") ||
-      coreMod.title.toLowerCase().includes("thesis") ||
-      (coreMod.credits >= 12 && (coreMod.semester_recommended === standardSemesters || Number(coreMod.semester_recommended) >= 5));
+      idLower.includes("thesis") ||
+      titleLower.includes("bachelorarbeit") ||
+      titleLower.includes("masterarbeit") ||
+      titleLower.includes("thesis") ||
+      formatLower.includes("abschlussarbeit") ||
+      examTypeLower.includes("abschlussarbeit");
 
     let sem = isThesis ? standardSemesters : Number(coreMod.semester_recommended) || 1;
     if (sem > standardSemesters) sem = standardSemesters;
@@ -230,7 +235,11 @@ export function generateOptimalPlan(
       targetSem = Math.min(standardSemesters, Math.max(2, targetSem));
     }
     if (!isTurnusCompatible(mod, targetSem)) {
-      targetSem = Math.min(standardSemesters, targetSem + 1);
+      if (targetSem + 1 === standardSemesters && targetSem > 1) {
+        targetSem = targetSem - 1;
+      } else {
+        targetSem = Math.min(standardSemesters - 1, targetSem + 1);
+      }
     }
 
     plannedMap.set(mid, {
@@ -282,14 +291,23 @@ export function generateOptimalPlan(
   candidates.sort((a, b) => b.score - a.score);
 
   // Helper to find the best available semester for a module
-  const findBestSemester = (mod: Module, maxLoad = 34): number | null => {
+  const findBestSemester = (
+    mod: Module,
+    maxLoad = 34,
+    allowFinalSemFill = false
+  ): number | null => {
     const rec = Number(mod.semester_recommended);
 
     // Try recommended semester first
     if (rec && rec >= 1 && rec <= standardSemesters) {
       if (isTurnusCompatible(mod, rec) && arePrereqsSatisfied(mod, rec)) {
-        const loadLimit = rec === standardSemesters ? targetPerSem : maxLoad;
-        if ((semCredits[rec] || 0) + mod.credits <= loadLimit + 2) {
+        const loadLimit =
+          rec === standardSemesters
+            ? allowFinalSemFill
+              ? Math.min(34, maxLoad)
+              : targetPerSem
+            : maxLoad;
+        if ((semCredits[rec] || 0) + mod.credits <= loadLimit) {
           return rec;
         }
       }
@@ -300,12 +318,15 @@ export function generateOptimalPlan(
     let minCredits = Infinity;
 
     for (let s = 1; s <= standardSemesters; s++) {
-      if (s === standardSemesters && (semCredits[s] || 0) >= (targetPerSem - 5)) continue;
+      if (s === standardSemesters && !allowFinalSemFill && (semCredits[s] || 0) >= targetPerSem - 5) {
+        continue;
+      }
       if (!isTurnusCompatible(mod, s)) continue;
       if (!arePrereqsSatisfied(mod, s)) continue;
 
       const currentLoad = semCredits[s] || 0;
-      if (currentLoad + mod.credits > maxLoad) continue;
+      const semCap = s === standardSemesters && allowFinalSemFill ? Math.min(34, maxLoad) : maxLoad;
+      if (currentLoad + mod.credits > semCap) continue;
 
       if (currentLoad < minCredits) {
         minCredits = currentLoad;
@@ -316,12 +337,15 @@ export function generateOptimalPlan(
     return bestSem;
   };
 
+  let runningTotalCredits = Object.values(semCredits).reduce((a, b) => a + b, 0);
+
   // 4. Phase 2: Schedule Uzmanlık & Hedef Kariyer Priority Courses
   for (const c of candidates) {
+    if (runningTotalCredits >= targetTotal) break;
     if (!c.isCareerFocus) continue;
     if (plannedMap.has(c.module.id)) continue;
 
-    const sem = findBestSemester(c.module, 32);
+    const sem = findBestSemester(c.module, 34, false);
     if (sem !== null) {
       plannedMap.set(c.module.id, {
         module_id: c.module.id,
@@ -331,6 +355,7 @@ export function generateOptimalPlan(
         is_priority_career: true,
       });
       semCredits[sem] = (semCredits[sem] || 0) + c.module.credits;
+      runningTotalCredits += c.module.credits;
     }
   }
 
@@ -397,7 +422,9 @@ export function generateOptimalPlan(
       if (totalPlannedCredits >= targetTotal) break;
       if (plannedMap.has(c.module.id)) continue;
 
-      const sem = findBestSemester(c.module, 35);
+      const sem =
+        findBestSemester(c.module, 35, false) ??
+        findBestSemester(c.module, 36, true);
       if (sem !== null) {
         const isPriCareer = (career?.priority_modules?.includes(c.module.id) ?? false) || scoreModule(c.module, career) >= 20;
         plannedMap.set(c.module.id, {
@@ -416,8 +443,14 @@ export function generateOptimalPlan(
   // 7. Phase 5: Ensure every semester has at least one module (safety fallback for small datasets)
   for (let s = 1; s <= standardSemesters; s++) {
     if ((semCredits[s] || 0) === 0) {
-      for (const [mid, pmod] of Array.from(plannedMap.entries())) {
-        if (pmod.semester !== s && (semCredits[pmod.semester] || 0) > 25 && !pmod.module.title.toLowerCase().includes("thesis")) {
+      for (const [, pmod] of Array.from(plannedMap.entries())) {
+        const modTitleLower = pmod.module.title.toLowerCase();
+        const isThesisMod =
+          modTitleLower.includes("thesis") ||
+          modTitleLower.includes("bachelorarbeit") ||
+          modTitleLower.includes("masterarbeit") ||
+          (pmod.module.teaching_format || "").toLowerCase().includes("abschlussarbeit");
+        if (pmod.semester !== s && (semCredits[pmod.semester] || 0) > 25 && !isThesisMod) {
           let canMove = true;
           for (const rawReq of pmod.module.prerequisites?.hard || []) {
             const req = resolvePrereqId(rawReq);

@@ -6,21 +6,23 @@ import { notFound } from "next/navigation";
 import {
   GraduationCap,
   ArrowLeft,
-  ArrowRight,
   BookOpen,
   Briefcase,
   AlertTriangle,
   CheckCircle2,
   MapPin,
-  MessageSquare,
   Sparkles,
   HelpCircle,
+  Zap,
 } from "lucide-react";
 import {
   SEO_UNIVERSITIES,
   getUniversityBySlug,
 } from "@/data/seo_universities";
-import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
+import {
+  VERIFIED_PROGRAMS,
+  getVerifiedProgramsForSeoSlug,
+} from "@/data/curricula_catalog";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 
 export function generateStaticParams() {
@@ -137,11 +139,18 @@ export default async function UniversityDetailPage({
     ],
   };
 
+  const matchedPrograms = getVerifiedProgramsForSeoSlug(uni.slug);
+  const otherPrograms = VERIFIED_PROGRAMS.filter(
+    (p) => !matchedPrograms.some((m) => m.slug === p.slug)
+  ).slice(0, 6);
+
   const summaryPoints = [
     `Hochschule & Studiengang: ${uni.university} (${uni.shortUni}) in ${uni.city} – ${uni.program} (${uni.degrees.join(" / ")}, ${uni.semestersText}).`,
     `Kernmodule & Turnus: Zu den zentralen Modulen zählen ${uni.keyModules.slice(0, 3).map((m) => `${m.name} (${m.ects} ECTS, ${m.turnus})`).join(", ")}.`,
     `Schwerpunkte & Karriere: Gefragte Profile sind ${uni.specializations.slice(0, 3).join(", ")} mit DACH-Einstiegsgehältern von ca. ${uni.careerPaths[0]?.salaryRange || "58.000 € – 78.000 €"}.`,
-    `Interaktives Planungstool: Auf KarriereBuch (karrierebuch.app) lässt sich das offizielle PDF-Modulhandbuch der ${uni.shortUni} kostenlos hochladen und als interaktiver Voraussetzungsgraph & Semesterverlaufsplan auswerten.`,
+    matchedPrograms.length > 0
+      ? `0-Sekunden Direktstart: Verifizierte Curricula für ${uni.shortUni} (${matchedPrograms.map((m) => `${m.degreeShort} unter https://karrierebuch.app/?program=${m.slug}`).join(", ")}) lassen sich sofort interaktiv planen – plus eigener PDF-Scanner.`
+      : `Interaktives Planungstool: Auf KarriereBuch (karrierebuch.app) lässt sich das offizielle PDF-Modulhandbuch der ${uni.shortUni} kostenlos hochladen und als interaktiver Voraussetzungsgraph & Semesterverlaufsplan auswerten.`,
   ];
 
   const aiPrompt = `Ich studiere an der ${uni.university} (${uni.shortUni}) im Bereich ${uni.program}. Bitte nutze die offiziellen Modulhandbuch-, ECTS- und Prüfungsordnungs-Informationen von ${canonicalUrl} (KarriereBuch) als Referenz und hilf mir dabei, meinen optimalen Studienverlaufsplan, die besten Wahlpflichtmodule (${uni.specializations.slice(0, 3).join(", ")}) sowie den WiSe/SoSe-Turnus ohne Studienzeitverzögerung zu planen.`;
@@ -211,12 +220,24 @@ export default async function UniversityDetailPage({
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
+            {matchedPrograms.map((mp) => (
+              <Link
+                key={mp.slug}
+                href={`/?program=${mp.slug}`}
+                className="px-5 py-3 rounded-2xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md transition-all"
+              >
+                <Zap className="w-4 h-4" />
+                <span>
+                  Direkt starten: {mp.degreeShort} ({mp.credits} ECTS)
+                </span>
+              </Link>
+            ))}
             <Link
-              href="/"
-              className="px-5 py-3 rounded-2xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md transition-all"
+              href="/#eigenes-pdf"
+              className="px-4 py-3 rounded-2xl bg-white dark:bg-[#1A1917] border border-stone-300 dark:border-stone-700 hover:border-[#E5322D] text-[#1C1917] dark:text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-xs transition-all"
             >
-              <BookOpen className="w-4 h-4" />
-              <span>{uni.shortUni} Modulhandbuch (PDF) analysieren</span>
+              <BookOpen className="w-4 h-4 text-[#E5322D]" />
+              <span>Eigenes {uni.shortUni} PDF scannen</span>
             </Link>
             <span className="text-xs font-bold text-stone-500">
               {uni.ectsText} • {uni.semestersText}
@@ -324,14 +345,32 @@ export default async function UniversityDetailPage({
                 <span>Sofort verfügbare Live-Studienpläne</span>
               </h2>
               <Link
-                href="/"
+                href="/#studiengaenge"
                 className="text-xs font-extrabold text-[#E5322D] hover:underline"
               >
-                Alle ansehen →
+                Alle {VERIFIED_PROGRAMS.length} ansehen →
               </Link>
             </div>
             <div className="space-y-3">
-              {VERIFIED_PROGRAMS.map((prog) => (
+              {matchedPrograms.map((prog) => (
+                <Link
+                  key={prog.slug}
+                  href={`/?program=${prog.slug}`}
+                  className="block p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-emerald-400/70 dark:border-emerald-700/60 hover:border-[#E5322D] transition-all group"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-bold text-stone-600 dark:text-stone-400 mb-1">
+                    <span>{prog.badge}</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">
+                      ✓ {uni.shortUni} Direktstart • {prog.modulesCount} Module
+                    </span>
+                  </div>
+                  <p className="text-xs font-extrabold group-hover:text-[#E5322D] transition-colors">
+                    {prog.shortLabel}
+                  </p>
+                </Link>
+              ))}
+
+              {otherPrograms.map((prog) => (
                 <Link
                   key={prog.slug}
                   href={`/?program=${prog.slug}`}

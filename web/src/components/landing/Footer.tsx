@@ -95,6 +95,30 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href="/?program=eth-inf-bsc"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                >
+                  ETH Zürich • B.Sc. Informatik
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/?program=stg-fahrzeug-bsc"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                >
+                  Uni Stuttgart • B.Sc. Fahrzeugtechnik
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#studiengaenge"
+                  className="font-bold text-[#E5322D] hover:underline"
+                >
+                  Alle 22 Studiengänge ansehen →
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#eigenes-pdf"
                   className="hover:text-[#E5322D] transition-colors"
                 >
@@ -198,7 +222,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/hochschulen"
                   className="font-bold text-[#E5322D] hover:underline"
                 >
-                  Alle 12 Hochschulen ansehen →
+                  Alle 18 Hochschulen ansehen →
                 </Link>
               </li>
             </ul>

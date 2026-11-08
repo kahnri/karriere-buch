@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   UploadCloud,
   CheckCircle,
@@ -11,9 +12,14 @@ import {
   BookOpen,
   AlertCircle,
   GraduationCap,
+  Search,
+  X,
+  MapPin,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { Locale, Translations } from "@/locales";
-import { VerifiedProgramEntry } from "@/data/curricula_catalog";
+import { ProgramCategory, VerifiedProgramEntry } from "@/data/curricula_catalog";
 
 interface HeroSectionProps {
   t: Translations;
@@ -22,6 +28,15 @@ interface HeroSectionProps {
   onSelectVerifiedProgram: (slug: string) => void;
   onUploadFile: (file: File) => void;
 }
+
+const FEATURED_SLUGS = [
+  "tu-dortmund-mb-msc",
+  "tum-inf-bsc",
+  "rwth-wing-bsc",
+  "eth-inf-bsc",
+  "tu-wien-inf-bsc",
+  "stg-fahrzeug-bsc",
+];
 
 export function HeroSection({
   t,
@@ -32,7 +47,42 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [isDragOver, setIsDragOver] = useState(false);
   const [activePreviewStep, setActivePreviewStep] = useState<number>(1);
+  const [programQuery, setProgramQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<"all" | ProgramCategory>("all");
+  const [countryFilter, setCountryFilter] = useState<"all" | "DE" | "AT" | "CH">("all");
+  const [showAllPrograms, setShowAllPrograms] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const categoryCounts = useMemo(() => {
+    return {
+      all: verifiedPrograms.length,
+      informatik: verifiedPrograms.filter((p) => p.category === "informatik").length,
+      maschinenbau: verifiedPrograms.filter((p) => p.category === "maschinenbau").length,
+      wing_winfo: verifiedPrograms.filter((p) => p.category === "wing_winfo").length,
+    };
+  }, [verifiedPrograms]);
+
+  const isFiltered =
+    programQuery.trim().length > 0 || categoryFilter !== "all" || countryFilter !== "all";
+
+  const filteredPrograms = useMemo(() => {
+    const q = programQuery.trim().toLowerCase();
+    return verifiedPrograms.filter((p) => {
+      if (categoryFilter !== "all" && p.category !== categoryFilter) return false;
+      if (countryFilter !== "all" && p.country !== countryFilter) return false;
+      if (!q) return true;
+      const haystack = `${p.shortLabel} ${p.universityShort} ${p.degreeShort} ${p.city} ${p.badge} ${p.highlightsDe} ${p.highlightsEn} ${p.highlightsTr}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [verifiedPrograms, programQuery, categoryFilter, countryFilter]);
+
+  const displayedPrograms = useMemo(() => {
+    if (isFiltered || showAllPrograms) return filteredPrograms;
+    const featured = FEATURED_SLUGS.map((slug) =>
+      verifiedPrograms.find((p) => p.slug === slug)
+    ).filter((p): p is VerifiedProgramEntry => Boolean(p));
+    return featured.length >= 6 ? featured : verifiedPrograms.slice(0, 6);
+  }, [isFiltered, showAllPrograms, filteredPrograms, verifiedPrograms]);
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -98,80 +148,279 @@ export function HeroSection({
         </p>
 
         {/* PRIMARY CENTERPIECE: Instant Pre-Verified Programs (0 Sek. Wait!) */}
-        <div id="studiengaenge" className="pt-2 text-left space-y-3.5 scroll-mt-24">
+        <div id="studiengaenge" className="pt-2 text-left space-y-4 scroll-mt-24">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#1C1917] dark:text-white">
               <GraduationCap className="w-4 h-4 text-[#E5322D]" />
               <span>
                 {locale === "tr"
-                  ? "Doğrulanmış Hazır Bölümler — Tıkla ve 0 Saniyede Planla"
+                  ? `${verifiedPrograms.length} Doğrulanmış Hazır Bölüm — Tıkla ve 0 Saniyede Planla`
                   : locale === "en"
-                  ? "Pre-Verified Programs — Click & Plan in 0 Seconds"
-                  : "Verifizierte Studiengänge — Klick & 0 Sek. Direktstart"}
+                  ? `${verifiedPrograms.length} Pre-Verified Programs — Click & Plan in 0 Seconds`
+                  : `${verifiedPrograms.length} Verifizierte Studiengänge — Klick & 0 Sek. Direktstart`}
               </span>
             </div>
             <span className="text-[11px] font-mono font-semibold text-emerald-700 dark:text-emerald-400">
               {locale === "tr"
-                ? "✓ PDF yüklemeye gerek yok • Kurallar kontrol edildi"
+                ? "✓ Güncel Modulhandbuch & PO kuralları doğrulandı"
                 : locale === "en"
-                ? "✓ No PDF upload needed • Rules verified"
-                : "✓ Kein PDF-Upload nötig • PO-Regeln hinterlegt"}
+                ? "✓ Up-to-date Modulhandbuch & PO rules verified"
+                : "✓ Aktuelle Modulhandbücher & PO-Regeln verifiziert"}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {verifiedPrograms.map((prog) => {
-              const highlightText =
-                locale === "tr"
-                  ? prog.highlightsTr
-                  : locale === "en"
-                  ? prog.highlightsEn
-                  : prog.highlightsDe;
+          {/* Search & Filter Controls */}
+          <div className="p-3 sm:p-4 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={programQuery}
+                  onChange={(e) => setProgramQuery(e.target.value)}
+                  placeholder={
+                    locale === "tr"
+                      ? "Üniversite, şehir veya bölüm ara (ör. TUM, RWTH, ETH Zürich, Informatik...)"
+                      : locale === "en"
+                      ? "Search university, city, or degree (e.g. TUM, RWTH, ETH Zurich, Informatics...)"
+                      : "Uni, Stadt oder Studiengang suchen (z. B. TUM, RWTH, ETH Zürich, Informatik...)"
+                  }
+                  className="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-[#FAF9F5] dark:bg-[#141312] border border-stone-200 dark:border-stone-700 text-xs sm:text-sm text-[#1C1917] dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-[#E5322D]"
+                />
+                {programQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setProgramQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-white cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
 
-              return (
-                <button
-                  key={prog.slug}
-                  type="button"
-                  onClick={() => onSelectVerifiedProgram(prog.slug)}
-                  className="group text-left p-5 rounded-3xl bg-white dark:bg-[#1A1918] border-2 border-stone-200 dark:border-stone-800 hover:border-[#E5322D] dark:hover:border-[#E5322D] shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between gap-3.5 active:scale-[0.99]"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-[11px] font-extrabold">
-                        <span>{prog.universityShort}</span>
-                      </span>
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50">
-                        {prog.badge}
-                      </span>
+              {/* Country Pills */}
+              <div className="flex items-center gap-1 bg-[#FAF9F5] dark:bg-[#141312] p-1 rounded-2xl border border-stone-200 dark:border-stone-700 shrink-0 justify-center">
+                {(
+                  [
+                    { id: "all", label: "DACH" },
+                    { id: "DE", label: "🇩🇪 DE" },
+                    { id: "AT", label: "🇦🇹 AT" },
+                    { id: "CH", label: "🇨🇭 CH" },
+                  ] as const
+                ).map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setCountryFilter(c.id)}
+                    className={`px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition-colors cursor-pointer ${
+                      countryFilter === c.id
+                        ? "bg-[#1C1917] dark:bg-white text-white dark:text-[#1C1917] shadow-2xs"
+                        : "text-stone-600 dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-white"
+                    }`}
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {(
+                  [
+                    {
+                      id: "all" as const,
+                      label:
+                        locale === "tr"
+                          ? `Tümü (${categoryCounts.all})`
+                          : locale === "en"
+                          ? `All (${categoryCounts.all})`
+                          : `Alle (${categoryCounts.all})`,
+                    },
+                    {
+                      id: "informatik" as const,
+                      label:
+                        locale === "tr"
+                          ? `💻 Bilgisayar & Yapay Zeka (${categoryCounts.informatik})`
+                          : locale === "en"
+                          ? `💻 CS & AI (${categoryCounts.informatik})`
+                          : `💻 Informatik & KI (${categoryCounts.informatik})`,
+                    },
+                    {
+                      id: "maschinenbau" as const,
+                      label:
+                        locale === "tr"
+                          ? `⚙️ Makine & Otomotiv (${categoryCounts.maschinenbau})`
+                          : locale === "en"
+                          ? `⚙️ MechEng & Automotive (${categoryCounts.maschinenbau})`
+                          : `⚙️ Maschinenbau & Fahrzeug (${categoryCounts.maschinenbau})`,
+                    },
+                    {
+                      id: "wing_winfo" as const,
+                      label:
+                        locale === "tr"
+                          ? `📊 Endüstri & İşletme Bilişimi (${categoryCounts.wing_winfo})`
+                          : locale === "en"
+                          ? `📊 Wing & Bus. Informatics (${categoryCounts.wing_winfo})`
+                          : `📊 Wing & WInfo (${categoryCounts.wing_winfo})`,
+                    },
+                  ]
+                ).map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setCategoryFilter(cat.id)}
+                    className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer border ${
+                      categoryFilter === cat.id
+                        ? "bg-[#E5322D] text-white border-[#E5322D] shadow-2xs"
+                        : "bg-[#FAF9F5] dark:bg-[#141312] text-stone-700 dark:text-stone-300 border-stone-200 dark:border-stone-700 hover:border-stone-400"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
+              <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400 px-1">
+                {locale === "tr"
+                  ? `${displayedPrograms.length} / ${filteredPrograms.length} bölüm gösteriliyor`
+                  : locale === "en"
+                  ? `Showing ${displayedPrograms.length} of ${filteredPrograms.length}`
+                  : `${displayedPrograms.length} von ${filteredPrograms.length} angezeigt`}
+              </span>
+            </div>
+          </div>
+
+          {displayedPrograms.length === 0 ? (
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 text-center space-y-2">
+              <p className="text-sm font-bold text-stone-700 dark:text-stone-300">
+                {locale === "tr"
+                  ? "Aramanla eşleşen hazır bölüm bulunamadı — aşağıdaki alandan kendi PDF'ini yükleyebilirsin!"
+                  : locale === "en"
+                  ? "No matching pre-verified program found — drop your own PDF handbook below!"
+                  : "Kein passender Studiengang gefunden — lade einfach dein eigenes PDF-Modulhandbuch direkt darunter hoch!"}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setProgramQuery("");
+                  setCategoryFilter("all");
+                  setCountryFilter("all");
+                }}
+                className="text-xs font-extrabold text-[#E5322D] hover:underline cursor-pointer"
+              >
+                {locale === "tr"
+                  ? "Filtreleri sıfırla"
+                  : locale === "en"
+                  ? "Reset filters"
+                  : "Filter zurücksetzen"}
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {displayedPrograms.map((prog) => {
+                const highlightText =
+                  locale === "tr"
+                    ? prog.highlightsTr
+                    : locale === "en"
+                    ? prog.highlightsEn
+                    : prog.highlightsDe;
+
+                return (
+                  <button
+                    key={prog.slug}
+                    type="button"
+                    onClick={() => onSelectVerifiedProgram(prog.slug)}
+                    className="group text-left p-4 rounded-3xl bg-white dark:bg-[#1A1918] border-2 border-stone-200 dark:border-stone-800 hover:border-[#E5322D] dark:hover:border-[#E5322D] shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between gap-3 active:scale-[0.99]"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-[11px] font-extrabold truncate max-w-[60%]">
+                          <span className="truncate">{prog.universityShort}</span>
+                        </span>
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50 shrink-0">
+                          {prog.badge}
+                        </span>
+                      </div>
+
+                      <h2 className="text-sm sm:text-base font-black text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors leading-snug">
+                        {prog.degreeShort}
+                      </h2>
+
+                      <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed line-clamp-2">
+                        {highlightText}
+                      </p>
                     </div>
 
-                    <h2 className="text-base sm:text-lg font-black text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors leading-snug">
-                      {prog.degreeShort}
-                    </h2>
-
-                    <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                      {highlightText}
-                    </p>
-                  </div>
-
-                  <div className="pt-2.5 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
-                      {prog.credits} ECTS • {prog.semesters} Sem.
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-extrabold text-[#E5322D] group-hover:translate-x-0.5 transition-transform">
-                      <span>
-                        {locale === "tr"
-                          ? "Planlayıcıyı Aç"
-                          : locale === "en"
-                          ? "Open Planner"
-                          : "Planer öffnen"}
+                    <div className="pt-2 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-[11px]">
+                      <span className="font-mono text-[10px] text-stone-500 dark:text-stone-400 inline-flex items-center gap-1 truncate">
+                        <MapPin className="w-3 h-3 text-stone-400 shrink-0" />
+                        <span>{prog.credits} LP • {prog.semesters} Sem. • {prog.modulesCount} Mod.</span>
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 font-extrabold text-[#E5322D] group-hover:translate-x-0.5 transition-transform shrink-0">
+                        <span>
+                          {locale === "tr"
+                            ? "Aç"
+                            : locale === "en"
+                            ? "Open"
+                            : "Start"}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Expand All Toggle & Hochschulen Link */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            {!isFiltered && verifiedPrograms.length > 6 && (
+              <button
+                type="button"
+                onClick={() => setShowAllPrograms((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-white dark:bg-[#1A1918] border border-stone-300 dark:border-stone-700 hover:border-[#E5322D] text-xs font-extrabold text-[#1C1917] dark:text-white shadow-2xs transition-all cursor-pointer"
+              >
+                {showAllPrograms ? (
+                  <>
+                    <ChevronUp className="w-4 h-4 text-[#E5322D]" />
+                    <span>
+                      {locale === "tr"
+                        ? "Öne çıkan 6 bölümü göster"
+                        : locale === "en"
+                        ? "Show top 6 featured programs"
+                        : "Weniger anzeigen (Top 6)"}
                     </span>
-                  </div>
-                </button>
-              );
-            })}
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-4 h-4 text-[#E5322D]" />
+                    <span>
+                      {locale === "tr"
+                        ? `Tüm ${verifiedPrograms.length} doğrulanmış bölümü göster`
+                        : locale === "en"
+                        ? `Show all ${verifiedPrograms.length} verified programs`
+                        : `Alle ${verifiedPrograms.length} verifizierten Studiengänge anzeigen`}
+                    </span>
+                  </>
+                )}
+              </button>
+            )}
+            <Link
+              href="/hochschulen"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] transition-colors"
+            >
+              <span>
+                {locale === "tr"
+                  ? "Tüm 18 DACH Üniversitesi Rehberi →"
+                  : locale === "en"
+                  ? "Browse all 18 DACH university guides →"
+                  : "Alle 18 DACH-Hochschul-Guides ansehen →"}
+              </span>
+            </Link>
           </div>
         </div>
 

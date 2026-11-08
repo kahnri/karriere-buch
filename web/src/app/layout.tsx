@@ -125,7 +125,7 @@ const jsonLdSchema = {
           name: "100% Kostenlos für alle Studierenden",
           price: "0",
           priceCurrency: "EUR",
-          description: "Vorab verifizierte Studiengänge (TU Dortmund, TUM, RWTH Aachen), eigener PDF-Modulhandbuch-Scanner, interaktiver Curriculum-Graph, Wahlkatalog-Filter und DACH-Gehaltsanalyse komplett kostenlos und ohne Anmeldung.",
+          description: "22 vorab verifizierte Studiengänge an 18 DACH-Hochschulen (TU Dortmund, TUM, RWTH Aachen, KIT, ETH Zürich, TU Wien u. v. m.), eigener PDF-Modulhandbuch-Scanner, interaktiver Curriculum-Graph, Wahlkatalog-Filter und DACH-Gehaltsanalyse komplett kostenlos und ohne Anmeldung.",
         },
       ],
     },

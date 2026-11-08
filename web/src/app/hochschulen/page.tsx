@@ -7,24 +7,28 @@ import {
   ArrowRight,
   ArrowLeft,
   BookOpen,
-  Briefcase,
   CheckCircle2,
   MapPin,
   Sparkles,
 } from "lucide-react";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
+import {
+  VERIFIED_PROGRAMS,
+  getVerifiedProgramsForSeoSlug,
+} from "@/data/curricula_catalog";
 
 export const metadata: Metadata = {
-  title: "Unterstützte DACH Hochschulen & Modulhandbücher (TU Dortmund, FH Dortmund, RWTH, TUM, KIT)",
+  title:
+    "Unterstützte DACH Hochschulen & 22 Verifizierte Modulhandbücher (TUM, RWTH, KIT, ETH Zürich, TU Dortmund, TU Wien)",
   description:
-    "Übersicht der unterstützten Universitäten und Fachhochschulen im DACH-Raum: Analysiere dein Modulhandbuch (PDF) für Maschinenbau, Wirtschaftsinformatik, Informatik und Wirtschaftsingenieurwesen.",
+    "Übersicht der 18 unterstützten DACH-Hochschulen mit 22 sofort startbaren, verifizierten Studiengängen (Informatik, Maschinenbau, Fahrzeugtechnik, Wirtschaftsinformatik, Wing) + KI-PDF-Analyse.",
   alternates: {
     canonical: "https://karrierebuch.app/hochschulen",
   },
   openGraph: {
-    title: "DACH Hochschulen & Modulhandbuch-Navigator | KarriereBuch",
+    title: "18 DACH Hochschulen & 22 Verifizierte Modulhandbücher | KarriereBuch",
     description:
-      "Finde deinen Studiengang an der TU Dortmund, FH Dortmund, RWTH Aachen, TU München, KIT Karlsruhe, TU Berlin, RUB Bochum oder Uni Stuttgart.",
+      "Starte in 0 Sekunden ohne PDF-Upload: TU Dortmund, TUM, RWTH Aachen, KIT Karlsruhe, ETH Zürich, TU Wien, Uni Stuttgart, TU Darmstadt, TU Dresden, FH Dortmund & HM München.",
     url: "https://karrierebuch.app/hochschulen",
   },
 };
@@ -78,96 +82,129 @@ export default function HochschulenDirectoryPage() {
         </div>
 
         {/* Instant Verified Programs Banner */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1A1917] border-2 border-emerald-500/40 dark:border-emerald-700/50 shadow-sm space-y-4">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1A1917] border-2 border-emerald-500/40 dark:border-emerald-700/50 shadow-sm space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <h2 className="text-base sm:text-lg font-black tracking-tight">
-                Sofort startbar ohne PDF-Upload (Vorab verifizierte Curricula)
+                {VERIFIED_PROGRAMS.length} Verifizierte Studiengänge — 0 Sek. Direktstart ohne PDF-Upload
               </h2>
             </div>
             <span className="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300">
-              0 Sek. Direktstart • 100% Kostenlos
+              {SEO_UNIVERSITIES.length} DACH-Hochschulen • 100% Kostenlos
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { slug: "tu-dortmund-mb-msc", uni: "TU Dortmund", title: "M.Sc. Maschinenbau (90 ECTS)" },
-              { slug: "tu-dortmund-inf-bsc", uni: "TU Dortmund", title: "B.Sc. Informatik (180 ECTS)" },
-              { slug: "tum-inf-bsc", uni: "TU München (TUM)", title: "B.Sc. Informatik + GOP (180 ECTS)" },
-              { slug: "rwth-wing-bsc", uni: "RWTH Aachen", title: "B.Sc. Wirt.-Ing. MB (180 ECTS)" },
-            ].map((item) => (
-              <Link
-                key={item.slug}
-                href={`/?program=${item.slug}`}
-                className="group p-4 rounded-2xl bg-[#FAF9F5] dark:bg-[#22201E] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-2"
-              >
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                    {item.uni}
-                  </span>
-                  <p className="text-xs sm:text-sm font-black text-stone-900 dark:text-stone-100 group-hover:text-[#E5322D] transition-colors mt-0.5">
-                    {item.title}
-                  </p>
+
+          {(
+            [
+              { key: "informatik", title: "💻 Informatik & Künstliche Intelligenz" },
+              { key: "maschinenbau", title: "⚙️ Maschinenbau & Fahrzeugtechnik" },
+              { key: "wing_winfo", title: "📊 Wirtschaftsingenieurwesen & Wirtschaftsinformatik" },
+            ] as const
+          ).map((group) => {
+            const items = VERIFIED_PROGRAMS.filter((p) => p.category === group.key);
+            return (
+              <div key={group.key} className="space-y-2.5">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                  {group.title} ({items.length})
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {items.map((item) => (
+                    <Link
+                      key={item.slug}
+                      href={`/?program=${item.slug}`}
+                      className="group p-3.5 rounded-2xl bg-[#FAF9F5] dark:bg-[#22201E] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-2"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-1 text-[10px] font-extrabold text-stone-500 dark:text-stone-400">
+                          <span className="uppercase tracking-wider truncate">{item.universityShort}</span>
+                          <span className="font-mono shrink-0">{item.country}</span>
+                        </div>
+                        <p className="text-xs sm:text-sm font-black text-stone-900 dark:text-stone-100 group-hover:text-[#E5322D] transition-colors mt-0.5 leading-snug">
+                          {item.degreeShort}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] pt-1 border-t border-stone-200/60 dark:border-stone-700/60">
+                        <span className="font-mono text-[10px] text-stone-500">
+                          {item.credits} ECTS • {item.modulesCount} Mod.
+                        </span>
+                        <span className="font-bold text-[#E5322D] inline-flex items-center gap-1">
+                          Öffnen <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-                <span className="text-[11px] font-bold text-[#E5322D] inline-flex items-center gap-1">
-                  Direkt öffnen <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </Link>
-            ))}
-          </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Universities Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SEO_UNIVERSITIES.map((uni) => (
-            <Link
-              key={uni.slug}
-              href={`/hochschulen/${uni.slug}`}
-              className="group flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] dark:hover:border-[#E5322D] shadow-xs hover:shadow-xl transition-all"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
-                    {uni.shortUni}
-                  </span>
-                  <span className="text-[11px] text-stone-500 dark:text-stone-400 flex items-center gap-1">
-                    <MapPin className="w-3 h-3" />
-                    {uni.city}
-                  </span>
-                </div>
-
-                <div>
-                  <h2 className="text-lg font-extrabold tracking-tight group-hover:text-[#E5322D] transition-colors">
-                    {uni.university}
-                  </h2>
-                  <p className="text-sm font-bold text-stone-700 dark:text-stone-300 mt-0.5">
-                    {uni.program}
-                  </p>
-                </div>
-
-                <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-3 leading-relaxed">
-                  {uni.heroSubtitle}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {uni.degrees.map((d) => (
-                    <span
-                      key={d}
-                      className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#242220] border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300"
-                    >
-                      {d}
+          {SEO_UNIVERSITIES.map((uni) => {
+            const matchedVerified = getVerifiedProgramsForSeoSlug(uni.slug);
+            return (
+              <Link
+                key={uni.slug}
+                href={`/hochschulen/${uni.slug}`}
+                className="group flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] dark:hover:border-[#E5322D] shadow-xs hover:shadow-xl transition-all"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+                      {uni.shortUni}
                     </span>
-                  ))}
-                </div>
-              </div>
+                    <span className="text-[11px] text-stone-500 dark:text-stone-400 flex items-center gap-1">
+                      <MapPin className="w-3 h-3" />
+                      {uni.city}
+                    </span>
+                  </div>
 
-              <div className="pt-5 mt-5 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs font-extrabold text-[#E5322D]">
-                <span>Studienplan & Module ansehen</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-          ))}
+                  <div>
+                    <h2 className="text-lg font-extrabold tracking-tight group-hover:text-[#E5322D] transition-colors">
+                      {uni.university}
+                    </h2>
+                    <p className="text-sm font-bold text-stone-700 dark:text-stone-300 mt-0.5">
+                      {uni.program}
+                    </p>
+                  </div>
+
+                  {matchedVerified.length > 0 && (
+                    <div className="p-2.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 space-y-1">
+                      <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <span>{matchedVerified.length} Live-Planer (0 Sek. Direktstart)</span>
+                      </div>
+                      <p className="text-[11px] font-bold text-stone-700 dark:text-stone-300 leading-snug">
+                        {matchedVerified.map((m) => `${m.degreeShort} (${m.credits} LP)`).join(" • ")}
+                      </p>
+                    </div>
+                  )}
+
+                  <p className="text-xs text-stone-600 dark:text-stone-400 line-clamp-3 leading-relaxed">
+                    {uni.heroSubtitle}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {uni.degrees.map((d) => (
+                      <span
+                        key={d}
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#242220] border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300"
+                      >
+                        {d}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-5 mt-5 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-xs font-extrabold text-[#E5322D]">
+                  <span>Studienplan & Module ansehen</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         {/* Custom Upload Callout */}

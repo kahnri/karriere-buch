@@ -607,13 +607,43 @@ function MainApp() {
               <optgroup
                 label={
                   locale === "tr"
-                    ? "Doğrulanmış Hazır Bölümler"
+                    ? "💻 Bilgisayar & Yapay Zeka (Informatik & KI)"
                     : locale === "en"
-                    ? "Pre-Verified Programs"
-                    : "Verifizierte Studiengänge"
+                    ? "💻 Computer Science & AI"
+                    : "💻 Informatik & KI (Verifiziert)"
                 }
               >
-                {VERIFIED_PROGRAMS.map((vp) => (
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "informatik").map((vp) => (
+                  <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
+                    🎓 {vp.shortLabel} ({vp.credits} ECTS)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup
+                label={
+                  locale === "tr"
+                    ? "⚙️ Makine & Otomotiv (Maschinenbau)"
+                    : locale === "en"
+                    ? "⚙️ Mechanical & Automotive Engineering"
+                    : "⚙️ Maschinenbau & Fahrzeugtechnik (Verifiziert)"
+                }
+              >
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "maschinenbau").map((vp) => (
+                  <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
+                    🎓 {vp.shortLabel} ({vp.credits} ECTS)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup
+                label={
+                  locale === "tr"
+                    ? "📊 Endüstri Müh. & İşletme Bilişimi (Wing & WInfo)"
+                    : locale === "en"
+                    ? "📊 Industrial Engineering & Bus. Informatics"
+                    : "📊 Wing & Wirtschaftsinformatik (Verifiziert)"
+                }
+              >
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "wing_winfo").map((vp) => (
                   <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
                     🎓 {vp.shortLabel} ({vp.credits} ECTS)
                   </option>
