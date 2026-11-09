@@ -19,6 +19,9 @@ export interface UserPreferences {
 export interface SavedStudyPlan {
   id: string;
   name: string;
+  programSlug?: string | null;
+  programLabel?: string;
+  storageKey?: string;
   profileName: string;
   careerTitle?: string;
   careerId?: string;
@@ -27,6 +30,8 @@ export interface SavedStudyPlan {
   isValid: boolean;
   updatedAt: string;
   plan: PlannedModule[];
+  completedModuleIds?: string[];
+  moduleGrades?: Record<string, string>;
 }
 
 export interface InvitedFriend {
@@ -66,6 +71,7 @@ export interface AuthContextType {
   updatePreferences: (prefs: Partial<UserPreferences>) => void;
   savedPlans: SavedStudyPlan[];
   saveCurrentPlan: (name: string, planData: Omit<SavedStudyPlan, "id" | "name" | "updatedAt">) => SavedStudyPlan;
+  importSavedPlans: (plansToImport: SavedStudyPlan[]) => number;
   deleteSavedPlan: (id: string) => void;
   referralCode: string;
   invitedFriends: InvitedFriend[];

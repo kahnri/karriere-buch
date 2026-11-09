@@ -116,10 +116,11 @@ export function GoogleAuthButton({ mode, t, onSuccess, onError }: GoogleAuthButt
       }
     }
 
-    // 2. Fallback: If GIS script is not ready or blocked by adblock, use server-side OAuth redirect
-    if (typeof window !== "undefined") {
-      window.location.href = "/api/auth/google/login";
-    }
+    // 2. Fallback: Inform user cleanly if Google GIS script is blocked or client ID is not configured
+    setLoading(false);
+    onError?.(
+      "Google OAuth ist in dieser Umgebung nicht aktiv. Bitte nutze das lokale Studienprofil direkt darüber."
+    );
   };
 
   const buttonText =

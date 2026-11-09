@@ -8,14 +8,7 @@ export async function GET(req: NextRequest) {
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_ID;
 
   if (!clientId || !clientId.trim()) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: "MISSING_CLIENT_ID",
-        message: "Google Client ID ist noch nicht konfiguriert.",
-      },
-      { status: 400 }
-    );
+    return NextResponse.redirect(`${origin}/`);
   }
 
   const redirectUri = `${origin}/api/auth/callback/google`;

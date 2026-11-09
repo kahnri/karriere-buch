@@ -193,23 +193,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Load saved plans for current user or guest
+  // Load saved plans for current user or guest (merging guest & profile plans seamlessly)
   const loadSavedPlansForUser = useCallback((userId?: string) => {
     try {
       const key = `karrierebuch_saved_plans_${userId || "guest"}`;
-      let raw = localStorage.getItem(key);
-      if (!raw && userId && userId !== "guest") {
-        // Carry over plans created as a guest prior to login or payment
-        const guestRaw = localStorage.getItem("karrierebuch_saved_plans_guest");
-        if (guestRaw) {
-          raw = guestRaw;
-          localStorage.setItem(key, guestRaw);
+      const rawUser = localStorage.getItem(key);
+      const rawGuest = localStorage.getItem("karrierebuch_saved_plans_guest");
+
+      const listUser: SavedStudyPlan[] = rawUser ? JSON.parse(rawUser) : [];
+      const listGuest: SavedStudyPlan[] = rawGuest ? JSON.parse(rawGuest) : [];
+
+      const mergedMap = new Map<string, SavedStudyPlan>();
+      for (const p of [...listUser, ...listGuest]) {
+        if (p && p.id && Array.isArray(p.plan)) {
+          const dedupKey = `${(p.programSlug || "").toLowerCase()}::${p.name.trim().toLowerCase()}`;
+          if (!mergedMap.has(dedupKey)) {
+            mergedMap.set(dedupKey, p);
+          }
         }
       }
-      if (raw) {
-        setSavedPlans(JSON.parse(raw));
-      } else {
-        setSavedPlans([]);
+
+      const merged = Array.from(mergedMap.values());
+      setSavedPlans(merged);
+      if (merged.length > 0) {
+        localStorage.setItem(key, JSON.stringify(merged));
+        localStorage.setItem("karrierebuch_saved_plans_guest", JSON.stringify(merged));
       }
     } catch (err) {
       console.warn("Failed to load saved plans:", err);
@@ -473,19 +481,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   // Study Plan Persistence
+  const persistPlansList = (updated: SavedStudyPlan[]) => {
+    setSavedPlans(updated);
+    try {
+      const key = `karrierebuch_saved_plans_${user?.id || "guest"}`;
+      localStorage.setItem(key, JSON.stringify(updated));
+      localStorage.setItem("karrierebuch_saved_plans_guest", JSON.stringify(updated));
+    } catch (e) {
+      console.warn("Failed to persist saved plan:", e);
+    }
+  };
+
   const saveCurrentPlan = (
     name: string,
     planData: Omit<SavedStudyPlan, "id" | "name" | "updatedAt">
   ): SavedStudyPlan => {
     const newPlan: SavedStudyPlan = {
       id: `plan_${Date.now()}`,
-      name: name.trim() || `${planData.profileName} Planı`,
+      name: name.trim() || `${planData.profileName} Plan`,
       ...planData,
       updatedAt: new Date().toISOString(),
     };
 
-    // Replace if plan with same name exists, or prepend
-    const existingIndex = savedPlans.findIndex((p) => p.name.toLowerCase() === newPlan.name.toLowerCase());
+    // Replace if plan with same name & program exists, or prepend
+    const existingIndex = savedPlans.findIndex(
+      (p) =>
+        p.name.toLowerCase() === newPlan.name.toLowerCase() &&
+        (p.programSlug || "") === (newPlan.programSlug || "")
+    );
     let updated: SavedStudyPlan[];
     if (existingIndex >= 0) {
       updated = [...savedPlans];
@@ -494,26 +517,68 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       updated = [newPlan, ...savedPlans];
     }
 
-    setSavedPlans(updated);
-    try {
-      const key = `karrierebuch_saved_plans_${user?.id || "guest"}`;
-      localStorage.setItem(key, JSON.stringify(updated));
-    } catch (e) {
-      console.warn("Failed to persist saved plan:", e);
+    persistPlansList(updated);
+    return newPlan;
+  };
+
+  const importSavedPlans = (plansToImport: SavedStudyPlan[]): number => {
+    if (!Array.isArray(plansToImport) || plansToImport.length === 0) return 0;
+
+    const validIncoming = plansToImport.filter(
+      (p) => p && Array.isArray(p.plan) && p.plan.length > 0
+    );
+    if (validIncoming.length === 0) return 0;
+
+    const next = [...savedPlans];
+    let importedCount = 0;
+
+    for (const rawPlan of validIncoming) {
+      const normalized: SavedStudyPlan = {
+        id: rawPlan.id || `plan_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: (rawPlan.name || rawPlan.profileName || "Importierter Studienplan").trim(),
+        programSlug: rawPlan.programSlug ?? null,
+        programLabel: rawPlan.programLabel,
+        storageKey: rawPlan.storageKey,
+        profileName: rawPlan.profileName || "Standard",
+        careerTitle: rawPlan.careerTitle,
+        careerId: rawPlan.careerId,
+        startTurnus: rawPlan.startTurnus === "SoSe" ? "SoSe" : "WiSe",
+        totalCredits:
+          typeof rawPlan.totalCredits === "number"
+            ? rawPlan.totalCredits
+            : rawPlan.plan.reduce((acc, m) => acc + (Number(m.module?.credits) || 0), 0),
+        isValid: rawPlan.isValid ?? true,
+        updatedAt: rawPlan.updatedAt || new Date().toISOString(),
+        plan: rawPlan.plan,
+        completedModuleIds: Array.isArray(rawPlan.completedModuleIds)
+          ? rawPlan.completedModuleIds
+          : undefined,
+        moduleGrades:
+          rawPlan.moduleGrades && typeof rawPlan.moduleGrades === "object"
+            ? rawPlan.moduleGrades
+            : undefined,
+      };
+
+      const existingIdx = next.findIndex(
+        (p) =>
+          p.name.toLowerCase() === normalized.name.toLowerCase() &&
+          (p.programSlug || "") === (normalized.programSlug || "")
+      );
+      if (existingIdx >= 0) {
+        next[existingIdx] = normalized;
+      } else {
+        next.unshift(normalized);
+      }
+      importedCount++;
     }
 
-    return newPlan;
+    persistPlansList(next);
+    return importedCount;
   };
 
   const deleteSavedPlan = (id: string) => {
     const updated = savedPlans.filter((p) => p.id !== id);
-    setSavedPlans(updated);
-    try {
-      const key = `karrierebuch_saved_plans_${user?.id || "guest"}`;
-      localStorage.setItem(key, JSON.stringify(updated));
-    } catch (e) {
-      console.warn("Failed to delete plan:", e);
-    }
+    persistPlansList(updated);
   };
 
   // Compute clean referral code for current user or guest
@@ -633,6 +698,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updatePreferences,
         savedPlans,
         saveCurrentPlan,
+        importSavedPlans,
         deleteSavedPlan,
         referralCode,
         invitedFriends,

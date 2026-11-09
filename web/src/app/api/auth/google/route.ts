@@ -3,74 +3,69 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const { credential, access_token } = body;
-
-    let googleId = "";
-    let email = "";
-    let name = "";
-    let picture = "";
+    const { access_token, credential } = body as {
+      access_token?: string;
+      credential?: string;
+    };
 
     if (access_token && typeof access_token === "string") {
-      // Fetch user profile from Google UserInfo endpoint using access_token
-      const userRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+      const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
         headers: {
           Authorization: `Bearer ${access_token}`,
         },
       });
 
-      if (!userRes.ok) {
-        const errData = await userRes.json().catch(() => ({}));
+      if (!res.ok) {
         return NextResponse.json(
-          { error: errData.error_description || errData.error || "Google-Benutzerdaten konnten nicht abgerufen werden." },
+          { error: "Google-Zugriffstoken konnte nicht verifiziert werden." },
           { status: 401 }
         );
       }
 
-      const payload = await userRes.json();
-      googleId = payload.sub || Date.now().toString();
-      email = payload.email || "";
-      name = payload.name || payload.given_name || email.split("@")[0] || "Google-Nutzer";
-      picture = payload.picture || "";
-    } else if (credential && typeof credential === "string") {
-      // Verify token with Google TokenInfo API
-      const response = await fetch(
+      const data = await res.json();
+      return NextResponse.json({
+        ok: true,
+        user: {
+          id: data.sub ? `usr_g_${data.sub}` : `usr_g_${Date.now()}`,
+          name: data.name || data.given_name || "Studierende/r",
+          email: data.email || "",
+          avatarUrl: data.picture || undefined,
+        },
+      });
+    }
+
+    if (credential && typeof credential === "string") {
+      const res = await fetch(
         `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
       );
 
-      if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
+      if (!res.ok) {
         return NextResponse.json(
-          { error: errData.error_description || "Google-Token konnte nicht verifiziert werden." },
+          { error: "Google-ID-Token konnte nicht verifiziert werden." },
           { status: 401 }
         );
       }
 
-      const payload = await response.json();
-      googleId = payload.sub;
-      email = payload.email || "";
-      name = payload.name || payload.given_name || email.split("@")[0] || "Google-Nutzer";
-      picture = payload.picture || "";
-    } else {
-      return NextResponse.json(
-        { error: "Ungültige Google-Anmeldedaten übermittelt." },
-        { status: 400 }
-      );
+      const data = await res.json();
+      return NextResponse.json({
+        ok: true,
+        user: {
+          id: data.sub ? `usr_g_${data.sub}` : `usr_g_${Date.now()}`,
+          name: data.name || data.given_name || "Studierende/r",
+          email: data.email || "",
+          avatarUrl: data.picture || undefined,
+        },
+      });
     }
 
-    return NextResponse.json({
-      ok: true,
-      user: {
-        id: `usr_g_${googleId.slice(0, 15)}`,
-        name,
-        email,
-        avatarUrl: picture,
-        provider: "google",
-      },
-    });
-  } catch (err: any) {
-    console.error("Google auth verification error:", err);
     return NextResponse.json(
-      { error: "Serverfehler bei der Google-Authentifizierung." },
+      { error: "Kein gültiges Google-Token übergeben." },
+      { status: 400 }
+    );
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Unbekannter Fehler";
+    return NextResponse.json(
+      { error: `Google-Authentifizierungsfehler: ${message}` },
       { status: 500 }
     );
   }

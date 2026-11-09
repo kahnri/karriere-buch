@@ -8,6 +8,7 @@ import {
 } from "@/data/curricula_catalog";
 
 import { CurriculumDataset, CareerTarget, Module, PlannedModule } from "@/types/curriculum";
+import { SavedStudyPlan } from "@/types/auth";
 import { Locale, translations } from "@/locales";
 import { Navbar } from "@/components/landing/Navbar";
 import { HeroSection } from "@/components/landing/HeroSection";
@@ -41,7 +42,7 @@ const defaultDataset = TU_DORTMUND_MB_MSC;
 const defaultCareers = TU_DORTMUND_MB_MSC.careers || [];
 
 function MainApp() {
-  const { user, updatePreferences, setAuthenticatedGoogleUser } = useAuth();
+  const { user, updatePreferences, setAuthenticatedGoogleUser, importSavedPlans } = useAuth();
 
   // Navigation & Localization - German as Primary Default
   const [locale, setLocale] = useState<Locale>("de");
@@ -86,6 +87,15 @@ function MainApp() {
   const [customPlan, setCustomPlan] = useState<PlannedModule[] | null>(null);
   const [completedModules, setCompletedModules] = useState<Set<string>>(new Set());
   const [moduleGrades, setModuleGrades] = useState<Record<string, string>>({});
+  const [progressSyncKey, setProgressSyncKey] = useState<number>(0);
+
+  const currentProgramLabel = useMemo(() => {
+    if (activeProgramSlug) {
+      const matched = getVerifiedProgramBySlug(activeProgramSlug);
+      if (matched) return matched.shortLabel;
+    }
+    return `${currentDataset.program.university} • ${currentDataset.program.degree}`;
+  }, [activeProgramSlug, currentDataset.program.university, currentDataset.program.degree]);
 
   const datasetStorageKey = useMemo(
     () => `${currentDataset.program.university}_${currentDataset.program.degree}`.replace(/\s+/g, "_"),
@@ -293,8 +303,139 @@ function MainApp() {
     updatePreferences({ selectedCareerId: careerId });
   };
 
-  // Custom PDF / JSON Upload Analysis via Gemini API
+  // Restore any saved or imported study plan (including university switch + passed courses & grades)
+  const handleLoadSavedPlan = useCallback(
+    (sp: SavedStudyPlan) => {
+      const matchedProg = sp.programSlug ? getVerifiedProgramBySlug(sp.programSlug) : null;
+      const targetDs = matchedProg ? matchedProg.dataset : currentDataset;
+      const targetProfiles = Object.keys(targetDs.profiles || {});
+      const targetProfile =
+        sp.profileName && targetProfiles.includes(sp.profileName)
+          ? sp.profileName
+          : targetProfiles[0] || selectedProfile;
+      const targetCareers =
+        targetDs.careers && targetDs.careers.length > 0 ? targetDs.careers : defaultCareers;
+      const targetCareerId =
+        sp.careerId && targetCareers.some((c) => c.id === sp.careerId)
+          ? sp.careerId
+          : targetCareers[0]?.id || selectedCareerId;
+      const targetTurnus: "WiSe" | "SoSe" = sp.startTurnus === "SoSe" ? "SoSe" : "WiSe";
+
+      const targetStorageKey = `${targetDs.program.university}_${targetDs.program.degree}`.replace(
+        /\s+/g,
+        "_"
+      );
+      const targetCustomKey = `kb_custom_plan_v1_${targetStorageKey}_${targetProfile}_${targetCareerId}_${targetTurnus}`;
+
+      try {
+        if (Array.isArray(sp.plan) && sp.plan.length > 0) {
+          localStorage.setItem(targetCustomKey, JSON.stringify(sp.plan));
+        }
+        if (Array.isArray(sp.completedModuleIds)) {
+          localStorage.setItem(
+            `kb_completed_${targetStorageKey}`,
+            JSON.stringify(sp.completedModuleIds)
+          );
+          setCompletedModules(new Set(sp.completedModuleIds));
+        }
+        if (sp.moduleGrades && typeof sp.moduleGrades === "object") {
+          localStorage.setItem(
+            `kb_grades_${targetStorageKey}`,
+            JSON.stringify(sp.moduleGrades)
+          );
+          setModuleGrades({ ...sp.moduleGrades });
+        }
+      } catch {
+        // ignore storage errors
+      }
+
+      if (matchedProg) {
+        activateDataset(matchedProg.dataset, false, matchedProg.slug);
+        if (typeof window !== "undefined") {
+          const url = new URL(window.location.href);
+          url.searchParams.set("program", matchedProg.slug);
+          window.history.replaceState({}, "", url.pathname + url.search);
+        }
+      }
+
+      setSelectedProfile(targetProfile);
+      setSelectedCareerId(targetCareerId);
+      setStartTurnus(targetTurnus);
+      if (Array.isArray(sp.plan) && sp.plan.length > 0) {
+        setCustomPlan(sp.plan);
+      }
+      setProgressSyncKey((prev) => prev + 1);
+      updatePreferences({
+        selectedProfile: targetProfile,
+        selectedCareerId: targetCareerId,
+        startTurnus: targetTurnus,
+      });
+      setViewMode("workspace");
+    },
+    [
+      activateDataset,
+      currentDataset,
+      selectedCareerId,
+      selectedProfile,
+      updatePreferences,
+    ]
+  );
+
+  // Custom PDF / JSON Upload Analysis via Gemini API (plus instant .JSON Plan Backup restore)
   const handleUploadCustomFile = async (file: File) => {
+    // Instant client-side check if uploaded .json file is a Saved Study Plan / Backup
+    if (file.name.toLowerCase().endsWith(".json") || file.type.includes("json")) {
+      try {
+        const rawText = await file.text();
+        const parsed = JSON.parse(rawText);
+        let planCandidates: SavedStudyPlan[] = [];
+
+        if (Array.isArray(parsed?.savedPlans)) {
+          planCandidates = parsed.savedPlans;
+        } else if (parsed && Array.isArray(parsed.plan) && !Array.isArray(parsed.modules)) {
+          const meta = parsed.metadata || {};
+          planCandidates = [
+            {
+              id: parsed.id || `plan_${Date.now()}`,
+              name:
+                parsed.name ||
+                (meta.profileName
+                  ? `${meta.profileName}${meta.targetCareer ? ` • ${meta.targetCareer}` : ""}`
+                  : file.name.replace(/\.json$/i, "")),
+              programSlug: parsed.programSlug ?? activeProgramSlug,
+              programLabel: parsed.programLabel ?? currentProgramLabel,
+              storageKey: parsed.storageKey ?? datasetStorageKey,
+              profileName: parsed.profileName || meta.profileName || selectedProfile,
+              careerTitle: parsed.careerTitle || meta.targetCareer || undefined,
+              careerId: parsed.careerId || selectedCareerId,
+              startTurnus: (parsed.startTurnus || meta.startTurnus) === "SoSe" ? "SoSe" : "WiSe",
+              totalCredits:
+                typeof parsed.totalCredits === "number"
+                  ? parsed.totalCredits
+                  : typeof meta.totalCredits === "number"
+                  ? meta.totalCredits
+                  : parsed.plan.reduce(
+                      (acc: number, m: PlannedModule) => acc + (Number(m.module?.credits) || 0),
+                      0
+                    ),
+              isValid: parsed.isValid ?? meta.isValid ?? true,
+              updatedAt: parsed.updatedAt || meta.generatedAt || new Date().toISOString(),
+              plan: parsed.plan,
+              completedModuleIds: parsed.completedModuleIds,
+              moduleGrades: parsed.moduleGrades,
+            },
+          ];
+        }
+
+        if (planCandidates.length > 0) {
+          importSavedPlans(planCandidates);
+          handleLoadSavedPlan(planCandidates[0]);
+          return;
+        }
+      } catch {
+        // Not a plan backup JSON; proceed to standard curriculum analysis
+      }
+    }
     setAnalysisError(null);
     setIsAnalyzing(true);
     setAnalyzedFileName(file.name);
@@ -798,9 +939,11 @@ function MainApp() {
               startTurnus={startTurnus}
               onSelectModule={setActiveModuleId}
               onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
+              onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
               t={t}
               locale={locale}
               storageKey={datasetStorageKey}
+              progressSyncKey={progressSyncKey}
               isCustomPlan={Boolean(customPlan && customPlan.length > 0)}
               availableModules={availableModules}
               onMoveModuleSemester={handleMoveModuleSemester}
@@ -870,33 +1013,29 @@ function MainApp() {
           t={t}
         />
 
-        <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} t={t} />
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
+          t={t}
+        />
 
         <SavedPlansModal
           isOpen={isSavedPlansModalOpen}
           onClose={() => setIsSavedPlansModalOpen(false)}
           currentPlanData={{
+            programSlug: activeProgramSlug,
+            programLabel: currentProgramLabel,
+            storageKey: datasetStorageKey,
             plan,
             profileName: selectedProfile,
             career: selectedCareer,
             startTurnus,
             validation,
+            completedModuleIds: Array.from(completedModules),
+            moduleGrades,
           }}
-          onLoadPlan={(sp) => {
-            if (sp.profileName && profileNames.includes(sp.profileName)) {
-              setSelectedProfile(sp.profileName);
-            }
-            if (sp.careerId) setSelectedCareerId(sp.careerId);
-            if (sp.startTurnus) setStartTurnus(sp.startTurnus);
-            if (Array.isArray(sp.plan) && sp.plan.length > 0) {
-              persistCustomPlan(sp.plan);
-            }
-            updatePreferences({
-              selectedProfile: sp.profileName,
-              selectedCareerId: sp.careerId,
-              startTurnus: sp.startTurnus,
-            });
-          }}
+          onLoadPlan={handleLoadSavedPlan}
           t={t}
         />
       </div>
@@ -968,29 +1107,29 @@ function MainApp() {
       />
 
       {/* Optional Auth & Saved Plans Modals */}
-      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} t={t} />
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
+        t={t}
+      />
 
       <SavedPlansModal
         isOpen={isSavedPlansModalOpen}
         onClose={() => setIsSavedPlansModalOpen(false)}
         currentPlanData={{
+          programSlug: activeProgramSlug,
+          programLabel: currentProgramLabel,
+          storageKey: datasetStorageKey,
           plan,
           profileName: selectedProfile,
           career: selectedCareer,
           startTurnus,
           validation,
+          completedModuleIds: Array.from(completedModules),
+          moduleGrades,
         }}
-        onLoadPlan={(sp) => {
-          if (sp.profileName && profileNames.includes(sp.profileName)) {
-            setSelectedProfile(sp.profileName);
-          }
-          if (sp.careerId) setSelectedCareerId(sp.careerId);
-          if (sp.startTurnus) setStartTurnus(sp.startTurnus);
-          if (Array.isArray(sp.plan) && sp.plan.length > 0) {
-            persistCustomPlan(sp.plan);
-          }
-          setViewMode("workspace");
-        }}
+        onLoadPlan={handleLoadSavedPlan}
         t={t}
       />
     </div>

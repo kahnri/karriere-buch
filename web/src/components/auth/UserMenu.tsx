@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { LogOut, ChevronDown, LogIn, FolderOpen, Compass, BookmarkCheck } from "lucide-react";
+import { LogOut, ChevronDown, UserCheck, FolderOpen, Compass, BookmarkCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { Translations } from "@/locales";
 
@@ -51,8 +51,8 @@ export function UserMenu({ t, onOpenAuth, onOpenSavedPlans, compact }: UserMenuP
           className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#1C1C1C] hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-semibold text-[#444444] dark:text-[#D4D4D4] transition-colors shadow-2xs cursor-pointer"
           title={t.auth.signIn}
         >
-          <LogIn className="w-3.5 h-3.5" />
-          {!compact && <span className="hidden sm:inline">{t.auth.signIn}</span>}
+          <UserCheck className="w-3.5 h-3.5 text-[#E5322D]" />
+          {!compact && <span className="hidden sm:inline">Profil</span>}
         </button>
       </div>
     );
@@ -138,6 +138,17 @@ export function UserMenu({ t, onOpenAuth, onOpenSavedPlans, compact }: UserMenuP
                 )}
               </button>
             )}
+
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                onOpenAuth();
+              }}
+              className="w-full px-3 py-2 rounded-xl hover:bg-[#F8F6F0] dark:hover:bg-[#262626] text-xs font-medium text-[#444444] dark:text-[#D4D4D4] flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <UserCheck className="w-3.5 h-3.5 text-[#121212] dark:text-white" />
+              <span>Profil bearbeiten</span>
+            </button>
 
             <button
               onClick={() => {

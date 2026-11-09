@@ -16,6 +16,7 @@ import {
   X,
   Wand2,
   Search,
+  Bookmark,
 } from "lucide-react";
 import { Translations } from "@/locales";
 import { ExportPlanModal } from "@/components/export/ExportPlanModal";
@@ -35,10 +36,12 @@ interface StudyPlanPanelProps {
   startTurnus: "WiSe" | "SoSe";
   onSelectModule: (id: string) => void;
   onOpenIndustryAnalysis?: () => void;
+  onOpenSavedPlans?: () => void;
   t?: Translations;
   locale?: string;
   /** Unique key per curriculum so progress is stored separately per program */
   storageKey?: string;
+  progressSyncKey?: number;
   /** Interactive Plan Editing Callbacks */
   isCustomPlan?: boolean;
   availableModules?: AvailableCandidate[];
@@ -149,9 +152,11 @@ export function StudyPlanPanel({
   startTurnus,
   onSelectModule,
   onOpenIndustryAnalysis,
+  onOpenSavedPlans,
   t,
   locale = "de",
   storageKey = "default",
+  progressSyncKey = 0,
   isCustomPlan = false,
   availableModules = [],
   onMoveModuleSemester,
@@ -194,7 +199,7 @@ export function StudyPlanPanel({
     }
     onCompletedChange?.(nextCompleted, nextGrades);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lsKey, lsGradesKey]);
+  }, [lsKey, lsGradesKey, progressSyncKey]);
 
   const persist = (next: Set<string>) => {
     setCompleted(next);
@@ -381,6 +386,23 @@ export function StudyPlanPanel({
               >
                 <Wand2 className="w-3 h-3" />
                 <span>{L.resetOptimalBtn}</span>
+              </button>
+            )}
+
+            {onOpenSavedPlans && (
+              <button
+                onClick={onOpenSavedPlans}
+                className="flex items-center gap-1 text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#F1EDE2] dark:hover:bg-[#2C2C2C] text-[#121212] dark:text-[#F5F5F5] border border-[#E6E0D2] dark:border-[#333333] transition-colors shadow-2xs font-semibold cursor-pointer"
+                title={
+                  locale === "tr"
+                    ? "Planı Kaydet / .JSON Yedekle"
+                    : locale === "en"
+                    ? "Save Plan / .JSON Backup"
+                    : "Plan speichern / .JSON-Backup"
+                }
+              >
+                <Bookmark className="w-3 h-3 text-[#E5322D]" />
+                <span>{locale === "tr" ? "Kaydet" : locale === "en" ? "Save" : "Speichern"}</span>
               </button>
             )}
 
