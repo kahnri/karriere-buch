@@ -763,6 +763,21 @@ function MainApp() {
               <optgroup
                 label={
                   locale === "tr"
+                    ? "⚡ Elektrik & Bilgi Tek. (Elektrotechnik & IT)"
+                    : locale === "en"
+                    ? "⚡ Electrical Engineering & IT"
+                    : "⚡ Elektrotechnik & Informationstechnik (Verifiziert)"
+                }
+              >
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "elektrotechnik").map((vp) => (
+                  <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
+                    🎓 {vp.shortLabel} ({vp.credits} ECTS)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup
+                label={
+                  locale === "tr"
                     ? "⚙️ Makine & Otomotiv (Maschinenbau)"
                     : locale === "en"
                     ? "⚙️ Mechanical & Automotive Engineering"

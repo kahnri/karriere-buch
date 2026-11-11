@@ -6,7 +6,11 @@ import {
   ProgramInfo,
 } from "@/types/curriculum";
 
-export type ProgramCategory = "informatik" | "maschinenbau" | "wing_winfo";
+export type ProgramCategory =
+  | "informatik"
+  | "maschinenbau"
+  | "elektrotechnik"
+  | "wing_winfo";
 
 export interface CompactModuleSpec {
   id: string;

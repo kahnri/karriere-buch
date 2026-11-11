@@ -33,7 +33,7 @@ export const de = {
     badge: "100% Kostenlos • Werbefrei • Ohne Registrierung",
     slogan: "Kein Semester mehr an unübersichtliche Modulhandbücher verlieren.",
     subtitle:
-      "Wähle aus 22 verifizierten Studiengängen an 18 DACH-Hochschulen für den 0-Sekunden-Start – mit geprüften Voraussetzungsketten, WiSe/SoSe-Turnus, ECTS-Notentracker und Karrierepfaden.",
+      "Wähle aus 50 verifizierten Studiengängen an 18 DACH-Hochschulen für den 0-Sekunden-Start – mit geprüften Voraussetzungsketten, WiSe/SoSe-Turnus, ECTS-Notentracker und Karrierepfaden.",
     dropzoneTitle: "Eigenes Modulhandbuch als PDF analysieren",
     dropzoneSubtitle: "Offizielles Bachelor- oder Master-Modulhandbuch hochladen (max. 50 MB)",
     dropzoneBtn: "Eigenes Modulhandbuch (PDF) scannen",
@@ -446,7 +446,7 @@ export const de = {
     q2: "Wie schützt KarriereBuch vor Studienverzögerungen durch Voraussetzungsfallen?",
     a2: "Viele Module bauen aufeinander auf oder werden nur im WiSe bzw. SoSe angeboten. Der interaktive Curriculum-Graph von KarriereBuch markiert kritische Pfade und Engpässe sofort, sodass du Module mit hohem Abhängigkeitsrisiko rechtzeitig belegst.",
     q3: "Welche Hochschulen und ECTS-Studiengänge werden unterstützt?",
-    a3: "KarriereBuch unterstützt alle akkreditierten Universitäten und Fachhochschulen im Bologna-ECTS-Raum (Deutschland, Österreich, Schweiz) für Bachelor- und Master-Studiengänge – darunter 22 sofort startbare, verifizierte Curricula von 18 Top-Hochschulen (TU Dortmund, TUM, RWTH Aachen, KIT, TU Berlin, RUB, Uni Stuttgart, TU Darmstadt, TU Dresden, ETH Zürich, TU Wien, FH Dortmund, HM München u. v. m.).",
+    a3: "KarriereBuch unterstützt alle akkreditierten Universitäten und Fachhochschulen im Bologna-ECTS-Raum (Deutschland, Österreich, Schweiz) für Bachelor- und Master-Studiengänge – darunter 50 sofort startbare, verifizierte Curricula von 18 Top-Hochschulen (TU Dortmund, TUM, RWTH Aachen, KIT, TU Berlin, RUB, Uni Stuttgart, TU Darmstadt, TU Dresden, ETH Zürich, TU Wien, FH Dortmund, HM München u. v. m.).",
     q4: "Wer hat KarriereBuch entwickelt?",
     a4: "KarriereBuch wurde von dem deutschen Software-Architekten Kağan Bağdemir (kaganbagdemir.de) entwickelt, um Transparenz und verlässliche akademische Planung für alle Studierenden zugänglich zu machen.",
     q5: "Ist KarriereBuch wirklich komplett kostenlos?",

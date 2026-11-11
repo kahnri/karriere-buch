@@ -19,16 +19,16 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Unterstützte DACH Hochschulen & 22 Verifizierte Modulhandbücher (TUM, RWTH, KIT, ETH Zürich, TU Dortmund, TU Wien)",
+    "Unterstützte DACH Hochschulen & 50 Verifizierte Modulhandbücher (TUM, RWTH, KIT, ETH Zürich, TU Dortmund, TU Wien)",
   description:
-    "Übersicht der 18 unterstützten DACH-Hochschulen mit 22 sofort startbaren, verifizierten Studiengängen (Informatik, Maschinenbau, Fahrzeugtechnik, Wirtschaftsinformatik, Wing) + KI-PDF-Analyse.",
+    "Übersicht der 18 unterstützten DACH-Hochschulen mit 50 sofort startbaren, verifizierten Studiengängen (Informatik, Elektrotechnik, Maschinenbau, Aerospace, Wirtschaftsinformatik, Wing) + KI-PDF-Analyse.",
   alternates: {
     canonical: "https://karrierebuch.app/hochschulen",
   },
   openGraph: {
-    title: "18 DACH Hochschulen & 22 Verifizierte Modulhandbücher | KarriereBuch",
+    title: "18 DACH Hochschulen & 50 Verifizierte Modulhandbücher | KarriereBuch",
     description:
-      "Starte in 0 Sekunden ohne PDF-Upload: TU Dortmund, TUM, RWTH Aachen, KIT Karlsruhe, ETH Zürich, TU Wien, Uni Stuttgart, TU Darmstadt, TU Dresden, FH Dortmund & HM München.",
+      "Starte in 0 Sekunden ohne PDF-Upload: TU Dortmund, TUM, RWTH Aachen, KIT Karlsruhe, ETH Zürich, TU Wien, Uni Stuttgart, TU Darmstadt, TU Dresden, FH Dortmund, FH Aachen & HM München.",
     url: "https://karrierebuch.app/hochschulen",
   },
 };
@@ -98,7 +98,8 @@ export default function HochschulenDirectoryPage() {
           {(
             [
               { key: "informatik", title: "💻 Informatik & Künstliche Intelligenz" },
-              { key: "maschinenbau", title: "⚙️ Maschinenbau & Fahrzeugtechnik" },
+              { key: "elektrotechnik", title: "⚡ Elektrotechnik & Informationstechnik" },
+              { key: "maschinenbau", title: "⚙️ Maschinenbau, Fahrzeugtechnik & Aerospace" },
               { key: "wing_winfo", title: "📊 Wirtschaftsingenieurwesen & Wirtschaftsinformatik" },
             ] as const
           ).map((group) => {

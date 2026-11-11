@@ -252,6 +252,40 @@ export function generateOptimalPlan(
     semCredits[targetSem] = (semCredits[targetSem] || 0) + mod.credits;
   }
 
+  // 2b. Topological Relaxation for all planned mandatory modules
+  // Ensures strictly: for any module M with prerequisite P, semester(M) > semester(P).
+  let relaxed = true;
+  let relaxPass = 0;
+  while (relaxed && relaxPass < 12) {
+    relaxed = false;
+    relaxPass++;
+    for (const [, planned] of plannedMap.entries()) {
+      const mod = planned.module;
+      for (const req of mod.prerequisites?.hard || []) {
+        const resolved = resolvePrereqId(req);
+        const reqPlanned = plannedMap.get(resolved);
+        if (reqPlanned && reqPlanned.semester >= planned.semester) {
+          let nextSem = Math.min(standardSemesters, reqPlanned.semester + 1);
+          while (nextSem < standardSemesters && !isTurnusCompatible(mod, nextSem)) {
+            nextSem++;
+          }
+          if (nextSem !== planned.semester) {
+            planned.semester = nextSem;
+            relaxed = true;
+          }
+        }
+      }
+    }
+  }
+
+  // Recalculate semCredits after relaxation
+  for (let s = 1; s <= standardSemesters; s++) {
+    semCredits[s] = 0;
+  }
+  for (const planned of plannedMap.values()) {
+    semCredits[planned.semester] = (semCredits[planned.semester] || 0) + planned.module.credits;
+  }
+
   // 3. Prepare candidate modules and score them
   interface Candidate {
     score: number;

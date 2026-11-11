@@ -57,6 +57,7 @@ export function HeroSection({
     return {
       all: verifiedPrograms.length,
       informatik: verifiedPrograms.filter((p) => p.category === "informatik").length,
+      elektrotechnik: verifiedPrograms.filter((p) => p.category === "elektrotechnik").length,
       maschinenbau: verifiedPrograms.filter((p) => p.category === "maschinenbau").length,
       wing_winfo: verifiedPrograms.filter((p) => p.category === "wing_winfo").length,
     };
@@ -247,6 +248,15 @@ export function HeroSection({
                           : locale === "en"
                           ? `💻 CS & AI (${categoryCounts.informatik})`
                           : `💻 Informatik & KI (${categoryCounts.informatik})`,
+                    },
+                    {
+                      id: "elektrotechnik" as const,
+                      label:
+                        locale === "tr"
+                          ? `⚡ Elektrik & Bilgi Tek. (${categoryCounts.elektrotechnik})`
+                          : locale === "en"
+                          ? `⚡ Electrical & IT (${categoryCounts.elektrotechnik})`
+                          : `⚡ Elektrotechnik & IT (${categoryCounts.elektrotechnik})`,
                     },
                     {
                       id: "maschinenbau" as const,
