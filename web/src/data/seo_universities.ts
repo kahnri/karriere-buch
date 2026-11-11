@@ -824,6 +824,708 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
       },
     ],
   },
+  {
+  "slug": "uni-saarland-informatik",
+  "university": "Universität des Saarlandes",
+  "shortUni": "Uni Saarland",
+  "city": "Saarbrücken (SL)",
+  "program": "Informatik & Cybersecurity (CISPA)",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Saarland Informatik & Cybersecurity Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität des Saarlandes Informatik & Cybersecurity Modulhandbuch interaktiv planen: CISPA Helmholtz-Zentrum, Max-Planck-Institute und ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Saarland • CISPA & MPI",
+  "heroTitle": "Uni Saarland Informatik & Cybersecurity: Modulhandbuch & Studienverlaufsplan",
+  "heroSubtitle": "Plane dein Informatik- oder Cybersecurity-Studium an der Universität des Saarlandes im Spitzenumfeld von CISPA, MPI für Informatik und DFKI.",
+  "keyModules": [
+    {
+      "name": "Programmierung 1 & 2 (Standard ML & Java)",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Grundlagen"
+    },
+    {
+      "name": "Grundzüge der Algorithmen und Datenstrukturen",
+      "ects": 9,
+      "turnus": "WiSe",
+      "category": "Theoretische Informatik"
+    },
+    {
+      "name": "Cybersecurity & Cryptography Foundations",
+      "ects": 9,
+      "turnus": "WiSe / SoSe",
+      "category": "Sicherheit"
+    },
+    {
+      "name": "Verteilte Systeme & Netzwerke",
+      "ects": 6,
+      "turnus": "SoSe",
+      "category": "Systeme"
+    },
+    {
+      "name": "Bachelorarbeit & Kolloquium",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Cybersecurity & Privacy (CISPA)",
+    "Künstliche Intelligenz & Maschinelles Lernen",
+    "Algorithmen & Komplexitätstheorie",
+    "Visual Computing & Computergrafik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Cybersecurity Analyst & Cryptographer",
+      "salaryRange": "68.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Security Software Architect",
+      "salaryRange": "72.000 € – 95.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Programmierung 1 & 2 gelten als anspruchsvolle Siebprüfungen mit strikten Übungsblatt-Zulassungsschwellen.",
+    "Fortgeschrittene Sicherheitsmodule am CISPA setzen fundierte Kryptographie-Kenntnisse voraus."
+  ],
+  "faqs": [
+    {
+      "question": "Sind die Curricula mit dem CISPA Helmholtz-Zentrum abgestimmt?",
+      "answer": "Ja, die Module im Bereich Cybersecurity spiegeln die aktuellen Lehrstühle des CISPA wider."
+    }
+  ]
+},
+  {
+  "slug": "uni-bonn-informatik",
+  "university": "Rheinische Friedrich-Wilhelms-Universität Bonn",
+  "shortUni": "Uni Bonn",
+  "city": "Bonn (NRW)",
+  "program": "Informatik & Cyber Security",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Bonn Informatik & Cyber Security Modulhandbuch | KarriereBuch",
+  "metaDescription": "Uni Bonn Informatik & Cyber Security Modulhandbuch analysieren: Fraunhofer FKIE, Bundesamt für Sicherheit (BSI) und ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Bonn • Exzellenzuniversität",
+  "heroTitle": "Uni Bonn Informatik: Modulhandbuch & Prüfungsordnung online",
+  "heroSubtitle": "Plane dein Studium an der Exzellenzuniversität Bonn mit Fokus auf Algorithmen, Robotik und IT-Sicherheit in Bundesstadt-Nähe zum BSI.",
+  "keyModules": [
+    {
+      "name": "Algorithmische Mathematik 1 & 2",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Systemnahe Informatik & Rechnerarchitektur",
+      "ects": 9,
+      "turnus": "WiSe",
+      "category": "Systeme"
+    },
+    {
+      "name": "IT-Sicherheit & Kryptographie (FKIE)",
+      "ects": 9,
+      "turnus": "SoSe",
+      "category": "Sicherheit"
+    },
+    {
+      "name": "Autonome Intelligente Systeme (AIS)",
+      "ects": 6,
+      "turnus": "WiSe",
+      "category": "KI & Robotik"
+    },
+    {
+      "name": "Bachelorarbeit Informatik",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "IT-Sicherheit & Cyber Defense (Koop BSI / FKIE)",
+    "Autonome Systeme & Robotik",
+    "Kognitive Systeme & Data Science",
+    "Theoretische Informatik & Algorithmik"
+  ],
+  "careerPaths": [
+    {
+      "role": "IT-Sicherheitsberater / Penetration Tester (Bonn/Köln)",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Robotics & AI Software Engineer",
+      "salaryRange": "66.000 € – 85.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Mathematische Module an der Uni Bonn haben Exzellenz-Niveau und erfordern frühe Klausurvorbereitung.",
+    "Wahlpflichtmodule im Bereich Cyber Security erfordern oft Praktikumsnachweise."
+  ],
+  "faqs": [
+    {
+      "question": "Besteht Kooperation mit dem Fraunhofer FKIE und BSI?",
+      "answer": "Ja, viele Dozenten und Prüfer kommen direkt aus den führenden Bonner Sicherheitsinstitutionen."
+    }
+  ]
+},
+  {
+  "slug": "uni-tuebingen-informatik",
+  "university": "Eberhard Karls Universität Tübingen",
+  "shortUni": "Uni Tübingen",
+  "city": "Tübingen (BW)",
+  "program": "Informatik & Kognitionswissenschaft",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Tübingen Informatik & Kognitionswissenschaft Modulhandbuch | KarriereBuch",
+  "metaDescription": "Uni Tübingen Informatik & Kognitionswissenschaft Modulhandbuch analysieren: Cyber Valley, MPI für Intelligente Systeme und ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Tübingen • Cyber Valley AI",
+  "heroTitle": "Uni Tübingen Informatik: Modulhandbuch & Cyber Valley KI",
+  "heroSubtitle": "Studiere im Herzen von Europas führendem KI-Forschungsverbund Cyber Valley, MPI-IS und kognitiven Neurowissenschaften.",
+  "keyModules": [
+    {
+      "name": "Informatik 1 & 2 (Funktionale & Objektorientierte Programmierung)",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Grundlagen"
+    },
+    {
+      "name": "Mathematik für Informatiker 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Maschinelles Lernen & Statistische Mustererkennung",
+      "ects": 9,
+      "turnus": "WiSe",
+      "category": "Cyber Valley KI"
+    },
+    {
+      "name": "Kognitive Systeme & Neuroinformatik",
+      "ects": 6,
+      "turnus": "SoSe",
+      "category": "Kognition"
+    },
+    {
+      "name": "Bachelor-Thesis & Seminar",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Maschinelles Lernen & Cyber Valley AI",
+    "Kognitionswissenschaft & Neuroinformatik",
+    "Bioinformatik & Medical Data Science",
+    "Computergrafik & Visual Computing"
+  ],
+  "careerPaths": [
+    {
+      "role": "Machine Learning Researcher / Engineer",
+      "salaryRange": "70.000 € – 92.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Cognitive Data Scientist (Stuttgart/Tübingen)",
+      "salaryRange": "66.000 € – 88.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Die Module im Bereich Machine Learning setzen fortgeschrittene Lineare Algebra und Wahrscheinlichkeitstheorie voraus.",
+    "Kognitionswissenschaft erfordert zusätzliche interdisziplinäre Module aus Psychologie und Linguistik."
+  ],
+  "faqs": [
+    {
+      "question": "Kann man Vorlesungen am Cyber Valley belegen?",
+      "answer": "Ja, Tübingen ist einer der Hauptstandorte von Cyber Valley mit direkter Lehre durch Max-Planck-Direktoren."
+    }
+  ]
+},
+  {
+  "slug": "fau-erlangen-informatik-maschinenbau",
+  "university": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+  "shortUni": "FAU Erlangen",
+  "city": "Erlangen (BY)",
+  "program": "Informatik, AI & Medizintechnik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "FAU Erlangen Informatik & Medizintechnik Modulhandbuch | KarriereBuch",
+  "metaDescription": "FAU Erlangen Modulhandbuch online analysieren: Pattern Recognition Lab, Medical Valley, Siemens Healthineers und ECTS-Studienverlaufsplan.",
+  "heroBadge": "FAU Erlangen • Medical Valley",
+  "heroTitle": "FAU Erlangen Informatik & MedTech: Modulhandbuch & Studienplan",
+  "heroSubtitle": "Visualisiere Module der FAU Erlangen im Innovationszentrum Medical Valley und High-Tech-Standort der Metropolregion Nürnberg.",
+  "keyModules": [
+    {
+      "name": "Algorithmen und Datenstrukturen (AuD)",
+      "ects": 10,
+      "turnus": "WiSe",
+      "category": "Grundlagen"
+    },
+    {
+      "name": "Mathematik für Ingenieure / Informatiker 1–3",
+      "ects": 22,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Mustererkennung & Deep Learning (Hornegger Schule)",
+      "ects": 7.5,
+      "turnus": "WiSe",
+      "category": "KI"
+    },
+    {
+      "name": "Medizinische Bildgebung (MRT/CT/Röntgen)",
+      "ects": 5,
+      "turnus": "SoSe",
+      "category": "Medizintechnik"
+    },
+    {
+      "name": "Bachelorarbeit FAU",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Artificial Intelligence & Mustererkennung",
+    "Medizintechnik & Bildgebende Diagnostik",
+    "Cyber-physische Systeme & Automotive",
+    "Software Engineering & Cloud"
+  ],
+  "careerPaths": [
+    {
+      "role": "Medical AI & Imaging Specialist (Siemens Healthineers)",
+      "salaryRange": "68.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Embedded Automotive Engineer (Nürnberg/Erlangen)",
+      "salaryRange": "65.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Grundlagen- und Orientierungsprüfung (GOP) an der FAU erfordert das Bestehen definierter Module in den ersten Semestern.",
+    "Laborplätze im Medical Valley erfordern rechtzeitige Anmeldung im Vorsemester."
+  ],
+  "faqs": [
+    {
+      "question": "Besteht enger Kontakt zu Siemens Healthineers in Erlangen?",
+      "answer": "Ja, FAU Erlangen ist weltweit einer der engsten Forschungspartner für Medizintechnik und Mustererkennung."
+    }
+  ]
+},
+  {
+  "slug": "tuhh-hamburg-informatik",
+  "university": "Technische Universität Hamburg",
+  "shortUni": "TUHH Hamburg",
+  "city": "Hamburg (HH)",
+  "program": "Informatik-Ingenieurwesen & Maschinenbau",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "TUHH Hamburg Informatik-Ingenieurwesen Modulhandbuch | KarriereBuch",
+  "metaDescription": "TUHH Hamburg Modulhandbuch online planen: Cyber-physische Systeme, Luftfahrt, maritime IT und ECTS-Studienverlaufsplan.",
+  "heroBadge": "TUHH Hamburg • Harburg Tech",
+  "heroTitle": "TUHH Hamburg: Modulhandbuch & Studienverlaufsplan",
+  "heroSubtitle": "Plane dein Ingenieur- und Informatikstudium an der TUHH an der Schnittstelle zu Airbus, Hafenlogistik und regenerativen Offshore-Systemen.",
+  "keyModules": [
+    {
+      "name": "Mathematik I–III für Ingenieurstudierende",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Technische Mechanik & Konstruktion",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Ingenieurwissenschaften"
+    },
+    {
+      "name": "Prozedurale & Objektorientierte Programmierung",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Regelungstechnik & Signale und Systeme",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Regelungstechnik"
+    },
+    {
+      "name": "Bachelorarbeit TUHH",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Cyber-physische Systeme & Robotik",
+    "Luftfahrttechnik & Flugzeug-Systeme (Airbus Kooperation)",
+    "Maritime Systeme & Hafenlogistik",
+    "Energietechnik & Offshore-Wind"
+  ],
+  "careerPaths": [
+    {
+      "role": "Systems Engineer Avionics & Aerospace (Hamburg)",
+      "salaryRange": "67.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Robotics & Automation Engineer",
+      "salaryRange": "65.000 € – 84.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Sehr anspruchsvolle Höhere Mathematik- und Technische Mechanik-Prüfungen im 1. und 2. Semester.",
+    "Flugzeug-Systemtechnik erfordert frühzeitige Schwerpunktwahl ab dem 4. Semester."
+  ],
+  "faqs": [
+    {
+      "question": "Werden Luftfahrt-Spezialisierungen an der TUHH unterstützt?",
+      "answer": "Ja, der Hamburger Luftfahrtcluster (ZAL, Airbus, Lufthansa Technik) ist direkt in Wahlkataloge eingebunden."
+    }
+  ]
+},
+  {
+  "slug": "uni-kassel-informatik-maschinenbau",
+  "university": "Universität Kassel",
+  "shortUni": "Uni Kassel",
+  "city": "Kassel (HE)",
+  "program": "Mechatronik, Informatik & Maschinenbau",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Kassel Mechatronik & Maschinenbau Modulhandbuch | KarriereBuch",
+  "metaDescription": "Uni Kassel Mechatronik Modulhandbuch online analysieren: E-Mobilität, Fraunhofer IEE, Windenergie und ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Kassel • Erneuerbare Energien",
+  "heroTitle": "Uni Kassel Mechatronik: Modulhandbuch & Prüfungsordnung",
+  "heroSubtitle": "Plane dein Studium an der Universität Kassel mit führender Expertise in erneuerbaren Energiesystemen und mechatronischer Aktorik.",
+  "keyModules": [
+    {
+      "name": "Mathematik für Ingenieure 1–3",
+      "ects": 21,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Technische Mechanik & Werkstoffkunde",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mechanik"
+    },
+    {
+      "name": "Elektrotechnik & Messtechnik",
+      "ects": 15,
+      "turnus": "WiSe / SoSe",
+      "category": "Elektrotechnik"
+    },
+    {
+      "name": "Regelungstechnik & Aktorik",
+      "ects": 10,
+      "turnus": "SoSe",
+      "category": "Regelungstechnik"
+    },
+    {
+      "name": "Bachelorarbeit Mechatronik",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Elektromobilität & Antriebssysteme",
+    "Windenergie & Fraunhofer IEE Netzinfrastruktur",
+    "Sensorik & eingebettete Systeme",
+    "Industrielle Automatisierung"
+  ],
+  "careerPaths": [
+    {
+      "role": "E-Mobility & Powertrain Engineer",
+      "salaryRange": "64.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Smart Grid & Renewable Energy Engineer",
+      "salaryRange": "63.000 € – 80.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Interdisziplinäre Mechatronik-Studiengänge verlangen gleichzeitiges Bestehen von Mechanik- und Elektrotechnik-Modulen.",
+    "Praktische Laborübungen haben begrenzte Teilnehmerzahlen je Semester."
+  ],
+  "faqs": [
+    {
+      "question": "Kooperiert die Uni Kassel mit dem Fraunhofer IEE?",
+      "answer": "Ja, Kassel ist der bundesweite Schwerpunktstandort für Energiewirtschaft und Energiesystemtechnik."
+    }
+  ]
+},
+  {
+  "slug": "tu-graz-informatik",
+  "university": "Technische Universität Graz",
+  "shortUni": "TU Graz",
+  "city": "Graz (Steiermark)",
+  "program": "Informatik & Elektrotechnik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "TU Graz Informatik & Elektrotechnik Modulhandbuch | KarriereBuch",
+  "metaDescription": "TU Graz Modulhandbuch online analysieren: IAIK Security, Silicon Austria Labs, Automotive Cluster und ECTS-Studienverlaufsplan.",
+  "heroBadge": "TU Graz • IAIK Security & SAL",
+  "heroTitle": "TU Graz Informatik & ET: Modulhandbuch & Studienplan",
+  "heroSubtitle": "Plane dein Studium an der TU Graz – Heimat des weltbekannten IAIK IT-Sicherheitsinstituts und Silicon Austria Labs.",
+  "keyModules": [
+    {
+      "name": "Einführung in die Strukturierte Programmierung (ESP) & OOP",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Programmierung"
+    },
+    {
+      "name": "Analysis & Lineare Algebra für Informatiker",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "System Security & Cryptography (IAIK)",
+      "ects": 9,
+      "turnus": "WiSe",
+      "category": "IT-Sicherheit"
+    },
+    {
+      "name": "Visual Computing & Computer Graphics",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Visual Computing"
+    },
+    {
+      "name": "Bachelorarbeit & Bachelorprojekt",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "System Security & Hardware Exploitation (IAIK)",
+    "Visual Computing & Computergrafik",
+    "Automotive Electronics & Sensorik (Steiermark Hub)",
+    "Künstliche Intelligenz & Robotik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Hardware & System Security Researcher (IAIK)",
+      "salaryRange": "66.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Automotive Software Architect (Graz Cluster)",
+      "salaryRange": "65.000 € – 84.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Strenge StEOP-Regelungen an österreichischen Universitäten müssen im ersten Studienjahr positiv absolviert werden.",
+    "IAIK-Sicherheitsmodule zählen zu den forschungsintensivsten im gesamten DACH-Raum."
+  ],
+  "faqs": [
+    {
+      "question": "Gilt der Bologna-Abschluss der TU Graz EU-weit?",
+      "answer": "Ja, alle Abschlüsse der TU Graz sind vollwertige Bologna-Studiengänge nach ECTS-Standard."
+    }
+  ]
+},
+  {
+  "slug": "th-koeln-informatik",
+  "university": "Technische Hochschule Köln",
+  "shortUni": "TH Köln",
+  "city": "Köln (NRW)",
+  "program": "Informatik & Maschinenbau",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (90 / 120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 90–120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+  "metaTitle": "TH Köln Informatik & Maschinenbau Modulhandbuch | KarriereBuch",
+  "metaDescription": "TH Köln Modulhandbuch online planen: Campus Gummersbach & Deutz, Praxissemester, Software Engineering und ECTS-Studienverlaufsplan.",
+  "heroBadge": "TH Köln • Campus Gummersbach & Deutz",
+  "heroTitle": "TH Köln Informatik: Modulhandbuch & Praxisorientierung",
+  "heroSubtitle": "Plane dein Studium an Deutschlands größter Fachhochschule für angewandte Wissenschaften mit direkter Industrie-Anbindung im Rheinland.",
+  "keyModules": [
+    {
+      "name": "Mathematik für Informatiker 1 & 2",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Algorithmen und Programmierung 1 & 2",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Softwareentwicklung"
+    },
+    {
+      "name": "Datenbanksysteme & Web-Architekturen",
+      "ects": 10,
+      "turnus": "SoSe",
+      "category": "Web & Data"
+    },
+    {
+      "name": "Praxisprojekt & Praxissemester",
+      "ects": 18,
+      "turnus": "Jedes Semester",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Kolloquium",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Praxisorientiertes Software Engineering",
+    "Web- & Cloud-Architekturen",
+    "IT-Sicherheit & Netze",
+    "Maschinenbau & Fertigungstechnik (Campus Deutz)"
+  ],
+  "careerPaths": [
+    {
+      "role": "Fullstack / Cloud Developer (Köln/Bonn)",
+      "salaryRange": "60.000 € – 78.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "IT-Consultant & Solution Architect",
+      "salaryRange": "62.000 € – 80.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Das Praxissemester erfordert rechtzeitige Bewerbung bei Partnerunternehmen bis zum 4. Semester.",
+    "Campus Gummersbach und Campus Deutz haben getrennte Prüfungsämter und Raumpläne."
+  ],
+  "faqs": [
+    {
+      "question": "Werden sowohl Campus Gummersbach als auch Deutz abgedeckt?",
+      "answer": "Ja, KarriereBuch umfasst sowohl Informatik (Gummersbach) als auch Maschinenbau (Deutz)."
+    }
+  ]
+},
+  {
+  "slug": "oth-regensburg-informatik",
+  "university": "Ostbayerische Technische Hochschule Regensburg",
+  "shortUni": "OTH Regensburg",
+  "city": "Regensburg (BY)",
+  "program": "Informatik & Ingenieurwissenschaften",
+  "degrees": [
+    "B.Sc. (210 ECTS)",
+    "M.Sc. (90 ECTS)"
+  ],
+  "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+  "semestersText": "7 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+  "metaTitle": "OTH Regensburg Informatik Modulhandbuch | KarriereBuch",
+  "metaDescription": "OTH Regensburg Modulhandbuch online planen: TechCampus Regensburg, Automotive IT, 210 ECTS und ECTS-Studienverlaufsplan.",
+  "heroBadge": "OTH Regensburg • TechCampus",
+  "heroTitle": "OTH Regensburg Informatik: Modulhandbuch & 210 ECTS Planer",
+  "heroSubtitle": "Plane dein 7-semestriges Studium am TechCampus Regensburg mit 20-wöchigem Industriepraxissemester im bayerischen High-Tech-Cluster.",
+  "keyModules": [
+    {
+      "name": "Mathematik für Informatik 1 & 2",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Programmieren 1 & 2 (C++ / Java)",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Softwareentwicklung"
+    },
+    {
+      "name": "Automotive Software Engineering & Embedded",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Automotive IT"
+    },
+    {
+      "name": "Praktisches Studiensemester in der Industrie (20 Wochen)",
+      "ects": 30,
+      "turnus": "5. Semester",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Bachelorseminar",
+      "ects": 15,
+      "turnus": "7. Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Automotive Software & Fahrerassistenz",
+    "Cloud-Architekturen & Cybersecurity",
+    "Künstliche Intelligenz & Data Science",
+    "Industrielle Automatisierung & IoT"
+  ],
+  "careerPaths": [
+    {
+      "role": "Automotive Software Engineer (BMW/Continental Regensburg)",
+      "salaryRange": "63.000 € – 80.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Embedded Systems Specialist",
+      "salaryRange": "62.000 € – 79.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Bayerische RaPO-Regelungen: Zulassung zum Praxissemester im 5. Semester erfordert mindestens 90 ECTS aus den ersten Semestern.",
+    "Strikte Orientierungsfristen in Mathematik und Programmieren."
+  ],
+  "faqs": [
+    {
+      "question": "Wie viele ECTS hat der Informatik-Bachelor an der OTH Regensburg?",
+      "answer": "Der Bachelor umfasst 210 ECTS über 7 Semester inklusive eines vollständigen Praxissemesters in der Industrie."
+    }
+  ]
+},
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {
