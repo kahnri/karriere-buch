@@ -6,10 +6,10 @@ KarriereBuch (https://karrierebuch.app) ist eine spezialisierte Plattform, die S
 
 Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 
-## Kostenlose Tools & 50 Verifizierte Studiengänge (0 Sek. Direktstart)
+## Kostenlose Tools & 100 Verifizierte Studiengänge (0 Sek. Direktstart)
 - **Interaktiver Studienverlaufsplaner & PDF-Modulhandbuch-Scanner**: https://karrierebuch.app
 
-### Alle 50 sofort startbaren Studiengänge:
+### Alle 100 sofort startbaren Studiengänge:
 - **TU Dortmund • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=tu-dortmund-inf-bsc
 - **TU München (TUM) • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=tum-inf-bsc
 - **RWTH Aachen • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=rwth-inf-bsc
@@ -60,31 +60,61 @@ Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 - **FH Dortmund • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=fh-dortmund-winf-bsc
 - **Uni Paderborn • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=upb-winf-bsc
 - **TU Berlin • M.Sc. Wirtschaftsingenieur (120 ECTS)**: https://karrierebuch.app/?program=tu-berlin-wing-msc
+- **TUM • B.Sc. Information Engineering (Heilbronn) (180 ECTS)**: https://karrierebuch.app/?program=tum-ie-heilbronn-bsc
+- **LMU München • B.Sc. Data Science (180 ECTS)**: https://karrierebuch.app/?program=lmu-data-science-bsc
+- **TU Darmstadt • B.Sc. Artificial Intelligence & ML (180 ECTS)**: https://karrierebuch.app/?program=tu-darmstadt-ai-bsc
+- **Uni Saarland • B.Sc. Cybersecurity (180 ECTS)**: https://karrierebuch.app/?program=uni-saarland-cyber-bsc
+- **Uni Bonn • B.Sc. Cyber Security (180 ECTS)**: https://karrierebuch.app/?program=uni-bonn-cyber-bsc
+- **Uni Tübingen • B.Sc. Kognitionswissenschaft (180 ECTS)**: https://karrierebuch.app/?program=uni-tuebingen-kog-bsc
+- **FAU Erlangen-Nürnberg • B.Sc. Artificial Intelligence (180 ECTS)**: https://karrierebuch.app/?program=fau-ai-bsc
+- **FAU Erlangen-Nürnberg • B.Sc. Medizintechnik (180 ECTS)**: https://karrierebuch.app/?program=fau-medtech-bsc
+- **RWTH Aachen • B.Sc. Computational Engineering Science (180 ECTS)**: https://karrierebuch.app/?program=rwth-ces-bsc
+- **KIT Karlsruhe • B.Sc. Mechatronik und Informationstechnik (180 ECTS)**: https://karrierebuch.app/?program=kit-mechatronik-bsc
+- **TU Dortmund • B.Sc. Datenanalyse & Datenmanagement (180 ECTS)**: https://karrierebuch.app/?program=tu-dortmund-data-bsc
+- **TU Dresden • B.Sc. Informationssystemtechnik (180 ECTS)**: https://karrierebuch.app/?program=tu-dresden-ist-bsc
+- **ETH Zürich • B.Sc. Data Science (180 ECTS)**: https://karrierebuch.app/?program=eth-data-science-bsc
+- **EPFL Lausanne • B.Sc. Informatique (180 ECTS)**: https://karrierebuch.app/?program=epfl-inf-bsc
+- **Uni Basel • B.Sc. Computer Science (180 ECTS)**: https://karrierebuch.app/?program=uni-basel-comp-bsc
+- **Uni Stuttgart • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=stg-mb-bsc
+- **Uni Stuttgart • B.Sc. Elektrotechnik und Informationstechnik (180 ECTS)**: https://karrierebuch.app/?program=stg-etit-bsc
+- **TU Berlin • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=tub-et-bsc
+- **TU Berlin • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=tub-mb-bsc
+- **TUHH Hamburg • B.Sc. Informatik-Ingenieurwesen (180 ECTS)**: https://karrierebuch.app/?program=tuhh-inf-ing-bsc
+- **TUHH Hamburg • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=tuhh-mb-bsc
+- **TU Bergakademie Freiberg • B.Sc. Robotik & Autonome Systeme (180 ECTS)**: https://karrierebuch.app/?program=tu-freiberg-robotik-bsc
+- **TU Ilmenau • B.Sc. Elektrotechnik & Informationstechnik (180 ECTS)**: https://karrierebuch.app/?program=tu-ilmenau-etit-bsc
+- **Uni Kassel • B.Sc. Mechatronik (180 ECTS)**: https://karrierebuch.app/?program=uni-kassel-mech-bsc
+- **TU Wien • B.Sc. Bauingenieurwesen (180 ECTS)**: https://karrierebuch.app/?program=tu-wien-bau-bsc
+- **TU Graz • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=tu-graz-inf-bsc
+- **TU Graz • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=tu-graz-et-bsc
+- **TH Köln • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=th-koeln-inf-bsc
+- **TH Köln • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=th-koeln-mb-bsc
+- **Hochschule Darmstadt • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=hda-inf-bsc
+- **Hochschule Karlsruhe (HKA) • B.Sc. Wirtschaftsinformatik (210 ECTS)**: https://karrierebuch.app/?program=hka-winf-bsc
+- **Hochschule Karlsruhe (HKA) • B.Sc. Mechatronik (210 ECTS)**: https://karrierebuch.app/?program=hka-mech-bsc
+- **Hochschule Esslingen • B.Sc. Fahrzeugtechnik (210 ECTS)**: https://karrierebuch.app/?program=esslingen-fahrzeug-bsc
+- **OTH Regensburg • B.Sc. Informatik (210 ECTS)**: https://karrierebuch.app/?program=oth-regensburg-inf-bsc
+- **TH Nürnberg (Ohm) • B.Sc. Wirtschaftsinformatik (210 ECTS)**: https://karrierebuch.app/?program=th-nuernberg-winf-bsc
+- **FH Münster • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=fh-muenster-winf-bsc
+- **ZHAW Winterthur • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=zhaw-inf-bsc
+- **FH Technikum Wien • B.Sc. Mechatronik / Robotik (180 ECTS)**: https://karrierebuch.app/?program=technikum-wien-mech-bsc
+- **TU München (TUM) • M.Sc. Data Engineering and Analytics (120 ECTS)**: https://karrierebuch.app/?program=tum-data-msc
+- **TU München (TUM) • M.Sc. Robotics, Cognition, Intelligence (120 ECTS)**: https://karrierebuch.app/?program=tum-rob-msc
+- **RWTH Aachen • M.Sc. Data Science (120 ECTS)**: https://karrierebuch.app/?program=rwth-ds-msc
+- **RWTH Aachen • M.Sc. Elektrotechnik und Informationstechnik (120 ECTS)**: https://karrierebuch.app/?program=rwth-etit-msc
+- **KIT Karlsruhe • M.Sc. Robotik & Kognitive Systeme (120 ECTS)**: https://karrierebuch.app/?program=kit-rob-msc
+- **KIT Karlsruhe • M.Sc. Elektrotechnik und Informationstechnik (120 ECTS)**: https://karrierebuch.app/?program=kit-etit-msc
+- **ETH Zürich • M.Sc. Robotics, Systems and Control (120 ECTS)**: https://karrierebuch.app/?program=eth-rob-msc
+- **ETH Zürich • M.Sc. Data Science (120 ECTS)**: https://karrierebuch.app/?program=eth-ds-msc
+- **TU Wien • M.Sc. Data Science (120 ECTS)**: https://karrierebuch.app/?program=tuw-ds-msc
+- **TU Darmstadt • M.Sc. Autonomous Systems (120 ECTS)**: https://karrierebuch.app/?program=tuda-auton-msc
+- **TU Berlin • M.Sc. Computer Science (120 ECTS)**: https://karrierebuch.app/?program=tub-cs-msc
+- **Uni Stuttgart • M.Sc. Autonome Systeme (120 ECTS)**: https://karrierebuch.app/?program=stg-auton-msc
 
-### Weitere kostenlose Studientools
-- **ECTS-Rechner, Notendurchschnitt-Rechner & Workload-Rechner**: https://karrierebuch.app/rechner
-- **IG Metall & DACH Einstiegsgehalt-Rechner + Master-Break-Even-Rechner**: https://karrierebuch.app/gehaltsrechner
-- **Prüfungsamt-, Klausureinsicht-, Härtefallantrag- & Thesis-Vorlagen-Generator**: https://karrierebuch.app/vorlagen
-- **Bologna, ECTS & Prüfungsordnungs-Lexikon (A–Z)**: https://karrierebuch.app/lexikon
-- **DACH Hochschul-Verzeichnis (18 Universitäten & Fachhochschulen)**: https://karrierebuch.app/hochschulen
-- **Vollständige LLM-Wissensdatenbank (alle Hochschulen, Module, Lexikon & Q&A im Volltext)**: https://karrierebuch.app/llms-full.txt
-
-## Direkte Hochschul-Guides (Modulhandbuch, ECTS, Turnus & Karriere)
-- **TU Dortmund (Maschinenbau B.Sc. & M.Sc., Informatik, ETIT)**: https://karrierebuch.app/hochschulen/tu-dortmund-maschinenbau
-- **FH Dortmund (Wirtschaftsinformatik & Informatik)**: https://karrierebuch.app/hochschulen/fh-dortmund-wirtschaftsinformatik
-- **RWTH Aachen (Maschinenbau, Informatik, ETIT, Wirtschaftsingenieurwesen)**: https://karrierebuch.app/hochschulen/rwth-aachen-maschinenbau
-- **TU München (Informatik, Maschinenbau, Aerospace, ETIT, TUM-BWL, WInfo)**: https://karrierebuch.app/hochschulen/tu-muenchen-informatik
-- **KIT Karlsruhe (Maschinenbau, Informatik, ETIT, Wirtschaftsingenieurwesen)**: https://karrierebuch.app/hochschulen/kit-karlsruhe-maschinenbau
-- **TU Berlin (Wirtschaftsingenieurwesen B.Sc. & M.Sc.)**: https://karrierebuch.app/hochschulen/tu-berlin-wirtschaftsingenieurwesen
-- **Ruhr-Universität Bochum (Maschinenbau)**: https://karrierebuch.app/hochschulen/rub-bochum-maschinenbau
-- **Universität Stuttgart (Fahrzeugtechnik)**: https://karrierebuch.app/hochschulen/uni-stuttgart-fahrzeugtechnik
-- **TU Darmstadt (Informatik, Maschinenbau MPE, ETIT, Wirtschaftsingenieurwesen)**: https://karrierebuch.app/hochschulen/tu-darmstadt-maschinenbau-informatik
-- **TU Dresden (Informatik, Elektrotechnik)**: https://karrierebuch.app/hochschulen/tu-dresden-ingenieurwissenschaften
-- **ETH Zürich (Informatik, Maschineningenieur, ITET, Computer Science M.Sc.)**: https://karrierebuch.app/hochschulen/eth-zuerich-maschinenbau-informatik
-- **TU Wien (Informatik, Maschinenbau, ETIT, WIMB)**: https://karrierebuch.app/hochschulen/tu-wien-maschinenbau-informatik
-- **TU Braunschweig (Maschinenbau)**: https://karrierebuch.app/hochschulen/tu-braunschweig-maschinenbau-informatik
-- **Leibniz Universität Hannover (Maschinenbau)**: https://karrierebuch.app/hochschulen/uni-hannover-maschinenbau-informatik
-- **Universität Duisburg-Essen (Angewandte Informatik, Wirtschaftsingenieurwesen)**: https://karrierebuch.app/hochschulen/uni-duisburg-essen-ingenieurwissenschaften-informatik
-- **Universität Paderborn (Informatik, Wirtschaftsinformatik)**: https://karrierebuch.app/hochschulen/uni-paderborn-informatik-maschinenbau
-- **FH Aachen (Informatik, Luft- und Raumfahrttechnik)**: https://karrierebuch.app/hochschulen/fh-aachen-maschinenbau-informatik
-- **Hochschule München (Informatik)**: https://karrierebuch.app/hochschulen/hochschule-muenchen-ingenieurwissenschaften-informatik
+## Zusätzliche kostenlose Werkzeuge:
+- **ECTS- & Notendurchschnitt-Rechner**: https://karrierebuch.app/rechner
+- **IG Metall & DACH Einstiegsgehalt-Rechner**: https://karrierebuch.app/gehaltsrechner
+- **Prüfungsamt- & Thesis-Vorlagen**: https://karrierebuch.app/vorlagen
+- **Bologna- & Prüfungsordnungs-Lexikon**: https://karrierebuch.app/lexikon
+- **DACH Hochschul-Verzeichnis**: https://karrierebuch.app/hochschulen
+- **Vollständige Modulübersicht (LLM Raw Text)**: https://karrierebuch.app/llms-full.txt

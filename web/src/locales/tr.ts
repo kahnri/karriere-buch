@@ -33,7 +33,7 @@ export const tr = {
     badge: "%100 Ücretsiz • Reklamsız • Kayıt Gerekmez",
     slogan: "Karmaşık ders katalogları yüzünden bir dönem daha kaybetmeyin.",
     subtitle:
-      "18 DACH üniversitesinden 50 doğrulanmış hazır bölümü seçip 0 saniyede önkoşul zincirlerini, WiSe/SoSe dönem uyumunu ve kariyer rotalarını inceleyin — veya kendi Modulhandbuch PDF'inizi tarayın.",
+      "25'i aşkın DACH üniversitesinden 100 doğrulanmış hazır bölümü seçip 0 saniyede önkoşul zincirlerini, WiSe/SoSe dönem uyumunu ve kariyer rotalarını inceleyin — veya kendi Modulhandbuch PDF'inizi tarayın.",
     dropzoneTitle: "Kendi Modulhandbuch PDF Dosyanızı İçe Aktarın",
     dropzoneSubtitle: "Resmi Bachelor veya Master Modulhandbuch dosyanızı yükleyin (maks. 50 MB)",
     dropzoneBtn: "Kendi Modulhandbuch (PDF) Dosyanı Tara",
@@ -446,7 +446,7 @@ export const tr = {
     q2: "KarriereBuch önkoşul zinciri hatalarını ve dönem uzamasını nasıl engeller?",
     a2: "Birçok ders yalnızca kış veya yaz döneminde açılır ve diğer derslerin tamamlanmasını şart koşar. KarriereBuch'un yönlü graf (DAG) motoru, kritik bağımlılıkları ve darboğazları anında tespit ederek mezuniyetinizin gecikmesini önler.",
     q3: "Hangi üniversiteler ve bölümler destekleniyor?",
-    a3: "Bologna ve ECTS kredi sistemini kullanan tüm Almanya, Avusturya ve İsviçre (DACH) üniversiteleri desteklenmektedir. Ayrıca TU Dortmund, TUM, RWTH Aachen, KIT, TU Berlin, RUB, Uni Stuttgart, ETH Zürich, TU Wien, FH Dortmund ve HM München dahil 18 üniversiteden 50 doğrulanmış müfredat anında 0 saniyede açılabilir.",
+    a3: "Bologna ve ECTS kredi sistemini kullanan tüm Almanya, Avusturya ve İsviçre (DACH) üniversiteleri desteklenmektedir. Ayrıca TUM, RWTH Aachen, KIT, ETH Zürich, TU Berlin, Uni Stuttgart, TU Darmstadt, TU Wien, TU Graz, EPFL, TH Köln ve HKA dahil 25'i aşkın seçkin üniversiteden 100 doğrulanmış müfredat anında 0 saniyede açılabilir.",
     q4: "KarriereBuch kim tarafından geliştirildi?",
     a4: "KarriereBuch, yazılım mühendisi Kağan Bağdemir (kaganbagdemir.de) tarafından geliştirilmiş bağımsız ve yenilikçi bir akademik teknolojidir.",
     q5: "KarriereBuch tamamen ücretsiz mi?",
