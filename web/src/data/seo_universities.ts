@@ -4861,6 +4861,1409 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
       }
     ]
   },
+  {
+    "slug": "uni-leipzig",
+    "university": "Universität Leipzig",
+    "shortUni": "Uni Leipzig",
+    "city": "Leipzig (Sachsen)",
+    "program": "Informatik & Data Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Sachsen • Data Science & ScaDS.AI",
+    "heroTitle": "Studienverlaufsplan Informatik & Data Science an der Universität Leipzig",
+    "metaTitle": "Modulhandbuch Informatik Uni Leipzig • Studienplan & ECTS Tracker",
+    "metaDescription": "Offizieller Studienverlaufsplan Informatik und Data Science an der Uni Leipzig mit ScaDS.AI Forschungsanbindung, ECTS-Rechner und Prüfungsvoraussetzungen.",
+    "heroSubtitle": "Die Universität Leipzig verbindet historische Wissenschaftstradition mit zukunftsweisender KI- und Big-Data-Forschung am Spitzenforschungszentrum ScaDS.AI.",
+    "keyModules": [
+      {
+        "name": "Algorithmen und Datenstrukturen 1 & 2",
+        "ects": 10,
+        "turnus": "WiSe / SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Machine Learning & Data Mining",
+        "ects": 10,
+        "turnus": "SoSe",
+        "category": "Kernfach"
+      },
+      {
+        "name": "Datenbanksysteme 1 & 2",
+        "ects": 10,
+        "turnus": "WiSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Big Data & ScaDS.AI",
+      "Bioinformatik",
+      "Verteilte Systeme & Cloud"
+    ],
+    "careerPaths": [
+      {
+        "role": "Data Scientist (Sachsen / Leipzig)",
+        "salaryRange": "56.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Software Architect Distributed Systems",
+        "salaryRange": "58.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Klausuren im Modul Algorithmen und Datenstrukturen haben strikte Übungsschein-Voraussetzungen."
+    ],
+    "faqs": [
+      {
+        "question": "Was ist ScaDS.AI an der Uni Leipzig?",
+        "answer": "ScaDS.AI ist eines der nationalen deutschen Spitzenzentren für Künstliche Intelligenz und Data Analytics mit Standorten in Leipzig und Dresden."
+      }
+    ]
+  },
+  {
+    "slug": "uni-mainz",
+    "university": "Johannes Gutenberg-Universität Mainz",
+    "shortUni": "JGU Mainz",
+    "city": "Mainz (Rheinland-Pfalz)",
+    "program": "Informatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Rheinland-Pfalz • Exzellente Grundlagenforschung",
+    "heroTitle": "Studienverlaufsplan Informatik an der JGU Mainz",
+    "metaTitle": "Modulhandbuch Informatik JGU Mainz • Studienplan & ECTS Check",
+    "metaDescription": "Vollständiges Curriculum Informatik an der Universität Mainz mit theoretischer Fundierung, Rechnerarchitektur und High Performance Computing.",
+    "heroSubtitle": "Die JGU Mainz bietet ein forschungsstarkes Informatikstudium mit Spitzenanbindung an das Zentrum für Datenverarbeitung und High Performance Computing.",
+    "keyModules": [
+      {
+        "name": "Theoretische Informatik 1 & 2",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Programmierung & Modellierung",
+        "ects": 9,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Rechnerarchitektur und Betriebssysteme",
+        "ects": 9,
+        "turnus": "2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelor-Thesis",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "High Performance Computing",
+      "Wissenschaftliches Rechnen",
+      "Visual Computing"
+    ],
+    "careerPaths": [
+      {
+        "role": "Systems Engineer HPC",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Core Software Developer",
+        "salaryRange": "55.000 € – 75.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Theoretische Informatik erfordert hohe mathematische Beweiskompetenz im zweiten Studienjahr."
+    ],
+    "faqs": [
+      {
+        "question": "Gibt es Nebenfächer an der JGU Mainz?",
+        "answer": "Ja, Studierende können Nebenfächer wie Physik, Mathematik, Biologie oder Wirtschaftswissenschaften flexibel integrieren."
+      }
+    ]
+  },
+  {
+    "slug": "uni-jena",
+    "university": "Friedrich-Schiller-Universität Jena",
+    "shortUni": "Uni Jena",
+    "city": "Jena (Thüringen)",
+    "program": "Informatik & Bioinformatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Optics & Life Sciences Valley Jena",
+    "heroTitle": "Studienverlaufsplan Informatik an der Friedrich-Schiller-Universität Jena",
+    "metaTitle": "Modulhandbuch Informatik Uni Jena • Studienplan & ECTS Rechner",
+    "metaDescription": "Informatik und Bioinformatik an der Uni Jena: Interdisziplinäre Verzahnung mit dem Jenaer Optik- und Life-Science-Cluster.",
+    "heroSubtitle": "Die Uni Jena profitiert von der direkten Nachbarschaft zu Photonik- und Life-Science-Konzernen wie Zeiss, Jenoptik und Schott.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Informatik & Programmierung",
+        "ects": 9,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bioinformatik & Genomanalyse",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Datenbanksysteme",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Bioinformatik & Systembiologie",
+      "Visual Computing & Bildverarbeitung",
+      "Wissenschaftliches Rechnen"
+    ],
+    "careerPaths": [
+      {
+        "role": "Bioinformatics Scientist",
+        "salaryRange": "57.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Computer Vision Engineer (Optik/Photonik)",
+        "salaryRange": "60.000 € – 84.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Bioinformatik kombiniert anspruchsvolle Genetikprüfungen mit Softwarepraktika."
+    ],
+    "faqs": [
+      {
+        "question": "Ist Jena ein starker IT-Standort?",
+        "answer": "Jena zählt zu den dynamischsten Technologiestandorten Ostdeutschlands mit herausragender Dichte an Hightech- und Optik-Unternehmen."
+      }
+    ]
+  },
+  {
+    "slug": "uni-wuppertal",
+    "university": "Bergische Universität Wuppertal",
+    "shortUni": "BUW Wuppertal",
+    "city": "Wuppertal (NRW)",
+    "program": "Informatik & Elektrotechnik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "NRW • Bergisches Städtedreieck",
+    "heroTitle": "Studienverlaufsplan Informatik an der Bergischen Universität Wuppertal",
+    "metaTitle": "Modulhandbuch Informatik BUW Wuppertal • Studienplan & ECTS Check",
+    "metaDescription": "Modulhandbuch Informatik und Elektrotechnik an der BUW Wuppertal mit Fokus auf Web-Technologien, Smart Systems und Automatisierung.",
+    "heroSubtitle": "Die Bergische Universität Wuppertal bietet eine praxisnahe akademische Ausbildung mit enger Industrieanbindung an das bergische Wirtschaftsnetzwerk.",
+    "keyModules": [
+      {
+        "name": "Programmierung 1 (Java / C++)",
+        "ects": 8,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Web- und Medientechnologien",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Wahl"
+      },
+      {
+        "name": "Rechnernetze und Kommunikationssysteme",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelor-Thesis",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Web & Cloud Technologies",
+      "Smarte Sensorsysteme",
+      "Theoretische Informatik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Full Stack Engineer NRW",
+        "salaryRange": "55.000 € – 74.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "IoT Solutions Specialist",
+        "salaryRange": "56.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Projektpraktika im 4. Semester erfordern Teamkoordination parallel zu Klausuren."
+    ],
+    "faqs": [
+      {
+        "question": "Bietet die BUW duale Studienmöglichkeiten?",
+        "answer": "Ja, es gibt Kooperationsmodelle mit regionalen Industrie- und IT-Unternehmen."
+      }
+    ]
+  },
+  {
+    "slug": "uni-siegen",
+    "university": "Universität Siegen",
+    "shortUni": "Uni Siegen",
+    "city": "Siegen (NRW)",
+    "program": "Informatik & Wirtschaftsinformatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "NRW • Hidden Champions Valley",
+    "heroTitle": "Studienverlaufsplan Informatik an der Universität Siegen",
+    "metaTitle": "Modulhandbuch Informatik Uni Siegen • Studienplan & ECTS Tracker",
+    "metaDescription": "Studienverlaufsplan Informatik an der Uni Siegen: Embedded Systems, Mensch-Computer-Interaktion und IT-Sicherheit in Südwestfalen.",
+    "heroSubtitle": "Südwestfalen ist die drittstärkste Industrieregion Deutschlands – die Uni Siegen versorgt über 150 Weltmarktführer mit IT- und Ingenieurtalenten.",
+    "keyModules": [
+      {
+        "name": "Einführung in die praktische Informatik",
+        "ects": 9,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Human-Computer Interaction (HCI)",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Eingebettete Systeme & Sensorik",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Human-Computer Interaction & CSCW",
+      "Embedded Systems",
+      "IT-Sicherheit"
+    ],
+    "careerPaths": [
+      {
+        "role": "Embedded Systems Developer (Mittelstand)",
+        "salaryRange": "56.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "UX/HCI Software Consultant",
+        "salaryRange": "54.000 € – 72.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Embedded Hardwarepraktika setzen physikalische und schaltungstechnische Kenntnisse voraus."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist HCI an der Uni Siegen besonders bekannt?",
+        "answer": "Die Siegener Wirtschaftsinformatik und Informatik gehört im Bereich soziotechnischer Systeme und CSCW zu den europäischen Spitzenstandorten."
+      }
+    ]
+  },
+  {
+    "slug": "uni-augsburg",
+    "university": "Universität Augsburg",
+    "shortUni": "Uni Augsburg",
+    "city": "Augsburg (Bayern)",
+    "program": "Informatik & Wirtschaftsinformatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Bayern • KI & Finanzinformatik Hub",
+    "heroTitle": "Studienverlaufsplan Informatik an der Universität Augsburg",
+    "metaTitle": "Modulhandbuch Informatik Uni Augsburg • Studienplan & ECTS Rechner",
+    "metaDescription": "Informatik und Wirtschaftsinformatik an der Universität Augsburg: Spitzenforschung in Pervasive Systems, KI und Finanzinformatik.",
+    "heroSubtitle": "Die Universität Augsburg verbindet IT-Exzellenz mit Finanz- und Materialwissenschaften im dynamischen Wirtschaftsraum München-Schwaben.",
+    "keyModules": [
+      {
+        "name": "Programmierung 1 & 2",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Pervasive & Smart Systems",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Finanz- & Informationsmanagement",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Wahl"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Pervasive Computing & Smart Systems",
+      "Financial Information Management",
+      "Künstliche Intelligenz"
+    ],
+    "careerPaths": [
+      {
+        "role": "FinTech Information Architect",
+        "salaryRange": "60.000 € – 85.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Smart Systems Developer",
+        "salaryRange": "58.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die Mathematikprüfung im ersten Semester erfordert konsequente wöchentliche Übungsabgaben."
+    ],
+    "faqs": [
+      {
+        "question": "Was zeichnet den Elitenetzwerk-Master in FIM aus?",
+        "answer": "Augsburg kooperiert im Studiengang Finance & Information Management direkt mit der TUM und führenden Finanzinstituten."
+      }
+    ]
+  },
+  {
+    "slug": "uni-bayreuth",
+    "university": "Universität Bayreuth",
+    "shortUni": "Uni Bayreuth",
+    "city": "Bayreuth (Bayern)",
+    "program": "Angewandte Informatik & Materialwissenschaft",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Bayern • Campus-Universität mit Fokus",
+    "heroTitle": "Studienverlaufsplan Angewandte Informatik an der Universität Bayreuth",
+    "metaTitle": "Modulhandbuch Informatik Uni Bayreuth • Studienplan & ECTS Check",
+    "metaDescription": "Modulhandbuch Angewandte Informatik Uni Bayreuth: Computergrafik, Robotik und Werkstoffwissenschaften auf einem grünen Campus.",
+    "heroSubtitle": "Als moderne Campus-Universität zeichnet sich Bayreuth durch kurze Wege, enge Professorenbetreuung und internationale Spitzenforschung in Materialwissenschaften und Informatik aus.",
+    "keyModules": [
+      {
+        "name": "Grundlagen der Informatik 1 & 2",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Computer Graphics & Visualisierung",
+        "ects": 8,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Robotik und Automation",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Wahl"
+      },
+      {
+        "name": "Bachelorarbeit & Seminar",
+        "ects": 14,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Computergrafik & Bildverarbeitung",
+      "Robotik & Eingebettete Systeme",
+      "Werkstoff-Informatik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Graphics Software Engineer",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Robotics & Automation Developer",
+        "salaryRange": "58.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Grafik- und Shader-Praktika erfordern profunde Kenntnisse in linearer Algebra und C++."
+    ],
+    "faqs": [
+      {
+        "question": "Ist die Uni Bayreuth eine Volluniversität?",
+        "answer": "Ja, Bayreuth ist eine forschungsorientierte Campus-Universität mit sieben Fakultäten."
+      }
+    ]
+  },
+  {
+    "slug": "uni-trier",
+    "university": "Universität Trier",
+    "shortUni": "Uni Trier",
+    "city": "Trier (Rheinland-Pfalz)",
+    "program": "Wirtschaftsinformatik & Informatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Rheinland-Pfalz • Grenze zu Luxemburg / FinTech",
+    "heroTitle": "Studienverlaufsplan Wirtschaftsinformatik an der Universität Trier",
+    "metaTitle": "Modulhandbuch Wirtschaftsinformatik Uni Trier • ECTS Studienplan",
+    "metaDescription": "Wirtschaftsinformatik und Informatik an der Uni Trier mit direktem Karrierezugang zum luxemburgischen Finanz- und Tech-Zentrum.",
+    "heroSubtitle": "Dank der unmittelbaren Nähe zum Großherzogtum Luxemburg bietet die Universität Trier hervorragende Praktikums- und Einstiegschancen im europäischen Finanz- und Beratungssektor.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Wirtschaftsinformatik",
+        "ects": 6,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Business Intelligence & Data Mining",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Enterprise Systems & ERP",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelor-Arbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Business Analytics & BI",
+      "Data Mining & Wissensmanagement",
+      "Finanz- & Dienstleistungs-IT"
+    ],
+    "careerPaths": [
+      {
+        "role": "Business Intelligence Consultant (Luxemburg)",
+        "salaryRange": "65.000 € – 92.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Enterprise IT Architect",
+        "salaryRange": "58.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Cross-Border-Praktika in Luxemburg erfordern häufig gute Französisch- oder Englischkenntnisse."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Vorteile hat die Lage zu Luxemburg?",
+        "answer": "Luxemburg ist das führende europäische Zentrum für Investmentfonds und FinTech mit überdurchschnittlichen Einstiegsgehältern."
+      }
+    ]
+  },
+  {
+    "slug": "uni-bamberg",
+    "university": "Otto-Friedrich-Universität Bamberg",
+    "shortUni": "Uni Bamberg",
+    "city": "Bamberg (Bayern)",
+    "program": "Angewandte Informatik & Information Systems",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Bayern • WIAI Fakultät für Angewandte Informatik",
+    "heroTitle": "Studienverlaufsplan Angewandte Informatik an der Universität Bamberg",
+    "metaTitle": "Modulhandbuch Informatik Uni Bamberg (WIAI) • Studienplan & ECTS",
+    "metaDescription": "Curriculum Angewandte Informatik an der WIAI Fakultät Bamberg: Kognitive Systeme, Medieninformatik, Social Networks und Softwarearchitektur.",
+    "heroSubtitle": "Die Fakultät WIAI in Bamberg zählt zu den profiliertesten Fakultäten für anwendungsorientierte Informatik und Wirtschaftsinformatik im deutschsprachigen Raum.",
+    "keyModules": [
+      {
+        "name": "Algorithmen und Datenstrukturen",
+        "ects": 6,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Kognitive Systeme & Interaktion",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Service-orientierte Architekturen",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelorarbeit & Disputation",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Kognitive Systeme & KI",
+      "Medieninformatik & Mensch-Technik",
+      "Information Systems & SOA"
+    ],
+    "careerPaths": [
+      {
+        "role": "Cognitive Systems Specialist",
+        "salaryRange": "56.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Enterprise Software Architect",
+        "salaryRange": "60.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Interdisziplinäre Module verlangen sowohl Programmierung als auch empirische Sozial- und Kognitionsmethoden."
+    ],
+    "faqs": [
+      {
+        "question": "Was bedeutet das Kürzel WIAI?",
+        "answer": "WIAI steht für Wirtschaftsinformatik und Angewandte Informatik, die renommierte Fakultät der Universität Bamberg."
+      }
+    ]
+  },
+  {
+    "slug": "uni-potsdam",
+    "university": "Universität Potsdam",
+    "shortUni": "Uni Potsdam",
+    "city": "Potsdam (Brandenburg)",
+    "program": "Computational Science & Informatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Brandenburg • Potsdam Science Park",
+    "heroTitle": "Studienverlaufsplan Informatik an der Universität Potsdam",
+    "metaTitle": "Modulhandbuch Informatik Uni Potsdam • Studienplan & ECTS Check",
+    "metaDescription": "Offizieller Studienplan Informatik und Computational Science am Campus Griebnitzsee und Golm der Universität Potsdam.",
+    "heroSubtitle": "Direkt an der Grenze zu Berlin vernetzt die Universität Potsdam ihre Informatikstudierenden mit dem Hasso-Plattner-Institut und Spitzeninstituten der Max-Planck-Gesellschaft.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Programmierung",
+        "ects": 6,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Computational Science Methoden",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Datenbanksysteme & Cloud",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Computational Science",
+      "Data Engineering & Analytics",
+      "Intelligente Systeme"
+    ],
+    "careerPaths": [
+      {
+        "role": "Computational Scientist (Berlin/Potsdam)",
+        "salaryRange": "58.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Data Engineer Capital Region",
+        "salaryRange": "60.000 € – 84.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die Standorte Griebnitzsee und Golm erfordern bei fachübergreifenden Modulen Fahrzeiten mit der Regionalbahn."
+    ],
+    "faqs": [
+      {
+        "question": "Kooperiert die Uni Potsdam mit dem HPI?",
+        "answer": "Ja, die Digital-Engineering-Fakultät wird gemeinsam mit dem Hasso-Plattner-Institut betrieben."
+      }
+    ]
+  },
+  {
+    "slug": "uni-magdeburg",
+    "university": "Otto-von-Guericke-Universität Magdeburg",
+    "shortUni": "OVGU Magdeburg",
+    "city": "Magdeburg (Sachsen-Anhalt)",
+    "program": "Informatik & Künstliche Intelligenz",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Sachsen-Anhalt • Neuer KI- & Chip-Standort",
+    "heroTitle": "Studienverlaufsplan Informatik an der OVGU Magdeburg",
+    "metaTitle": "Modulhandbuch Informatik OVGU Magdeburg • Studienplan & ECTS",
+    "metaDescription": "Studienverlaufsplan Informatik und Künstliche Intelligenz an der OVGU Magdeburg im dynamischen Umfeld des neuen Halbleiter-Clusters.",
+    "heroSubtitle": "Mit hochmodernen Laboren für Datenbanktechnik, Software-Produktlinien und Künstliche Intelligenz bildet die OVGU Magdeburg Schlüsselkräfte für die Digitalisierung aus.",
+    "keyModules": [
+      {
+        "name": "Algorithmen und Datenstrukturen",
+        "ects": 6,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Software-Produktlinien & Architektur",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Datenbanktechnologien",
+        "ects": 6,
+        "turnus": "WiSe",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Bachelor-Thesis",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Engineering & Produktlinien",
+      "Künstliche Intelligenz & Neuronal",
+      "Datenbank-Interna & Storage"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Architect Semiconductor & Industrial",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "AI Software Developer",
+        "salaryRange": "57.000 € – 79.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Hardware- und Compiler-Klausuren setzen fundierte C/C++-Praxis voraus."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Rolle spielt die Halbleiterindustrie in Magdeburg?",
+        "answer": "Magdeburg entwickelt sich zu einem europäischen Großzentrum für Halbleitertechnologie mit exzellenten Berufschancen für Informatiker und Ingenieure."
+      }
+    ]
+  },
+  {
+    "slug": "uni-rostock",
+    "university": "Universität Rostock",
+    "shortUni": "Uni Rostock",
+    "city": "Rostock (Mecklenburg-Vorpommern)",
+    "program": "Informatik & Elektrotechnik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Ostsee • Älteste Universität des Ostseeraums (gegr. 1419)",
+    "heroTitle": "Studienverlaufsplan Informatik an der Universität Rostock",
+    "metaTitle": "Modulhandbuch Informatik Uni Rostock • Studienplan & ECTS Check",
+    "metaDescription": "Informatik und Elektrotechnik an der traditionsreichen Universität Rostock: Maritime Informatik, Eingebettete Sensorsysteme und Softwaretechnik.",
+    "heroSubtitle": "Die 1419 gegründete Universität Rostock verbindet 600 Jahre Wissenschaftsgeschichte mit hochmodernen maritimen und eingebetteten Informatiksystemen an der Ostseeküste.",
+    "keyModules": [
+      {
+        "name": "Grundlagen der Programmierung (Java)",
+        "ects": 6,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Eingebettete Sensornetze",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Maritime Informationssysteme",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Wahl"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Maritime Informatik & Sensornetze",
+      "Systemprogrammierung",
+      "Softwaretechnik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Maritime Systems Engineer (Küste/Offshore)",
+        "salaryRange": "56.000 € – 77.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Embedded Sensor Software Developer",
+        "salaryRange": "55.000 € – 75.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Klausuren im Fach Systemprogrammierung verlangen hardwarenahe C-Programmierung ohne Hilfsmittel."
+    ],
+    "faqs": [
+      {
+        "question": "Was ist maritime Informatik?",
+        "answer": "Maritime Informatik befasst sich mit Sensornetzen, autonomen Über- und Unterwasserfahrzeugen sowie Schifffahrtsleitsystemen."
+      }
+    ]
+  },
+  {
+    "slug": "uni-kassel",
+    "university": "Universität Kassel",
+    "shortUni": "Uni Kassel",
+    "city": "Kassel (Hessen)",
+    "program": "Umweltingenieurwesen & Mechatronik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Hessen • Pionierhochschule für Nachhaltigkeit",
+    "heroTitle": "Studienverlaufsplan Umweltingenieurwesen an der Universität Kassel",
+    "metaTitle": "Modulhandbuch Umweltingenieurwesen Uni Kassel • Studienplan & ECTS",
+    "metaDescription": "Modulhandbuch und Prüfungsordnung Umweltingenieurwesen an der Uni Kassel: Dezentrale Energien, Siedlungswasserbau und Ressourceneffizienz.",
+    "heroSubtitle": "Kassel gilt als deutsche Pionieruniversität für ökologische Ingenieurwissenschaften und dezentrale Energiewandlungssysteme.",
+    "keyModules": [
+      {
+        "name": "Dezentrale Energien & Umwelttechnik",
+        "ects": 6,
+        "turnus": "2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Hydromechanik & Wasserbau",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Ökologische Systeme & Modellierung",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Dezentrale Energien",
+      "Siedlungswasser & Kreislauf",
+      "Ökologisches Bauen"
+    ],
+    "careerPaths": [
+      {
+        "role": "Environmental Infrastructure Planner",
+        "salaryRange": "55.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Renewable Energy Project Manager",
+        "salaryRange": "57.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Hydraulik- und Strömungsprüfungen kombinieren komplexe Differenzialgleichungen mit Laborversuchen."
+    ],
+    "faqs": [
+      {
+        "question": "Warum genießt Kassel im Umweltbereich hohes Ansehen?",
+        "answer": "Die Uni Kassel richtete bereits in den 1970er Jahren erste Schwerpunkte für Umwelttechnik und regenerative Energien ein."
+      }
+    ]
+  },
+  {
+    "slug": "fh-muenster",
+    "university": "FH Münster University of Applied Sciences",
+    "shortUni": "FH Münster",
+    "city": "Münster & Steinfurt (NRW)",
+    "program": "Informatik, Biomedizin & Elektrotechnik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "B.Eng. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (7 Semester)",
+    "semestersText": "7 Semester (inkl. Praxissemester)",
+    "heroBadge": "NRW • Spitzen-HAW mit Technologiecampus Steinfurt",
+    "heroTitle": "Studienverlaufsplan Informatik an der FH Münster",
+    "metaTitle": "Modulhandbuch Informatik FH Münster • Studienplan & ECTS Check",
+    "metaDescription": "Studienverlaufsplan Informatik und Biomedizinische Technik an der FH Münster mit integrierter Praxisphase und Kooperation mit regionalen Tech-Leadern.",
+    "heroSubtitle": "Die FH Münster gehört regelmäßig zu den forschungs- und drittmittelstärksten Fachhochschulen Deutschlands mit modernstem Campus in Steinfurt.",
+    "keyModules": [
+      {
+        "name": "Praktische Softwareentwicklung 1 & 2",
+        "ects": 10,
+        "turnus": "1./2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Praxisphase im Unternehmen",
+        "ects": 15,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Mobile & Cloud Systems",
+        "ects": 6,
+        "turnus": "6. Semester",
+        "category": "Wahl"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Engineering & Cloud",
+      "Biomedizinische Technik",
+      "Automatisierungstechnik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Systems Engineer (Münsterland)",
+        "salaryRange": "53.000 € – 74.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Medical Device Systems Specialist",
+        "salaryRange": "55.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das 7-semestrige Curriculum erfordert frühzeitige Bewerbung um die Praxissemesterstelle im 4. Semester."
+    ],
+    "faqs": [
+      {
+        "question": "Wo finden die Informatikvorlesungen statt?",
+        "answer": "Die technischen und informatorischen Studiengänge sind auf dem Technologiecampus Steinfurt gebündelt."
+      }
+    ]
+  },
+  {
+    "slug": "th-ingolstadt",
+    "university": "Technische Hochschule Ingolstadt (THI)",
+    "shortUni": "THI Ingolstadt",
+    "city": "Ingolstadt & Neuburg (Bayern)",
+    "program": "Künstliche Intelligenz, Elektromobilität & Cloud Tech",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "B.Eng. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (7 Semester)",
+    "semestersText": "7 Semester (inkl. Praxisphase)",
+    "heroBadge": "Bayern • Bayerisches Mobilitäts- & KI-Zentrum",
+    "heroTitle": "Studienverlaufsplan Künstliche Intelligenz & Elektromobilität an der THI",
+    "metaTitle": "Modulhandbuch KI & Mobilität THI Ingolstadt • Studienplan & ECTS",
+    "metaDescription": "Offizieller Studienverlaufsplan an der TH Ingolstadt: KI, Elektromobilität, Autonomes Fahren und Cloud Applications in direkter Audi-Partnerschaft.",
+    "heroSubtitle": "Die THI ist der offizielle Mobilitätsknotenpunkt im bayerischen KI-Netzwerk und kooperiert eng mit Fahrzeugherstellern und Tech-Giganten.",
+    "keyModules": [
+      {
+        "name": "Machine Learning & Neuronale Netze",
+        "ects": 8,
+        "turnus": "2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Praxissemester Industrie (z.B. Automotive)",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Autonome Fahrzeuge & Sensorfusion",
+        "ects": 6,
+        "turnus": "6. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Künstliche Intelligenz & Autonomie",
+      "Elektromobilität & Batterietechnik",
+      "Cloud Coding Tech"
+    ],
+    "careerPaths": [
+      {
+        "role": "Automotive AI Engineer (Bayern)",
+        "salaryRange": "62.000 € – 88.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "EV Battery System Architect",
+        "salaryRange": "60.000 € – 85.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Industriepraktika bei Audi und Zulieferern setzen gute Vornoten in den ersten vier Semestern voraus."
+    ],
+    "faqs": [
+      {
+        "question": "Was ist das CARISSMA-Institut an der THI?",
+        "answer": "CARISSMA ist das bundesweite Leitzentrum für Fahrzeugsicherheit und automatisierte Fahrsysteme an der THI."
+      }
+    ]
+  },
+  {
+    "slug": "th-aschaffenburg",
+    "university": "Technische Hochschule Aschaffenburg",
+    "shortUni": "TH Aschaffenburg",
+    "city": "Aschaffenburg (Bayern / Rhein-Main)",
+    "program": "Software Design & Mechatronik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (7 Semester)",
+    "semestersText": "7 Semester (inkl. Praxisphase)",
+    "heroBadge": "Rhein-Main / Bayern • Spitzenwerte im CHE-Ranking",
+    "heroTitle": "Studienverlaufsplan Software Design an der TH Aschaffenburg",
+    "metaTitle": "Modulhandbuch Software Design TH Aschaffenburg • Studienplan & ECTS",
+    "metaDescription": "Studienverlaufsplan Software Design und Mechatronik an der TH Aschaffenburg: Schnelle Wege in den IT-Großraum Frankfurt Rhein-Main.",
+    "heroSubtitle": "Gelegen in der Metropolregion Frankfurt Rhein-Main bietet die TH Aschaffenburg erstklassige Betreuungsverhältnisse und top CHE-Rankingergebnisse.",
+    "keyModules": [
+      {
+        "name": "Software Design Patterns & Clean Code",
+        "ects": 6,
+        "turnus": "2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Praxissemester im Unternehmen",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "UX Engineering & Prototyping",
+        "ects": 6,
+        "turnus": "6. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Design & Clean Architecture",
+      "UX/UI Prototyping",
+      "Mechatronische Systeme"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Designer (Frankfurt/Rhein-Main)",
+        "salaryRange": "58.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Frontend & Design System Lead",
+        "salaryRange": "56.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die Pendleranbindung nach Frankfurt verleitet Studierende dazu, Praxistage und Klausurvorbereitung zeitlich zu überlasten."
+    ],
+    "faqs": [
+      {
+        "question": "Warum schneidet die TH Aschaffenburg im CHE so gut ab?",
+        "answer": "Kleine Kursgrößen, moderne Laborausstattung und direkter Professorenkontakt garantieren Bestnoten bei Studierenden."
+      }
+    ]
+  },
+  {
+    "slug": "th-rosenheim",
+    "university": "Technische Hochschule Rosenheim",
+    "shortUni": "TH Rosenheim",
+    "city": "Rosenheim (Bayern)",
+    "program": "Angewandte KI, Mechatronik & Informatik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "B.Eng. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (7 Semester)",
+    "semestersText": "7 Semester (inkl. Praxissemester)",
+    "heroBadge": "Bayern • Alpenregion & Industrie 4.0",
+    "heroTitle": "Studienverlaufsplan Angewandte KI & Mechatronik an der TH Rosenheim",
+    "metaTitle": "Modulhandbuch Informatik & Mechatronik TH Rosenheim • ECTS Plan",
+    "metaDescription": "Modulhandbuch Angewandte KI und Mechatronik an der TH Rosenheim: Industrielle Automation, Holztechnik-Innovation und Robotik.",
+    "heroSubtitle": "Die TH Rosenheim ist weltbekannt für Holztechnik und zugleich ein wachsendes Kraftzentrum für angewandte künstliche Intelligenz und Industrie 4.0 im bayerischen Voralpenland.",
+    "keyModules": [
+      {
+        "name": "Künstliche Intelligenz in der Praxis",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Industriepraxis (Praxissemester)",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Robotik & Computer Vision",
+        "ects": 6,
+        "turnus": "6. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Industrielle Künstliche Intelligenz",
+      "Mechatronik & Robotik",
+      "Smarte Sensorsysteme"
+    ],
+    "careerPaths": [
+      {
+        "role": "Industrial AI Engineer (München/Rosenheim)",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Mechatronic Automation Lead",
+        "salaryRange": "57.000 € – 79.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die Doppelbelastung aus Konstruktionsprojekten und Programmierklausuren im 3. Semester erfordert präzises Zeitmanagement."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Standorte hat die TH Rosenheim?",
+        "answer": "Neben dem Hauptcampus Rosenheim gibt es Campusse in Burghausen, Mühldorf am Inn und Traunstein."
+      }
+    ]
+  },
+  {
+    "slug": "boku-wien",
+    "university": "Universität für Bodenkultur Wien (BOKU)",
+    "shortUni": "BOKU Wien",
+    "city": "Wien (Österreich)",
+    "program": "Umwelt- und Bioressourcenmanagement",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Österreich • Universität des Lebens",
+    "heroTitle": "Studienverlaufsplan Umwelt- und Bioressourcenmanagement an der BOKU Wien",
+    "metaTitle": "Modulhandbuch BOKU Wien • Umweltmanagement & ECTS Studienplan",
+    "metaDescription": "Offizieller Studienplan Umwelt- und Bioressourcenmanagement (UBRM) an der BOKU Wien: Bioökonomie, Klimaresilienz und Nachhaltigkeitsgovernance.",
+    "heroSubtitle": "Die BOKU Wien ist Österreichs führende Lehr- und Forschungsstätte für erneuerbare Ressourcen, Bioökonomie und nachhaltige Umweltwissenschaften.",
+    "keyModules": [
+      {
+        "name": "Grundlagen der Bioökonomie",
+        "ects": 6,
+        "turnus": "1. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Umweltrecht & Nachhaltigkeitspolitik",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Ökologische Modellierung",
+        "ects": 6,
+        "turnus": "4. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit & Defensio",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Bioressourcen & Kreislaufwirtschaft",
+      "Klimaresiliente Agrarökologie",
+      "Umweltökonomie & ESG"
+    ],
+    "careerPaths": [
+      {
+        "role": "ESG & Sustainability Manager (Wien/DACH)",
+        "salaryRange": "54.000 € – 78.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Circular Economy Consultant",
+        "salaryRange": "55.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Verbindet anspruchsvolle Naturwissenschaften (Chemie/Biologie) mit juristischen EU-Taxonomie-Vorschriften."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Jobchancen bietet das UBRM-Studium?",
+        "answer": "Absolventen sind in Industrie, Banken (ESG-Analysten), Umweltberatungen und internationalen Organisationen stark gefragt."
+      }
+    ]
+  },
+  {
+    "slug": "montanuni-leoben",
+    "university": "Montanuniversität Leoben",
+    "shortUni": "Montanuni Leoben",
+    "city": "Leoben (Steiermark, Österreich)",
+    "program": "Rohstoffingenieurwesen & Werkstoffwissenschaft",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "Dipl.-Ing. / M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 / 120 ECTS",
+    "semestersText": "6 / 4 Semester",
+    "heroBadge": "Österreich • Weltspitze für Rohstoffe, Bergbau & Metalle",
+    "heroTitle": "Studienverlaufsplan Rohstoffingenieurwesen an der Montanuniversität Leoben",
+    "metaTitle": "Modulhandbuch Montanuni Leoben • Rohstoff & Werkstoffe ECTS Plan",
+    "metaDescription": "Offizieller Studienplan Rohstoffingenieurwesen und Metallurgie an der Montanuniversität Leoben: Kritische Rohstoffe, Lithiumgewinnung und Circular Mining.",
+    "heroSubtitle": "Die Montanuniversität Leoben genießt weltweites Renommee für Bergbau, Rohstoffsicherung, Metallurgie und Hochleistungswerkstoffe.",
+    "keyModules": [
+      {
+        "name": "Gewinnung mineralischer Rohstoffe",
+        "ects": 6,
+        "turnus": "2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Aufbereitungstechnik & Trennverfahren",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Kritische Rohstoffe & Batteriemineralien",
+        "ects": 6,
+        "turnus": "5. Semester",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit & Fachkolloquium",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Kritische Rohstoffe & Circular Mining",
+      "Werkstoffwissenschaft & Metallurgie",
+      "Tiefbohr- & Geotechnik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Mining & Raw Materials Engineer (International)",
+        "salaryRange": "65.000 € – 95.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Battery Raw Materials Specialist",
+        "salaryRange": "62.000 € – 90.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Sehr intensives Grundstudium in technischer Mechanik, Physik und Geologie."
+    ],
+    "faqs": [
+      {
+        "question": "Was bedeutet der Titel Dipl.-Ing. in Österreich?",
+        "answer": "Der traditionsreiche Diplom-Ingenieur an der Montanuniversität ist dem internationalen Master of Science voll gleichgestellt."
+      }
+    ]
+  },
+  {
+    "slug": "ost-schweiz",
+    "university": "OST Ostschweizer Fachhochschule",
+    "shortUni": "OST Schweiz",
+    "city": "Rapperswil, St. Gallen & Buchs (Schweiz)",
+    "program": "Informatik, Systemtechnik & Erneuerbare Energien",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "180 ECTS (6 Semester)",
+    "semestersText": "6 Semester Vollzeit / 8 Teilzeit",
+    "heroBadge": "Schweiz • Campus am Zürichsee & St. Gallen",
+    "heroTitle": "Studienverlaufsplan Informatik an der OST Ostschweizer Fachhochschule",
+    "metaTitle": "Modulhandbuch Informatik OST Ostschweizer Fachhochschule • ECTS",
+    "metaDescription": "Offizieller Studienplan Informatik und Erneuerbare Energien an der OST Ostschweizer Fachhochschule (Rapperswil, St. Gallen, Buchs).",
+    "heroSubtitle": "Direkt am Ufer des Zürichsees gelegen ist die OST das technische Hochschulzentrum der Ostschweiz mit starkem Praxisbezug und Hightech-Instituten.",
+    "keyModules": [
+      {
+        "name": "Software Entwicklungspraxis 1 & 2",
+        "ects": 10,
+        "turnus": "1./2. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Systemarchitekturen & OS",
+        "ects": 6,
+        "turnus": "3. Semester",
+        "category": "Pflicht"
+      },
+      {
+        "name": "Alpine Photovoltaik & Netze",
+        "ects": 6,
+        "turnus": "5. Semester",
+        "category": "Wahl"
+      },
+      {
+        "name": "Bachelorarbeit & Präsentation",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Engineering & Cloud",
+      "Systemtechnik & Robotik",
+      "Erneuerbare Energien & Umwelt"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Engineer (Zürich / Ostschweiz)",
+        "salaryRange": "105.000 CHF – 135.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Energy Systems Engineer Schweiz",
+        "salaryRange": "102.000 CHF – 130.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das praxisorientierte Projektstudium verlangt enge Abstimmung in Industrieteams."
+    ],
+    "faqs": [
+      {
+        "question": "Aus welchen Hochschulen entstand die OST?",
+        "answer": "Die OST entstand durch den Zusammenschluss der HSR Rapperswil, FHS St. Gallen und NTB Buchs."
+      }
+    ]
+  },
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {
