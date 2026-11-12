@@ -3320,6 +3320,1547 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
     }
   ]
 },
+  {
+    "slug": "lmu-muenchen-informatik-data-science",
+    "university": "Ludwig-Maximilians-Universität München",
+    "shortUni": "LMU München",
+    "city": "München (BY)",
+    "program": "Informatik, Medieninformatik & Data Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "LMU München Informatik & Data Science Modulhandbuch | KarriereBuch",
+    "metaDescription": "LMU München Modulhandbuch & Prüfungsordnung: Medieninformatik, Data Science, Mensch-Maschine-Interaktion und ECTS-Studienverlaufsplan interaktiv analysieren.",
+    "heroBadge": "LMU München • Exzellenzuniversität",
+    "heroTitle": "LMU München: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Plane dein Studium an der LMU München im Institut für Informatik. Behalte Nebenfach-ECTS, Medieninformatik-Wahlpflichtkataloge und Data-Science-Pfad perfekt im Überblick.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Programmierung (Java/Python)",
+        "ects": 6,
+        "turnus": "WiSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Lineare Algebra & Diskrete Strukturen",
+        "ects": 9,
+        "turnus": "WiSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Algorithmen und Datenstrukturen",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Kerninformatik"
+      },
+      {
+        "name": "Mediengestaltung & Mensch-Maschine-Interaktion",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Medieninformatik"
+      },
+      {
+        "name": "Statistisches Lernen & Data Science",
+        "ects": 9,
+        "turnus": "WiSe",
+        "category": "Data Science"
+      },
+      {
+        "name": "Bachelorarbeit Informatik / Medieninformatik",
+        "ects": 15,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Medieninformatik & Human-Computer Interaction",
+      "Data Science & Statistical Learning",
+      "Datenbanksysteme & Big Data Management",
+      "Theoretische Informatik & Logik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Data Scientist / Machine Learning Engineer",
+        "salaryRange": "65.000 € – 88.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "UX/UI Software Engineer & Creative Technologist",
+        "salaryRange": "58.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Full-Stack Software Entwickler (München Tech)",
+        "salaryRange": "60.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Nebenfach (z.B. BWL, Statistik, Medienwissenschaft) umfasst 30–60 ECTS und hat eigene Klausuranmeldefristen.",
+      "Voraussetzungsketten in den Mathematischen Grundlagen für Fortgeschrittene Informatik."
+    ],
+    "faqs": [
+      {
+        "question": "Wie unterscheidet sich Informatik an der LMU von der TUM?",
+        "answer": "Die LMU fokussiert sich stark auf Grundlagenforschung, Medieninformatik, Mensch-Maschine-Interaktion, Bioinformatik und interdisziplinäre Nebenfächer, während die TUM stark ingenieurwissenschaftlich und technisch geprägt ist."
+      },
+      {
+        "question": "Kann ich das LMU Modulhandbuch als PDF direkt in KarriereBuch laden?",
+        "answer": "Ja, lade die offizielle PDF der Prüfungsordnung hoch oder wähle die LMU München direkt aus unserer 300-Studiengänge-Bibliothek."
+      }
+    ]
+  },
+  {
+    "slug": "uni-koeln-informatik-wirtschaftsinformatik",
+    "university": "Universität zu Köln",
+    "shortUni": "Uni Köln",
+    "city": "Köln (NRW)",
+    "program": "Informatik & Wirtschaftsinformatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Köln Informatik & Wirtschaftsinformatik Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität zu Köln Modulhandbuch & Prüfungsordnung: Wirtschaftsinformatik, Algorithmen, Informationssysteme und ECTS-Studienverlaufsplan verlässlich planen.",
+    "heroBadge": "Uni Köln • Mathematisch-Naturwissenschaftliche Fakultät",
+    "heroTitle": "Uni Köln: Modulhandbuch & Informatik-Studienplaner",
+    "heroSubtitle": "Organisiere dein Bachelor- und Masterstudium an der traditionsreichen Universität zu Köln. Optimiere deine ECTS-Kombination aus Informatik, BWL und Data Analytics.",
+    "keyModules": [
+      {
+        "name": "Programmierkurs & Grundlagen der Informatik",
+        "ects": 9,
+        "turnus": "WiSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Mathematik für Informatiker I & II",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Datenbanksysteme & Informationsmanagement",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Angewandte Informatik"
+      },
+      {
+        "name": "Betriebliche Informationssysteme & ERP",
+        "ects": 6,
+        "turnus": "WiSe",
+        "category": "Wirtschaftsinformatik"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Wirtschaftsinformatik & Digitale Transformation",
+      "Data Science & Maschinelles Lernen",
+      "Algorithmen & Theoretische Informatik",
+      "Bioinformatik & Chemoinformatik"
+    ],
+    "careerPaths": [
+      {
+        "role": "IT-Unternehmensberater / Management Consultant",
+        "salaryRange": "62.000 € – 85.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Enterprise Software & ERP Solutions Engineer",
+        "salaryRange": "60.000 € – 80.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strikte ECTS-Grenzen für die Anmeldung zu Vertiefungsmodulen im 5. Fachsemester.",
+      "Mathematische Klausuren erfordern kontinuierliche Übungszettelabgaben."
+    ],
+    "faqs": [
+      {
+        "question": "Ist Wirtschaftsinformatik an der Uni Köln WiSo- oder Informatik-geführt?",
+        "answer": "Es ist ein interdisziplinäres Kooperationsprogramm zwischen der renommierten WiSo-Fakultät und der Mathematisch-Naturwissenschaftlichen Fakultät."
+      }
+    ]
+  },
+  {
+    "slug": "uni-muenster-informatik-geoinformatik",
+    "university": "Universität Münster",
+    "shortUni": "Uni Münster",
+    "city": "Münster (NRW)",
+    "program": "Informatik, Wirtschaftsinformatik & Geoinformatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Münster Informatik & Geoinformatik Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität Münster Modulhandbuch online: Wirtschaftsinformatik, Geoinformatik, Software-Engineering und Studienverlaufsplan verifizieren.",
+    "heroBadge": "Uni Münster • Spitzenforschung in NRW",
+    "heroTitle": "Uni Münster: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Plane dein Informatik-, Wirtschaftsinformatik- oder Geoinformatik-Studium an der Universität Münster fehlerfrei mit graphbasiertem ECTS-Solver.",
+    "keyModules": [
+      {
+        "name": "Praktische Informatik I & II",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Diskrete Mathematik & Lineare Algebra",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Geoinformationssysteme & Geodaten-Analyse",
+        "ects": 9,
+        "turnus": "SoSe",
+        "category": "Geoinformatik"
+      },
+      {
+        "name": "Unternehmensmodellierung & Business Process Management",
+        "ects": 6,
+        "turnus": "WiSe",
+        "category": "Wirtschaftsinformatik"
+      },
+      {
+        "name": "Bachelorarbeit & Präsentation",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Geoinformatik & Spatial Data Science",
+      "Wirtschaftsinformatik & Process Mining",
+      "Software Engineering & Verteilte Systeme"
+    ],
+    "careerPaths": [
+      {
+        "role": "GIS Software Developer & Spatial Analyst",
+        "salaryRange": "56.000 € – 75.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "Business Intelligence Specialist",
+        "salaryRange": "60.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Geoinformatik erfordert spezielle Programmierpraktika mit räumlichen Datenbanken (PostGIS).",
+      "Wirtschaftsinformatik-Vorlesungen wechseln semesterweise die Anmeldephasen im QISPOS/HIS-Portal."
+    ],
+    "faqs": [
+      {
+        "question": "Gehört Münster in der Wirtschaftsinformatik zur Spitzenklasse?",
+        "answer": "Ja, das ERCIS (European Research Center for Information Systems) an der Uni Münster belegt regelmäßig Spitzenplätze im CHE-Hochschulranking."
+      }
+    ]
+  },
+  {
+    "slug": "uni-regensburg-informatik-data-science",
+    "university": "Universität Regensburg",
+    "shortUni": "Uni Regensburg",
+    "city": "Regensburg (BY)",
+    "program": "Informatik, Medieninformatik & Data Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Regensburg Informatik & Data Science Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität Regensburg Modulhandbuch: Medieninformatik, Data Science, Prüfungsordnung und ECTS-Studienverlaufsplan visualisieren.",
+    "heroBadge": "Uni Regensburg • Fakultät für Informatik und Data Science",
+    "heroTitle": "Uni Regensburg: Modulhandbuch & FIDS-Studienplaner",
+    "heroSubtitle": "Plane dein Studium an der neu gegründeten Fakultät für Informatik und Data Science (FIDS) an der Universität Regensburg.",
+    "keyModules": [
+      {
+        "name": "Grundlagen der Informatik I & II",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Kerninformatik"
+      },
+      {
+        "name": "Mathematische Grundlagen für Data Science",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Machine Learning & Künstliche Intelligenz",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Data Science"
+      },
+      {
+        "name": "Mensch-Computer-Interaktion & Usability",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Medieninformatik"
+      },
+      {
+        "name": "Bachelorarbeit FIDS",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Data Science & Künstliche Intelligenz",
+      "Medieninformatik & User Experience Design",
+      "Bioinformatik & Medical Informatics"
+    ],
+    "careerPaths": [
+      {
+        "role": "Machine Learning Data Engineer",
+        "salaryRange": "62.000 € – 84.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "UX Designer & Software Developer",
+        "salaryRange": "55.000 € – 74.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strenge Fristen bei der Grundlagen- und Orientierungsprüfung (GOP) im bayerischen Hochschulrecht."
+    ],
+    "faqs": [
+      {
+        "question": "Was ist das Besondere an der FIDS in Regensburg?",
+        "answer": "Die Fakultät für Informatik und Data Science (FIDS) bündelt moderne KI-, Data-Science- und Medieninformatik-Studiengänge mit starker Industrieanbindung in der Tech-Region Regensburg."
+      }
+    ]
+  },
+  {
+    "slug": "uni-bielefeld-kognitive-informatik",
+    "university": "Universität Bielefeld",
+    "shortUni": "Uni Bielefeld",
+    "city": "Bielefeld (NRW)",
+    "program": "Kognitive Informatik & Intelligente Systeme",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Bielefeld Kognitive Informatik Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität Bielefeld Kognitive Informatik & Intelligente Systeme Modulhandbuch: CITEC, Robotik, KI, Neuroinformatik und ECTS-Studienplaner.",
+    "heroBadge": "Uni Bielefeld • CITEC Zentrum für Kognitive Interaktionstechnologie",
+    "heroTitle": "Uni Bielefeld: Kognitive Informatik Modulhandbuch",
+    "heroSubtitle": "Plane dein Studium an Deutschlands Pionier-Standort für Kognitive Informatik, Robotik und Mensch-Maschine-Interaktion am Exzellenzcluster CITEC.",
+    "keyModules": [
+      {
+        "name": "Grundlagen der Kognitiven Informatik",
+        "ects": 10,
+        "turnus": "WiSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Neuroinformatik & Neuronale Netze",
+        "ects": 8,
+        "turnus": "SoSe",
+        "category": "KI & Kognition"
+      },
+      {
+        "name": "Kognitive Robotik & Sensorsysteme",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Robotik"
+      },
+      {
+        "name": "Mathematik für Kognitionswissenschaftler",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Bachelorarbeit Kognitive Informatik",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Kognitive Robotik & Ambient Assisted Living",
+      "Neuroinformatik & Deep Learning",
+      "Interaktive Intelligente Systeme"
+    ],
+    "careerPaths": [
+      {
+        "role": "Robotics & Cognitive Systems Developer",
+        "salaryRange": "64.000 € – 86.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Computer Vision & Deep Learning Specialist",
+        "salaryRange": "66.000 € – 90.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Interdisziplinäre Module verlangen fundiertes biologisches/neurologisches Grundlagenverständnis neben reiner Informatik."
+    ],
+    "faqs": [
+      {
+        "question": "Was bedeutet Kognitive Informatik in Bielefeld?",
+        "answer": "Es verbindet klassische Informatik mit Künstlicher Intelligenz, Kognitionspsychologie und Robotik, um Systeme zu schaffen, die menschliches Verhalten verstehen und mit Menschen intuitiv interagieren."
+      }
+    ]
+  },
+  {
+    "slug": "uni-goettingen-informatik-data-science",
+    "university": "Georg-August-Universität Göttingen",
+    "shortUni": "Uni Göttingen",
+    "city": "Göttingen (NI)",
+    "program": "Angewandte Informatik & Data Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Göttingen Informatik & Data Science Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität Göttingen Modulhandbuch & Prüfungsordnung: Angewandte Informatik, Scientific Computing, GWDG und ECTS-Studienverlaufsplan verlässlich analysieren.",
+    "heroBadge": "Uni Göttingen • Institut für Informatik",
+    "heroTitle": "Uni Göttingen: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Optimiere dein Informatik-Studium an der Universität Göttingen. Nutze Spitzenforschung am Campus Göttingen und dem Hochleistungsrechenzentrum GWDG.",
+    "keyModules": [
+      {
+        "name": "Praktische Informatik I & II",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Mathematik für Informatiker I & II",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Datenanalyse und Statistische Modellierung",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Data Science"
+      },
+      {
+        "name": "High Performance Computing & Cloud",
+        "ects": 6,
+        "turnus": "SoSe",
+        "category": "Systeme"
+      },
+      {
+        "name": "Bachelorarbeit Angewandte Informatik",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Data Science & Scientific Computing",
+      "Telematik & Rechnernetze",
+      "Bioinformatik & Ökoinformatik"
+    ],
+    "careerPaths": [
+      {
+        "role": "HPC & Cloud Infrastructure Engineer",
+        "salaryRange": "64.000 € – 86.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "Data Scientist in Life Sciences / Pharma",
+        "salaryRange": "63.000 € – 85.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Im Anwendungsfach (z.B. Physik, Biologie, BWL) müssen spezifische Anmeldefristen der jeweiligen Fakultät beachtet werden."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Rolle spielt die GWDG in Göttingen?",
+        "answer": "Die Gesellschaft für wissenschaftliche Datenverarbeitung mbH Göttingen (GWDG) ist Rechenzentrum der Uni Göttingen und der Max-Planck-Gesellschaft und bietet exzellente Praktika im High Performance Computing."
+      }
+    ]
+  },
+  {
+    "slug": "hochschule-karlsruhe-technik-wirtschaft",
+    "university": "Hochschule Karlsruhe (HKA)",
+    "shortUni": "HKA Karlsruhe",
+    "city": "Karlsruhe (BW)",
+    "program": "Informatik, Mechatronik & Wirtschaftsinformatik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "B.Eng. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "7 Semester (B.Sc./B.Eng.) / 3 Semester (M.Sc.)",
+    "metaTitle": "Hochschule Karlsruhe (HKA) Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "HKA Karlsruhe Modulhandbuch: 210 ECTS, 7 Semester, Praxissemester und Prüfungsordnung für Informatik, Mechatronik und Wirtschaftsinformatik.",
+    "heroBadge": "HKA Karlsruhe • Top-HAW Baden-Württemberg",
+    "heroTitle": "HKA Karlsruhe: Modulhandbuch & 210-ECTS-Planer",
+    "heroSubtitle": "Plane dein praxisorientiertes Studium an der HKA Karlsruhe. Behalte das 30-ECTS-Praxissemester im 5. Semester und alle Zulassungshürden im Griff.",
+    "keyModules": [
+      {
+        "name": "Algorithmen & Programmierung (Java/C++)",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Mathematik für Ingenieure und Informatiker",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Sensorik & Aktorik in Mechatroniksystemen",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Ingenieurwesen"
+      },
+      {
+        "name": "Praxissemester Industrieunternehmen (30 ECTS)",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelor-Thesis & Kolloquium",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Engineering & Cloud Architectures",
+      "Autonome Systeme & Mechatronik",
+      "Digitale Geschäftsprozesse & ERP"
+    ],
+    "careerPaths": [
+      {
+        "role": "Embedded Systems & Automotive Developer",
+        "salaryRange": "58.000 € – 77.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Software Architect & Cloud Engineer",
+        "salaryRange": "62.000 € – 83.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Praxissemester-Zulassung erfordert mindestens 90 erfolgreich absolvierte ECTS aus den ersten drei Semestern."
+    ],
+    "faqs": [
+      {
+        "question": "Warum umfasst der Bachelor an der HKA Karlsruhe 210 ECTS?",
+        "answer": "Fachhochschulen in Baden-Württemberg integrieren regulär ein volles 6-monatiges Industriepraxissemester (30 ECTS) in das 5. Semester, wodurch der Bachelor 7 Semester und 210 ECTS umfasst."
+      }
+    ]
+  },
+  {
+    "slug": "hochschule-darmstadt-informatik-media",
+    "university": "Hochschule Darmstadt (h_da)",
+    "shortUni": "h_da Darmstadt",
+    "city": "Darmstadt (HE)",
+    "program": "Informatik, Data Science & Animation and Game",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "7 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+    "metaTitle": "Hochschule Darmstadt (h_da) Modulhandbuch | KarriereBuch",
+    "metaDescription": "Hochschule Darmstadt (h_da) Modulhandbuch & Prüfungsordnung: Data Science, Animation & Game, Informatik, Praxisphase und ECTS-Studienplan.",
+    "heroBadge": "h_da Darmstadt • Exzellenz in Praxis und Medien",
+    "heroTitle": "h_da Darmstadt: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Visualisiere den Studienverlauf an der h_da Darmstadt. Strukturiere dein Informatik-, Data-Science- oder Game-Studium inklusive Berufspraktischer Phase (BPP).",
+    "keyModules": [
+      {
+        "name": "Software Engineering & Clean Code",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Data Science & Machine Learning Pipeline",
+        "ects": 10,
+        "turnus": "WiSe",
+        "category": "Data Science"
+      },
+      {
+        "name": "Game Engine Architecture & 3D Realtime",
+        "ects": 10,
+        "turnus": "SoSe",
+        "category": "Game Tech"
+      },
+      {
+        "name": "Berufspraktische Phase (BPP)",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Abschlusskolloquium",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Data Science & Künstliche Intelligenz",
+      "Animation and Game / Realtime Graphics",
+      "IT-Sicherheit & Netzinfrastrukturen"
+    ],
+    "careerPaths": [
+      {
+        "role": "Game Developer / Engine Programmer",
+        "salaryRange": "52.000 € – 74.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "Data Engineer & Analytics Architect",
+        "salaryRange": "60.000 € – 82.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strenge Vorprüfungen vor Eintritt in die Berufspraktische Phase (BPP)."
+    ],
+    "faqs": [
+      {
+        "question": "Gehört der Game-Studiengang der h_da Darmstadt zu den führenden in Europa?",
+        "answer": "Ja, der Studiengang Animation & Game am Mediencampus Dieburg der h_da gewinnt regelmäßig internationale Auszeichnungen (u.a. Deutscher Entwicklerpreis, Rookie Awards)."
+      }
+    ]
+  },
+  {
+    "slug": "th-nuernberg-informatik-ki",
+    "university": "Technische Hochschule Nürnberg Georg Simon Ohm",
+    "shortUni": "TH Nürnberg",
+    "city": "Nürnberg (BY)",
+    "program": "Informatik, Wirtschaftsinformatik & KI",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "7 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+    "metaTitle": "TH Nürnberg Georg Simon Ohm Modulhandbuch | KarriereBuch",
+    "metaDescription": "TH Nürnberg Informatik, KI & Wirtschaftsinformatik Modulhandbuch: 210 ECTS, 7 Semester, Praxissemester und ECTS-Studienverlaufsplan verifizieren.",
+    "heroBadge": "TH Nürnberg • Georg Simon Ohm",
+    "heroTitle": "TH Nürnberg: Modulhandbuch & 210-ECTS-Planer",
+    "heroSubtitle": "Plane dein Studium an einer der größten Technischen Hochschulen Bayerns. Sichere deine Prüfungen vor der GOP und meistere das 5. Semester im Industriepraktikum.",
+    "keyModules": [
+      {
+        "name": "Informatik I & II (C++ & Objektorientierung)",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Mathematik für Ingenieure I & II",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Künstliche Intelligenz & Neuronale Netze",
+        "ects": 8,
+        "turnus": "SoSe",
+        "category": "KI"
+      },
+      {
+        "name": "Praxissemester in der Metropolregion Nürnberg",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Bachelorseminar",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Künstliche Intelligenz & Machine Learning",
+      "Softwarearchitektur & Verteilte Systeme",
+      "Wirtschaftsinformatik & Supply Chain Analytics"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Engineer (Nürnberg Tech)",
+        "salaryRange": "56.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "AI Systems Engineer",
+        "salaryRange": "62.000 € – 84.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Grundlagen- und Orientierungsprüfung (GOP) in Bayern: Nichtbestehen bis zum 3. Semester führt zur Exmatrikulation."
+    ],
+    "faqs": [
+      {
+        "question": "Wie viele ECTS hat der Bachelor an der TH Nürnberg?",
+        "answer": "Regulär 210 ECTS auf 7 Semester verteilt, inklusive 30 ECTS Praxissemester in der Industrie."
+      }
+    ]
+  },
+  {
+    "slug": "hochschule-esslingen-ingenieurwissenschaften",
+    "university": "Hochschule Esslingen",
+    "shortUni": "HS Esslingen",
+    "city": "Esslingen (BW)",
+    "program": "Softwaretechnik, Mechatronik & Fahrzeugtechnik",
+    "degrees": [
+      "B.Eng. (210 ECTS)",
+      "M.Eng. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "7 Semester (B.Eng.) / 3 Semester (M.Eng.)",
+    "metaTitle": "Hochschule Esslingen Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Esslingen Modulhandbuch & Prüfungsordnung: Softwaretechnik, Mechatronik, Automotive und 210 ECTS-Praxisplaner.",
+    "heroBadge": "HS Esslingen • Spitzenreiter für Fahrzeug & Software",
+    "heroTitle": "HS Esslingen: Modulhandbuch & Ingenieur-Studienplaner",
+    "heroSubtitle": "Plane dein Ingenieur- und Software-Studium im industriellen Herzen Baden-Württembergs direkt an den Schnittstellen zu Mercedes-Benz, Porsche und Bosch.",
+    "keyModules": [
+      {
+        "name": "Softwaretechnik I & II (C++ & Embedded Systems)",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Software"
+      },
+      {
+        "name": "Ingenieurmathematik & Mechanik",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Autonome Fahrzeuge & Fahrerassistenzsysteme",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Automotive"
+      },
+      {
+        "name": "Praxissemester im Automotive-Sektor",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit Esslingen",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Automotive Systems & Vernetzte Fahrzeuge",
+      "Softwaretechnik & Medieninformatik",
+      "Robotik & Mechatronik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Automotive Software Architect (Stuttgart Region)",
+        "salaryRange": "64.000 € – 86.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Mechatronics Development Engineer",
+        "salaryRange": "60.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strenge laborbegleitende Scheinklausuren vor der Zulassung zur schriftlichen Modulprüfung."
+    ],
+    "faqs": [
+      {
+        "question": "Wie angesehen ist die Hochschule Esslingen in der Automobilindustrie?",
+        "answer": "Esslingen belegt seit Jahren Spitzenplätze im WirtschaftsWoche-Ranking für Hochschulen für Angewandte Wissenschaften im Bereich Maschinenbau und Elektrotechnik."
+      }
+    ]
+  },
+  {
+    "slug": "hochschule-heilbronn-informatik",
+    "university": "Hochschule Heilbronn (HHN)",
+    "shortUni": "HHN Heilbronn",
+    "city": "Heilbronn (BW)",
+    "program": "Medizinische Informatik & Software Engineering",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "7 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+    "metaTitle": "Hochschule Heilbronn (HHN) Modulhandbuch | KarriereBuch",
+    "metaDescription": "Hochschule Heilbronn Modulhandbuch: Medizinische Informatik (Kooperation mit Uni Heidelberg), Software Engineering und 210-ECTS-Studienplaner.",
+    "heroBadge": "HHN Heilbronn • Kooperation mit Universität Heidelberg",
+    "heroTitle": "HHN Heilbronn: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Plane dein Studium an Deutschlands erstem und ältestem Studiengang für Medizinische Informatik (gemeinsam mit der Uni Heidelberg) und modernem Software Engineering am Bildungscampus.",
+    "keyModules": [
+      {
+        "name": "Programmierung & Softwareentwurf",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Medizinische Dokumentation & Klinische Informationssysteme",
+        "ects": 10,
+        "turnus": "WiSe",
+        "category": "Health Tech"
+      },
+      {
+        "name": "Mathematik und Biometrie",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Praktisches Studiensemester (Klinik / Health Tech)",
+        "ects": 30,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit Medizinische Informatik",
+        "ects": 15,
+        "turnus": "7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Klinische Informationssysteme & E-Health",
+      "Medical Data Analytics & KI in der Diagnostik",
+      "Software Engineering & Cloud Computing"
+    ],
+    "careerPaths": [
+      {
+        "role": "Health IT Systems Specialist / E-Health Consultant",
+        "salaryRange": "60.000 € – 82.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Clinical Data Analyst",
+        "salaryRange": "58.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Prüfungsordnung verlangt sowohl medizinische Grundkenntnisse als auch tiefgehende Informatik-Kompetenzen."
+    ],
+    "faqs": [
+      {
+        "question": "Was zeichnet den Studiengang Medizinische Informatik in Heilbronn aus?",
+        "answer": "Er wird seit über 50 Jahren in einzigartiger Kooperation mit der Ruprecht-Karls-Universität Heidelberg angeboten und verbindet klinische Spitzenmedizin mit Informatik."
+      }
+    ]
+  },
+  {
+    "slug": "hochschule-bonn-rhein-sieg-informatik",
+    "university": "Hochschule Bonn-Rhein-Sieg (H-BRS)",
+    "shortUni": "H-BRS Sankt Augustin",
+    "city": "Sankt Augustin / Bonn (NRW)",
+    "program": "Informatik & Cyber Security & Privacy",
+    "degrees": [
+      "B.Sc. (180 / 210 ECTS)",
+      "M.Sc. (90 / 120 ECTS)"
+    ],
+    "ectsText": "180–210 ECTS (Bachelor) / 90–120 ECTS (Master)",
+    "semestersText": "6–7 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+    "metaTitle": "Hochschule Bonn-Rhein-Sieg (H-BRS) Modulhandbuch | KarriereBuch",
+    "metaDescription": "H-BRS Modulhandbuch & Prüfungsordnung: Cyber Security, Autonomous Systems, Informatik und ECTS-Studienverlaufsplan verlässlich planen.",
+    "heroBadge": "H-BRS • Cyber Security & Robotik-Spitzenreiter",
+    "heroTitle": "H-BRS: Modulhandbuch & Informatik-Studienplaner",
+    "heroSubtitle": "Plane dein Studium an der H-BRS in direkter Nachbarschaft zum Bundesamt für Sicherheit in der Informationstechnik (BSI) und nationalen Cyber-Sicherheitszentren.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Cyber Security & Kryptographie",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Sicherheit"
+      },
+      {
+        "name": "Programmierung & Softwareentwicklung",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Netzsicherheit & Penetration Testing",
+        "ects": 8,
+        "turnus": "SoSe",
+        "category": "Sicherheit"
+      },
+      {
+        "name": "Praxisphase / Praxissemester",
+        "ects": 18,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "6./7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Cyber Security & Privacy (BSI-Umfeld)",
+      "Autonomous Systems & Künstliche Intelligenz",
+      "Web Engineering & Cloud Architecture"
+    ],
+    "careerPaths": [
+      {
+        "role": "IT Security Analyst / Penetration Tester",
+        "salaryRange": "64.000 € – 88.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Cloud Security Architect",
+        "salaryRange": "68.000 € – 92.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strenge Sicherheitsüberprüfungen und anspruchsvolle praktische Hacking-Labs."
+    ],
+    "faqs": [
+      {
+        "question": "Arbeitet die H-BRS mit dem BSI zusammen?",
+        "answer": "Ja, durch die geografische Nähe in Bonn/Sankt Augustin gibt es enge Forschungskooperationen und direkte Einstiegsmöglichkeiten beim BSI und führenden Sicherheitsunternehmen."
+      }
+    ]
+  },
+  {
+    "slug": "th-owl-informatik-technologie",
+    "university": "Technische Hochschule Ostwestfalen-Lippe (TH OWL)",
+    "shortUni": "TH OWL Lemgo",
+    "city": "Lemgo (NRW)",
+    "program": "Informatik, Data Science & Industrielle Automation",
+    "degrees": [
+      "B.Sc. (180 / 210 ECTS)",
+      "M.Sc. (90 / 120 ECTS)"
+    ],
+    "ectsText": "180–210 ECTS (Bachelor) / 90–120 ECTS (Master)",
+    "semestersText": "6–7 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+    "metaTitle": "TH OWL Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "TH OWL Lemgo Modulhandbuch: Industrielle Informationstechnik, Data Science, Industrie 4.0 und Prüfungsordnung interaktiv planen.",
+    "heroBadge": "TH OWL • Spitzencluster it's OWL",
+    "heroTitle": "TH OWL: Modulhandbuch & Industrie-4.0-Planer",
+    "heroSubtitle": "Plane dein praxisnahes Studium im Fraunhofer- und Spitzencluster-Umfeld von 'it's OWL'. Behalte alle Prüfungen und Praxisphasen fehlerfrei im Blick.",
+    "keyModules": [
+      {
+        "name": "Industrielle Informationstechnik & SPS",
+        "ects": 10,
+        "turnus": "WiSe",
+        "category": "Automation"
+      },
+      {
+        "name": "Softwareentwicklung & Objektorientierung",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Data Science & Industrial IoT",
+        "ects": 8,
+        "turnus": "SoSe",
+        "category": "IoT"
+      },
+      {
+        "name": "Praxisprojekt Industrie 4.0",
+        "ects": 15,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "6./7. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Industrielle Automation & Cyber-Physical Systems",
+      "Data Science & Maschinelles Lernen",
+      "Smart Factory & Industrial Communication"
+    ],
+    "careerPaths": [
+      {
+        "role": "Industrial IoT Solution Architect",
+        "salaryRange": "60.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Automation & Robotics Engineer",
+        "salaryRange": "58.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Enge Verzahnung von Hardware- und Softwareklausuren im ersten Studienjahr."
+    ],
+    "faqs": [
+      {
+        "question": "Was ist der Spitzencluster it's OWL?",
+        "answer": "Ein vom BMBF ausgezeichneter Exzellenzcluster für intelligente technische Systeme in Ostwestfalen-Lippe mit Beteiligung von über 200 Unternehmen und der TH OWL."
+      }
+    ]
+  },
+  {
+    "slug": "uni-innsbruck-informatik-mechatronik",
+    "university": "Leopold-Franzens-Universität Innsbruck",
+    "shortUni": "Uni Innsbruck",
+    "city": "Innsbruck (Österreich)",
+    "program": "Informatik & Mechatronik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Innsbruck Informatik & Mechatronik Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität Innsbruck Curriculum & Modulhandbuch: Informatik, Mechatronik, ECTS-Studienverlaufsplan und STEOP-Regelungen fehlerfrei visualisieren.",
+    "heroBadge": "Uni Innsbruck • Exzellenz in den Alpen",
+    "heroTitle": "Uni Innsbruck: Curriculum & ECTS-Studienplaner",
+    "heroSubtitle": "Plane dein Informatik- oder Mechatronik-Studium an der Universität Innsbruck. Behalte STEOP-Voraussetzungen und Modulprüfungen der LFU verlässlich im Griff.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Programmierung (STEOP)",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "STEOP"
+      },
+      {
+        "name": "Lineare Algebra und Diskrete Mathematik",
+        "ects": 10,
+        "turnus": "WiSe",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Algorithmen und Datenstrukturen",
+        "ects": 8,
+        "turnus": "SoSe",
+        "category": "Informatik"
+      },
+      {
+        "name": "Systemarchitektur & Verteilte Systeme",
+        "ects": 8,
+        "turnus": "WiSe",
+        "category": "Systeme"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Intelligent Systems & Computational Logic",
+      "Scientific Computing & Parallel Systems",
+      "Mechatronik & Automatisierung"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Architect (DACH/Alpenregion)",
+        "salaryRange": "56.000 € – 78.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "High-Performance Computing Engineer",
+        "salaryRange": "62.000 € – 85.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strikte STEOP (Studieneingangs- und Orientierungsphase): Vor erfolgreichem Abschluss dürfen keine weiterführenden Module absolviert werden."
+    ],
+    "faqs": [
+      {
+        "question": "Gilt an der Uni Innsbruck die österreichische STEOP-Regel?",
+        "answer": "Ja, alle Studienanfänger müssen im ersten Semester die definierten STEOP-Lehrveranstaltungen positiv absolvieren, um das Studium fortsetzen zu dürfen."
+      }
+    ]
+  },
+  {
+    "slug": "uni-basel-computer-science",
+    "university": "Universität Basel",
+    "shortUni": "Uni Basel",
+    "city": "Basel (Schweiz)",
+    "program": "Computer Science (Informatik)",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Basel Computer Science Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität Basel Computer Science Modulhandbuch: Life Science Informatics, Machine Learning, Swiss ECTS Credit System und Studienplaner.",
+    "heroBadge": "Uni Basel • Schweiz Life Science & Tech Hub",
+    "heroTitle": "Uni Basel: Computer Science Curriculum & ECTS-Planer",
+    "heroSubtitle": "Plane dein Informatik-Studium an der ältesten Universität der Schweiz. Verknüpfe exzellente Grundlagenforschung mit Anwendungen im führenden Pharma- und Biotech-Cluster Basel.",
+    "keyModules": [
+      {
+        "name": "Programming Paradigms & Algorithms",
+        "ects": 12,
+        "turnus": "Herbstsemester",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Discrete Mathematics & Analysis",
+        "ects": 16,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Databases and Information Systems",
+        "ects": 8,
+        "turnus": "Frühjahrssemester",
+        "category": "Systeme"
+      },
+      {
+        "name": "Computational Life Sciences & Machine Learning",
+        "ects": 8,
+        "turnus": "Herbstsemester",
+        "category": "Life Sciences"
+      },
+      {
+        "name": "Bachelor Thesis in Computer Science",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Computational Biology & Life Sciences",
+      "Machine Intelligence & Visual Computing",
+      "Distributed Systems & Networks"
+    ],
+    "careerPaths": [
+      {
+        "role": "Bioinformatics & Machine Learning Specialist (Basel Pharma)",
+        "salaryRange": "110.000 CHF – 145.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Software Engineer (Schweiz)",
+        "salaryRange": "105.000 CHF – 135.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Schweizer Notensystem (1 bis 6, 6 ist Bestnote) und strikte Prüfungsblocks nach dem 1. Studienjahr."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Vorteile bietet Basel für Informatiker?",
+        "answer": "Die enge Anbindung an globale Pharma- und Biotech-Giganten wie Roche und Novartis bietet Spitzenchancen für Life Science Informatics und Bioinformatik."
+      }
+    ]
+  },
+  {
+    "slug": "uni-bern-informatik",
+    "university": "Universität Bern",
+    "shortUni": "Uni Bern",
+    "city": "Bern (Schweiz)",
+    "program": "Informatik & Informationstechnologie",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Bern Informatik Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Universität Bern Informatik Modulhandbuch: Software Composition, Cyber Security, Swiss ECTS Credits und Studienverlaufsplan online berechnen.",
+    "heroBadge": "Uni Bern • Institut für Informatik",
+    "heroTitle": "Uni Bern: Informatik Modulhandbuch & Studienplaner",
+    "heroSubtitle": "Plane dein Informatik-Studium an der Universität Bern in der Schweizer Bundeshauptstadt. Optimiere deine ECTS-Leistungsplanung für Bachelor und Master.",
+    "keyModules": [
+      {
+        "name": "Einführung in die Programmierung (Java)",
+        "ects": 10,
+        "turnus": "Herbstsemester",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Mathematik für Informatik I & II",
+        "ects": 16,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Software Engineering & Software Composition",
+        "ects": 8,
+        "turnus": "Frühjahrssemester",
+        "category": "Software"
+      },
+      {
+        "name": "Rechnernetze und Informationssicherheit",
+        "ects": 8,
+        "turnus": "Herbstsemester",
+        "category": "Systeme"
+      },
+      {
+        "name": "Bachelor-Arbeit Informatik",
+        "ects": 15,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Composition & Languages",
+      "Communication and Distributed Systems",
+      "Computer Vision and Artificial Intelligence"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Architect & Security Officer (Swiss Gov & Finance)",
+        "salaryRange": "112.000 CHF – 140.000 CHF",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Cloud & Systems Engineer",
+        "salaryRange": "108.000 CHF – 136.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Major/Minor-System der Schweizer Universitäten: Nebenfächer müssen frühzeitig abgestimmt werden."
+    ],
+    "faqs": [
+      {
+        "question": "Wie ist das Informatik-Studium in Bern aufgebaut?",
+        "answer": "Es basiert auf einem flexiblen Major/Minor-System, bei dem 120–150 ECTS auf das Hauptfach Informatik und 30–60 ECTS auf ein frei gewähltes Nebenfach entfallen."
+      }
+    ]
+  },
+  {
+    "slug": "uzh-zuerich-informatik-wirtschaftsinformatik",
+    "university": "Universität Zürich (UZH)",
+    "shortUni": "UZH Zürich",
+    "city": "Zürich (Schweiz)",
+    "program": "Informatik, Wirtschaftsinformatik & Data Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "UZH Zürich Informatik Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Universität Zürich (UZH) Modulhandbuch: Information Systems, Data Science, AI, Assessmentjahr und ECTS-Studienverlaufsplan fehlerfrei berechnen.",
+    "heroBadge": "UZH Zürich • Department of Informatics (IFI)",
+    "heroTitle": "UZH Zürich: Modulhandbuch & ECTS-Studienplaner",
+    "heroSubtitle": "Plane dein Studium am traditionsreichen Institut für Informatik (IFI) der UZH. Meistere das Assessmentjahr und steuere deine Vertiefung in KI oder Finance & Information Systems.",
+    "keyModules": [
+      {
+        "name": "Informatik I & II (Objektorientierte Modellierung)",
+        "ects": 12,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Assessment"
+      },
+      {
+        "name": "Lineare Algebra und Analysis für Informatiker",
+        "ects": 14,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Data Structures and Algorithms",
+        "ects": 6,
+        "turnus": "Herbstsemester",
+        "category": "Informatik"
+      },
+      {
+        "name": "Künstliche Intelligenz und Deep Learning",
+        "ects": 6,
+        "turnus": "Frühjahrssemester",
+        "category": "AI"
+      },
+      {
+        "name": "Bachelorarbeit UZH",
+        "ects": 15,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Artificial Intelligence & Machine Learning",
+      "Information Systems & Financial Technology",
+      "Software Systems & Distributed Computing"
+    ],
+    "careerPaths": [
+      {
+        "role": "FinTech Software Architect & Quantitative Engineer",
+        "salaryRange": "120.000 CHF – 165.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "AI & Data Solutions Consultant (Zürich)",
+        "salaryRange": "115.000 CHF – 150.000 CHF",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das UZH Assessmentjahr erfordert das Bestehen aller Pflichtmodule im ersten Jahr ohne Vorrücken bei Defiziten."
+    ],
+    "faqs": [
+      {
+        "question": "Wie unterscheidet sich die Informatik an der UZH von der ETH Zürich?",
+        "answer": "Die UZH fokussiert sich neben Software Systems stark auf Wirtschaftsinformatik, Finanztechnologie, KI und Mensch-Computer-Interaktion an der Wirtschaftswissenschaftlichen Fakultät, während die ETH stark mathematisch-naturwissenschaftlich ausgerichtet ist."
+      }
+    ]
+  },
+  {
+    "slug": "epfl-lausanne-computer-engineering",
+    "university": "École polytechnique fédérale de Lausanne (EPFL)",
+    "shortUni": "EPFL Lausanne",
+    "city": "Lausanne (Schweiz)",
+    "program": "Computer Science & Communication Systems",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "EPFL Lausanne Computer Science & Systems Modulhandbuch | KarriereBuch",
+    "metaDescription": "EPFL Lausanne Curriculum & Modulhandbuch: Computer Science, Communication Systems, Propédeutique, Swiss ECTS Credits und Studienplaner.",
+    "heroBadge": "EPFL Lausanne • Schweizerische Elite-Hochschule",
+    "heroTitle": "EPFL Lausanne: Modulhandbuch & ECTS-Studienplaner",
+    "heroSubtitle": "Plane dein Informatik- und Kommunikationssysteme-Studium an der weltberühmten EPFL am Genfersee. Bestehe das Propédeutique-Jahr und plane Vertiefungen in Cyber-Sicherheit und KI.",
+    "keyModules": [
+      {
+        "name": "Pratique de la programmation (C++ / Scala)",
+        "ects": 10,
+        "turnus": "Automne",
+        "category": "Propédeutique"
+      },
+      {
+        "name": "Analyse I & II et Algèbre linéaire",
+        "ects": 18,
+        "turnus": "Automne / Printemps",
+        "category": "Mathématiques"
+      },
+      {
+        "name": "Algorithms and Data Structures",
+        "ects": 6,
+        "turnus": "Printemps",
+        "category": "Computer Science"
+      },
+      {
+        "name": "Computer Architecture and Operating Systems",
+        "ects": 8,
+        "turnus": "Automne",
+        "category": "Systems"
+      },
+      {
+        "name": "Projet de Bachelor & Stage",
+        "ects": 15,
+        "turnus": "6ème Semestre",
+        "category": "Projet final"
+      }
+    ],
+    "specializations": [
+      "Cybersecurity & Distributed Systems",
+      "Machine Learning and Data Science",
+      "Computer Engineering & Silicon Systems"
+    ],
+    "careerPaths": [
+      {
+        "role": "Global Tech Lead / Research Scientist",
+        "salaryRange": "125.000 CHF – 170.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Security Architect (Romandie / Suisse)",
+        "salaryRange": "120.000 CHF – 155.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das erste Studienjahr (Propédeutique) hat eine der härtesten Selektionsquoten in Europa (Notenschnitt >= 4.0 im Block)."
+    ],
+    "faqs": [
+      {
+        "question": "In welcher Sprache wird an der EPFL unterrichtet?",
+        "answer": "Der Bachelor beginnt überwiegend auf Französisch mit zunehmendem Englisch-Anteil ab dem 2. Jahr; der Master wird vollständig auf Englisch unterrichtet."
+      }
+    ]
+  },
+  {
+    "slug": "zhaw-school-engineering-informatik",
+    "university": "ZHAW Zürcher Hochschule für Angewandte Wissenschaften",
+    "shortUni": "ZHAW Winterthur",
+    "city": "Winterthur / Zürich (Schweiz)",
+    "program": "Informatik, Data Science & Systemtechnik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "6 Semester (Vollzeit) / 8 Semester (Teilzeit)",
+    "metaTitle": "ZHAW School of Engineering Modulhandbuch | KarriereBuch",
+    "metaDescription": "ZHAW School of Engineering Modulhandbuch: Informatik, Data Science, Praxismodule und Swiss ECTS-Studienverlaufsplan verlässlich planen.",
+    "heroBadge": "ZHAW School of Engineering • Schweizer Top-UAS",
+    "heroTitle": "ZHAW School of Engineering: Modulhandbuch & ECTS-Planer",
+    "heroSubtitle": "Plane dein praxisorientiertes Ingenieur- und Informatik-Studium an der ZHAW School of Engineering in Winterthur. Optimal für Vollzeit- und berufsbegleitende Teilzeit-Modelle.",
+    "keyModules": [
+      {
+        "name": "Software-Entwicklung I & II (C# / Java)",
+        "ects": 12,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Informatik"
+      },
+      {
+        "name": "Analysis und Lineare Algebra für Ingenieure",
+        "ects": 12,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Data Science Fundamentals & Cloud Platforms",
+        "ects": 8,
+        "turnus": "Herbstsemester",
+        "category": "Data Science"
+      },
+      {
+        "name": "Engineering Project (Praxisprojekt mit Partnern)",
+        "ects": 10,
+        "turnus": "5. Semester",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit ZHAW",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Cloud Systems & Secure Software Architecture",
+      "Data Science & Applied Machine Learning",
+      "Embedded Systems & IoT"
+    ],
+    "careerPaths": [
+      {
+        "role": "Lead Software Developer (Zürich Region)",
+        "salaryRange": "105.000 CHF – 135.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Data Platform Engineer",
+        "salaryRange": "110.000 CHF – 140.000 CHF",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strikte Einhaltung der Zulassungsvoraussetzungen für die Teilnahme an den Praxis-Engineering-Projekten."
+    ],
+    "faqs": [
+      {
+        "question": "Kann man an der ZHAW berufsbegleitend studieren?",
+        "answer": "Ja, die ZHAW bietet das Informatik- und Data-Science-Studium sowohl in 6 Semestern Vollzeit als auch in 8 Semestern praxisintegriert oder teilzeit an."
+      }
+    ]
+  },
+  {
+    "slug": "hslu-luzern-informatik-cyber-security",
+    "university": "Hochschule Luzern (HSLU)",
+    "shortUni": "HSLU Informatik",
+    "city": "Rotkreuz / Luzern (Schweiz)",
+    "program": "Künstliche Intelligenz, Cyber Security & Informatik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 90 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+    "metaTitle": "HSLU Informatik Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Luzern (HSLU) Informatik Modulhandbuch: Information & Cyber Security, Artificial Intelligence & Machine Learning, Campus Rotkreuz ECTS-Planer.",
+    "heroBadge": "HSLU Informatik • Campus Rotkreuz",
+    "heroTitle": "HSLU Informatik: Modulhandbuch & ECTS-Studienplaner",
+    "heroSubtitle": "Plane dein Studium am modernsten Schweizer Informatik-Campus in Rotkreuz. Entdecke spezialisierte Studiengänge in Cyber Security und Künstlicher Intelligenz.",
+    "keyModules": [
+      {
+        "name": "Programmiergrundlagen & Objektorientierung",
+        "ects": 12,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Informatik"
+      },
+      {
+        "name": "Angewandte Mathematik & Statistik für KI",
+        "ects": 12,
+        "turnus": "Herbst-/Frühjahrssemester",
+        "category": "Mathematik"
+      },
+      {
+        "name": "Offensive & Defensive Cyber Security",
+        "ects": 8,
+        "turnus": "Herbstsemester",
+        "category": "Security"
+      },
+      {
+        "name": "Deep Learning & Neural Networks in Production",
+        "ects": 8,
+        "turnus": "Frühjahrssemester",
+        "category": "AI"
+      },
+      {
+        "name": "Bachelor-Thesis HSLU",
+        "ects": 12,
+        "turnus": "6. Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Information & Cyber Security",
+      "Artificial Intelligence & Machine Learning",
+      "Digital Ideation & Web Development"
+    ],
+    "careerPaths": [
+      {
+        "role": "Cyber Security Specialist & Ethical Hacker",
+        "salaryRange": "110.000 CHF – 142.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Applied AI Engineer (Zentralschweiz / Zürich)",
+        "salaryRange": "112.000 CHF – 145.000 CHF",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Laborprüfungen im Security- und KI-Track verlangen praktische Proof-of-Concepts unter Prüfungszeitdruck."
+    ],
+    "faqs": [
+      {
+        "question": "Wo befindet sich das Departement Informatik der HSLU?",
+        "answer": "Das moderne Informatik-Departement der HSLU liegt direkt am Bahnhof Rotkreuz im Kanton Zug – im Herzen des Crypto Valley der Schweiz."
+      }
+    ]
+  },
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {

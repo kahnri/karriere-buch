@@ -19,16 +19,16 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "50 DACH Hochschulen & 200 Verifizierte Modulhandbücher (TUM, RWTH, KIT, ETH Zürich, TU Berlin, TU Wien, HPI, LMU, UZH)",
+    "70 DACH Hochschulen & 300 Verifizierte Modulhandbücher (TUM, RWTH, KIT, ETH Zürich, TU Berlin, TU Wien, HPI, LMU, UZH)",
   description:
-    "Übersicht von 50 führenden DACH-Hochschulen mit 200 sofort startbaren, verifizierten Studiengängen (Informatik, AI, Elektrotechnik, Maschinenbau, Aerospace, Wirtschaftsinformatik, Wing) + KI-PDF-Analyse.",
+    "Übersicht von 70 führenden DACH-Hochschulen mit 300 sofort startbaren, verifizierten Studiengängen (Informatik, AI, Elektrotechnik, Maschinenbau, Aerospace, Wirtschaftsinformatik, Wing) + KI-PDF-Analyse.",
   alternates: {
     canonical: "https://karrierebuch.app/hochschulen",
   },
   openGraph: {
-    title: "50 DACH Hochschulen & 200 Verifizierte Modulhandbücher | KarriereBuch",
+    title: "70 DACH Hochschulen & 300 Verifizierte Modulhandbücher | KarriereBuch",
     description:
-      "Starte in 0 Sekunden ohne PDF-Upload: 200 verifizierte Curricula an 50 Spitzenuniversitäten in Deutschland, Österreich und der Schweiz (TUM, RWTH, KIT, ETH Zürich, TU Wien, HPI, LMU, UZH).",
+      "Starte in 0 Sekunden ohne PDF-Upload: 300 verifizierte Curricula an 70 Spitzenuniversitäten in Deutschland, Österreich und der Schweiz (TUM, RWTH, KIT, ETH Zürich, TU Wien, HPI, LMU, UZH).",
     url: "https://karrierebuch.app/hochschulen",
   },
 };
