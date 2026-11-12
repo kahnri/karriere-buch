@@ -6264,6 +6264,1530 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
       }
     ]
   },
+  {
+    "slug": "frankfurt-uas",
+    "university": "Frankfurt University of Applied Sciences",
+    "shortUni": "Frankfurt UAS",
+    "city": "Frankfurt am Main (Hessen)",
+    "program": "Informatik, Cyber Security & Logistik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "B.Eng. (210 ECTS)",
+      "M.Sc. (90 / 120 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc. / B.Eng.)",
+    "metaTitle": "Frankfurt UAS Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Frankfurt UAS (Informatik, Cyber Security, Logistik & Mobilität) Modulhandbuch analysieren: Praxissemester, DE-CIX Netzwerke und ECTS-Studienverlaufsplan.",
+    "heroBadge": "Frankfurt UAS • Metropole Rhein-Main",
+    "heroTitle": "Frankfurt UAS: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Visualisiere Pflichtmodule, Praxissemester und Spezialisierungen an der Frankfurt University of Applied Sciences im Herzen der Metropolregion Rhein-Main.",
+    "keyModules": [
+      {
+        "name": "Programmierung & Software Engineering",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Cyber Security & Netzwerksicherheit",
+        "ects": 14,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Logistik & Supply Chain Management",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Cyber Security & Forensik",
+      "Cloud & Web Applications",
+      "Logistik & Mobilitätsmanagement"
+    ],
+    "careerPaths": [
+      {
+        "role": "Cyber Defense Analyst (Frankfurt Financial Area)",
+        "salaryRange": "60.000 € – 88.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Supply Chain & Logistics Specialist",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das 20-wöchige Praxissemester im 5. Semester erfordert frühzeitige Unternehmensbewerbung im Rhein-Main-Gebiet."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Vorteile bietet der Standort Frankfurt am Main?",
+        "answer": "Die direkte Nähe zur Finanzbranche, dem Flughafen und dem weltgrößten Internetknoten DE-CIX bietet herausragende Praxis- und Karrierechancen."
+      }
+    ]
+  },
+  {
+    "slug": "hs-pforzheim",
+    "university": "Hochschule Pforzheim",
+    "shortUni": "HS Pforzheim",
+    "city": "Pforzheim (Baden-Württemberg)",
+    "program": "Technische Informatik & Supply Chain Logistics",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "B.Eng. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit integriertem Praxissemester)",
+    "semestersText": "7 Semester (B.Sc. / B.Eng.)",
+    "metaTitle": "HS Pforzheim Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Pforzheim Modulhandbuch online analysieren: Technische Informatik, Embedded Systems, AACSB-akkreditierte Logistik und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Pforzheim • Technik & Wirtschaft",
+    "heroTitle": "HS Pforzheim: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere an einer der führenden baden-württembergischen Hochschulen mit AACSB-Akkreditierung und starkem Embedded- und Logistikprofil.",
+    "keyModules": [
+      {
+        "name": "Ingenieurmathematik & Algorithmen",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Embedded Linux & Hardware-Software-Entwurf",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Digital Logistics & Supply Chain Planning",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Embedded Systems & IoT",
+      "Digital Supply Chain Management",
+      "Software Engineering"
+    ],
+    "careerPaths": [
+      {
+        "role": "Embedded Systems Developer (Nordschwarzwald)",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Digital Supply Chain Consultant",
+        "salaryRange": "57.000 € – 80.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die Business School ist AACSB-akkreditiert – interdisziplinäre Module verlangen exakte ECTS-Leistungsnachweise."
+    ],
+    "faqs": [
+      {
+        "question": "Was zeichnet die HS Pforzheim besonders aus?",
+        "answer": "Die seltene Kombination aus internationaler AACSB-Akkreditierung und exzellenter Ingenieurausbildung."
+      }
+    ]
+  },
+  {
+    "slug": "hs-augsburg",
+    "university": "Technische Hochschule Augsburg",
+    "shortUni": "TH Augsburg",
+    "city": "Augsburg (Bayern)",
+    "program": "Informatik, AI & Data Engineering",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc.)",
+    "metaTitle": "TH Augsburg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "TH Augsburg Informatik & AI Data Engineering Modulhandbuch analysieren: KI-Knotenpunkt Schwaben, Praxissemester und ECTS-Studienverlaufsplan.",
+    "heroBadge": "TH Augsburg • KI-Knotenpunkt Bayern",
+    "heroTitle": "TH Augsburg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Plane dein Studium an der TH Augsburg im dynamischen Wirtschaftsraum Bayerisch-Schwaben mit Fokus auf modernste KI- und Datentechnologien.",
+    "keyModules": [
+      {
+        "name": "Mathematische Grundlagen & Algorithmen",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Deep Neural Networks & Machine Learning",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Data Engineering Pipelines & Cloud Platforms",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Artificial Intelligence & Deep Learning",
+      "Data Engineering & Pipelines",
+      "Cloud & Web Applications"
+    ],
+    "careerPaths": [
+      {
+        "role": "Data & ML Engineer (München/Augsburg)",
+        "salaryRange": "60.000 € – 86.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Fullstack Software Architect",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Praxissemester im 5. Semester setzt das erfolgreiche Bestehen der mathematischen und programmiertechnischen Grundlagen der ersten 3 Semester voraus."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist die TH Augsburg ein Hotspot für KI?",
+        "answer": "Augsburg ist offizieller KI-Knotenpunkt der Hightech Agenda Bayern mit eng vernetzten Forschungsinstituten."
+      }
+    ]
+  },
+  {
+    "slug": "th-ulm",
+    "university": "Technische Hochschule Ulm",
+    "shortUni": "TH Ulm",
+    "city": "Ulm (Baden-Württemberg)",
+    "program": "Medizintechnik, Sensorik & Elektrotechnik",
+    "degrees": [
+      "B.Eng. (210 ECTS)",
+      "B.Sc. (210 ECTS)",
+      "M.Eng. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Eng.)",
+    "metaTitle": "TH Ulm Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "TH Ulm Modulhandbuch online analysieren: Medizintechnik, Biosensorik, Cluster Tuttlingen/Ulm und ECTS-Studienverlaufsplan.",
+    "heroBadge": "TH Ulm • MedTech & Sensorik Hub",
+    "heroTitle": "TH Ulm: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere im Weltzentrum der Medizintechnik zwischen Ulm und Tuttlingen mit erstklassiger Laborinfrastruktur und Industriekooperationen.",
+    "keyModules": [
+      {
+        "name": "Ingenieurmathematik & Elektrotechnik",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Medizinische Sensorik & Schaltungstechnik",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Biokompatible Werkstoffe & MDR-Zulassung",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Medizinische Sensorik & Biosignale",
+      "Mikrosystemtechnik",
+      "Rehabilitation & Prothetik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Medical Device Engineer (Ulm/Tuttlingen Cluster)",
+        "salaryRange": "58.000 € – 84.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Sensorsystem-Entwickler",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die strenge europäische Medizinprodukte-Verordnung (MDR) prägt die regulatorischen Module und Prüfungen."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Rolle spielt die Region Tuttlingen für TH Ulm Studierende?",
+        "answer": "Tuttlingen gilt als Welthauptstadt der Medizintechnik mit über 400 Unternehmen und engem Technologietransfer zur TH Ulm."
+      }
+    ]
+  },
+  {
+    "slug": "fh-technikum-wien",
+    "university": "FH Technikum Wien",
+    "shortUni": "FH Technikum Wien",
+    "city": "Wien (Österreich)",
+    "program": "Biomedical Engineering, AI & Computer Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "FH Technikum Wien Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "FH Technikum Wien Modulhandbuch online analysieren: Größte technische FH Österreichs, Biomedical Engineering, KI, Informatik und ECTS-Studienverlaufsplan.",
+    "heroBadge": "FH Technikum Wien • Österreichs größte Technik-FH",
+    "heroTitle": "FH Technikum Wien: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Optimiere deinen Studienverlauf an Österreichs größter Fachhochschule für Technik mit Spitzenprogrammen in KI, Informatik und Biomedizintechnik.",
+    "keyModules": [
+      {
+        "name": "Mathematische Grundlagen & Informatik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Biosignalanalyse & Medizintechnische Bildgebung",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Deep Learning & Neuronale Netze",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Software Engineering & Cloud Architecture",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Biomedical Engineering",
+      "Künstliche Intelligenz",
+      "Computer Science & Security"
+    ],
+    "careerPaths": [
+      {
+        "role": "AI Engineer (Wien)",
+        "salaryRange": "54.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Biomedical Systems Engineer",
+        "salaryRange": "52.000 € – 76.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Strikte Anwesenheitspflichten in Laborübungen und Projektphasen müssen bei der Semesterplanung beachtet werden."
+    ],
+    "faqs": [
+      {
+        "question": "Wie hoch ist die Praxisrelevanz am Technikum Wien?",
+        "answer": "Sehr hoch: Über 90% der Abschlussarbeiten entstehen in direkter Kooperation mit österreichischen Technologieunternehmen."
+      }
+    ]
+  },
+  {
+    "slug": "fh-ooe-hagenberg",
+    "university": "FH Oberösterreich – Campus Hagenberg",
+    "shortUni": "FH OÖ Hagenberg",
+    "city": "Hagenberg im Mühlkreis (Oberösterreich)",
+    "program": "Software Engineering, Cyber Security & Data Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "FH OÖ Hagenberg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "FH OÖ Campus Hagenberg Modulhandbuch analysieren: Österreichs Software-Silicon-Valley, Cyber Security, Data Science und ECTS-Studienverlaufsplan.",
+    "heroBadge": "FH OÖ Hagenberg • Silicon Valley Österreichs",
+    "heroTitle": "FH OÖ Hagenberg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere im legendären Softwarepark Hagenberg: Höchste Standards in Software Engineering, Ethical Hacking und Intelligent Analytics.",
+    "keyModules": [
+      {
+        "name": "C++ & Fortgeschrittenes Software Design",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Penetration Testing & Angewandte Kryptographie",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Big Data Analytics mit Apache Spark",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Compilerbau & Verteilte Systeme",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Vertiefung"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Engineering",
+      "Sichere Informationssysteme (Cyber)",
+      "Data Science & Intelligent Analytics"
+    ],
+    "careerPaths": [
+      {
+        "role": "Senior Software Architect (Hagenberg / Linz)",
+        "salaryRange": "58.000 € – 88.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Penetration Tester & Security Auditor",
+        "salaryRange": "56.000 € – 85.000 €",
+        "demand": "Extrem hoch"
+      }
+    ],
+    "pitfalls": [
+      "Sehr anspruchsvolle Programmier- und Abgabetermine, insbesondere in den Hardware-nahen C++ und Security-Laboren."
+    ],
+    "faqs": [
+      {
+        "question": "Warum gilt Hagenberg als das 'Silicon Valley Österreichs'?",
+        "answer": "Der Softwarepark Hagenberg vereint Forschungsinstitute (RISC, SCCH), über 75 High-Tech-Unternehmen und die FH auf einem gemeinsamen Campus."
+      }
+    ]
+  },
+  {
+    "slug": "uni-salzburg",
+    "university": "Paris-Lodron-Universität Salzburg",
+    "shortUni": "Uni Salzburg",
+    "city": "Salzburg (Österreich)",
+    "program": "Computer Science & Image/Signal Processing",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Salzburg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Paris-Lodron-Universität Salzburg Modulhandbuch analysieren: Biometrie, Signalverarbeitung, Deep Vision und ECTS-Studienverlaufsplan.",
+    "heroBadge": "Uni Salzburg • PLUS Informatics",
+    "heroTitle": "Uni Salzburg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Exzellente universitäre Informatikausbildung und gemeinsame Masterprogramme mit der FH Salzburg im Bereich Biometrie und Signalverarbeitung.",
+    "keyModules": [
+      {
+        "name": "Mathematische Methoden der Informatik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Digital Image Processing & Multichannel Filtering",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Biometrics & Media Security (Iris/Face/Voice)",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Deep Learning in Computer Vision",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Vertiefung"
+      },
+      {
+        "name": "Masterarbeit & Kolloquium",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Biometrie & Mediengewährleistung",
+      "Computer Vision & Deep Learning",
+      "Geoinformatik & Signal Processing"
+    ],
+    "careerPaths": [
+      {
+        "role": "Biometric Vision Specialist",
+        "salaryRange": "62.000 € – 88.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Computer Vision Engineer (Salzburg/München)",
+        "salaryRange": "60.000 € – 85.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Der gemeinsame Master mit der FH Salzburg erfordert Pendel- und Zeitmanagement zwischen Universitäts- und Fachhochschulstandorten."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Forschungsschwerpunkte dominieren an der PLUS Informatik?",
+        "answer": "Biometrische Sicherheit, Multimedia-Forensik sowie raumbezogene Datenverarbeitung (Geoinformatik/Z_GIS)."
+      }
+    ]
+  },
+  {
+    "slug": "uni-luebeck",
+    "university": "Universität zu Lübeck",
+    "shortUni": "Uni Lübeck",
+    "city": "Lübeck (Schleswig-Holstein)",
+    "program": "Medizinische Informatik & Biomedizintechnik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Uni Lübeck Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Universität zu Lübeck Modulhandbuch online analysieren: Life-Science-Universität, Medizinische Informatik, Biomedizintechnik und ECTS-Studienverlaufsplan.",
+    "heroBadge": "Uni Lübeck • Life Science University",
+    "heroTitle": "Uni Lübeck: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Lübeck verbindet Informatik und Technik unmittelbar mit der Spitzenmedizin des Universitätsklinikums Schleswig-Holstein (UKSH).",
+    "keyModules": [
+      {
+        "name": "Mathematik & Programmierung für Medizininformatik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Klinische Informationssysteme (KIS) & eHealth",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Medizinische Bildgebung (MRT, CT, Biosignale)",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Medizingeräterecht, MDR & Qualitätsmanagement",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Regulierung"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Medizinische Informatik",
+      "Biomedizintechnik",
+      "Künstliche Intelligenz in der Medizin"
+    ],
+    "careerPaths": [
+      {
+        "role": "Medical Software Engineer (UKSH / MedTech)",
+        "salaryRange": "60.000 € – 84.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Biomedical Systems Engineer",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die klinischen Module verlangen medizinisches Vokabular und fundiertes Verständnis der Anatomie und Physiologie."
+    ],
+    "faqs": [
+      {
+        "question": "Warum gilt Lübeck als Mekka der Medizintechnik im Norden?",
+        "answer": "Durch die Bündelung von Life-Science-Fakultät, UKSH und Weltmarktführern wie Drägerwerk direkt am Hanse-Campus."
+      }
+    ]
+  },
+  {
+    "slug": "meduni-wien",
+    "university": "Medizinische Universität Wien",
+    "shortUni": "MedUni Wien",
+    "city": "Wien (Österreich)",
+    "program": "Medical Informatics & Clinical Data Science",
+    "degrees": [
+      "M.Sc. (120 ECTS)",
+      "Ph.D."
+    ],
+    "ectsText": "120 ECTS (Masterstudium)",
+    "semestersText": "4 Semester (M.Sc.)",
+    "metaTitle": "MedUni Wien Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "MedUni Wien Medical Informatics Modulhandbuch analysieren: AKH Wien Integration, CeMSIIS Zentrum, Clinical Decision Support und ECTS-Studienverlaufsplan.",
+    "heroBadge": "MedUni Wien • AKH Wien & CeMSIIS",
+    "heroTitle": "MedUni Wien: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere Medical Informatics am größten Universitätsklinikum Europas mit direkter Anbindung an das CeMSIIS Spitzenforschungszentrum.",
+    "keyModules": [
+      {
+        "name": "Biomedical Data Mining & Machine Learning",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Clinical Decision Support Systems",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Healthcare Interoperability (HL7 FHIR & OMOP)",
+        "ects": 12,
+        "turnus": "SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "AKH Clinical Research Project",
+        "ects": 18,
+        "turnus": "WiSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Masterarbeit & Masterkolloquium",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Clinical Decision Support",
+      "Statistische Genetik & Precision Medicine",
+      "Healthcare Interoperability & FHIR"
+    ],
+    "careerPaths": [
+      {
+        "role": "Head of Clinical Data Science (AKH Wien)",
+        "salaryRange": "68.000 € – 96.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Medical AI Solution Architect",
+        "salaryRange": "65.000 € – 92.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Voraussetzung für den Master ist ein abgeschlossenes quantitatives Bachelorstudium (Informatik, Mathematik, Medizintechnik)."
+    ],
+    "faqs": [
+      {
+        "question": "Wie eng ist das Studium mit dem AKH Wien verknüpft?",
+        "answer": "Studierende forschen direkt auf realen klinischen Datenstrukturen des Allgemeinen Krankenhauses der Stadt Wien."
+      }
+    ]
+  },
+  {
+    "slug": "meduni-graz",
+    "university": "Medizinische Universität Graz",
+    "shortUni": "MedUni Graz",
+    "city": "Graz (Österreich)",
+    "program": "Digital Health & Telemedicine",
+    "degrees": [
+      "M.Sc. (120 ECTS)",
+      "Ph.D."
+    ],
+    "ectsText": "120 ECTS (Masterstudium)",
+    "semestersText": "4 Semester (M.Sc.)",
+    "metaTitle": "MedUni Graz Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "MedUni Graz Digital Health Modulhandbuch online analysieren: Telemedizin, Biobanking, LKH-Universitätsklinikum und ECTS-Studienverlaufsplan.",
+    "heroBadge": "MedUni Graz • Digital Health Flagship",
+    "heroTitle": "MedUni Graz: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Erforsche die Zukunft vernetzter Gesundheitssysteme, DiGA-Evaluation und Biobank-Informatik an der Medizinischen Universität Graz.",
+    "keyModules": [
+      {
+        "name": "Telemedicine & Remote Patient Monitoring",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Digital Health Application Design & Regulation",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Biobank Informatics & Big Data",
+        "ects": 12,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Wearable Sensors & Edge AI in Healthcare",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Masterarbeit & Masterkolloquium",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Telemedizin & Remote Monitoring",
+      "Biobank Informatics",
+      "Health Technology Assessment (HTA)"
+    ],
+    "careerPaths": [
+      {
+        "role": "Digital Health Solution Architect",
+        "salaryRange": "65.000 € – 92.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Clinical Trials & DiGA Manager",
+        "salaryRange": "62.000 € – 88.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Starke Betonung regulatorischer Prüfungen (MDR, DiGA-Leitfaden, DSGVO im Gesundheitsbereich)."
+    ],
+    "faqs": [
+      {
+        "question": "Was zeichnet den Standort Graz in Digital Health aus?",
+        "answer": "BBMRI-ERIC und die Biobank Graz gehören zu den weltweit größten und modernsten Biobanken für medizinische Forschung."
+      }
+    ]
+  },
+  {
+    "slug": "fhnw-schweiz",
+    "university": "Fachhochschule Nordwestschweiz FHNW",
+    "shortUni": "FHNW Schweiz",
+    "city": "Windisch / Brugg / Basel (Schweiz)",
+    "program": "Data Science & Computer Science",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (90 / 120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor)",
+    "semestersText": "6 Semester (B.Sc.)",
+    "metaTitle": "FHNW Schweiz Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "FHNW Nordwestschweiz Modulhandbuch analysieren: Campus Brugg-Windisch, Data Science, Pharma- und Industriekorridor Basel und ECTS-Studienverlaufsplan.",
+    "heroBadge": "FHNW • Campus Brugg-Windisch",
+    "heroTitle": "FHNW Schweiz: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere praxisnah im innovativen Pharma- und Hightech-Gürtel zwischen Basel, Aargau und Zürich an der Fachhochschule Nordwestschweiz.",
+    "keyModules": [
+      {
+        "name": "Mathematische Methoden & Programmierung",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Maschinelles Lernen & Modellierung",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Data Engineering & Big Data Technologien",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "FHNW Praxisprojekt Data Science",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Projekt"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Data Engineering",
+      "Machine Learning & Deep Neural Nets",
+      "Cloud & Web Architectures"
+    ],
+    "careerPaths": [
+      {
+        "role": "Data Engineer (Basel Pharma Hub)",
+        "salaryRange": "95.000 CHF – 130.000 CHF",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Machine Learning Specialist Schweiz",
+        "salaryRange": "98.000 CHF – 135.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Große Praxisprojekte verlangen enge Abstimmung mit Schweizer Industriepartnern bereits ab dem 4. Semester."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Industrieanbindung hat die FHNW?",
+        "answer": "Enge Partnerschaften mit globalen Pharma- (Novartis, Roche) und Technologieunternehmen im Dreiländereck."
+      }
+    ]
+  },
+  {
+    "slug": "hs-kempten",
+    "university": "Hochschule Kempten",
+    "shortUni": "HS Kempten",
+    "city": "Kempten (Bayern)",
+    "program": "Fahrzeugtechnik & Mechatronik",
+    "degrees": [
+      "B.Eng. (210 ECTS)",
+      "B.Sc. (210 ECTS)",
+      "M.Eng. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Eng.)",
+    "metaTitle": "HS Kempten Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Kempten Modulhandbuch online analysieren: Allgäu Automotive, Fahrwerksabstimmung, Motorsport und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Kempten • Allgäu Automotive",
+    "heroTitle": "HS Kempten: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Fahrzeugtechnik und Mechatronik am Alpenrand: Motorsport-Tradition, moderne Prüfstände und enge Anbindung an ABT Sportsline.",
+    "keyModules": [
+      {
+        "name": "Ingenieurmathematik & Technische Mechanik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Fahrwerktechnik & Fahrdynamikregelung",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Elektrische Antriebe & Batterietechnik",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Fahrwerktechnik & Fahrdynamik",
+      "Elektrifizierte Antriebe",
+      "Fahrerassistenz & Sensorik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Chassis & Dynamics Engineer",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "E-Powertrain Test Engineer",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Praxissemester im 5. Semester sollte strategisch in der bayerischen oder schwäbischen Automobilzulieferindustrie platziert werden."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Besonderheit bietet Kempten im Bereich Automotive?",
+        "answer": "Das renommierte Allgäu Motorsport Team und die Nähe zu weltbekannten Renn- und Tuningbetrieben bieten ideale Erprobungsmöglichkeiten."
+      }
+    ]
+  },
+  {
+    "slug": "hs-landshut",
+    "university": "Hochschule Landshut",
+    "shortUni": "HS Landshut",
+    "city": "Landshut (Bayern)",
+    "program": "Automobil- und Nutzfahrzeugtechnik",
+    "degrees": [
+      "B.Eng. (210 ECTS)",
+      "M.Eng. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Eng.)",
+    "metaTitle": "HS Landshut Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "HS Landshut Modulhandbuch online analysieren: Nutzfahrzeugtechnik, BMW Werk Dingolfing Partner, Leichtbau und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Landshut • BMW Dingolfing Hub",
+    "heroTitle": "HS Landshut: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere Automobil- und Nutzfahrzeugtechnik in Niederbayern in unmittelbarer Nachbarschaft zum größten europäischen BMW-Werk Dingolfing.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Technische Mechanik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Nutzfahrzeugtechnik & Fahrwerkskonzepte",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Elektrische & Brennstoffzellen-Antriebe",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Nutzfahrzeugtechnik & Schwerlast",
+      "Brennstoffzellen & E-Mobilität",
+      "Leichtbau & FEM"
+    ],
+    "careerPaths": [
+      {
+        "role": "Commercial Vehicle Engineer (MAN/BMW/Daimler Truck)",
+        "salaryRange": "58.000 € – 84.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Automotive Production Specialist",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Schwere Nutzfahrzeuge haben spezielle rechtliche und fahrdynamische Anforderungen, die fundiertes Mechanikwissen verlangen."
+    ],
+    "faqs": [
+      {
+        "question": "Wie wirkt sich die Nähe zu BMW Dingolfing aus?",
+        "answer": "Studenten profitieren von exklusiven Werksführungen, Abschlussarbeiten und nahtlosem Direkteinstieg im Dingolfinger Werk."
+      }
+    ]
+  },
+  {
+    "slug": "hs-flensburg",
+    "university": "Hochschule Flensburg",
+    "shortUni": "HS Flensburg",
+    "city": "Flensburg (Schleswig-Holstein)",
+    "program": "Angewandte Informatik & Energieinformatik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc.)",
+    "metaTitle": "HS Flensburg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Flensburg Modulhandbuch analysieren: Grenzregion Skandinavien, Energieinformatik, maritime Systeme und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Flensburg • Maritime & Energie IT",
+    "heroTitle": "HS Flensburg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Informatik an der Förde: Verbindung von Windenergie-Informatik, maritimen Technologien und grenzüberschreitenden skandinavischen Projekten.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Programmierung I+II",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Energie- und Umweltinformatik",
+        "ects": 15,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Webentwicklung & Cloud-Architekturen",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Energieinformatik & Smart Grids",
+      "Maritime Systeme",
+      "Web- & Mobile-Architekturen"
+    ],
+    "careerPaths": [
+      {
+        "role": "Energy Informatics Engineer (Windparks)",
+        "salaryRange": "55.000 € – 78.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "Software Developer (Norddeutschland/Dänemark)",
+        "salaryRange": "54.000 € – 77.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Praxissemester kann auch in dänischen Unternehmen absolviert werden, setzt jedoch frühzeitige Sprach- und Reiseplanung voraus."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist Flensburg stark in Energieinformatik?",
+        "answer": "Die Region Schleswig-Holstein erzeugt über 150% ihres Strombedarfs aus Windkraft und ist Vorreiter bei Smart-Grid-Steuerungen."
+      }
+    ]
+  },
+  {
+    "slug": "hs-mannheim",
+    "university": "Hochschule Mannheim",
+    "shortUni": "HS Mannheim",
+    "city": "Mannheim (Baden-Württemberg)",
+    "program": "Biotechnologie & Bioinformatik",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc.)",
+    "metaTitle": "HS Mannheim Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Mannheim Modulhandbuch analysieren: Rhein-Neckar Pharmahub, GMP-Reinraumlabore, Bioverfahrenstechnik und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Mannheim • Rhein-Neckar Biotech",
+    "heroTitle": "HS Mannheim: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere Biotechnologie in der Metropolregion Rhein-Neckar mit exzellenter Laborausbildung und direkter Kooperation mit Roche und BASF.",
+    "keyModules": [
+      {
+        "name": "Chemie, Biochemie & Mikrobiologie",
+        "ects": 20,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Bioprozesstechnik & Fermentation",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Bioanalytik & Instrumentalanalytik",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Labor"
+      },
+      {
+        "name": "Praxissemester in der Pharmaindustrie (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Bioprozesstechnik & Fermentation",
+      "Bioanalytik & Qualitätskontrolle (GMP)",
+      "Molekularbiologie & Bioinformatik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Bioprocess Development Engineer (Roche/BASF)",
+        "salaryRange": "58.000 € – 82.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "GMP Quality Assurance Specialist",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Sehr hoher Anteil an Präsenzlaborzeiten – sorgfältige Vorbereitung auf Sicherheitsprüfungen und Protokollabgaben zwingend."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Vorteile bietet die Metropolregion Rhein-Neckar?",
+        "answer": "Eines der stärksten europäischen Cluster für Chemie und Pharmazie mit tausenden Arbeitsplätzen in direkter Hochschulnähe."
+      }
+    ]
+  },
+  {
+    "slug": "hs-offenburg",
+    "university": "Hochschule Offenburg",
+    "shortUni": "HS Offenburg",
+    "city": "Offenburg (Baden-Württemberg)",
+    "program": "Medizintechnische Informatik & Embedded Health",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc.)",
+    "metaTitle": "HS Offenburg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Offenburg Modulhandbuch online analysieren: Black Forest MedTech Valley, Embedded Health, ISO 13485 und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Offenburg • Black Forest MedTech",
+    "heroTitle": "HS Offenburg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Verbinde Informatik mit modernster Medizintechnik im Schwarzwälder Hochtechnologiegürtel mit starker Ausrichtung auf vernetzte Systeme.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Programmierung (C++)",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Embedded Systems für Medizinprodukte",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Medizinische Softwareentwicklung & MDR",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Embedded Systems & Firmware",
+      "Telemedizin & Biosignalanalyse",
+      "Qualitätsmanagement ISO 13485"
+    ],
+    "careerPaths": [
+      {
+        "role": "Embedded Medical Developer",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Medical Software Quality Engineer",
+        "salaryRange": "55.000 € – 78.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Zusammenspiel von Hardwaretreibern und strengen regulatorischen Vorgaben (MDR) verlangt höchste Dokumentationsdisziplin."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist der Schwarzwald für Medizintechnik berühmt?",
+        "answer": "Aus der traditionellen Feinmechanik und Uhrmacherei entstand der weltweit führende Cluster für mikrochirurgische Instrumente und Medizintechnik."
+      }
+    ]
+  },
+  {
+    "slug": "hs-fulda",
+    "university": "Hochschule Fulda",
+    "shortUni": "HS Fulda",
+    "city": "Fulda (Hessen)",
+    "program": "Digital Health & Data Science",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc.)",
+    "metaTitle": "HS Fulda Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Hochschule Fulda Modulhandbuch analysieren: Digital Health, FHIR Datenstandards, Versorgungsforschung und ECTS-Studienverlaufsplan.",
+    "heroBadge": "HS Fulda • Digital Health",
+    "heroTitle": "HS Fulda: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Gestalte die Digitalisierung des Gesundheitswesens: Schnittstelle zwischen Angewandter Informatik, Datenanalyse und Public Health.",
+    "keyModules": [
+      {
+        "name": "Mathematische Grundlagen & Python-Programmierung",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Data Science & Maschinelles Lernen in Health",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Gesundheitsdatenstandards (FHIR, HL7, LOINC)",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Gesundheitssektor (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Gesundheitsdatenstandards (FHIR)",
+      "DiGA-Konzeption & Evaluation",
+      "Versorgungsforschung & Epidemiologie"
+    ],
+    "careerPaths": [
+      {
+        "role": "Healthcare Data Analyst (Krankenkassen/Kliniken)",
+        "salaryRange": "55.000 € – 78.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Digital Health Product Manager",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Besonderer Fokus auf ethische Fragestellungen und strikte DSGVO-Regularien bei Patientendaten."
+    ],
+    "faqs": [
+      {
+        "question": "Was macht das Studium in Fulda besonders?",
+        "answer": "Die interdisziplinäre Verzahnung zwischen dem Fachbereich Angewandte Informatik und dem Fachbereich Pflege und Gesundheit."
+      }
+    ]
+  },
+  {
+    "slug": "fh-kiel",
+    "university": "Fachhochschule Kiel",
+    "shortUni": "FH Kiel",
+    "city": "Kiel (Schleswig-Holstein)",
+    "program": "Praktische Informatik & Cyber Security",
+    "degrees": [
+      "B.Sc. (210 ECTS)",
+      "M.Sc. (90 ECTS)"
+    ],
+    "ectsText": "210 ECTS (Bachelor mit Praxissemester)",
+    "semestersText": "7 Semester (B.Sc.)",
+    "metaTitle": "FH Kiel Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Fachhochschule Kiel Modulhandbuch online analysieren: Förde-IT, Praktische Informatik, Software Engineering und ECTS-Studienverlaufsplan.",
+    "heroBadge": "FH Kiel • Förde IT",
+    "heroTitle": "FH Kiel: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere Informatik direkt an der Kieler Förde: Praxisnah, teamorientiert und eng mit den norddeutschen IT-Dienstleistern und Behörden verzahnt.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Programmierung I+II",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Software Engineering & Architektur",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "IT-Sicherheit & Kryptographie",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxissemester im Industrieunternehmen (20 Wochen)",
+        "ects": 30,
+        "turnus": "WiSe / SoSe",
+        "category": "Praxis"
+      },
+      {
+        "name": "Bachelorarbeit & Kolloquium",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Software Architecture & Cloud",
+      "IT-Sicherheit & Forensik",
+      "Web- & Mobile Engineering"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Developer Schleswig-Holstein",
+        "salaryRange": "54.000 € – 78.000 €",
+        "demand": "Hoch"
+      },
+      {
+        "role": "IT Security Specialist",
+        "salaryRange": "56.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das Praxissemester erfordert frühe Abstimmung mit regionalen Arbeitgebern in Schleswig-Holstein oder Hamburg."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist Kiel attraktiv für IT-Studierende?",
+        "answer": "Große Arbeitgeber wie Dataport (IT für die öffentliche Hand), TK und die maritime Industrie bieten hervorragende Karrierechancen."
+      }
+    ]
+  },
+  {
+    "slug": "fh-salzburg",
+    "university": "Fachhochschule Salzburg",
+    "shortUni": "FH Salzburg",
+    "city": "Puch bei Hallein / Salzburg (Österreich)",
+    "program": "Informationstechnik & System-Management",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "FH Salzburg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "FH Salzburg Modulhandbuch analysieren: Campus Urstein, Cisco Netzwerktechnik, Cloud Infrastruktur und ECTS-Studienverlaufsplan.",
+    "heroBadge": "FH Salzburg • Campus Urstein",
+    "heroTitle": "FH Salzburg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Moderne IT-Ausbildung am Campus Urstein mit starkem Fokus auf Netzwerktechnologien, Cloud-Infrastrukturen und Smart Systems.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Programmierung I",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Netzwerktechnik & Routing (Cisco Standard)",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Cloud Infrastructure & Virtualisierung",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Praxisprojekt System-Management Salzburg",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Projekt"
+      },
+      {
+        "name": "Bachelorarbeit & Verteidigung",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Netzwerktechnik & Cisco CCNA",
+      "Cloud Infrastructure & DevOps",
+      "Cyber Security"
+    ],
+    "careerPaths": [
+      {
+        "role": "Systems & Cloud Engineer (Salzburg/Bayern)",
+        "salaryRange": "52.000 € – 75.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Network Security Administrator",
+        "salaryRange": "50.000 € – 74.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Hands-on-Netzwerklabore verlangen eigenständige Übungszeiten an realen Routern und Switchen."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Zertifizierungen können an der FH Salzburg erworben werden?",
+        "answer": "Das Curriculum bereitet direkt auf internationale Industriezertifikate wie Cisco CCNA vor."
+      }
+    ]
+  },
+  {
+    "slug": "supsi-schweiz",
+    "university": "Scuola universitaria professionale della Svizzera italiana (SUPSI)",
+    "shortUni": "SUPSI Schweiz",
+    "city": "Lugano / Manno (Tessin, Schweiz)",
+    "program": "Ingegneria informatica & Cyber Security",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (90 / 120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor)",
+    "semestersText": "6 Semester (B.Sc.)",
+    "metaTitle": "SUPSI Schweiz Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "SUPSI Schweiz Modulhandbuch online analysieren: Campus Est Lugano, Ingegneria informatica, Tessin Tech Hub und ECTS-Studienverlaufsplan.",
+    "heroBadge": "SUPSI • Campus Est Lugano",
+    "heroTitle": "SUPSI Schweiz: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Spitzenausbildung in Ingegneria informatica am neuen Campus Est Lugano-Viganello: Brückenkopf zwischen Schweizer Präzision und italienischer Dynamik.",
+    "keyModules": [
+      {
+        "name": "Analisi matematica & Programmazione",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Ingegneria del software & Architetture",
+        "ects": 16,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Sicurezza informatica & Crittografia",
+        "ects": 15,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Progetto interdisciplinare SUPSI Lugano",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Projekt"
+      },
+      {
+        "name": "Tesi di Bachelor & Discussione",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Ingegneria del software",
+      "Sicurezza informatica & Cloud",
+      "Intelligenza artificiale"
+    ],
+    "careerPaths": [
+      {
+        "role": "Software Engineer Ticino / Svizzera",
+        "salaryRange": "92.000 CHF – 125.000 CHF",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Security Architect (Lugano Financial Hub)",
+        "salaryRange": "95.000 CHF – 130.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Lehrveranstaltungen finden auf Italienisch und Englisch statt – bilinguale Kompetenz wird vorausgesetzt."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Bedeutung hat der Campus Est Lugano?",
+        "answer": "Der moderne Campus Est vereint SUPSI DTI und USI Fakultät für Informatik zu einem führenden Schweizer Forschungszentrum."
+      }
+    ]
+  },
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {
