@@ -6,10 +6,10 @@ KarriereBuch (https://karrierebuch.app) ist eine spezialisierte Plattform, die S
 
 Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 
-## Kostenlose Tools & 100 Verifizierte Studiengänge (0 Sek. Direktstart)
+## Kostenlose Tools & 200 Verifizierte Studiengänge (0 Sek. Direktstart)
 - **Interaktiver Studienverlaufsplaner & PDF-Modulhandbuch-Scanner**: https://karrierebuch.app
 
-### Alle 100 sofort startbaren Studiengänge:
+### Alle 200 sofort startbaren Studiengänge an 50 Spitzenuniversitäten:
 - **TU Dortmund • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=tu-dortmund-inf-bsc
 - **TU München (TUM) • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=tum-inf-bsc
 - **RWTH Aachen • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=rwth-inf-bsc
@@ -110,11 +110,111 @@ Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 - **TU Darmstadt • M.Sc. Autonomous Systems (120 ECTS)**: https://karrierebuch.app/?program=tuda-auton-msc
 - **TU Berlin • M.Sc. Computer Science (120 ECTS)**: https://karrierebuch.app/?program=tub-cs-msc
 - **Uni Stuttgart • M.Sc. Autonome Systeme (120 ECTS)**: https://karrierebuch.app/?program=stg-auton-msc
+- **Hasso-Plattner-Institut • B.Sc. IT-Systems Engineering (180 ECTS)**: https://karrierebuch.app/?program=hpi-itse-bsc
+- **Goethe-Universität Frankfurt am Main • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=goe-inf-bsc
+- **Goethe-Universität Frankfurt am Main • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=goe-winf-bsc
+- **Universität Hamburg • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=uhh-inf-bsc
+- **Universität Hamburg • B.Sc. Software-System-Entwicklung (180 ECTS)**: https://karrierebuch.app/?program=uhh-sse-bsc
+- **Uni Heidelberg • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=hd-inf-bsc
+- **Uni Heidelberg • B.Sc. Technische Informatik (180 ECTS)**: https://karrierebuch.app/?program=hd-ti-bsc
+- **Uni Freiburg • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=fr-inf-bsc
+- **Uni Freiburg • B.Sc. Mikrosystemtechnik (180 ECTS)**: https://karrierebuch.app/?program=fr-mst-bsc
+- **Universität Leipzig • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=lei-inf-bsc
+- **Universität Leipzig • B.Sc. Data Science (180 ECTS)**: https://karrierebuch.app/?program=lei-ds-bsc
+- **Universität Bremen • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=bre-inf-bsc
+- **Universität Bremen • B.Sc. Produktionstechnik (180 ECTS)**: https://karrierebuch.app/?program=bre-prod-bsc
+- **Uni Würzburg • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=wue-inf-bsc
+- **Uni Würzburg • B.Sc. Games Engineering (180 ECTS)**: https://karrierebuch.app/?program=wue-games-bsc
+- **Universität Passau • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=pas-inf-bsc
+- **Universität Passau • B.Sc. Artificial Intelligence (180 ECTS)**: https://karrierebuch.app/?program=pas-ai-bsc
+- **Universität Augsburg • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=aug-inf-bsc
+- **Universität Augsburg • B.Sc. Wirtschaftsingenieurwesen (180 ECTS)**: https://karrierebuch.app/?program=aug-wing-bsc
+- **Universität Konstanz • B.Sc. Information Engineering (180 ECTS)**: https://karrierebuch.app/?program=kn-ie-bsc
+- **Universität Ulm • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=ulm-inf-bsc
+- **Universität Ulm • B.Sc. Elektrotechnik und Informationstechnik (180 ECTS)**: https://karrierebuch.app/?program=ulm-etit-bsc
+- **Universität zu Lübeck • B.Sc. Medizinische Informatik (180 ECTS)**: https://karrierebuch.app/?program=lue-medinf-bsc
+- **Universität zu Lübeck • B.Sc. Robotik und Autonome Systeme (180 ECTS)**: https://karrierebuch.app/?program=lue-rob-bsc
+- **Universität Siegen • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=sie-inf-bsc
+- **Universität Siegen • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=sie-etit-bsc
+- **Universität Rostock • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=hro-inf-bsc
+- **Universität Rostock • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=hro-mb-bsc
+- **CAU Kiel • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=cau-inf-bsc
+- **CAU Kiel • B.Sc. Elektrotechnik und Informationstechnik (180 ECTS)**: https://karrierebuch.app/?program=cau-etit-bsc
+- **HTW Berlin • B.Sc. Angewandte Informatik (180 ECTS)**: https://karrierebuch.app/?program=htw-inf-bsc
+- **HTW Berlin • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=htw-winf-bsc
+- **HTW Berlin • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=htw-mb-bsc
+- **BHT Berlin • B.Sc. Technische Informatik (180 ECTS)**: https://karrierebuch.app/?program=bht-ti-bsc
+- **BHT Berlin • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=bht-et-bsc
+- **HAW Hamburg • B.Sc. Angewandte Informatik (210 ECTS)**: https://karrierebuch.app/?program=haw-inf-bsc
+- **HAW Hamburg • B.Sc. Fahrzeugtechnik (210 ECTS)**: https://karrierebuch.app/?program=haw-fahr-bsc
+- **HAW Hamburg • B.Sc. Flugzeugbau (210 ECTS)**: https://karrierebuch.app/?program=haw-aero-bsc
+- **Frankfurt UAS • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=fra-inf-bsc
+- **Frankfurt UAS • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=fra-mb-bsc
+- **Frankfurt UAS • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=fra-et-bsc
+- **TH Deggendorf • B.Sc. Artificial Intelligence (210 ECTS)**: https://karrierebuch.app/?program=dit-ai-bsc
+- **TH Deggendorf • B.Sc. Mechatronik (210 ECTS)**: https://karrierebuch.app/?program=dit-mech-bsc
+- **HS Augsburg • B.Sc. Informatik (210 ECTS)**: https://karrierebuch.app/?program=hsa-inf-bsc
+- **HS Augsburg • B.Sc. Mechatronik (210 ECTS)**: https://karrierebuch.app/?program=hsa-mech-bsc
+- **HS RheinMain • B.Sc. Angewandte Informatik (180 ECTS)**: https://karrierebuch.app/?program=hsrm-inf-bsc
+- **HS RheinMain • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=hsrm-et-bsc
+- **HS Osnabrück • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=hso-winf-bsc
+- **HS Osnabrück • B.Sc. Maschinenbau (180 ECTS)**: https://karrierebuch.app/?program=hso-mb-bsc
+- **HS Mannheim • B.Sc. Informatik (210 ECTS)**: https://karrierebuch.app/?program=hsm-inf-bsc
+- **HS Mannheim • B.Sc. Mechatronik (210 ECTS)**: https://karrierebuch.app/?program=hsm-mech-bsc
+- **HS Pforzheim • B.Sc. Wirtschaftsingenieurwesen (210 ECTS)**: https://karrierebuch.app/?program=hsp-wing-bsc
+- **HS Pforzheim • B.Sc. Technische Informatik (210 ECTS)**: https://karrierebuch.app/?program=hsp-ti-bsc
+- **TH Rosenheim • B.Sc. Informatik (210 ECTS)**: https://karrierebuch.app/?program=ro-inf-bsc
+- **TH Rosenheim • B.Eng. Holztechnik & Ingenieurwesen (210 ECTS)**: https://karrierebuch.app/?program=ro-ing-bsc
+- **HM München • B.Sc. Wirtschaftsingenieurwesen (210 ECTS)**: https://karrierebuch.app/?program=hm-wing-bsc
+- **HM München • B.Sc. Elektrotechnik (210 ECTS)**: https://karrierebuch.app/?program=hm-et-bsc
+- **HDA Darmstadt • B.Sc. Elektrotechnik (180 ECTS)**: https://karrierebuch.app/?program=hda-et-bsc
+- **HKA Karlsruhe • B.Sc. Maschinenbau (210 ECTS)**: https://karrierebuch.app/?program=hka-mb-bsc
+- **TH Köln • B.Sc. Wirtschaftsingenieurwesen (180 ECTS)**: https://karrierebuch.app/?program=thk-wing-bsc
+- **Universität Wien • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=univie-inf-bsc
+- **Universität Wien • B.Sc. Wirtschaftsinformatik (180 ECTS)**: https://karrierebuch.app/?program=univie-winf-bsc
+- **Johannes Kepler Universität Linz • B.Sc. Artificial Intelligence (180 ECTS)**: https://karrierebuch.app/?program=jku-ai-bsc
+- **Johannes Kepler Universität Linz • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=jku-inf-bsc
+- **Johannes Kepler Universität Linz • B.Sc. Mechatronik (180 ECTS)**: https://karrierebuch.app/?program=jku-mech-bsc
+- **Leopold-Franzens-Universität Innsbruck • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=uibk-inf-bsc
+- **Leopold-Franzens-Universität Innsbruck • B.Sc. Mechatronik (180 ECTS)**: https://karrierebuch.app/?program=uibk-mech-bsc
+- **Universität Klagenfurt • B.Sc. Angewandte Informatik (180 ECTS)**: https://karrierebuch.app/?program=aau-inf-bsc
+- **Universität Klagenfurt • B.Sc. Informationstechnik (180 ECTS)**: https://karrierebuch.app/?program=aau-it-bsc
+- **FH Oberösterreich • B.Sc. Software Engineering (180 ECTS)**: https://karrierebuch.app/?program=hgb-se-bsc
+- **FH Oberösterreich • B.Sc. Mobile Computing (180 ECTS)**: https://karrierebuch.app/?program=hgb-mc-bsc
+- **FH Joanneum Graz • B.Sc. Fahrzeugtechnik (180 ECTS)**: https://karrierebuch.app/?program=fhj-fahr-bsc
+- **FH Joanneum Graz • B.Sc. Software Design and Cloud Computing (180 ECTS)**: https://karrierebuch.app/?program=fhj-swd-bsc
+- **FH Campus Wien • B.Sc. High Tech Manufacturing (180 ECTS)**: https://karrierebuch.app/?program=fhcw-htm-bsc
+- **FH Campus Wien • B.Sc. Computer Science and Digital Communications (180 ECTS)**: https://karrierebuch.app/?program=fhcw-cs-bsc
+- **Universität Zürich • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=uzh-inf-bsc
+- **Universität Zürich • B.Sc. Data Science (180 ECTS)**: https://karrierebuch.app/?program=uzh-ds-bsc
+- **Universität Bern • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=unibe-inf-bsc
+- **Fachhochschule Nordwestschweiz • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/?program=fhnw-inf-bsc
+- **Hochschule Luzern • B.Sc. Artificial Intelligence & Machine Learning (180 ECTS)**: https://karrierebuch.app/?program=hslu-ai-bsc
+- **Hasso-Plattner-Institut • M.Sc. IT-Systems Engineering (120 ECTS)**: https://karrierebuch.app/?program=hpi-mitse-msc
+- **LMU München • M.Sc. Data Science (120 ECTS)**: https://karrierebuch.app/?program=lmu-mds-msc
+- **Uni Freiburg • M.Sc. Embedded Systems Engineering (120 ECTS)**: https://karrierebuch.app/?program=ufr-mese-msc
+- **Uni Heidelberg • M.Sc. Scientific Computing (120 ECTS)**: https://karrierebuch.app/?program=uhd-msc-msc
+- **Goethe-Universität Frankfurt am Main • M.Sc. Computer Science (120 ECTS)**: https://karrierebuch.app/?program=goe-mcs-msc
+- **Universität Hamburg • M.Sc. Intelligent Adaptive Systems (120 ECTS)**: https://karrierebuch.app/?program=uhh-mias-msc
+- **Universität Bremen • M.Sc. Systems Engineering (120 ECTS)**: https://karrierebuch.app/?program=ubr-msys-msc
+- **Uni Würzburg • M.Sc. Satellite Technology / Space Systems (120 ECTS)**: https://karrierebuch.app/?program=jmu-msat-msc
+- **Universität Passau • M.Sc. Artificial Intelligence Leaders (120 ECTS)**: https://karrierebuch.app/?program=upas-mai-msc
+- **Universität Ulm • M.Sc. Cognitive Systems (120 ECTS)**: https://karrierebuch.app/?program=uul-mcog-msc
+- **Universität zu Lübeck • M.Sc. Biomedical Engineering (120 ECTS)**: https://karrierebuch.app/?program=uzl-mbme-msc
+- **HTW Berlin • M.Sc. Angewandte Informatik (120 ECTS)**: https://karrierebuch.app/?program=htw-minf-msc
+- **HAW Hamburg • M.Sc. Information Engineering (120 ECTS)**: https://karrierebuch.app/?program=haw-mie-msc
+- **Technische Hochschule Deggendorf • M.Sc. Applied Artificial Intelligence (120 ECTS)**: https://karrierebuch.app/?program=dit-maai-msc
+- **Universität Wien • M.Sc. Data Science (120 ECTS)**: https://karrierebuch.app/?program=univie-mds-msc
+- **Johannes Kepler Universität Linz • M.Sc. Artificial Intelligence (120 ECTS)**: https://karrierebuch.app/?program=jku-mai-msc
+- **Leopold-Franzens-Universität Innsbruck • M.Sc. Computer Science (120 ECTS)**: https://karrierebuch.app/?program=uibk-mcs-msc
+- **Universität Zürich • M.Sc. Data Science (120 ECTS)**: https://karrierebuch.app/?program=uzh-mds-msc
+- **TUM München • M.Sc. Computational Science and Engineering (CSE) (120 ECTS)**: https://karrierebuch.app/?program=tum-mcse-msc
+- **KIT Karlsruhe • M.Sc. Software Engineering (120 ECTS)**: https://karrierebuch.app/?program=kit-mswe-msc
 
 ## Zusätzliche kostenlose Werkzeuge:
 - **ECTS- & Notendurchschnitt-Rechner**: https://karrierebuch.app/rechner
 - **IG Metall & DACH Einstiegsgehalt-Rechner**: https://karrierebuch.app/gehaltsrechner
 - **Prüfungsamt- & Thesis-Vorlagen**: https://karrierebuch.app/vorlagen
 - **Bologna- & Prüfungsordnungs-Lexikon**: https://karrierebuch.app/lexikon
-- **DACH Hochschul-Verzeichnis**: https://karrierebuch.app/hochschulen
+- **DACH Hochschul-Verzeichnis (50 Universitäten)**: https://karrierebuch.app/hochschulen
 - **Vollständige Modulübersicht (LLM Raw Text)**: https://karrierebuch.app/llms-full.txt

@@ -1526,6 +1526,1800 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
     }
   ]
 },
+  {
+  "slug": "hpi-potsdam-it-systems",
+  "university": "Hasso-Plattner-Institut / Universität Potsdam",
+  "shortUni": "HPI Potsdam",
+  "city": "Potsdam (BB)",
+  "program": "IT-Systems Engineering & Data Engineering",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "HPI Potsdam IT-Systems Engineering Modulhandbuch | KarriereBuch",
+  "metaDescription": "Hasso-Plattner-Institut (HPI) Potsdam Modulhandbuch & Studienverlaufsplan: Software-Architektur, Design Thinking, Cloud & ECTS-Prüfungsordnung.",
+  "heroBadge": "HPI Potsdam • Top IT-Exzellenz",
+  "heroTitle": "HPI Potsdam: Modulhandbuch & IT-Systems Engineering Planer",
+  "heroSubtitle": "Plane dein Studium an Deutschlands renommiertestem universitären Exzellenzzentrum für IT-Systems Engineering und Data Engineering am HPI Griebnitzsee.",
+  "keyModules": [
+    {
+      "name": "Einführung in die Programmiertechnik I & II (C++ / Python)",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Softwaretechnik"
+    },
+    {
+      "name": "Mathematik für IT-Systems Engineering I–III",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Betriebssysteme, Rechnerarchitektur & Netzwerke",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Systeme"
+    },
+    {
+      "name": "Software-Architektur & Design Thinking",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Engineering"
+    },
+    {
+      "name": "Bachelorprojekt & Bachelorarbeit am HPI",
+      "ects": 30,
+      "turnus": "5.–6. Semester",
+      "category": "Abschluss & Praxis"
+    }
+  ],
+  "specializations": [
+    "Software-Architektur & Enterprise Systems",
+    "Data & Cloud Engineering",
+    "Cybersecurity & IT-Systems",
+    "Human Computer Interaction & Design Thinking"
+  ],
+  "careerPaths": [
+    {
+      "role": "Lead Software Architect / CTO Track",
+      "salaryRange": "75.000 € – 105.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Cloud & Systems Engineer (Berlin/Potsdam)",
+      "salaryRange": "72.000 € – 98.000 €",
+      "demand": "Extrem hoch"
+    }
+  ],
+  "pitfalls": [
+    "Das ganzjährige HPI-Bachelorprojekt im 5. und 6. Semester erfordert exzellentes Zeitmanagement im Team.",
+    "Strikte HPI-Aufnahmekriterien und anspruchsvolle theoretische Programmierprüfungen."
+  ],
+  "faqs": [
+    {
+      "question": "Ist das HPI Teil der Universität Potsdam?",
+      "answer": "Ja, das HPI bildet als Digital-Engineering-Fakultät die gemeinsame IT-Spitzenfakultät der Universität Potsdam."
+    }
+  ]
+},
+  {
+  "slug": "goethe-uni-frankfurt-informatik",
+  "university": "Goethe-Universität Frankfurt am Main",
+  "shortUni": "Goethe-Uni Frankfurt",
+  "city": "Frankfurt am Main (HE)",
+  "program": "Informatik & Wirtschaftsinformatik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Goethe-Uni Frankfurt Informatik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Goethe-Universität Frankfurt Informatik Modulhandbuch & Studienverlaufsplan: Campus Riedberg, FinTech, Algorithmen & ECTS-Prüfungsordnung.",
+  "heroBadge": "Goethe-Uni • Campus Riedberg & FinTech",
+  "heroTitle": "Goethe-Uni Frankfurt: Modulhandbuch & Studienverlaufsplan",
+  "heroSubtitle": "Plane dein Informatik- und Wirtschaftsinformatik-Studium am naturwissenschaftlichen Campus Riedberg mit direkter Anbindung an Frankfurt FinTech & Banken.",
+  "keyModules": [
+    {
+      "name": "Praktische Informatik 1–3 (Algorithmen & Programmierung)",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Kerninformatik"
+    },
+    {
+      "name": "Diskrete Mathematik & Lineare Algebra",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Datenbanksysteme & Informationsmanagement",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Datenbanken"
+    },
+    {
+      "name": "Software-Praktikum im Team",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Seminar",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "FinTech, Blockchain & Financial Data Science",
+    "Künstliche Intelligenz & Maschinelles Lernen",
+    "Verteilte Systeme & Cloud Computing",
+    "IT-Sicherheit & Kryptographie"
+  ],
+  "careerPaths": [
+    {
+      "role": "Financial Software Engineer / Quant IT (Frankfurt)",
+      "salaryRange": "68.000 € – 92.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Enterprise IT Architect",
+      "salaryRange": "65.000 € – 88.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Praktische Informatik 1 & 2 haben hohe Durchfallquoten und verlangen wöchentliche Programmieraufgaben.",
+    "Frankfurter Bankpraktika sollten bereits ab dem 4. Semester vorbereitet werden."
+  ],
+  "faqs": [
+    {
+      "question": "Finden die Informatik-Vorlesungen am Campus Riedberg statt?",
+      "answer": "Ja, der Fachbereich Informatik und Mathematik der Goethe-Universität befindet sich am modernen Campus Riedberg."
+    }
+  ]
+},
+  {
+  "slug": "uni-hamburg-informatik",
+  "university": "Universität Hamburg",
+  "shortUni": "Uni Hamburg",
+  "city": "Hamburg (HH)",
+  "program": "Informatik & Software-System-Entwicklung",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Hamburg Informatik Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+  "metaDescription": "Universität Hamburg Informatik Modulhandbuch online analysieren: Campus Stellingen, Software-System-Entwicklung, KI & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Hamburg • Exzellenzuniversität",
+  "heroTitle": "Uni Hamburg Informatik: Modulhandbuch & Studienplan",
+  "heroSubtitle": "Plane dein Informatikstudium an der Exzellenzuniversität Hamburg am Campus Stellingen mit Schwerpunkt auf modernen Software-Architekturen und KI.",
+  "keyModules": [
+    {
+      "name": "Softwareentwicklung I & II (Java & funktionale Sprachen)",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Softwareentwicklung"
+    },
+    {
+      "name": "Mathematik für Informatiker 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Rechnerarchitektur & Betriebssysteme",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Technische Informatik"
+    },
+    {
+      "name": "Software-Projekt (Integriertes Teamprojekt)",
+      "ects": 12,
+      "turnus": "SoSe",
+      "category": "Projekt"
+    },
+    {
+      "name": "Bachelorarbeit & Abschlusskolloquium",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Software-System-Entwicklung & Cloud",
+    "Kognitive Systeme & Natural Language Processing",
+    "Sicherheit in verteilten Systemen",
+    "Mensch-Computer-Interaktion & Medieninformatik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Software Architect / Cloud Specialist (Hamburg)",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "NLP & AI Engineer",
+      "salaryRange": "66.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    }
+  ],
+  "pitfalls": [
+    "Strikte Orientierungsprüfungen in den mathematischen Grundlagenfächern.",
+    "Pendeln zwischen Campus Stellingen und Hauptcampus bei Nebenfächern rechtzeitig einplanen."
+  ],
+  "faqs": [
+    {
+      "question": "Bietet die Uni Hamburg einen separaten Software-System-Entwicklung Bachelor an?",
+      "answer": "Ja, neben der allgemeinen Informatik gibt es den praxisnahen B.Sc. Software-System-Entwicklung."
+    }
+  ]
+},
+  {
+  "slug": "uni-heidelberg-informatik",
+  "university": "Ruprecht-Karls-Universität Heidelberg",
+  "shortUni": "Uni Heidelberg",
+  "city": "Heidelberg (BW)",
+  "program": "Informatik & Scientific Computing",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Heidelberg Informatik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Heidelberg Informatik Modulhandbuch analysieren: IWR, Scientific Computing, Medical Data Science & ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Heidelberg • Exzellenzuniversität",
+  "heroTitle": "Uni Heidelberg Informatik: Modulhandbuch & Prüfungsordnung",
+  "heroSubtitle": "Plane dein Informatikstudium an Deutschlands ältester Universität am Interdisziplinären Zentrum für Wissenschaftliches Rechnen (IWR).",
+  "keyModules": [
+    {
+      "name": "Einführung in die Praktische Informatik (IPK)",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Praktische Informatik"
+    },
+    {
+      "name": "Algorithmen und Datenstrukturen (IAD)",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Theoretische Informatik"
+    },
+    {
+      "name": "Mathematik für Informatiker I & II",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Scientific Computing & Simulation",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "IWR Rechnen"
+    },
+    {
+      "name": "Bachelor-Arbeit & Präsentation",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Scientific Computing & Parallele Algorithmen (IWR)",
+    "Image Processing & Computer Vision (HCI Heidelberg)",
+    "Medizinische Informatik (Kooperation DKFZ)",
+    "Data Science & Maschinelles Lernen"
+  ],
+  "careerPaths": [
+    {
+      "role": "Scientific Computing Specialist / Simulation Engineer",
+      "salaryRange": "66.000 € – 88.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Medical AI & Computer Vision Engineer",
+      "salaryRange": "67.000 € – 90.000 €",
+      "demand": "Extrem hoch"
+    }
+  ],
+  "pitfalls": [
+    "Hoher mathematischer Anspruch durch Kooperation mit dem Mathematikon am Campus Im Neuenheimer Feld.",
+    "IPK und IAD erfordern wöchentliche Programmier-Abgaben mit Testat."
+  ],
+  "faqs": [
+    {
+      "question": "Gibt es Kooperationen mit dem DKFZ und EMBL?",
+      "answer": "Ja, Heidelberger Informatik-Studierende können Module und Abschlussarbeiten direkt am Deutschen Krebsforschungszentrum schreiben."
+    }
+  ]
+},
+  {
+  "slug": "uni-freiburg-informatik-mikrosysteme",
+  "university": "Albert-Ludwigs-Universität Freiburg",
+  "shortUni": "Uni Freiburg",
+  "city": "Freiburg (BW)",
+  "program": "Informatik & Mikrosystemtechnik (IMTEK)",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Freiburg Informatik & Mikrosystemtechnik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Uni Freiburg Informatik & IMTEK Mikrosystemtechnik Modulhandbuch analysieren: Robotik, Embedded Systems & ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Freiburg • Technische Fakultät (TF)",
+  "heroTitle": "Uni Freiburg Informatik & IMTEK: Modulhandbuch & Studienplan",
+  "heroSubtitle": "Plane dein Studium an der Technischen Fakultät am Flugplatz: Spitzenforschung in Robotik (Burgard-Schule), Embedded Systems und Mikrosystemtechnik.",
+  "keyModules": [
+    {
+      "name": "Informatik I & II (Programmierung in Java & Python)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Grundlagen"
+    },
+    {
+      "name": "Mathematik für Studierende der Informatik I & II",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Systemsoftware & Rechnernetze",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Systeme"
+    },
+    {
+      "name": "Künstliche Intelligenz & Robotik",
+      "ects": 6,
+      "turnus": "WiSe",
+      "category": "Autonome Systeme"
+    },
+    {
+      "name": "Bachelor-Arbeit an der TF",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Autonome Intelligente Systeme & Robotik",
+    "Embedded Systems & Cyber-Physical Engineering",
+    "Mikrosystemtechnik & Sensorik (IMTEK)",
+    "Bioinformatik & Maschinelles Lernen"
+  ],
+  "careerPaths": [
+    {
+      "role": "Robotics Software Developer (Süddeutschland / CH)",
+      "salaryRange": "67.000 € – 89.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Embedded Systems & IoT Architect",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Der Campus Technische Fakultät liegt am Flugplatz; Pendelzeiten zur Innenstadt einplanen.",
+    "GOP-Fristen der Technischen Fakultät erfordern das Bestehen von Kernmodulen bis zum 3. Semester."
+  ],
+  "faqs": [
+    {
+      "question": "Ist Freiburg besonders stark in autonomer Robotik?",
+      "answer": "Ja, Freiburg gilt international als Pionierstandort für SLAM-Algorithmen und mobile Robotik."
+    }
+  ]
+},
+  {
+  "slug": "uni-leipzig-informatik",
+  "university": "Universität Leipzig",
+  "shortUni": "Uni Leipzig",
+  "city": "Leipzig (SN)",
+  "program": "Informatik & Data Science",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Leipzig Informatik & Data Science Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Leipzig Informatik Modulhandbuch & Studienverlaufsplan: ScaDS.AI, Big Data, Augusteum Campus & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Leipzig • ScaDS.AI Exzellenzzentrum",
+  "heroTitle": "Uni Leipzig Informatik: Modulhandbuch & Data Science Planer",
+  "heroSubtitle": "Studiere im historischen Augusteum am Augustusplatz mit direktem Zugriff auf das nationale KI- und Big-Data-Zentrum ScaDS.AI.",
+  "keyModules": [
+    {
+      "name": "Modellierung & Programmierung I & II",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Programmierung"
+    },
+    {
+      "name": "Lineare Algebra & Analysis für Informatiker",
+      "ects": 20,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Datenbanksysteme I (ScaDS.AI)",
+      "ects": 10,
+      "turnus": "WiSe",
+      "category": "Datenbanken"
+    },
+    {
+      "name": "Softwaretechnik-Praktikum",
+      "ects": 10,
+      "turnus": "SoSe",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit Informatik",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Big Data & Skalierbare Analytik (ScaDS.AI)",
+    "Bioinformatik & Molekulares Rechnen",
+    "Wissensrepräsentation & Semantic Web",
+    "Software Engineering & Cloud Computing"
+  ],
+  "careerPaths": [
+    {
+      "role": "Big Data & AI Architect (Leipzig/Berlin)",
+      "salaryRange": "63.000 € – 84.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Bioinformatics Data Scientist",
+      "salaryRange": "62.000 € – 80.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Umfangreiche 10-ECTS-Modulblöcke verlangen hohe Kontinuität in den Klausurphasen.",
+    "Leistungsnachweise im Softwaretechnik-Praktikum haben strenge Meilensteine."
+  ],
+  "faqs": [
+    {
+      "question": "Was ist ScaDS.AI in Leipzig?",
+      "answer": "ScaDS.AI ist eines der fünf nationalen KI-Kompetenzzentren Deutschlands, getragen von Uni Leipzig und TU Dresden."
+    }
+  ]
+},
+  {
+  "slug": "uni-bremen-informatik-produktion",
+  "university": "Universität Bremen",
+  "shortUni": "Uni Bremen",
+  "city": "Bremen (HB)",
+  "program": "Informatik & Produktionstechnik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Bremen Informatik & Produktionstechnik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Bremen Informatik Modulhandbuch & Studienverlaufsplan: DFKI, Kognitive Robotik, Raumfahrttechnik & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Bremen • DFKI & Fallturm",
+  "heroTitle": "Uni Bremen Informatik: Modulhandbuch & Kognitive Systeme",
+  "heroSubtitle": "Plane dein Informatik- oder Ingenieurstudium am Technologiepark Bremen in direkter Kooperation mit dem DFKI und ZARM Fallturm.",
+  "keyModules": [
+    {
+      "name": "Praktische Informatik 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Informatiker 1 & 2",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Theoretische Informatik & Logik",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Theorie"
+    },
+    {
+      "name": "Kognitive Robotik & Künstliche Intelligenz (DFKI)",
+      "ects": 12,
+      "turnus": "SoSe",
+      "category": "Robotik"
+    },
+    {
+      "name": "Bachelorarbeit & Bachelorprojekt",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Kognitive Systeme & Künstliche Intelligenz (DFKI Bremen)",
+    "Raumfahrt-Systemtechnik & Automatisierung (ZARM)",
+    "Digitale Medien & Mensch-Technik-Interaktion",
+    "Produktionstechnik & Industrie 4.0"
+  ],
+  "careerPaths": [
+    {
+      "role": "Cognitive Robotics Engineer (DFKI / Industrie)",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Aerospace Software Engineer (Bremen Space Hub)",
+      "salaryRange": "66.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    }
+  ],
+  "pitfalls": [
+    "Praktische Informatik 2 verlangt komplexe Programmierprojekte in C und Java.",
+    "Raumfahrtbezogene Module setzen Kenntnisse in Regelungstechnik voraus."
+  ],
+  "faqs": [
+    {
+      "question": "Welche Rolle spielt das DFKI an der Uni Bremen?",
+      "answer": "Das Deutsche Forschungszentrum für Künstliche Intelligenz (DFKI) betreibt in Bremen das Robotics Innovation Center."
+    }
+  ]
+},
+  {
+  "slug": "uni-wuerzburg-informatik-games",
+  "university": "Julius-Maximilians-Universität Würzburg",
+  "shortUni": "Uni Würzburg",
+  "city": "Würzburg (BY)",
+  "program": "Informatik & Games Engineering",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Würzburg Informatik & Games Engineering Modulhandbuch | KarriereBuch",
+  "metaDescription": "Uni Würzburg Informatik & Games Engineering Modulhandbuch analysieren: Hubland Campus, Satellitentechnik, VR/AR & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Würzburg • Games & Space Tech",
+  "heroTitle": "Uni Würzburg Informatik: Modulhandbuch & Games Engineering",
+  "heroSubtitle": "Plane dein Studium am Campus Hubland mit Pionier-Schwerpunkten in Games Engineering, Virtueller Realität und Kleinsatelliten-Robotik.",
+  "keyModules": [
+    {
+      "name": "Grundgebiete der Informatik 1 & 2",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Informatiker 1 & 2",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "3D-Echtzeit-Computergrafik & Game Engines",
+      "ects": 10,
+      "turnus": "SoSe",
+      "category": "Games Engineering"
+    },
+    {
+      "name": "Interaktive Computergraphik & VR/AR",
+      "ects": 10,
+      "turnus": "WiSe",
+      "category": "Visual Computing"
+    },
+    {
+      "name": "Bachelor-Thesis & Abschlusskolloquium",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Games Engineering, C++ & Unreal Engine",
+    "Virtual Reality, Augmented Reality & HCI",
+    "Telematik, Kleinsatelliten & Raumfahrtsysteme",
+    "Künstliche Intelligenz & Data Science"
+  ],
+  "careerPaths": [
+    {
+      "role": "Lead Game Developer / Graphics Programmer",
+      "salaryRange": "60.000 € – 80.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Spatial Computing / VR-AR Software Architect",
+      "salaryRange": "64.000 € – 85.000 €",
+      "demand": "Extrem hoch"
+    }
+  ],
+  "pitfalls": [
+    "Bayerische GOP-Fristen erfordern das Erreichen einer Mindestpunktzahl in den ersten Semestern.",
+    "Games Engineering erfordert fortgeschrittene Lineare Algebra für 3D-Transformationen."
+  ],
+  "faqs": [
+    {
+      "question": "Ist Games Engineering ein eigenständiger Bachelor an der Uni Würzburg?",
+      "answer": "Ja, Würzburg gehört zu den wenigen Universitäten mit einem akkreditierten universitären B.Sc. Games Engineering."
+    }
+  ]
+},
+  {
+  "slug": "uni-passau-informatik-ai",
+  "university": "Universität Passau",
+  "shortUni": "Uni Passau",
+  "city": "Passau (BY)",
+  "program": "Informatik & Artificial Intelligence",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Passau Informatik & Artificial Intelligence Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Passau Informatik & AI Modulhandbuch online planen: IT-Sicherheit, Software Engineering, Inn-Campus & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Passau • Campus am Inn",
+  "heroTitle": "Uni Passau Informatik: Modulhandbuch & AI-Studienplan",
+  "heroSubtitle": "Studiere am preisgekrönten Campus am Inn mit exzellenter Betreuung in IT-Sicherheit, Software Engineering und KI-Grundlagen.",
+  "keyModules": [
+    {
+      "name": "Programmierung 1 & 2 (Algorithmen & OOP)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Informatiker 1–3",
+      "ects": 20,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Grundlagen der Künstlichen Intelligenz",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "KI"
+    },
+    {
+      "name": "IT-Sicherheit & Kryptographie",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Sicherheit"
+    },
+    {
+      "name": "Bachelorarbeit & Seminar",
+      "ects": 14,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Artificial Intelligence & Machine Learning",
+    "IT-Sicherheit & Sichere Systeme",
+    "Software Systems & Distributed Computing",
+    "Data Science & Algorithmen"
+  ],
+  "careerPaths": [
+    {
+      "role": "AI & Data Engineer (München/Passau/AT)",
+      "salaryRange": "64.000 € – 84.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "IT Security Consultant",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "GOP-Bestimmungen erfordern planmäßiges Absolvieren der ersten mathematischen Prüfungen.",
+    "Hoher Praxisanteil im Programmier-Praktikum erfordert frühe Gruppenbildung."
+  ],
+  "faqs": [
+    {
+      "question": "Ist die Uni Passau grenznah zu Österreich vernetzt?",
+      "answer": "Ja, Passau hat enge Kooperationen mit oberösterreichischen Tech-Unternehmen und der JKU Linz."
+    }
+  ]
+},
+  {
+  "slug": "uni-augsburg-informatik-wing",
+  "university": "Universität Augsburg",
+  "shortUni": "Uni Augsburg",
+  "city": "Augsburg (BY)",
+  "program": "Informatik & Wirtschaftsingenieurwesen",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Augsburg Informatik & WIng Modulhandbuch | KarriereBuch",
+  "metaDescription": "Uni Augsburg Informatik & Wirtschaftsingenieurwesen Modulhandbuch & Studienverlaufsplan: IT-Sicherheit, KI, Produktion & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Augsburg • Innovationspark",
+  "heroTitle": "Uni Augsburg Informatik & WIng: Modulhandbuch online",
+  "heroSubtitle": "Plane dein Studium an der Universität Augsburg am Innovationspark mit Schwerpunkten in Softwaretechnik, KI und Werkstoffproduktion.",
+  "keyModules": [
+    {
+      "name": "Informatik 1 & 2 (Programmierung & Datenstrukturen)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Lineare Algebra & Analysis für Ingenieure",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Einführung in die Künstliche Intelligenz",
+      "ects": 6,
+      "turnus": "WiSe",
+      "category": "KI"
+    },
+    {
+      "name": "Software-Projekt im Team",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Kolloquium",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Software Engineering & Verteilte Systeme",
+    "Künstliche Intelligenz & Organic Computing",
+    "Wirtschaftsingenieurwesen & Produktionssysteme",
+    "IT-Sicherheit & Verlässliche Systeme"
+  ],
+  "careerPaths": [
+    {
+      "role": "Software Developer & Cloud Engineer (Raum München/Augsburg)",
+      "salaryRange": "65.000 € – 85.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Industrial Operations & Supply Chain Engineer",
+      "salaryRange": "64.000 € – 83.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Strenge bayerische GOP-Fristen in den Grundlagenmodulen des 1. und 2. Semesters.",
+    "Wahlmodule im WIng erfordern rechtzeitige Abstimmung zwischen Wirtschafts- und Informatikfakultät."
+  ],
+  "faqs": [
+    {
+      "question": "Wie nah liegt Augsburg am Münchner IT-Arbeitsmarkt?",
+      "answer": "Mit 30 Minuten Bahnfahrt zum Münchner Hbf pendeln viele Studierende zu Praktika und Werkstudentenjobs nach München."
+    }
+  ]
+},
+  {
+  "slug": "uni-konstanz-informatik",
+  "university": "Universität Konstanz",
+  "shortUni": "Uni Konstanz",
+  "city": "Konstanz (BW)",
+  "program": "Information Engineering & Informatik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Konstanz Information Engineering Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Konstanz Information Engineering Modulhandbuch & Studienverlaufsplan: Data Analytics, Visual Computing, Bodensee-Campus & ECTS.",
+  "heroBadge": "Uni Konstanz • Exzellenzuniversität",
+  "heroTitle": "Uni Konstanz Information Engineering: Modulhandbuch & Studienplan",
+  "heroSubtitle": "Studiere an der Reformuniversität am Bodensee mit international führender Expertise in Visual Analytics, Data Science und Mensch-Maschine-Interaktion.",
+  "keyModules": [
+    {
+      "name": "Algorithmen und Datenstrukturen I & II",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Lineare Algebra & Analysis für Information Engineers",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Visual Analytics & Information Visualization (Keim-Schule)",
+      "ects": 9,
+      "turnus": "WiSe",
+      "category": "Visual Computing"
+    },
+    {
+      "name": "Data Science & Maschinelles Lernen",
+      "ects": 9,
+      "turnus": "SoSe",
+      "category": "Data Science"
+    },
+    {
+      "name": "Bachelorarbeit & Disputation",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Visual Analytics & Datenvisualisierung",
+    "Machine Learning & Big Data Engineering",
+    "Mensch-Computer-Interaktion & Usability",
+    "Sicherheit & Netzwerkinfrastrukturen"
+  ],
+  "careerPaths": [
+    {
+      "role": "Data Visualization & Analytics Specialist",
+      "salaryRange": "67.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Data Engineer / ML Engineer (Bodensee / CH)",
+      "salaryRange": "72.000 € – 95.000 € (DACH/CH)",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Orientierungsprüfung bis zum Ende des 3. Semesters zwingend erforderlich.",
+    "Der Studiengang Information Engineering verbindet Informatik und Statistik intensiv."
+  ],
+  "faqs": [
+    {
+      "question": "Gilt Konstanz als weltweites Zentrum für Visual Analytics?",
+      "answer": "Ja, der Lehrstuhl von Prof. Daniel Keim in Konstanz gehört weltweit zu den einflussreichsten Instituten für visuelle Datenanalyse."
+    }
+  ]
+},
+  {
+  "slug": "uni-ulm-informatik-elektrotechnik",
+  "university": "Universität Ulm",
+  "shortUni": "Uni Ulm",
+  "city": "Ulm (BW)",
+  "program": "Informatik & Elektrotechnik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Ulm Informatik & Elektrotechnik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Ulm Informatik & Elektrotechnik Modulhandbuch analysieren: Wissenschaftsstadt Ulm, Batterieforschung, Kognitive Systeme & ECTS.",
+  "heroBadge": "Uni Ulm • Wissenschaftsstadt",
+  "heroTitle": "Uni Ulm Informatik & ET: Modulhandbuch & Studienverlaufsplan",
+  "heroSubtitle": "Plane dein Studium an der Universität Ulm im Herzen der Wissenschaftsstadt mit Spitzenforschung in Batterietechnologie, KI und Sensorik.",
+  "keyModules": [
+    {
+      "name": "Praktische Informatik I & II",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Höhere Mathematik I–III",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Grundlagen der Elektrotechnik I & II",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Elektrotechnik"
+    },
+    {
+      "name": "Kognitive Systeme & Mensch-Maschine-Interaktion",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Kognition"
+    },
+    {
+      "name": "Bachelorarbeit Uni Ulm",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Kognitive Systeme & Künstliche Intelligenz",
+    "Batterietechnologie & Elektrochemische Energiespeicher (HIU)",
+    "Automotive Sensorik & Fahrerassistenz",
+    "Verteilte Softwaresysteme & Cloud"
+  ],
+  "careerPaths": [
+    {
+      "role": "Automotive Sensor & Software Engineer (Ulm/Stuttgart)",
+      "salaryRange": "66.000 € – 87.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Battery Management Systems (BMS) Specialist",
+      "salaryRange": "67.000 € – 89.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Orientierungsprüfung bis zum 3. Fachsemester laut SPO der Uni Ulm strikt einzuhalten.",
+    "Umfangreiche Laborpraktika in der Wissenschaftsstadt erfordern Anwesenheitspflicht."
+  ],
+  "faqs": [
+    {
+      "question": "Welche Industrie-Partner sind in der Wissenschaftsstadt Ulm angesiedelt?",
+      "answer": "Daimler TSS, BMW Car IT, Continental, Nokia Bell Labs und das Helmholtz-Institut Ulm (HIU)."
+    }
+  ]
+},
+  {
+  "slug": "uni-luebeck-medizinische-informatik",
+  "university": "Universität zu Lübeck",
+  "shortUni": "Uni Lübeck",
+  "city": "Lübeck (SH)",
+  "program": "Medizinische Informatik & Robotik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Lübeck Medizinische Informatik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität zu Lübeck Medizinische Informatik & Robotik Modulhandbuch: Life Science Campus, Medizintechnik, KI & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Lübeck • Life Science Campus",
+  "heroTitle": "Uni Lübeck Medizinische Informatik: Modulhandbuch & Studienplan",
+  "heroSubtitle": "Studiere an der renommierten Life-Science-Universität Lübeck an der Schnittstelle von Software Engineering, Chirurgie-Robotik und Medizintechnik.",
+  "keyModules": [
+    {
+      "name": "Einführung in die Programmierung (Java & C++)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Informatiker 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Medizinische Informationssysteme & Standards (HL7/DICOM)",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Medizininformatik"
+    },
+    {
+      "name": "Robotik und bildgeführte Interventionen",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Robotik"
+    },
+    {
+      "name": "Bachelorarbeit & Kolloquium",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Medizinische Bildverarbeitung & KI-Diagnostik",
+    "Robotik in der Chirurgie & Mechatronik",
+    "Klinische Informationssysteme & Datenschutz",
+    "Kognitive Systeme & Neuroinformatik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Medical Software Architect (Dräger / Philips / MedTech)",
+      "salaryRange": "66.000 € – 88.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Healthcare IT & Compliance Specialist",
+      "salaryRange": "64.000 € – 85.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Strikte Schnittstellen-Standards (DICOM, HL7, FHIR) erfordern präzise Einarbeitung in regulatorische Vorgaben.",
+    "Mathematische Klausuren haben universitäres Exzellenzniveau."
+  ],
+  "faqs": [
+    {
+      "question": "Ist die Uni Lübeck auf Medizintechnik spezialisiert?",
+      "answer": "Ja, Lübeck gilt im DACH-Raum als eine der führenden Life-Science- und Medizintechnik-Universitäten mit engem Klinik-Campus."
+    }
+  ]
+},
+  {
+  "slug": "uni-siegen-informatik-maschinenbau",
+  "university": "Universität Siegen",
+  "shortUni": "Uni Siegen",
+  "city": "Siegen (NW)",
+  "program": "Informatik & Maschinenbau",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Siegen Informatik & Maschinenbau Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Siegen Informatik & Maschinenbau Modulhandbuch analysieren: Campus Hölderlin, Sensorik, Mittelstand 4.0 & ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Siegen • Campus Hölderlin",
+  "heroTitle": "Uni Siegen Informatik & MB: Modulhandbuch & Studienverlaufsplan",
+  "heroSubtitle": "Plane dein Studium an der Universität Siegen mit starker Verzahnung zum südwestfälischen Weltmarktführer-Mittelstand.",
+  "keyModules": [
+    {
+      "name": "Praktische Informatik I & II",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Ingenieure / Informatiker 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Technische Mechanik & Konstruktionslehre",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Ingenieurwissenschaften"
+    },
+    {
+      "name": "Sensorik & Messdatenverarbeitung",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Sensorik"
+    },
+    {
+      "name": "Bachelorarbeit Uni Siegen",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Eingebettete Systeme & Industrielle Sensorik",
+    "Produktionstechnik & Digitale Fabrik (Südwestfalen)",
+    "Software Engineering & Cloud-Plattformen",
+    "Visual Computing & Virtual Reality"
+  ],
+  "careerPaths": [
+    {
+      "role": "Embedded Systems Developer (Hidden Champions)",
+      "salaryRange": "63.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Smart Factory Automation Engineer",
+      "salaryRange": "64.000 € – 84.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Prüfungsblöcke in Höherer Mathematik verlangen hohe Übungskontinuität.",
+    "Campus Paul-Bonatz und Hölderlin erfordern rechtzeitige Wegeplanung."
+  ],
+  "faqs": [
+    {
+      "question": "Welche Vorteile hat Südwestfalen für Ingenieur-Absolventen?",
+      "answer": "Südwestfalen ist Deutschlands Region mit der dritthöchsten Dichte an industriellen Weltmarktführern (Hidden Champions)."
+    }
+  ]
+},
+  {
+  "slug": "uni-rostock-informatik-maschinenbau",
+  "university": "Universität Rostock",
+  "shortUni": "Uni Rostock",
+  "city": "Rostock (MV)",
+  "program": "Informatik & Maschinenbau",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Rostock Informatik & Maschinenbau Modulhandbuch | KarriereBuch",
+  "metaDescription": "Universität Rostock Informatik & Maschinenbau Modulhandbuch: Maritime Systeme, Windkraft, Albert-Einstein-Straße & ECTS-Prüfungsordnung.",
+  "heroBadge": "Uni Rostock • Hanse & Ostsee Tech",
+  "heroTitle": "Uni Rostock: Modulhandbuch & Ingenieur-Studienplan",
+  "heroSubtitle": "Plane dein Studium an der traditionsreichen Universität Rostock an der Ostsee mit maritimer Spitzentechnologie und regenerativer Offshore-Energie.",
+  "keyModules": [
+    {
+      "name": "Informatik I & II (Grundlagen & Programmierung)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Ingenieure 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Technische Mechanik & Werkstofftechnik",
+      "ects": 18,
+      "turnus": "WiSe / SoSe",
+      "category": "Mechanik"
+    },
+    {
+      "name": "Maritime Systeme & Mechatronik",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Maritime Technik"
+    },
+    {
+      "name": "Bachelorarbeit & Kolloquium",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Maritime Systeme & Schiffstechnik",
+    "Offshore-Windenergie & Regenerative Antriebe",
+    "Software Engineering & Technische Informatik",
+    "Sensorik & Unterwasser-Robotik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Maritime Systems & Offshore Engineer",
+      "salaryRange": "64.000 € – 84.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Software Developer Wind Energy & Utilities",
+      "salaryRange": "63.000 € – 82.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Anspruchsvolle Mechanik- und Mathematikprüfungen in den ersten Semestern.",
+    "Maritime Spezialisierungen setzen solides Strömungsmechanik-Verständnis voraus."
+  ],
+  "faqs": [
+    {
+      "question": "Wie alt ist die Universität Rostock?",
+      "answer": "Gegründet 1419, ist sie die älteste Universität im gesamten Ostseeraum."
+    }
+  ]
+},
+  {
+  "slug": "cau-kiel-informatik-elektrotechnik",
+  "university": "Christian-Albrechts-Universität zu Kiel",
+  "shortUni": "CAU Kiel",
+  "city": "Kiel (SH)",
+  "program": "Informatik & Elektrotechnik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "CAU Kiel Informatik & Elektrotechnik Modulhandbuch | KarriereBuch",
+  "metaDescription": "CAU Kiel Informatik & Elektrotechnik Modulhandbuch online analysieren: Technische Fakultät, Meeresforschung, Halbleiter & ECTS-Prüfungsordnung.",
+  "heroBadge": "CAU Kiel • Technische Fakultät",
+  "heroTitle": "CAU Kiel: Modulhandbuch & Technische Fakultät Planer",
+  "heroSubtitle": "Plane dein Studium an der Technischen Fakultät der CAU Kiel an der Kieler Förde mit Schwerpunkten in Leistungselektronik, Sensorik und IT-Systemen.",
+  "keyModules": [
+    {
+      "name": "Informatik I & II (Programmierung & Algorithmen)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Höhere Mathematik für Studierende der TF 1–3",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Elektrotechnik & Schaltungstechnik",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Elektrotechnik"
+    },
+    {
+      "name": "Eingebettete Systeme & Mikroelektronik",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Systeme"
+    },
+    {
+      "name": "Bachelor-Arbeit an der TF Kiel",
+      "ects": 12,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Leistungselektronik & Erneuerbare Energien",
+    "Sensorik, Nanotechnologie & Halbleiter",
+    "Eingebettete Systeme & Maritime IT",
+    "Software Engineering & Verteilte Systeme"
+  ],
+  "careerPaths": [
+    {
+      "role": "Power Electronics & Renewable Systems Engineer",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Embedded Software & Hardware Developer",
+      "salaryRange": "64.000 € – 84.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Klausuren an der Technischen Fakultät haben hohe Anforderungen in Schaltungssimulation und Mathematik.",
+    "Rechtzeitige Vorbereitung der Laborpraktika an der Förde."
+  ],
+  "faqs": [
+    {
+      "question": "Ist die Technische Fakultät räumlich vom Hauptcampus getrennt?",
+      "answer": "Ja, die TF liegt am Ostufer der Kieler Förde auf einem modernen Forschungscampus."
+    }
+  ]
+},
+  {
+  "slug": "htw-berlin-informatik-wing",
+  "university": "Hochschule für Technik und Wirtschaft Berlin",
+  "shortUni": "HTW Berlin",
+  "city": "Berlin (BE)",
+  "program": "Angewandte Informatik, WIng & Maschinenbau",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (90 / 120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 90–120 ECTS (Master)",
+  "semestersText": "6–7 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+  "metaTitle": "HTW Berlin Angewandte Informatik & WIng Modulhandbuch | KarriereBuch",
+  "metaDescription": "HTW Berlin Modulhandbuch & Studienverlaufsplan: Campus Wilhelminenhof, Spree-Campus, Software Engineering, Startups & ECTS.",
+  "heroBadge": "HTW Berlin • Campus Wilhelminenhof",
+  "heroTitle": "HTW Berlin: Modulhandbuch & Studienverlaufsplan",
+  "heroSubtitle": "Plane dein praxisnahes Studium an Berlins größter Fachhochschule am Campus Wilhelminenhof direkt an der Spree mit bester Vernetzung zur Startup-Szene.",
+  "keyModules": [
+    {
+      "name": "Grundlagen der Informatik & Programmierung 1 & 2",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Programmierung"
+    },
+    {
+      "name": "Mathematik für Informatiker 1 & 2",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Web-Technologien & Cloud-Entwicklung",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Web Development"
+    },
+    {
+      "name": "Betriebliches Praktikum in der Berliner Tech-Szene",
+      "ects": 15,
+      "turnus": "5. Semester",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Kolloquium",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Web- & Mobile-Softwareentwicklung",
+    "Wirtschaftsingenieurwesen & Supply Chain Management",
+    "Künstliche Intelligenz & Data Science",
+    "Regenerative Energiesysteme & Mechatronik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Fullstack / Cloud Developer (Berliner Startups)",
+      "salaryRange": "62.000 € – 80.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Operations & Supply Chain Manager",
+      "salaryRange": "63.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Hohe Bewerberzahlen auf Vertiefungs-Wahlpflichtmodule; frühe Belegung im LSF erforderlich.",
+    "Praktikumssemester muss vor Beginn vom Prüfungsamt freigegeben werden."
+  ],
+  "faqs": [
+    {
+      "question": "Welcher Campus ist für Informatik zuständig?",
+      "answer": "Die meisten technischen und gestalterischen Studiengänge befinden sich am Campus Wilhelminenhof in Oberschöneweide."
+    }
+  ]
+},
+  {
+  "slug": "bht-berlin-informatik-maschinenbau",
+  "university": "Berliner Hochschule für Technik",
+  "shortUni": "BHT Berlin",
+  "city": "Berlin (BE)",
+  "program": "Technische Informatik & Elektrotechnik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (90 / 120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 90–120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+  "metaTitle": "BHT Berlin Technische Informatik Modulhandbuch | KarriereBuch",
+  "metaDescription": "Berliner Hochschule für Technik (ehem. Beuth) Modulhandbuch analysieren: Campus Wedding, Robotik, Elektrotechnik & ECTS-Prüfungsordnung.",
+  "heroBadge": "BHT Berlin • Campus Wedding",
+  "heroTitle": "BHT Berlin: Modulhandbuch & Technische Informatik Planer",
+  "heroSubtitle": "Plane dein anwendungsorientiertes Studium an der BHT Berlin (ehemals Beuth Hochschule) mit modernsten Laboren im Herzen von Berlin-Wedding.",
+  "keyModules": [
+    {
+      "name": "Programmierung 1 & 2 (C/C++ & Java)",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Lineare Algebra & Analysis für Ingenieure",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Mikroprozessortechnik & Embedded Linux",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Hardware"
+    },
+    {
+      "name": "Praxisphase im Berliner Mittelstand / Industrie",
+      "ects": 15,
+      "turnus": "5. Semester",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Mündliche Prüfung",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Technische Informatik & Embedded Systems",
+    "Automatisierungstechnik & Mechatronik",
+    "Nachrichtentechnik & Hochfrequenz",
+    "Industrieller Maschinenbau & Konstruktion"
+  ],
+  "careerPaths": [
+    {
+      "role": "Embedded Linux & Hardware Engineer (Berlin)",
+      "salaryRange": "63.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Automation & Robotics Technician",
+      "salaryRange": "61.000 € – 79.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Mikroprozessortechnik und Schaltungsanalyse erfordern praktische Laborprüfungen.",
+    "Praxisphasen-Vertrag muss vor Semesterstart genehmigt sein."
+  ],
+  "faqs": [
+    {
+      "question": "Ist die BHT Berlin die frühere Beuth Hochschule?",
+      "answer": "Ja, im Jahr 2021 wurde die traditionsreiche Beuth Hochschule in Berliner Hochschule für Technik (BHT) umbenannt."
+    }
+  ]
+},
+  {
+  "slug": "haw-hamburg-informatik-automotive",
+  "university": "Hochschule für Angewandte Wissenschaften Hamburg",
+  "shortUni": "HAW Hamburg",
+  "city": "Hamburg (HH)",
+  "program": "Angewandte Informatik, Fahrzeugtechnik & Flugzeugbau",
+  "degrees": [
+    "B.Sc. (210 ECTS)",
+    "M.Sc. (90 ECTS)"
+  ],
+  "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+  "semestersText": "7 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+  "metaTitle": "HAW Hamburg Informatik & Flugzeugbau Modulhandbuch | KarriereBuch",
+  "metaDescription": "HAW Hamburg Modulhandbuch & Studienverlaufsplan: Campus Berliner Tor, Flugzeugbau, Automotive, 210 ECTS & ECTS-Prüfungsordnung.",
+  "heroBadge": "HAW Hamburg • Campus Berliner Tor",
+  "heroTitle": "HAW Hamburg: Modulhandbuch & Flugzeugbau / Automotive Planer",
+  "heroSubtitle": "Plane dein 7-semestriges Studium am Campus Berliner Tor mit einzigartigen Schwerpunkten im Flugzeugbau, Fahrzeugtechnik und Angewandter Informatik.",
+  "keyModules": [
+    {
+      "name": "Informatik 1 & 2 (Algorithmen & objektorientiertes Design)",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Ingenieurmathematik 1–3",
+      "ects": 20,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Flugzeugbau / Fahrzeugdynamik",
+      "ects": 10,
+      "turnus": "WiSe",
+      "category": "Mobility Engineering"
+    },
+    {
+      "name": "Praxissemester in der Luftfahrt / Automotive (20 Wochen)",
+      "ects": 30,
+      "turnus": "5. Semester",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelor-Thesis & Kolloquium",
+      "ects": 15,
+      "turnus": "7. Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Flugzeugbau & Kabinensysteme (Airbus Partner)",
+    "Fahrzeugtechnik & Elektromobilität",
+    "Softwareentwicklung & Cloud-Systeme",
+    "Eingebettete Systeme & Avionik"
+  ],
+  "careerPaths": [
+    {
+      "role": "Aircraft Cabin & Systems Engineer (Airbus Hamburg)",
+      "salaryRange": "66.000 € – 86.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Automotive Software & Testing Engineer",
+      "salaryRange": "64.000 € – 83.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Das 20-wöchige Praxissemester erfordert mindestens 90 ECTS aus dem Grundstudium.",
+    "Flugzeugbau-Module setzen exzellente Technische Mechanik-Kenntnisse voraus."
+  ],
+  "faqs": [
+    {
+      "question": "Welche Verbindung hat die HAW Hamburg zu Airbus?",
+      "answer": "Der Campus Berliner Tor ist eine der wichtigsten Kaderschmieden für Ingenieure des Hamburger Airbus-Werks Finkenwerder."
+    }
+  ]
+},
+  {
+  "slug": "frankfurt-uas-informatik-maschinenbau",
+  "university": "Frankfurt University of Applied Sciences",
+  "shortUni": "Frankfurt UAS",
+  "city": "Frankfurt am Main (HE)",
+  "program": "Informatik, Maschinenbau & Elektrotechnik",
+  "degrees": [
+    "B.Sc. (180 / 210 ECTS)",
+    "M.Sc. (90 / 120 ECTS)"
+  ],
+  "ectsText": "180–210 ECTS (Bachelor) / 90–120 ECTS (Master)",
+  "semestersText": "6–7 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+  "metaTitle": "Frankfurt UAS Informatik & Maschinenbau Modulhandbuch | KarriereBuch",
+  "metaDescription": "Frankfurt University of Applied Sciences Modulhandbuch: Nibelungenplatz Campus, FinTech IT, Maschinenbau & ECTS-Prüfungsordnung.",
+  "heroBadge": "Frankfurt UAS • Campus Nibelungenplatz",
+  "heroTitle": "Frankfurt UAS: Modulhandbuch & Ingenieur-Studienplan",
+  "heroSubtitle": "Studiere an der Frankfurt UAS am Nibelungenplatz mit praxisorientierten Studiengängen in IT, Automatisierung und Maschinenbau in der Metropole Frankfurt.",
+  "keyModules": [
+    {
+      "name": "Programmierung I & II",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Informatik"
+    },
+    {
+      "name": "Mathematik für Ingenieure und Informatiker 1 & 2",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Rechnernetze & Verteilte Systeme",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Netzwerke"
+    },
+    {
+      "name": "Industrieprojekt / Praxisphase",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Praxis"
+    },
+    {
+      "name": "Bachelorarbeit & Bachelorkolloquium",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Wirtschaftsinformatik & Financial IT",
+    "Maschinenbau & Digitale Konstruktion",
+    "Elektrotechnik & Smart Grid",
+    "IT-Sicherheit & Netzinfrastrukturen"
+  ],
+  "careerPaths": [
+    {
+      "role": "IT Developer & Systems Consultant (Rhein-Main)",
+      "salaryRange": "63.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Mechanical Design Engineer",
+      "salaryRange": "62.000 € – 80.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Strikte Klausurfristen und begrenzte Versuche laut hessischer Prüfungsordnung.",
+    "Prüfungsanmeldungen über das Portal der Frankfurt UAS haben verbindliche Ausschlussfristen."
+  ],
+  "faqs": [
+    {
+      "question": "Wie groß ist die Frankfurt UAS?",
+      "answer": "Mit über 15.000 Studierenden ist sie eine der größten anwendungsorientierten Hochschulen Hessens."
+    }
+  ]
+},
+  {
+  "slug": "th-deggendorf-ai-mechatronik",
+  "university": "Technische Hochschule Deggendorf",
+  "shortUni": "TH Deggendorf (DIT)",
+  "city": "Deggendorf (BY)",
+  "program": "Artificial Intelligence & Mechatronik (English Track)",
+  "degrees": [
+    "B.Sc. (210 ECTS)",
+    "M.Sc. (90 ECTS)"
+  ],
+  "ectsText": "210 ECTS (Bachelor) / 90 ECTS (Master)",
+  "semestersText": "7 Semester (B.Sc.) / 3 Semester (M.Sc.)",
+  "metaTitle": "TH Deggendorf Artificial Intelligence Modulhandbuch | KarriereBuch",
+  "metaDescription": "TH Deggendorf (DIT) Artificial Intelligence Modulhandbuch & Studienverlaufsplan: International Campus, 210 ECTS & ECTS-Prüfungsordnung.",
+  "heroBadge": "TH Deggendorf • Top International Campus",
+  "heroTitle": "TH Deggendorf: Modulhandbuch & AI-Studienplaner",
+  "heroSubtitle": "Plane dein 7-semestriges, international ausgerichtetes Studium an der TH Deggendorf (DIT) mit vollständigen englischsprachigen AI- und Mechatronik-Tracks.",
+  "keyModules": [
+    {
+      "name": "Programming in Python & C++",
+      "ects": 14,
+      "turnus": "WiSe / SoSe",
+      "category": "Computer Science"
+    },
+    {
+      "name": "Mathematics for AI & Machine Learning I–III",
+      "ects": 20,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematics"
+    },
+    {
+      "name": "Deep Learning & Computer Vision",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Artificial Intelligence"
+    },
+    {
+      "name": "Practical Internship Semester in Industry (20 Weeks)",
+      "ects": 30,
+      "turnus": "5. Semester",
+      "category": "Internship"
+    },
+    {
+      "name": "Bachelor Thesis & Colloquium",
+      "ects": 15,
+      "turnus": "7. Semester",
+      "category": "Thesis"
+    }
+  ],
+  "specializations": [
+    "Applied Artificial Intelligence & Data Science",
+    "Autonomous Mechatronic Systems & Robotics",
+    "High-Performance Computing & Cloud",
+    "Embedded Intelligence & Edge AI"
+  ],
+  "careerPaths": [
+    {
+      "role": "International AI Software Engineer (Munich/Deggendorf/AT)",
+      "salaryRange": "65.000 € – 86.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Mechatronics & Robotics Specialist",
+      "salaryRange": "63.000 € – 82.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Bayerische RaPO-Regelungen: Fristen für GOP und Zulassungsvoraussetzungen zum 5. Praxissemester.",
+    "Englischsprachige Prüfungen verlangen sicheres wissenschaftliches Englisch."
+  ],
+  "faqs": [
+    {
+      "question": "Bietet die DIT englischsprachige Bachelor-Studiengänge an?",
+      "answer": "Ja, der B.Sc. Artificial Intelligence wird vollständig auf Englisch unterrichtet und zieht internationale Studierende an."
+    }
+  ]
+},
+  {
+  "slug": "uni-wien-informatik-data-science",
+  "university": "Universität Wien",
+  "shortUni": "Uni Wien",
+  "city": "Wien (Wien)",
+  "program": "Informatik & Wirtschaftsinformatik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "Uni Wien Informatik Modulhandbuch & Curriculum | KarriereBuch",
+  "metaDescription": "Universität Wien Informatik Modulhandbuch & Curriculum: Währinger Straße Campus, Data Science, StEOP & ECTS-Studienverlaufsplan.",
+  "heroBadge": "Uni Wien • Fakultät für Informatik",
+  "heroTitle": "Uni Wien Informatik: Modulhandbuch & Curriculum online",
+  "heroSubtitle": "Plane dein Informatik- und Data-Science-Studium an der traditionsreichen Universität Wien an der Währinger Straße mit exzellenter algorithmischer Fundierung.",
+  "keyModules": [
+    {
+      "name": "StEOP: Einführung in die Informatik & Programmierung",
+      "ects": 15,
+      "turnus": "WiSe",
+      "category": "StEOP Grundlagen"
+    },
+    {
+      "name": "Analysis & Lineare Algebra für Informatik",
+      "ects": 16,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematik"
+    },
+    {
+      "name": "Algorithmen und Datenstrukturen",
+      "ects": 8,
+      "turnus": "SoSe",
+      "category": "Theorie"
+    },
+    {
+      "name": "Data Science & Maschinelles Lernen",
+      "ects": 8,
+      "turnus": "WiSe",
+      "category": "Data Science"
+    },
+    {
+      "name": "Bachelorarbeit & Bachelorseminar",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Abschluss"
+    }
+  ],
+  "specializations": [
+    "Data Science & Scientific Computing",
+    "Wirtschaftsinformatik & Digital Enterprise",
+    "Software Architecture & Security",
+    "Visual Computing & Mensch-Maschine-Interaktion"
+  ],
+  "careerPaths": [
+    {
+      "role": "Data Scientist / Software Engineer (Wien/München)",
+      "salaryRange": "60.000 € – 84.000 €",
+      "demand": "Sehr hoch"
+    },
+    {
+      "role": "Business IT Architect & Consultant",
+      "salaryRange": "61.000 € – 82.000 €",
+      "demand": "Hoch"
+    }
+  ],
+  "pitfalls": [
+    "Studieneingangs- und Orientierungsphase (StEOP): Ohne positive StEOP-Prüfungen dürfen keine weiterführenden Module belegt werden.",
+    "Prüfungsanmeldungen über u:space erfordern strikte Punktevergabe."
+  ],
+  "faqs": [
+    {
+      "question": "Wie unterscheidet sich die Informatik an der Uni Wien von der TU Wien?",
+      "answer": "Die Uni Wien legt Schwerpunkte auf theoretische Informatik, Data Science und Wirtschaftsinformatik, während die TU Wien stärkere ingenieurnahe Vertiefungen bietet."
+    }
+  ]
+},
+  {
+  "slug": "jku-linz-artificial-intelligence",
+  "university": "Johannes Kepler Universität Linz",
+  "shortUni": "JKU Linz",
+  "city": "Linz (OÖ)",
+  "program": "Artificial Intelligence, Informatik & Mechatronik",
+  "degrees": [
+    "B.Sc. (180 ECTS)",
+    "M.Sc. (120 ECTS)"
+  ],
+  "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+  "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+  "metaTitle": "JKU Linz Artificial Intelligence Modulhandbuch | KarriereBuch",
+  "metaDescription": "JKU Linz Artificial Intelligence Modulhandbuch & Curriculum: Sepp Hochreiter AI Lab, LSTM-Erfinder, Mechatronik & ECTS-Studienverlaufsplan.",
+  "heroBadge": "JKU Linz • Sepp Hochreiter AI Lab",
+  "heroTitle": "JKU Linz: Modulhandbuch & Artificial Intelligence Curriculum",
+  "heroSubtitle": "Plane dein Studium an der Geburtsstätte des LSTM-Netzwerks von Prof. Sepp Hochreiter – Österreichs führendem Hotspot für KI, Deep Learning und Mechatronik.",
+  "keyModules": [
+    {
+      "name": "StEOP: Introduction to Artificial Intelligence & Python",
+      "ects": 12,
+      "turnus": "WiSe",
+      "category": "StEOP AI"
+    },
+    {
+      "name": "Mathematics for AI (Linear Algebra, Calculus, Probability)",
+      "ects": 24,
+      "turnus": "WiSe / SoSe",
+      "category": "Mathematics"
+    },
+    {
+      "name": "Machine Learning & Deep Learning (Hochreiter Schule)",
+      "ects": 12,
+      "turnus": "WiSe / SoSe",
+      "category": "Deep Learning"
+    },
+    {
+      "name": "Symbolic AI & Knowledge Representation",
+      "ects": 6,
+      "turnus": "SoSe",
+      "category": "Symbolic AI"
+    },
+    {
+      "name": "Bachelor Thesis in AI",
+      "ects": 15,
+      "turnus": "Jedes Semester",
+      "category": "Thesis"
+    }
+  ],
+  "specializations": [
+    "Deep Learning, Neural Networks & Generative AI",
+    "Symbolic AI, Logic & Automated Reasoning",
+    "Robotics, Autonomous Mechatronics & Control",
+    "AI in Life Sciences & Medicine"
+  ],
+  "careerPaths": [
+    {
+      "role": "Deep Learning Research Engineer (Global / DACH)",
+      "salaryRange": "72.000 € – 102.000 €",
+      "demand": "Extrem hoch"
+    },
+    {
+      "role": "Mechatronic AI Specialist (Linz Industrial Hub)",
+      "salaryRange": "65.000 € – 88.000 €",
+      "demand": "Sehr hoch"
+    }
+  ],
+  "pitfalls": [
+    "Das AI-Curriculum an der JKU ist mathematisch extrem anspruchsvoll und verlangt hohes Abstraktionsvermögen.",
+    "StEOP-Prüfungen müssen im 1. Studienjahr positiv abgeschlossen werden."
+  ],
+  "faqs": [
+    {
+      "question": "Wer leitet das AI-Institut an der JKU Linz?",
+      "answer": "Prof. Sepp Hochreiter, der Erfinder der Long Short-Term Memory (LSTM) Netzwerke, leitet das Institut für Machine Learning."
+    }
+  ]
+},
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {
