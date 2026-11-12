@@ -220,9 +220,19 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/hochschulen"
-                  className="font-bold text-[#E5322D] hover:underline"
+                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between"
                 >
-                  Alle 18 Hochschulen ansehen →
+                  <span>Alle 110 Hochschulen</span>
+                  <span>→</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/studiengaenge"
+                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800"
+                >
+                  <span>500 Studiengänge (A–Z)</span>
+                  <span>→</span>
                 </Link>
               </li>
             </ul>

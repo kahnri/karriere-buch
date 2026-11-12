@@ -52,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/studiengaenge`,
+      lastModified: currentDate,
+      changeFrequency: "daily",
+      priority: 0.95,
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified: currentDate,
       changeFrequency: "weekly",
@@ -60,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const programRoutes: MetadataRoute.Sitemap = VERIFIED_PROGRAMS.map((prog) => ({
-    url: `${baseUrl}/?program=${prog.slug}`,
+    url: `${baseUrl}/studiengaenge/${prog.slug}`,
     lastModified: currentDate,
     changeFrequency: "weekly",
     priority: 0.95,

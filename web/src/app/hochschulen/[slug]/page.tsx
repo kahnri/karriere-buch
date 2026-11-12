@@ -223,12 +223,12 @@ export default async function UniversityDetailPage({
             {matchedPrograms.map((mp) => (
               <Link
                 key={mp.slug}
-                href={`/?program=${mp.slug}`}
+                href={`/studiengaenge/${mp.slug}`}
                 className="px-5 py-3 rounded-2xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md transition-all"
               >
                 <Zap className="w-4 h-4" />
                 <span>
-                  Direkt starten: {mp.degreeShort} ({mp.credits} ECTS)
+                  Modulhandbuch: {mp.degreeShort} ({mp.credits} ECTS)
                 </span>
               </Link>
             ))}
@@ -345,7 +345,7 @@ export default async function UniversityDetailPage({
                 <span>Sofort verfügbare Live-Studienpläne</span>
               </h2>
               <Link
-                href="/#studiengaenge"
+                href="/studiengaenge"
                 className="text-xs font-extrabold text-[#E5322D] hover:underline"
               >
                 Alle {VERIFIED_PROGRAMS.length} ansehen →
@@ -355,13 +355,13 @@ export default async function UniversityDetailPage({
               {matchedPrograms.map((prog) => (
                 <Link
                   key={prog.slug}
-                  href={`/?program=${prog.slug}`}
+                  href={`/studiengaenge/${prog.slug}`}
                   className="block p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-2 border-emerald-400/70 dark:border-emerald-700/60 hover:border-[#E5322D] transition-all group"
                 >
                   <div className="flex items-center justify-between text-[10px] font-bold text-stone-600 dark:text-stone-400 mb-1">
                     <span>{prog.badge}</span>
                     <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">
-                      ✓ {uni.shortUni} Direktstart • {prog.modulesCount} Module
+                      ✓ {uni.shortUni} Modulplan • {prog.modulesCount} Module
                     </span>
                   </div>
                   <p className="text-xs font-extrabold group-hover:text-[#E5322D] transition-colors">
@@ -373,7 +373,7 @@ export default async function UniversityDetailPage({
               {otherPrograms.map((prog) => (
                 <Link
                   key={prog.slug}
-                  href={`/?program=${prog.slug}`}
+                  href={`/studiengaenge/${prog.slug}`}
                   className="block p-3.5 rounded-2xl bg-[#FAF9F5] dark:bg-[#141312] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all group"
                 >
                   <div className="flex items-center justify-between text-[10px] font-bold text-stone-500 mb-1">

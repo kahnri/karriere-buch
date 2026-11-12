@@ -425,10 +425,22 @@ export function HeroSection({
             >
               <span>
                 {locale === "tr"
-                  ? "Tüm 18 DACH Üniversitesi Rehberi →"
+                  ? "Tüm 110 DACH Üniversitesi Rehberi →"
                   : locale === "en"
-                  ? "Browse all 18 DACH university guides →"
-                  : "Alle 18 DACH-Hochschul-Guides ansehen →"}
+                  ? "Browse all 110 DACH university guides →"
+                  : "Alle 110 DACH-Hochschul-Guides ansehen →"}
+              </span>
+            </Link>
+            <Link
+              href="/studiengaenge"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] transition-colors"
+            >
+              <span>
+                {locale === "tr"
+                  ? "500 Bölüm Dizini & Modül Planları →"
+                  : locale === "en"
+                  ? "500 Degree Programs & Module Plans →"
+                  : "500 Studiengänge & Curricula →"}
               </span>
             </Link>
           </div>

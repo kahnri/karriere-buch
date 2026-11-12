@@ -48,13 +48,13 @@ export default function HochschulenDirectoryPage() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Link
-              href="/"
+              href="/studiengaenge"
               className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Zur Startseite</span>
+              <Sparkles className="w-3.5 h-3.5 text-emerald-500" />
+              <span>500 Studiengänge</span>
             </Link>
             <Link
               href="/"
@@ -113,7 +113,7 @@ export default function HochschulenDirectoryPage() {
                   {items.map((item) => (
                     <Link
                       key={item.slug}
-                      href={`/?program=${item.slug}`}
+                      href={`/studiengaenge/${item.slug}`}
                       className="group p-3.5 rounded-2xl bg-[#FAF9F5] dark:bg-[#22201E] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-2"
                     >
                       <div>
