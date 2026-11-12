@@ -13,6 +13,7 @@ import {
   FileText,
   Sparkles,
   BookOpen,
+  Target,
 } from "lucide-react";
 import { Locale, localeLabels, Translations } from "@/locales";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -148,6 +149,28 @@ export function Navbar({
                 </Link>
 
                 <Link
+                  href="/abschlussnoten-rechner"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-rose-100/80 dark:bg-rose-950/60 text-[#E5322D] flex items-center justify-center shrink-0 mt-0.5">
+                    <Target className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      {currentLocale === "tr"
+                        ? "Mezuniyet & Hedef Not Simülatörü"
+                        : currentLocale === "en"
+                        ? "Graduation Target Grade Calculator"
+                        : "Wunschnote & Abschlussnoten-Simulator"}
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      Benötigter Rest-Schnitt, Thesis-Hebel & Streichnoten
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
                   href="/gehaltsrechner"
                   onClick={() => setIsToolsMenuOpen(false)}
                   className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
@@ -193,7 +216,7 @@ export function Navbar({
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
-                      500 Studiengänge & Modulhandbücher
+                      600 Studiengänge & Modulhandbücher
                     </div>
                     <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
                       Verifizierte Curricula, ECTS-Verteilung, Engpässe & PO-Pläne
@@ -383,6 +406,14 @@ export function Navbar({
               <Calculator className="w-4 h-4 text-stone-400" />
             </Link>
             <Link
+              href="/abschlussnoten-rechner"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              <span>Wunschnote & Abschlussnoten-Simulator</span>
+              <Target className="w-4 h-4 text-stone-400" />
+            </Link>
+            <Link
               href="/gehaltsrechner"
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
@@ -403,7 +434,7 @@ export function Navbar({
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
             >
-              <span>500 Studiengänge & Curricula</span>
+              <span>600 Studiengänge & Curricula</span>
               <BookOpen className="w-4 h-4 text-stone-400" />
             </Link>
             <Link

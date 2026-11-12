@@ -141,6 +141,8 @@ export default async function ProgramDetailPage({
       ? "Maschinenbau & Mobilität"
       : prog.category === "elektrotechnik"
       ? "Elektrotechnik & IT"
+      : prog.category === "bau_umwelt"
+      ? "Bau- & Umweltingenieurwesen"
       : "Wirtschaftsingenieur & Winfo";
 
   // Dynamic FAQs for Program
@@ -676,7 +678,7 @@ export default async function ProgramDetailPage({
                 href="/studiengaenge"
                 className="text-xs font-bold text-[#E5322D] flex items-center gap-1 hover:underline"
               >
-                Alle 500 Studiengänge <ArrowRight className="w-3.5 h-3.5" />
+                Alle {VERIFIED_PROGRAMS.length} Studiengänge <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 

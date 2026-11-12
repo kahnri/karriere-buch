@@ -20,16 +20,16 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "500 Verifizierte Studiengänge & Modulhandbücher (TUM, RWTH, ETH, KIT, TU Wien, HPI) | KarriereBuch",
+    "600 Verifizierte Studiengänge & Modulhandbücher (TUM, RWTH, ETH, KIT, TU Wien, HPI) | KarriereBuch",
   description:
-    "Durchsuche 500 Bologna-akkreditierte Bachelor- und Master-Studiengänge an 110 Universitäten in Deutschland, Österreich und der Schweiz. Interaktive Studienverlaufspläne, ECTS-Kataloge und Voraussetzungsgraphen in 0 Sekunden.",
+    "Durchsuche 600 Bologna-akkreditierte Bachelor- und Master-Studiengänge an 115 Universitäten in Deutschland, Österreich und der Schweiz. Interaktive Studienverlaufspläne, ECTS-Kataloge und Voraussetzungsgraphen in 0 Sekunden.",
   alternates: {
     canonical: "https://karrierebuch.app/studiengaenge",
   },
   openGraph: {
-    title: "500 Verifizierte Studiengänge & Modulhandbücher | KarriereBuch",
+    title: "600 Verifizierte Studiengänge & Modulhandbücher | KarriereBuch",
     description:
-      "0-Sekunden Direktstart für 500 Studiengänge an 110 DACH-Hochschulen: Informatik, AI, Maschinenbau, Elektrotechnik, Aerospace, Digital Health, WING & Data Science.",
+      "0-Sekunden Direktstart für 600 Studiengänge an 115 DACH-Hochschulen: Bauingenieurwesen, Informatik, AI, Maschinenbau, Elektrotechnik, Aerospace, Digital Health, WING & Data Science.",
     url: "https://karrierebuch.app/studiengaenge",
     type: "website",
   },
@@ -59,9 +59,9 @@ export default function StudiengaengeDirectoryPage() {
     "@graph": [
       {
         "@type": "ItemList",
-        name: "500 Verifizierte DACH-Studiengänge & Modulhandbücher",
+        name: `${VERIFIED_PROGRAMS.length} Verifizierte DACH-Studiengänge & Modulhandbücher`,
         description:
-          "Verzeichnis aller 500 offiziell akkreditierten Bachelor- und Masterstudiengänge auf KarriereBuch.",
+          `Verzeichnis aller ${VERIFIED_PROGRAMS.length} offiziell akkreditierten Bachelor- und Masterstudiengänge auf KarriereBuch.`,
         numberOfItems: VERIFIED_PROGRAMS.length,
         itemListElement: VERIFIED_PROGRAMS.slice(0, 100).map((prog, index) => ({
           "@type": "ListItem",
@@ -139,7 +139,7 @@ export default function StudiengaengeDirectoryPage() {
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-300 text-xs font-extrabold">
             <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>500 Verifizierte Bologna-Curricula • 0-Sekunden Direktstart</span>
+            <span>{VERIFIED_PROGRAMS.length} Verifizierte Bologna-Curricula • 0-Sekunden Direktstart</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
@@ -147,7 +147,7 @@ export default function StudiengaengeDirectoryPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
-            Finde dein Curriculum an 110 Spitzenhochschulen in Deutschland, Österreich und der Schweiz. Analysiere Voraussetzungsketten, WiSe/SoSe-Turnus und Abschlusszeiten – 100 % kostenlos, werbefrei und ohne Registrierung.
+            Finde dein Curriculum an Spitzenhochschulen in Deutschland, Österreich und der Schweiz. Analysiere Voraussetzungsketten, WiSe/SoSe-Turnus und Abschlusszeiten – 100 % kostenlos, werbefrei und ohne Registrierung.
           </p>
         </div>
 

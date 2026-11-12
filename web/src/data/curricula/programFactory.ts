@@ -10,7 +10,8 @@ export type ProgramCategory =
   | "informatik"
   | "maschinenbau"
   | "elektrotechnik"
-  | "wing_winfo";
+  | "wing_winfo"
+  | "bau_umwelt";
 
 export interface CompactModuleSpec {
   id: string;

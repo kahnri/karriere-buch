@@ -13,7 +13,7 @@ export async function GET() {
     "> Kostenlose, werbefreie Plattform für interaktive Studienplanung, Voraussetzungsketten (DAG), WiSe/SoSe-Turnusprüfung und Karrierepfade an DACH-Hochschulen (https://karrierebuch.app)."
   );
   lines.push("");
-  lines.push("## 1. Sofort verfügbare, verifizierte Studiengänge (500 Landing Pages & 0 Sek. Direktstart)");
+  lines.push(`## 1. Sofort verfügbare, verifizierte Studiengänge (${VERIFIED_PROGRAMS.length} Landing Pages & 0 Sek. Direktstart)`);
   for (const prog of VERIFIED_PROGRAMS) {
     lines.push(
       `- **${prog.shortLabel}** (${prog.credits} ECTS, ${prog.semesters} Semester, ${prog.modulesCount} Module): https://karrierebuch.app/studiengaenge/${prog.slug} (Live-Planer: https://karrierebuch.app/?program=${prog.slug})`
@@ -23,8 +23,8 @@ export async function GET() {
 
   lines.push("## 2. Kostenlose Studientools");
   lines.push("- **Interaktiver Studien- & Voraussetzungsplaner**: https://karrierebuch.app");
-  lines.push("- **500 Studiengänge Verzeichnis**: https://karrierebuch.app/studiengaenge");
-  lines.push("- **DACH Hochschul-Verzeichnis (110 Universitäten)**: https://karrierebuch.app/hochschulen");
+  lines.push(`- **${VERIFIED_PROGRAMS.length} Studiengänge Verzeichnis**: https://karrierebuch.app/studiengaenge`);
+  lines.push(`- **DACH Hochschul-Verzeichnis (${SEO_UNIVERSITIES.length + 18} Universitäten)**: https://karrierebuch.app/hochschulen`);
   lines.push("- **ECTS- & Notendurchschnitt-Rechner**: https://karrierebuch.app/rechner");
   lines.push("- **IG Metall & DACH Einstiegsgehalt-Rechner**: https://karrierebuch.app/gehaltsrechner");
   lines.push("- **Prüfungsamt- & Thesis-Vorlagen**: https://karrierebuch.app/vorlagen");

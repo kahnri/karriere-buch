@@ -33,7 +33,7 @@ export const en = {
     badge: "100% Free • Ad-Free • No Signup Required",
     slogan: "Stop losing semesters to convoluted university handbooks.",
     subtitle:
-      "Pick from 500 verified degree programs across 110 DACH universities for an instant 0-second launch with checked prerequisites, WiSe/SoSe cycles, grade tracking, and career paths — or scan your own Modulhandbuch PDF.",
+      "Pick from 600 verified degree programs across 115 DACH universities for an instant 0-second launch with checked prerequisites, WiSe/SoSe cycles, grade tracking, and career paths — or scan your own Modulhandbuch PDF.",
     dropzoneTitle: "Import Your Own Course Handbook PDF",
     dropzoneSubtitle: "Upload your official handbook (B.Sc., B.Eng., M.Sc., M.Eng., max. 50 MB)",
     dropzoneBtn: "Scan Custom Modulhandbuch (PDF)",
@@ -446,7 +446,7 @@ export const en = {
     q2: "How does KarriereBuch prevent study delays caused by prerequisite traps?",
     a2: "Many university modules require predecessor courses and are offered exclusively in Winter or Summer semesters. KarriereBuch's directed acyclic graph algorithm detects critical paths and bottlenecks to ensure you take key courses on time.",
     q3: "Which universities and degree programs are supported?",
-    a3: "All accredited universities and universities of applied sciences (Fachhochschulen) in Germany, Austria, and Switzerland (DACH) across B.Sc., B.Eng., M.Sc., and M.Eng. degrees — including 500 pre-verified, 0-second launchable curricula across 110 top institutions (TUM, RWTH Aachen, KIT, ETH Zurich, TU Berlin, Uni Stuttgart, TU Darmstadt, TU Wien, TU Graz, EPFL, HPI Potsdam, LMU, UZH, Frankfurt UAS, TH Köln, HKA, and more).",
+    a3: "All accredited universities and universities of applied sciences (Fachhochschulen) in Germany, Austria, and Switzerland (DACH) across B.Sc., B.Eng., M.Sc., and M.Eng. degrees — including 600 pre-verified, 0-second launchable curricula across 115 top institutions (TUM, RWTH Aachen, KIT, ETH Zurich, TU Berlin, Uni Stuttgart, TU Darmstadt, TU Wien, TU Graz, EPFL, HPI Potsdam, LMU, UZH, Frankfurt UAS, TH Köln, HKA, and more).",
     q4: "Who created KarriereBuch?",
     a4: "KarriereBuch was engineered by German software architect Kağan Bağdemir (kaganbagdemir.de) to empower students with data-driven, transparent academic planning.",
     q5: "Is KarriereBuch completely free to use?",

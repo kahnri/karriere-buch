@@ -8,6 +8,8 @@ import {
   BookOpen,
   GraduationCap,
   HelpCircle,
+  Target,
+  ArrowRight,
 } from "lucide-react";
 import { EctsRechnerClient } from "@/components/rechner/EctsRechnerClient";
 
@@ -163,6 +165,30 @@ export default function RechnerPage() {
             Wochenstunden (inkl. Werkstudentenjob) um und prüfe die 300-ECTS
             Master-Regel sowie deinen BAföG-Leistungsnachweis.
           </p>
+        </div>
+
+        {/* NEW FEATURE CALLOUT: Wunschnote & Abschlussnoten-Simulator */}
+        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-rose-50 via-amber-50 to-orange-50 dark:from-rose-950/40 dark:via-stone-900/60 dark:to-orange-950/40 border border-rose-200 dark:border-rose-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#E5322D] text-white flex items-center justify-center shrink-0 shadow-sm">
+              <Target className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-xs font-black uppercase tracking-wider text-[#E5322D]">
+                Neu: Wunschnote & Abschlussnoten-Simulator
+              </div>
+              <p className="text-xs text-stone-600 dark:text-stone-300 font-medium">
+                Berechne exakt, welchen Schnitt du in verbleibenden ECTS & Thesis brauchst, um dein Abschlussziel (z. B. 1,7 für Master-NC) zu schaffen.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/abschlussnoten-rechner"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#E5322D] hover:bg-[#c92622] text-white text-xs font-black shrink-0 transition-transform active:scale-95 shadow-sm text-center justify-center"
+          >
+            <span>Zum Abschlussnoten-Simulator</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         {/* Interactive Calculator Suite */}

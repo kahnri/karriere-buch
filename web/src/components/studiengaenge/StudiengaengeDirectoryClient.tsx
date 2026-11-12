@@ -22,7 +22,7 @@ export interface ProgramDirectoryItem {
   badge: string;
   city: string;
   country: "DE" | "AT" | "CH";
-  category: "informatik" | "maschinenbau" | "elektrotechnik" | "wing_winfo";
+  category: "informatik" | "maschinenbau" | "elektrotechnik" | "wing_winfo" | "bau_umwelt";
   degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc";
   credits: number;
   semesters: number;
@@ -149,6 +149,7 @@ export function StudiengaengeDirectoryClient({ programs }: Props) {
               { key: "maschinenbau", label: "⚙️ Maschinenbau & Aero" },
               { key: "elektrotechnik", label: "⚡ Elektrotechnik" },
               { key: "wing_winfo", label: "📊 WING & Winfo" },
+              { key: "bau_umwelt", label: "🏗️ Bau & Umwelt" },
             ].map((cat) => (
               <button
                 key={cat.key}
@@ -215,7 +216,7 @@ export function StudiengaengeDirectoryClient({ programs }: Props) {
             onClick={clearFilters}
             className="px-4 py-2 rounded-xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold text-xs"
           >
-            Alle 500 Studiengänge anzeigen
+            Alle {programs.length} Studiengänge anzeigen
           </button>
         </div>
       ) : (

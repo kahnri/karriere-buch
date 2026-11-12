@@ -7788,6 +7788,386 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
       }
     ]
   },
+  {
+    "slug": "bauhaus-uni-weimar",
+    "university": "Bauhaus-Universität Weimar",
+    "shortUni": "Bauhaus Weimar",
+    "city": "Weimar (Thüringen)",
+    "program": "Bauingenieurwesen, Baustoffe & Umwelttechnik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "Bauhaus-Universität Weimar Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Bauhaus-Universität Weimar (Bauingenieurwesen, Werkstoffprüfung, Baustatik) Modulhandbuch online analysieren: ECTS-Studienverlaufsplan und Voraussetzungen.",
+    "heroBadge": "Bauhaus-Universität Weimar • Welterbe",
+    "heroTitle": "Bauhaus-Universität Weimar: Modulhandbuch & Studienplan",
+    "heroSubtitle": "Verbinde ingenieurwissenschaftliche Präzision mit der legendären Ästhetik des Bauhauses. Analysiere Baustatik, Werkstoffkunde und Sanierungsmethoden.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Technische Mechanik (Statik/Elastostatik)",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Baustatik I & II (Stäbe & Flächentragwerke)",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Massivbau & Stahlbetonbemessung",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Geotechnik, Bodenmechanik & Grundbau",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Bachelor-Thesis Bauingenieurwesen",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Konstruktiver Ingenieurbau",
+      "Baustoffingenieurwissenschaften",
+      "Umwelt und Ressourcen"
+    ],
+    "careerPaths": [
+      {
+        "role": "Tragwerksplaner & Statiker",
+        "salaryRange": "55.000 € – 75.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Bauleiter & Projektingenieur Hochbau",
+        "salaryRange": "54.000 € – 74.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Baustatik II baut modular auf Elastostatik und Baustatik I auf — unbedingte Einhaltung der Semesterkette empfohlen."
+    ],
+    "faqs": [
+      {
+        "question": "Was macht das Bauingenieurstudium in Weimar besonders?",
+        "answer": "Die enge Zusammenarbeit zwischen Fakultät Bauingenieurwesen und Architektur an der historischen Geburtsstätte des Bauhauses."
+      }
+    ]
+  },
+  {
+    "slug": "tu-freiberg",
+    "university": "TU Bergakademie Freiberg",
+    "shortUni": "TU Freiberg",
+    "city": "Freiberg (Sachsen)",
+    "program": "Werkstoffwissenschaft, Metallurgie & Nanotechnologie",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "TU Bergakademie Freiberg Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "TU Bergakademie Freiberg Modulhandbuch online analysieren: Werkstoffwissenschaft, Gießereitechnik, Metallurgie und ECTS-Studienverlaufsplan.",
+    "heroBadge": "TU Bergakademie Freiberg • Seit 1765",
+    "heroTitle": "TU Bergakademie Freiberg: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Studiere an der ältesten noch existierenden montanwissenschaftlichen Universität der Welt mit weltweitem Renommee in Rohstoff- und Werkstofftechnik.",
+    "keyModules": [
+      {
+        "name": "Höhere Mathematik & Technische Mechanik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Kristallographie & Thermodynamik der Werkstoffe",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Metallische Hochleistungswerkstoffe & Metallurgie",
+        "ects": 14,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Keramik, Glas & Halbleitermaterialien",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Bachelorarbeit Werkstoffwissenschaft",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Metallische Werkstoffe und Schmelzmetallurgie",
+      "Struktur- und Funktionskeramik",
+      "Halbleitermaterialien"
+    ],
+    "careerPaths": [
+      {
+        "role": "Werkstoffentwickler Metallurgie & Batterie",
+        "salaryRange": "55.000 € – 76.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Gießerei- und Qualitätsingenieur",
+        "salaryRange": "53.000 € – 72.000 €",
+        "demand": "Hoch"
+      }
+    ],
+    "pitfalls": [
+      "Thermodynamik der Werkstoffe und Gefügelehre erfordern fundiertes chemisch-physikalisches Grundwissen."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist Freiberg weltweit für Werkstoffe bekannt?",
+        "answer": "Als Wiege moderner Mineralogie und Metallurgie verfügt Freiberg über einzigartige Versuchsgießereien und enge Kooperationen mit der sächsischen Halbleiterindustrie."
+      }
+    ]
+  },
+  {
+    "slug": "tu-clausthal",
+    "university": "TU Clausthal",
+    "shortUni": "TU Clausthal",
+    "city": "Clausthal-Zellerfeld (Niedersachsen)",
+    "program": "Verfahrenstechnik, Chemieingenieurwesen & Batterie-Recycling",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "TU Clausthal Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "TU Clausthal Modulhandbuch online analysieren: Verfahrenstechnik, Circular Economy, Batterierecycling am Cutec und ECTS-Studienverlaufsplan.",
+    "heroBadge": "TU Clausthal • Circular Economy",
+    "heroTitle": "TU Clausthal: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Spitzenforschung in Circular Economy, Batterie-Recycling und thermischer Verfahrenstechnik im Herzen des Harzes.",
+    "keyModules": [
+      {
+        "name": "Mathematik & Technische Mechanik",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Technische Thermodynamik I & II",
+        "ects": 14,
+        "turnus": "WiSe / SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Mechanische & Thermische Verfahrenstechnik",
+        "ects": 16,
+        "turnus": "SoSe / WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Hydrometallurgie & Batterierecycling",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit Verfahrenstechnik",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Circular Economy & Recycling",
+      "Chemische Prozesstechnik",
+      "Energietechnik"
+    ],
+    "careerPaths": [
+      {
+        "role": "Recycling- und Batterieprozessingenieur",
+        "salaryRange": "55.000 € – 75.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Verfahrensingenieur Chemieanlagen",
+        "salaryRange": "54.000 € – 73.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Thermodynamik I und Strömungslehre weisen hohe Durchfallquoten auf — frühzeitige Übungsteilnahme essenziell."
+    ],
+    "faqs": [
+      {
+        "question": "Welche Rolle spielt das Cutec-Forschungszentrum?",
+        "answer": "Das Cutec ist eines der führenden deutschen Umweltforschungszentren für Kreislaufwirtschaft und Batteriezellrecycling."
+      }
+    ]
+  },
+  {
+    "slug": "tu-ilmenau",
+    "university": "TU Ilmenau",
+    "shortUni": "TU Ilmenau",
+    "city": "Ilmenau (Thüringen)",
+    "program": "Mechatronik, Präzisionstechnik & Sensorik",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "TU Ilmenau Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "TU Ilmenau Modulhandbuch online analysieren: Mechatronik, Nanopositionierung, Feinwerktechnik und ECTS-Studienverlaufsplan.",
+    "heroBadge": "TU Ilmenau • Nanomesstechnik",
+    "heroTitle": "TU Ilmenau: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Exzellente mechatronische Ausbildung mit Schwerpunkt auf Nanopositionierung, optischer Messtechnik und Embedded Systems.",
+    "keyModules": [
+      {
+        "name": "Höhere Mathematik & Elektrotechnik I/II",
+        "ects": 20,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Technische Mechanik & Schwingungslehre",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "Grundlagen"
+      },
+      {
+        "name": "Regelungstechnik & Systemtheorie",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Präzisionsantriebe & Mikromechatronik (MEMS)",
+        "ects": 14,
+        "turnus": "SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Bachelorarbeit Mechatronik",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Präzisionstechnik und Nanopositionierung",
+      "Mikromechatronik & MEMS",
+      "Elektrische Antriebe"
+    ],
+    "careerPaths": [
+      {
+        "role": "Entwickler Präzisionsmechatronik & Optik",
+        "salaryRange": "54.000 € – 74.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Embedded Control Engineer",
+        "salaryRange": "55.000 € – 75.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Schwingungslehre und moderne Regelungstechnik erfordern fundiertes Verständnis der Differentialgleichungen."
+    ],
+    "faqs": [
+      {
+        "question": "Was zeichnet den Mechatronik-Standort Ilmenau aus?",
+        "answer": "Ilmenau beherbergt das bundesweit renommierte Institut für Prozessmess- und Sensortechnik mit Spitzenforschung in der Nanopositionierung."
+      }
+    ]
+  },
+  {
+    "slug": "uni-klagenfurt",
+    "university": "Universität Klagenfurt (AAU)",
+    "shortUni": "Uni Klagenfurt",
+    "city": "Klagenfurt am Wörthersee (Kärnten, Österreich)",
+    "program": "Robotics, Autonomous Aerial Systems & Informatik",
+    "degrees": [
+      "BSc (180 ECTS)",
+      "MSc (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (BSc) / 4 Semester (MSc)",
+    "metaTitle": "Universität Klagenfurt Modulhandbuch & Studienverlaufsplan | KarriereBuch",
+    "metaDescription": "Universität Klagenfurt (AAU) Modulhandbuch online analysieren: Drohnenschwärme, Visual SLAM, Lakeside Park und ECTS-Studienverlaufsplan.",
+    "heroBadge": "Uni Klagenfurt • Lakeside Park",
+    "heroTitle": "Uni Klagenfurt: Modulhandbuch & Studienverlaufsplan",
+    "heroSubtitle": "Spitzenforschung in Drohnenschwärmen, künstlicher Intelligenz und autonomen Robotern im direkten Umfeld des Lakeside Science & Technology Park.",
+    "keyModules": [
+      {
+        "name": "STEOP: Einführung in die Informatik & Mathematik",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "STEOP"
+      },
+      {
+        "name": "Algorithmen, Datenstrukturen & Softwareentwicklung",
+        "ects": 18,
+        "turnus": "WiSe / SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Autonome Luftfahrtsysteme & Drohnenschwärme",
+        "ects": 14,
+        "turnus": "WiSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Visual Odometry & Kamerabasierte SLAM",
+        "ects": 12,
+        "turnus": "SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit / Master Thesis Robotics",
+        "ects": 15,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Autonomous Aerial Robotics",
+      "Swarm Intelligence",
+      "Game Studies and Engineering"
+    ],
+    "careerPaths": [
+      {
+        "role": "Drone Swarm & Robotics Engineer",
+        "salaryRange": "58.000 € – 80.000 €",
+        "demand": "Sehr hoch"
+      },
+      {
+        "role": "Computer Vision & Visual SLAM Scientist",
+        "salaryRange": "60.000 € – 84.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Die STEOP-Prüfungen müssen im ersten Studienjahr erfolgreich absolviert werden."
+    ],
+    "faqs": [
+      {
+        "question": "Warum ist Klagenfurt ein Hotspot für Drohnenforschung?",
+        "answer": "Das Institut für Vernetzte und Eingebettete Systeme betreibt eine der modernsten Drohnenflug-Arenen Europas im Lakeside Science & Technology Park."
+      }
+    ]
+  }
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {

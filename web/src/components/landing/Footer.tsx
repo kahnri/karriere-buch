@@ -145,6 +145,14 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href="/abschlussnoten-rechner"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                >
+                  Wunschnote & Abschlussnoten-Simulator
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/gehaltsrechner"
                   className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
                 >
@@ -231,7 +239,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/studiengaenge"
                   className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800"
                 >
-                  <span>500 Studiengänge (A–Z)</span>
+                  <span>600 Studiengänge (A–Z)</span>
                   <span>→</span>
                 </Link>
               </li>

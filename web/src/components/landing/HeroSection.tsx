@@ -60,6 +60,7 @@ export function HeroSection({
       elektrotechnik: verifiedPrograms.filter((p) => p.category === "elektrotechnik").length,
       maschinenbau: verifiedPrograms.filter((p) => p.category === "maschinenbau").length,
       wing_winfo: verifiedPrograms.filter((p) => p.category === "wing_winfo").length,
+      bau_umwelt: verifiedPrograms.filter((p) => p.category === "bau_umwelt").length,
     };
   }, [verifiedPrograms]);
 
@@ -276,6 +277,15 @@ export function HeroSection({
                           ? `📊 Wing & Bus. Informatics (${categoryCounts.wing_winfo})`
                           : `📊 Wing & WInfo (${categoryCounts.wing_winfo})`,
                     },
+                    {
+                      id: "bau_umwelt" as const,
+                      label:
+                        locale === "tr"
+                          ? `🏗️ İnşaat & Çevre (${categoryCounts.bau_umwelt})`
+                          : locale === "en"
+                          ? `🏗️ Civil & Environmental (${categoryCounts.bau_umwelt})`
+                          : `🏗️ Bau & Umwelt (${categoryCounts.bau_umwelt})`,
+                    },
                   ]
                 ).map((cat) => (
                   <button
@@ -437,10 +447,10 @@ export function HeroSection({
             >
               <span>
                 {locale === "tr"
-                  ? "500 Bölüm Dizini & Modül Planları →"
+                  ? "600 Bölüm Dizini & Modül Planları →"
                   : locale === "en"
-                  ? "500 Degree Programs & Module Plans →"
-                  : "500 Studiengänge & Curricula →"}
+                  ? "600 Degree Programs & Module Plans →"
+                  : "600 Studiengänge & Curricula →"}
               </span>
             </Link>
           </div>
