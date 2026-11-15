@@ -30,7 +30,7 @@ export interface ProgramDirectoryItem {
     | "bau_umwelt"
     | "wirtschaft_recht"
     | "natur_gesundheit";
-  degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc" | "B.A." | "M.A.";
+  degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc" | "B.A." | "M.A." | "LL.B." | "LL.M.";
   credits: number;
   semesters: number;
   modulesCount: number;
@@ -64,9 +64,9 @@ export function StudiengaengeDirectoryClient({ programs }: Props) {
       // Degree match
       if (selectedDegree !== "all") {
         if (selectedDegree === "bachelor") {
-          if (!["B.Sc.", "B.Eng.", "BSc", "B.A."].includes(p.degreeType)) return false;
+          if (!["B.Sc.", "B.Eng.", "BSc", "B.A.", "LL.B."].includes(p.degreeType)) return false;
         } else if (selectedDegree === "master") {
-          if (!["M.Sc.", "M.Eng.", "M.A."].includes(p.degreeType)) return false;
+          if (!["M.Sc.", "M.Eng.", "M.A.", "LL.M."].includes(p.degreeType)) return false;
         }
       }
 

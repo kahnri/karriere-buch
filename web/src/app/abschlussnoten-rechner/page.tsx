@@ -142,7 +142,7 @@ export default function AbschlussnotenRechnerPage() {
               href="/studiengaenge"
               className="text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] transition-colors hidden sm:block"
             >
-              650 Studiengänge
+              700 Studiengänge
             </Link>
             <Link
               href="/"

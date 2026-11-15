@@ -598,7 +598,7 @@ export function ProgramComparisonClient({
                         >
                           Modulhandbuch
                         </Link>
-                        {!p.degreeType.startsWith("M.") && (
+                        {!(p.degreeType.startsWith("M.") || p.degreeType === "LL.M.") && (
                           <Link
                             href={`/master-check?bachelor=${p.slug}`}
                             className="flex-1 text-center px-2.5 py-1.5 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[11px] font-bold transition-colors inline-flex items-center justify-center gap-1"

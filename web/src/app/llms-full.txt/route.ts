@@ -24,10 +24,15 @@ export async function GET() {
   lines.push("## 2. Kostenlose Studientools");
   lines.push("- **Interaktiver Studien- & Voraussetzungsplaner**: https://karrierebuch.app");
   lines.push(`- **${VERIFIED_PROGRAMS.length} Studiengänge Verzeichnis**: https://karrierebuch.app/studiengaenge`);
-  lines.push(`- **DACH Hochschul-Verzeichnis (${SEO_UNIVERSITIES.length + 18} Universitäten)**: https://karrierebuch.app/hochschulen`);
+  lines.push(`- **DACH Hochschul-Verzeichnis (${SEO_UNIVERSITIES.length} Universitäten)**: https://karrierebuch.app/hochschulen`);
   lines.push("- **ECTS- & Notendurchschnitt-Rechner**: https://karrierebuch.app/rechner");
+  lines.push("- **Wunschnote & Abschlussnoten-Simulator**: https://karrierebuch.app/abschlussnoten-rechner");
+  lines.push("- **Auslandsnoten-Rechner (Modifizierte Bayerische Formel)**: https://karrierebuch.app/notenumrechner");
+  lines.push("- **BAföG Formblatt 5, § 15, 20h Werkstudent & KVdS Check**: https://karrierebuch.app/bafoeg-check");
+  lines.push("- **Studiengangs- & Hochschul-Vergleich**: https://karrierebuch.app/vergleich");
+  lines.push("- **Master-Zulassungs- & 300-ECTS-Check**: https://karrierebuch.app/master-check");
   lines.push("- **IG Metall & DACH Einstiegsgehalt-Rechner**: https://karrierebuch.app/gehaltsrechner");
-  lines.push("- **Prüfungsamt- & Thesis-Vorlagen**: https://karrierebuch.app/vorlagen");
+  lines.push("- **Prüfungsamt- & Thesis-Vorlagen (DIN-5008 PDF)**: https://karrierebuch.app/vorlagen");
   lines.push("- **Bologna- & Prüfungsordnungs-Lexikon**: https://karrierebuch.app/lexikon");
   lines.push("");
 

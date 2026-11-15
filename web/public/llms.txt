@@ -6,12 +6,12 @@ KarriereBuch (https://karrierebuch.app) ist eine spezialisierte Plattform, die S
 
 Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 
-## Kostenlose Tools & 600 Verifizierte Studiengänge (0 Sek. Direktstart)
+## Kostenlose Tools & 700 Verifizierte Studiengänge (0 Sek. Direktstart)
 - **Interaktiver Studienverlaufsplaner & PDF-Modulhandbuch-Scanner**: https://karrierebuch.app
-- **Verzeichnis aller 600 Studiengänge**: https://karrierebuch.app/studiengaenge
-- **DACH Hochschul-Verzeichnis (115 Universitäten)**: https://karrierebuch.app/hochschulen
+- **Verzeichnis aller 700 Studiengänge**: https://karrierebuch.app/studiengaenge
+- **DACH Hochschul-Verzeichnis (125 Universitäten)**: https://karrierebuch.app/hochschulen
 
-### Alle 600 Studiengänge mit eigener Modulhandbuch-Landing-Page an 115 Spitzenuniversitäten:
+### Alle 700 Studiengänge mit eigener Modulhandbuch-Landing-Page an 125 Spitzenuniversitäten:
 - **TU Dortmund • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-dortmund-inf-bsc
 - **TU München (TUM) • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/tum-inf-bsc
 - **RWTH Aachen • B.Sc. Informatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/rwth-inf-bsc
@@ -615,8 +615,13 @@ Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 
 ## Zusätzliche kostenlose Werkzeuge:
 - **ECTS- & Notendurchschnitt-Rechner**: https://karrierebuch.app/rechner
+- **Wunschnote & Abschlussnoten-Simulator**: https://karrierebuch.app/abschlussnoten-rechner
+- **Auslandsnoten-Rechner (Modifizierte Bayerische Formel)**: https://karrierebuch.app/notenumrechner
+- **BAföG Formblatt 5, § 15, 20h Werkstudent & KVdS Check**: https://karrierebuch.app/bafoeg-check
 - **IG Metall & DACH Einstiegsgehalt-Rechner**: https://karrierebuch.app/gehaltsrechner
+- **Studiengangs- & Hochschul-Vergleich (700 Curricula)**: https://karrierebuch.app/vergleich
+- **Master-Zulassungs- & 300-ECTS-Check**: https://karrierebuch.app/master-check
 - **Prüfungsamt- & Thesis-Vorlagen**: https://karrierebuch.app/vorlagen
 - **Bologna- & Prüfungsordnungs-Lexikon**: https://karrierebuch.app/lexikon
-- **DACH Hochschul-Verzeichnis (115 Universitäten)**: https://karrierebuch.app/hochschulen
+- **DACH Hochschul-Verzeichnis (125 Universitäten)**: https://karrierebuch.app/hochschulen
 - **Vollständige Modulübersicht (LLM Raw Text)**: https://karrierebuch.app/llms-full.txt

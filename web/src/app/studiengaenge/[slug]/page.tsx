@@ -419,7 +419,7 @@ export default async function ProgramDetailPage({
                 <ArrowLeftRight className="w-3.5 h-3.5 text-[#E5322D]" />
                 <span>Mit anderer Uni vergleichen</span>
               </Link>
-              {!prog.degreeType.startsWith("M.") && (
+              {!(prog.degreeType.startsWith("M.") || prog.degreeType === "LL.M.") && (
                 <Link
                   href={`/master-check?bachelor=${prog.slug}`}
                   className="px-4 py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"

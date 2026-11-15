@@ -802,6 +802,12 @@ import {
   UNI_TUEBINGEN_KOGNITIONSWISSENSCHAFT_BSC,
 } from "@/data/curricula/architecture_psychology_life_sciences_programs";
 
+// 35. Wirtschaftsrecht, Legal Tech, Medieninformatik, Kommunikation & Lehramt/Wipäd (25 Programme)
+import { LAW_MEDIA_EDUCATION_CATALOG_ENTRIES } from "@/data/curricula/law_media_education_programs";
+
+// 36. Biomedizin, Pharmazie, Umweltwissenschaften & Medizininformatik (25 Programme)
+import { BIOMED_PHARMA_ENV_CATALOG_ENTRIES } from "@/data/curricula/biomed_pharma_environmental_science_programs";
+
 export type { ProgramCategory };
 
 export interface VerifiedProgramEntry {
@@ -814,7 +820,7 @@ export interface VerifiedProgramEntry {
   country: "DE" | "AT" | "CH";
   category: ProgramCategory;
   seoSlugs: string[];
-  degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc" | "B.A." | "M.A.";
+  degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc" | "B.A." | "M.A." | "LL.B." | "LL.M.";
   credits: number;
   semesters: number;
   modulesCount: number;
@@ -12291,7 +12297,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Mannheim",
     country: "DE",
     category: "wirtschaft_recht",
-    seoSlugs: [],
+    seoSlugs: ["uni-mannheim-bwl"],
     degreeType: "B.Sc.",
     credits: 180,
     semesters: 6,
@@ -12310,7 +12316,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Mannheim",
     country: "DE",
     category: "wirtschaft_recht",
-    seoSlugs: [],
+    seoSlugs: ["uni-mannheim-bwl"],
     degreeType: "M.Sc.",
     credits: 120,
     semesters: 4,
@@ -12557,7 +12563,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Berlin",
     country: "DE",
     category: "wirtschaft_recht",
-    seoSlugs: [],
+    seoSlugs: ["hu-berlin-informatik"],
     degreeType: "B.Sc.",
     credits: 180,
     semesters: 6,
@@ -12576,7 +12582,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Berlin",
     country: "DE",
     category: "wirtschaft_recht",
-    seoSlugs: [],
+    seoSlugs: ["fu-berlin-informatik"],
     degreeType: "B.Sc.",
     credits: 180,
     semesters: 6,
@@ -13035,7 +13041,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Berlin",
     country: "DE",
     category: "natur_gesundheit",
-    seoSlugs: [],
+    seoSlugs: ["hu-berlin-informatik"],
     degreeType: "B.Sc.",
     credits: 180,
     semesters: 6,
@@ -13054,7 +13060,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Berlin",
     country: "DE",
     category: "natur_gesundheit",
-    seoSlugs: [],
+    seoSlugs: ["fu-berlin-informatik"],
     degreeType: "B.Sc.",
     credits: 180,
     semesters: 6,
@@ -13092,7 +13098,7 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     city: "Mannheim",
     country: "DE",
     category: "natur_gesundheit",
-    seoSlugs: [],
+    seoSlugs: ["uni-mannheim-bwl"],
     degreeType: "B.Sc.",
     credits: 180,
     semesters: 6,
@@ -13235,6 +13241,8 @@ export const VERIFIED_PROGRAMS: VerifiedProgramEntry[] = [
     highlightsEn: "Cyber Valley & Max Planck Institute Ties, Computational Neuroscience & ML",
     dataset: UNI_TUEBINGEN_KOGNITIONSWISSENSCHAFT_BSC,
   },
+  ...LAW_MEDIA_EDUCATION_CATALOG_ENTRIES,
+  ...BIOMED_PHARMA_ENV_CATALOG_ENTRIES,
 ];
 
 export function getVerifiedProgramBySlug(slug: string | null | undefined): VerifiedProgramEntry | null {

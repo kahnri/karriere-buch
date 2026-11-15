@@ -8323,7 +8323,349 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
         "answer": "Alle HSG-Studierenden belegen neben Kernfächern Kurse in Philosophie, Recht, Geschichte oder Kulturwissenschaften, um ganzheitliche Führungskompetenz aufzubauen."
       }
     ]
-  }
+  },
+  {
+    slug: "uni-mannheim-bwl",
+    university: "Universität Mannheim",
+    shortUni: "Uni Mannheim",
+    city: "Mannheim (BaWü)",
+    program: "Betriebswirtschaftslehre & Management (MMM)",
+    degrees: ["B.Sc. BWL (180 ECTS)", "M.Sc. MMM (120 ECTS)", "B.Sc. Psychologie"],
+    ectsText: "180 ECTS (B.Sc.) / 120 ECTS (MMM)",
+    semestersText: "6 Semester (Bachelor) / 4 Semester (Master)",
+    metaTitle: "Universität Mannheim BWL & MMM Modulhandbuch & Studienplan | KarriereBuch",
+    metaDescription:
+      "Universität Mannheim BWL (B.Sc.) & Mannheim Master in Management (MMM): Pflichtfächer, Auslandssemester, quantitative Module, GMAT/Ranking und Studienverlaufsplan.",
+    heroBadge: "Mannheim Business School • Triple Crown",
+    heroTitle: "Universität Mannheim BWL & Management (B.Sc. / MMM)",
+    heroSubtitle:
+      "Deutschlands führende Fakultät für Betriebswirtschaftslehre mit Fokus auf Quantitative Finance, Accounting, Marketing, Auslandssemester und selektiven Mannheim Master in Management (MMM).",
+    keyModules: [
+      { name: "Finanzwirtschaft & Corporate Finance", ects: 6, turnus: "WiSe", category: "Kernpflicht" },
+      { name: "Grundlagen der Volkswirtschaftslehre & Ökonometrie", ects: 8, turnus: "WiSe / SoSe", category: "Quantitativ" },
+      { name: "Internes & Externes Rechnungswesen (IFRS)", ects: 6, turnus: "WiSe", category: "Accounting" },
+      { name: "Internationales Auslandssemester (Partneruni)", ects: 24, turnus: "5. Semester", category: "International" },
+      { name: "Bachelorarbeit / Master Thesis", ects: 12, turnus: "6. Semester", category: "Abschluss" },
+    ],
+    specializations: [
+      "Corporate Finance & Banking",
+      "Accounting & Taxation",
+      "Strategic Management & Consulting",
+      "Marketing & Operations Analytics",
+    ],
+    careerPaths: [
+      { role: "Investment Banking / Private Equity Analyst", salaryRange: "75.000 € – 105.000 €", demand: "Extrem hoch" },
+      { role: "Strategy Consultant (MBB / Tier-2)", salaryRange: "70.000 € – 92.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Das 5. Semester ist im Mannheimer B.Sc. BWL fest für ein integriertes Auslandssemester oder ein anspruchsvolles Inlands-/Wahlprogramm vorgesehen.",
+      "Quantitative Vorlesungen (Statistik I/II, Finanzmathematik, Operations) haben direkte Auswirkungen auf das GMAT/MMM-Ranking.",
+    ],
+    faqs: [
+      {
+        question: "Wie viele WiWi-ECTS braucht man für den Mannheim Master in Management (MMM)?",
+        answer: "Der MMM verlangt bereits ab 36 ECTS in BWL/VWL eine grundlegende fachliche Eignung, selektiert aber stark über Bachelornote, GMAT/GRE-Score und Auslandssemester."
+      }
+    ],
+  },
+  {
+    slug: "hu-berlin-informatik",
+    university: "Humboldt-Universität zu Berlin",
+    shortUni: "HU Berlin",
+    city: "Berlin (Adlershof / Mitte)",
+    program: "Informatik, Wirtschaftswissenschaften & Psychologie",
+    degrees: ["B.Sc. Informatik (180 ECTS)", "B.Sc. BWL", "B.Sc. Psychologie"],
+    ectsText: "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "HU Berlin Informatik, BWL & Psychologie Modulhandbuch | KarriereBuch",
+    metaDescription:
+      "Humboldt-Universität zu Berlin Studienverlaufspläne & Modulhandbücher: Campus Adlershof (Informatik/Mathe) und Campus Mitte (WiWi/Psychologie) mit ECTS-Struktur.",
+    heroBadge: "Humboldt-Universität • Exzellenzuniversität Berlin",
+    heroTitle: "Humboldt-Universität zu Berlin (Informatik, WiWi & Psychologie)",
+    heroSubtitle:
+      "Forschungsstarke Hauptstadtuniversität mit modernem Naturwissenschafts-Campus Adlershof sowie renommierter Wirtschaftswissenschaftlicher Fakultät in Berlin-Mitte.",
+    keyModules: [
+      { name: "Grundlagen der Programmierung & Algorithmen", ects: 10, turnus: "WiSe", category: "Kernpflicht" },
+      { name: "Analysis & Lineare Algebra für Informatik", ects: 16, turnus: "WiSe / SoSe", category: "Mathematik" },
+      { name: "Statistik & Ökonometrie / Forschungsmethoden", ects: 12, turnus: "SoSe", category: "Empirie" },
+      { name: "Bachelorarbeit inkl. Kolloquium", ects: 12, turnus: "WiSe / SoSe", category: "Abschluss" },
+    ],
+    specializations: [
+      "Algorithmik & Theoretische Informatik",
+      "Data Science & Machine Learning (BIFOLD)",
+      "Quantitative BWL & FinTech Berlin",
+      "Klinische Psychologie & Neurowissenschaft",
+    ],
+    careerPaths: [
+      { role: "AI / Software Engineer (Berlin Tech Ecosystem)", salaryRange: "58.000 € – 78.000 €", demand: "Sehr hoch" },
+      { role: "Quantitative Analyst / Research Scientist", salaryRange: "62.000 € – 82.000 €", demand: "Hoch" },
+    ],
+    pitfalls: [
+      "Der Mathematik-Anteil am Campus Adlershof entspricht Volluniversitäts-Niveau — Übungsscheine sind meist zwingende Prüfungsvorleistung.",
+      "Zwischen Berlin-Mitte (WiWi) und Adlershof (Informatik) liegen ca. 40 Min. S-Bahn-Fahrt bei Modul-Kombinationen.",
+    ],
+    faqs: [
+      {
+        question: "Wo finden Informatik-Vorlesungen der HU Berlin statt?",
+        answer: "Die Institute für Informatik, Mathematik und Psychologie befinden sich überwiegend am Wissenschaftsstandort Berlin-Adlershof, Wirtschaftswissenschaften in der Spandauer Straße (Mitte)."
+      }
+    ],
+  },
+  {
+    slug: "fu-berlin-informatik",
+    university: "Freie Universität Berlin",
+    shortUni: "FU Berlin",
+    city: "Berlin (Dahlem)",
+    program: "Informatik, Data Science, BWL & Psychologie",
+    degrees: ["B.Sc. Informatik (180 ECTS)", "B.Sc. BWL", "B.Sc. Psychologie"],
+    ectsText: "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "FU Berlin Informatik, BWL & Psychologie Modulhandbuch | KarriereBuch",
+    metaDescription:
+      "Freie Universität Berlin Curricula & ECTS-Studienverlaufspläne: Informatik, Bioinformatik, BWL und Psychologie am Campus Dahlem.",
+    heroBadge: "FU Berlin • Berlin University Alliance",
+    heroTitle: "Freie Universität Berlin (Informatik, BWL & Psychologie)",
+    heroSubtitle:
+      "Interdisziplinärer Campus in Berlin-Dahlem mit starken Schwerpunkten in Bioinformatik, Data Science, Neurokognition und international vernetzten Wirtschafts- und Sozialwissenschaften.",
+    keyModules: [
+      { name: "Funktionale & Objektorientierte Programmierung", ects: 10, turnus: "WiSe", category: "Kernpflicht" },
+      { name: "Mathematik für Informatiker I–III", ects: 24, turnus: "WiSe / SoSe", category: "Mathematik" },
+      { name: "Berufsvorbereitung / Allgemeine Berufsvorbereitung (ABV)", ects: 30, turnus: "WiSe / SoSe", category: "ABV-Bereich" },
+      { name: "Bachelorarbeit + Verteidigung", ects: 12, turnus: "WiSe / SoSe", category: "Abschluss" },
+    ],
+    specializations: [
+      "Data Science & KI / Machine Learning",
+      "Bioinformatik & Life Sciences",
+      "Allgemeine Berufsvorbereitung (ABV) & Sprachen",
+      "Finance, Accounting & Taxation",
+    ],
+    careerPaths: [
+      { role: "Machine Learning / Bioinformatik Engineer", salaryRange: "58.000 € – 76.000 €", demand: "Sehr hoch" },
+      { role: "IT & Strategy Consultant", salaryRange: "56.000 € – 72.000 €", demand: "Hoch" },
+    ],
+    pitfalls: [
+      "Das Modulbereichs-Konzept ABV (Allgemeine Berufsvorbereitung, oft 30 ECTS inkl. Berufspraktikum) muss frühzeitig eingeplant werden.",
+      "Viele Grundlagenkurse werden nur einmal im Jahr (WiSe bzw. SoSe) angeboten.",
+    ],
+    faqs: [
+      {
+        question: "Was bedeutet ABV im Bachelorstudium der FU Berlin?",
+        answer: "Die Allgemeine Berufsvorbereitung (ABV, i. d. R. 30 ECTS) umfasst ein Pflichtpraktikum sowie Kompetenzbereiche wie IT, Fremdsprachen, Management oder Recht."
+      }
+    ],
+  },
+  {
+    slug: "uni-koeln-bwl",
+    university: "Universität zu Köln",
+    shortUni: "Uni Köln",
+    city: "Köln (NRW)",
+    program: "Betriebswirtschaftslehre & Volkswirtschaftslehre (WiSo)",
+    degrees: ["B.Sc. BWL (180 ECTS)", "B.Sc. VWL (180 ECTS)", "CEMS MIM"],
+    ectsText: "180 ECTS (B.Sc.) / 120 ECTS (M.Sc.)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "Universität zu Köln WiSo-Fakultät BWL & VWL Studienplan | KarriereBuch",
+    metaDescription:
+      "Uni Köln WiSo-Fakultät: B.Sc. BWL & B.Sc. VWL Modulhandbuch, Basis-/Aufbaubereich, Maluspunkte-/Versuchsregeln, CEMS & Schwerpunktstudium interaktiv planen.",
+    heroBadge: "WiSo-Fakultät Köln • EQUIS & CEMS",
+    heroTitle: "Universität zu Köln WiSo (BWL, VWL & Wirtschaftspädagogik)",
+    heroSubtitle:
+      "Eine der größten und forschungsstärksten Wirtschafts- und Sozialwissenschaftlichen Fakultäten Europas — mit modularem Basis-, Aufbau-, Schwerpunkt- und Studium-Integrale-Konzept.",
+    keyModules: [
+      { name: "Basisbereich BWL (Marketing, Finance, Supply Chain)", ects: 48, turnus: "WiSe / SoSe", category: "Basis" },
+      { name: "Statistik & Ökonometrie (Basis + Aufbau)", ects: 18, turnus: "WiSe / SoSe", category: "Quantitativ" },
+      { name: "Aufbau- & Schwerpunktbereich (Corporate Development / Finance)", ects: 36, turnus: "3.–6. Sem.", category: "Schwerpunkt" },
+      { name: "Studium Integrale & Bachelorarbeit", ects: 18, turnus: "WiSe / SoSe", category: "Abschluss" },
+    ],
+    specializations: [
+      "Finance, Corporate Development & Accounting",
+      "Supply Chain Management & Energy Economics",
+      "Econometrics & Behavioral Economics",
+      "CEMS Master in International Management",
+    ],
+    careerPaths: [
+      { role: "Corporate Finance / Wirtschaftsprüfung (Big 4)", salaryRange: "54.000 € – 72.000 €", demand: "Sehr hoch" },
+      { role: "Management & Digital Consultant", salaryRange: "60.000 € – 80.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Der WiSo-Basisbereich muss sauber abgeschlossen werden, bevor fortgeschrittene Seminare und Auslandsplätze vergeben werden.",
+      "Die starke Gewichtung von Statistik, Mathematik und Mikro-/Makroökonomik wird von Erstsemestern häufig unterschätzt.",
+    ],
+    faqs: [
+      {
+        question: "Wie ist der B.Sc. BWL an der Uni Köln gegliedert?",
+        answer: "Der 180-ECTS-Bachelor unterteilt sich in Basis- und Aufbaubereich (Methoden + BWL/VWL-Kerne), einen wählbaren Schwerpunktbereich, das überfachliche Studium Integrale sowie die Bachelorarbeit (12 ECTS)."
+      }
+    ],
+  },
+  {
+    slug: "goethe-uni-frankfurt-bwl",
+    university: "Goethe-Universität Frankfurt am Main",
+    shortUni: "Goethe-Uni Frankfurt",
+    city: "Frankfurt am Main (Campus Westend)",
+    program: "Wirtschaftswissenschaften & Quantitative Finance",
+    degrees: ["B.Sc. WiWi (180 ECTS)", "M.Sc. Money & Finance", "B.Sc. Architektur/Psychologie"],
+    ectsText: "180 ECTS (B.Sc.) / 120 ECTS (M.Sc.)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "Goethe-Uni Frankfurt WiWi / Finance Modulhandbuch & Studienplan | KarriereBuch",
+    metaDescription:
+      "Goethe-Universität Frankfurt Campus Westend: B.Sc. Wirtschaftswissenschaften & Master Finance — Orientierungsphase, Quant-Schwerpunkte und Banking-Karrierepfade.",
+    heroBadge: "Campus Westend • Finance Hub Frankfurt",
+    heroTitle: "Goethe-Universität Frankfurt (WiWi & Finance)",
+    heroSubtitle:
+      "Studieren direkt im europäischen Finanzzentrum: Der Studiengang Wirtschaftswissenschaften vereint im gemeinsamen Grundstudium BWL und VWL vor der Spezialisierung in Finance, Accounting oder Management.",
+    keyModules: [
+      { name: "Einführung BWL, VWL & Recht (Orientierungsphase)", ects: 35, turnus: "WiSe / SoSe", category: "Orientierung" },
+      { name: "Mathematik & Statistik für WiWi I–II", ects: 15, turnus: "WiSe / SoSe", category: "Quantitativ" },
+      { name: "Major Finance & Money (Capital Markets, Banking)", ects: 45, turnus: "4.–6. Sem.", category: "Vertiefung" },
+      { name: "Bachelorarbeit (9 Wochen)", ects: 12, turnus: "6. Semester", category: "Abschluss" },
+    ],
+    specializations: [
+      "Finance, Monetary Economics & Financial Markets",
+      "Management, Organization & Marketing",
+      "Economics & Empirical Econometrics",
+      "Accounting & Auditing",
+    ],
+    careerPaths: [
+      { role: "Investment Banking / Treasury Analyst (Frankfurt)", salaryRange: "65.000 € – 95.000 €", demand: "Extrem hoch" },
+      { role: "Financial Risk & EZB/RegTech Specialist", salaryRange: "58.000 € – 78.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Die Orientierungsprüfung im 1./2. Semester verlangt eine definierte Mindestanzahl bestandener Grundlagenklausuren rechtzeitig vor dem 3./4. Semester.",
+      "Viele Studierende kombinieren das Studium am Westend früh mit Werkstudentenstellen bei Banken oder Beratungen — ECTS-Last pro Semester realistisch halten!",
+    ],
+    faqs: [
+      {
+        question: "Wann wählt man den Major an der Goethe-Uni Frankfurt?",
+        answer: "Nach der dreisemestrigen gemeinsamen Orientierungs- und Qualifikationsphase wählst du ab dem 4. Semester deinen Major (z. B. Finance & Money, Management oder Economics)."
+      }
+    ],
+  },
+  {
+    slug: "uni-muenster-bwl",
+    university: "Universität Münster (School of Business & Economics)",
+    shortUni: "Uni Münster",
+    city: "Münster (NRW)",
+    program: "Betriebswirtschaftslehre & Wirtschaftsinformatik",
+    degrees: ["B.Sc. BWL (180 ECTS)", "M.Sc. BWL (Major/Minor)", "B.Sc. WInfo"],
+    ectsText: "180 ECTS (B.Sc.) / 120 ECTS (M.Sc.)",
+    semestersText: "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    metaTitle: "Universität Münster BWL & Master Major/Minor Modulhandbuch | KarriereBuch",
+    metaDescription:
+      "Uni Münster BWL Studienverlaufsplan (B.Sc. & M.Sc.): Pflichtmodule in BWL, VWL & Quantitativen Methoden sowie spezialisierte Accounting/Finance/Marketing-Majors.",
+    heroBadge: "Münster School of Business • AACSB",
+    heroTitle: "Universität Münster BWL & Management (B.Sc. / M.Sc.)",
+    heroSubtitle:
+      "AACSB-akkreditierte Spitzenfakultät mit klar strukturiertem Methoden- und Pflichtfundament im Bachelor sowie dem flexiblen Major-/Minor-System im Masterstudium.",
+    keyModules: [
+      { name: "Grundlagen der BWL (Investition, Absatz, Unternehmensführung)", ects: 36, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Quantitative Methoden & Empirische Wirtschaftsforschung", ects: 18, turnus: "WiSe / SoSe", category: "Methoden" },
+      { name: "Vertiefung Accounting / Finance / Marketing / Management", ects: 36, turnus: "4.–6. Sem.", category: "Major" },
+      { name: "Bachelorarbeit", ects: 12, turnus: "6. Semester", category: "Abschluss" },
+    ],
+    specializations: [
+      "Accounting & Finance Center Münster",
+      "Marketing Center Münster (MCM)",
+      "Management & Digital Innovation",
+      "Operations & Data Analytics",
+    ],
+    careerPaths: [
+      { role: "Brand / Marketing & Strategy Manager", salaryRange: "54.000 € – 72.000 €", demand: "Sehr hoch" },
+      { role: "Transaction Advisory / Corporate Finance", salaryRange: "58.000 € – 78.000 €", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Im Master BWL muss frühzeitig entschieden werden, welcher Major (Accounting, Finance, Management, Marketing) mit welchen Vorleistungen aus dem Bachelor angesteuert wird.",
+    ],
+    faqs: [
+      {
+        question: "Welche Besonderheit hat der BWL-Master in Münster?",
+        answer: "Der 120-ECTS-Master kombiniert einen tiefen Major (60 ECTS) in Accounting, Finance, Management oder Marketing mit passenden Minor-Fächern und Auslandsoptionen."
+      }
+    ],
+  },
+  {
+    slug: "uni-zuerich-bwl",
+    university: "Universität Zürich (UZH)",
+    shortUni: "Uni Zürich",
+    city: "Zürich (Schweiz)",
+    program: "Wirtschaftswissenschaften (BWL / Banking & Finance / Psychologie)",
+    degrees: ["B.A. Wirtschaftswissenschaften (180 ECTS)", "M.A. Banking & Finance", "B.Sc. Psychologie"],
+    ectsText: "180 ECTS (B.A.) / 120 ECTS (M.A.)",
+    semestersText: "6 Semester (Bachelor) / 4 Semester (Master)",
+    metaTitle: "Universität Zürich (UZH) BWL, Finance & Psychologie Studienplan | KarriereBuch",
+    metaDescription:
+      "UZH Zürich Modulhandbücher & Assessment-Regeln: B.A. Wirtschaftswissenschaften (Banking & Finance, BWL, VWL), 6er-Notenskala und Psychologie.",
+    heroBadge: "Universität Zürich • Oec & Psychologie",
+    heroTitle: "Universität Zürich (Wirtschaftswissenschaften & Psychologie)",
+    heroSubtitle:
+      "Die Wirtschaftswissenschaftliche Fakultät (WWF) und das Department of Banking and Finance der UZH zählen zu den forschungsstärksten Einrichtungen Kontinentaleuropas.",
+    keyModules: [
+      { name: "Assessmentstufe Wirtschaftswissenschaften", ects: 60, turnus: "WiSe / SoSe", category: "Assessment" },
+      { name: "Corporate Finance & Asset Management", ects: 15, turnus: "WiSe / SoSe", category: "Banking & Finance" },
+      { name: "Statistik, Ökonometrie & Mathematik für Ökonomen", ects: 18, turnus: "1.–3. Sem.", category: "Quantitativ" },
+      { name: "Bachelorarbeit UZH", ects: 18, turnus: "6. Semester", category: "Abschluss" },
+    ],
+    specializations: [
+      "Banking & Finance (Asset Pricing, Risk)",
+      "Business Administration & Data Analytics",
+      "Experimental & Neuro-Economics",
+      "Klinische & Kognitive Psychologie",
+    ],
+    careerPaths: [
+      { role: "Quantitative Portfolio / Risk Analyst (Zürich)", salaryRange: "95.000 CHF – 130.000 CHF", demand: "Extrem hoch" },
+      { role: "Strategy / Financial Services Consultant", salaryRange: "92.000 CHF – 118.000 CHF", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "An der UZH gelten strenge Fehlversuchs- und Assessment-Fristen; die Schweizer Notenskala reicht von 6,0 (Bestnote) bis 4,0 (unterste Bestehensnote).",
+    ],
+    faqs: [
+      {
+        question: "Worin unterscheidet sich das Assessment an der UZH von der HSG?",
+        answer: "An der UZH wird die Assessmentstufe (60 ECTS) ebenfalls modular über das erste Studienjahr absolviert und schaltet erst bei Bestehen die Major-/Minor-Aufbaustufe frei."
+      }
+    ],
+  },
+  {
+    slug: "uni-basel-informatik",
+    university: "Universität Basel",
+    shortUni: "Uni Basel",
+    city: "Basel (Schweiz)",
+    program: "Computer Science, BWL & Pharmazeutische Wissenschaften",
+    degrees: ["B.Sc. Computer Science (180 ECTS)", "B.Sc. Pharmazie", "B.Sc. Wirtschaft"],
+    ectsText: "180 ECTS (Bachelor) / 90–120 ECTS (Master)",
+    semestersText: "6 Semester (B.Sc.) / 3–4 Semester (M.Sc.)",
+    metaTitle: "Universität Basel Informatik, Wirtschaft & Life Sciences | KarriereBuch",
+    metaDescription:
+      "Universität Basel Studienverlaufspläne & Modulhandbücher: Computer Science, Machine Intelligence, Life Sciences / Pharmazie und Wirtschaft am Standort Basel.",
+    heroBadge: "Universität Basel • Life Sciences & Tech",
+    heroTitle: "Universität Basel (Informatik, Wirtschaft & Life Sciences)",
+    heroSubtitle:
+      "Älteste Universität der Schweiz mit einzigartiger Verzahnung von Informatik (Machine Intelligence, Distributed Systems), Wirtschaft und weltweit führender Life-Sciences-/Pharma-Forschung.",
+    keyModules: [
+      { name: "Grundlagen der Programmierung & Algorithmen", ects: 16, turnus: "WiSe / SoSe", category: "Kernpflicht" },
+      { name: "Mathematische Grundlagen (Analysis & Lineare Algebra)", ects: 20, turnus: "WiSe / SoSe", category: "Mathematik" },
+      { name: "Distributed Systems / Biomedical Informatics", ects: 12, turnus: "4.–5. Sem.", category: "Vertiefung" },
+      { name: "Bachelorarbeit Universität Basel", ects: 12, turnus: "6. Semester", category: "Abschluss" },
+    ],
+    specializations: [
+      "Distributed Systems & High-Performance Computing",
+      "Machine Intelligence & Computer Vision",
+      "Pharmazeutische Wissenschaften & Biozentrum",
+      "Quantitative Economics & Management",
+    ],
+    careerPaths: [
+      { role: "Software / Bioinformatics Engineer (Novartis/Roche Hub)", salaryRange: "92.000 CHF – 122.000 CHF", demand: "Sehr hoch" },
+      { role: "Data Scientist & R&D Specialist", salaryRange: "90.000 CHF – 115.000 CHF", demand: "Sehr hoch" },
+    ],
+    pitfalls: [
+      "Besondere Anmeldefristen für Prüfungsbelegungen über MONA/ADAM früh im Semester beachten.",
+    ],
+    faqs: [
+      {
+        question: "Welche Spezialisierungen bietet die Uni Basel für Informatik und Life Sciences?",
+        answer: "Durch die Nähe zu Biozentrum, Departement Pharmazeutische Wissenschaften und Basler Pharma-Unternehmen sind Schwerpunkte in Machine Intelligence und Bioinformatik besonders stark vertreten."
+      }
+    ],
+  },
 ];
 
 export function getUniversityBySlug(slug: string): UniversitySeoPage | undefined {

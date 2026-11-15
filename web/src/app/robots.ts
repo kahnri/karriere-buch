@@ -7,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     "/studiengaenge",
     "/rechner",
     "/abschlussnoten-rechner",
+    "/notenumrechner",
+    "/bafoeg-check",
     "/gehaltsrechner",
     "/vergleich",
     "/master-check",

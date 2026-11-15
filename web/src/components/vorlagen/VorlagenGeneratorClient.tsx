@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { jsPDF } from "jspdf";
 import {
   FileText,
   Copy,
@@ -184,6 +185,64 @@ Mit freundlichen Grüßen
 
 ${c.studentName}`,
   },
+  {
+    id: "haertefallantrag-vierter-versuch",
+    title: "7. Härtefallantrag auf Zulassung zum 4. Prüfungsversuch (Prüfungsausschuss)",
+    badge: "Härtefall • 4. Prüfungsversuch",
+    searchIntent:
+      "Formeller Härtefallantrag zur Abwendung der Exmatrikulation nach nicht bestandenem Drittversuch inklusive Fortschritts- und Ausnahmebegründung.",
+    subject: (c) =>
+      `Härtefallantrag auf Gewährung eines weiteren Prüfungsversuchs (${c.moduleOrTopic}) – Matrikel-Nr. ${c.matrikelNr}`,
+    body: (c) => `An den Prüfungsausschuss des Studiengangs ${c.program}
+${c.university}
+
+Betreff: Härtefallantrag auf Zulassung zu einem letztmaligen (4.) Prüfungsversuch im Modul „${c.moduleOrTopic}“ (Matrikel-Nr.: ${c.matrikelNr})
+
+Sehr geehrte(r) ${c.recipientName},
+sehr geehrte Mitglieder des Prüfungsausschusses,
+
+hiermit stelle ich fristgerecht einen formellen Härtefallantrag auf Zulassung zu einem weiteren Prüfungsversuch im Modul „${c.moduleOrTopic}“ gemäß den Härtefallregelungen der geltenden Prüfungsordnung für den Studiengang ${c.program}.
+
+1. Bisheriger Studienfortschritt & positive Abschlussprognose:
+Ich habe bis zum heutigen Zeitpunkt bereits ${c.ectsCount} ECTS-Punkte erfolgreich bestanden. Bis auf dieses Modul liegt mein Studienverlaufsplan vollständig im geregelten Rahmen und lässt einen erfolgreichen Studienabschluss unmittelbar erwarten.
+
+2. Außergewöhnliche, unverschuldete Belastungssituation:
+Im Vorfeld bzw. während des letzten Prüfungszeitraums lag bei mir eine außergewöhnliche persönliche/gesundheitliche Ausnahmesituation vor ([hier knappe sachliche Begründung einfügen, z. B. akute Erkrankung / familiärer Trauerfall / Pflegebelastung]), welche meine Leistungsfähigkeit maßgeblich beeinträchtigt hat.
+
+Die entsprechenden amtlichen/ärztlichen Nachweise sowie mein aktualisierter Studienverlaufsplan sind diesem Antrag als Anlagen beigefügt. Ich bitte Sie herzlich um wohlwollende Prüfung meines Antrags und um die Möglichkeit, mein Studium erfolgreich zu Ende zu führen.
+
+Mit freundlichen Grüßen
+
+${c.studentName}
+Matrikelnummer: ${c.matrikelNr}
+Studiengang: ${c.program} (${c.university})`,
+  },
+  {
+    id: "ruecktritt-pruefungsunfaehigkeit-attest",
+    title: "8. Rücktritt wegen Prüfungsunfähigkeit (Begleitschreiben zum ärztlichen Attest)",
+    badge: "Krankmeldung • Fristschutz",
+    searchIntent:
+      "Unverzügliche schriftliche Meldung an das Prüfungsamt bei akuter Erkrankung vor einer Prüfung zur Wahrung des Versuchskontos.",
+    subject: (c) =>
+      `Unverzügliche Anzeige der Prüfungsunfähigkeit / Rücktritt „${c.moduleOrTopic}“ – Matrikel-Nr. ${c.matrikelNr}`,
+    body: (c) => `An das Prüfungsamt / den Prüfungsausschuss (${c.program})
+${c.university}
+
+Sehr geehrte(r) ${c.recipientName},
+sehr geehrte Damen und Herren,
+
+hiermit zeige ich unverzüglich meinen Rücktritt von der für den heutigen Tag ([Datum einfügen]) angesetzten Modulprüfung „${c.moduleOrTopic}“ (Studiengang: ${c.program}, Matrikelnummer: ${c.matrikelNr}) aufgrund akuter, ärztlich festgestellter Prüfungsunfähigkeit an.
+
+Die ärztliche Bescheinigung über meine Prüfungsunfähigkeit (auf dem offiziellen Vordruck der Hochschule) liegt diesem Schreiben bei bzw. wird im Original fristgerecht innerhalb der von der Prüfungsordnung vorgesehenen Frist nachgereicht.
+
+Ich bitte höflich um Verbuchung des genehmigten Rücktritts ohne Anrechnung eines Fehlversuchs sowie um eine kurze schriftliche Eingangsbestätigung.
+
+Mit freundlichen Grüßen
+
+${c.studentName}
+Matrikelnummer: ${c.matrikelNr}
+${c.university}`,
+  },
 ];
 
 export function VorlagenGeneratorClient() {
@@ -225,6 +284,105 @@ export function VorlagenGeneratorClient() {
     URL.revokeObjectURL(url);
   };
 
+  const handlePdfDownload = () => {
+    const sanitizeForPdf = (str: string) =>
+      str
+        .replace(/[„“”]/g, '"')
+        .replace(/[–—]/g, "-")
+        .replace(/[’]/g, "'");
+
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+    const marginLeft = 22;
+    const maxWidth = 166;
+    const todayStr = new Date().toLocaleDateString("de-DE", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+
+    // DIN-5008-style Header: Sender top-left, Date top-right
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10.5);
+    doc.setTextColor(28, 25, 23);
+    doc.text(sanitizeForPdf(ctx.studentName || "Studierende(r)"), marginLeft, 24);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9.5);
+    doc.setTextColor(87, 83, 78);
+    doc.text(
+      sanitizeForPdf(`Matrikelnummer: ${ctx.matrikelNr || "-"}`),
+      marginLeft,
+      29.5
+    );
+    doc.text(
+      sanitizeForPdf(`${ctx.program} · ${ctx.university}`),
+      marginLeft,
+      34.5
+    );
+
+    doc.setFontSize(10);
+    doc.setTextColor(28, 25, 23);
+    doc.text(todayStr, 188, 24, { align: "right" });
+
+    // Subtle divider line
+    doc.setDrawColor(214, 211, 209);
+    doc.setLineWidth(0.3);
+    doc.line(marginLeft, 39, 188, 39);
+
+    // Recipient address block
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10.5);
+    doc.setTextColor(28, 25, 23);
+    doc.text(sanitizeForPdf(ctx.recipientName || "Prüfungsausschuss"), marginLeft, 48);
+    doc.text(sanitizeForPdf(ctx.university || "Hochschule"), marginLeft, 53.5);
+
+    // Subject line (bold)
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    const subjectLines = doc.splitTextToSize(
+      sanitizeForPdf(`Betreff: ${generatedSubject}`),
+      maxWidth
+    );
+    let yPos = 68;
+    doc.text(subjectLines, marginLeft, yPos);
+    yPos += subjectLines.length * 5.5 + 6;
+
+    // Wrapped Body text with automatic pagination
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    const bodyLines: string[] = doc.splitTextToSize(
+      sanitizeForPdf(generatedBody),
+      maxWidth
+    );
+
+    const drawFooter = () => {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(140, 136, 132);
+      doc.text("Erstellt mit KarriereBuch (karrierebuch.app)", marginLeft, 285);
+    };
+
+    for (const line of bodyLines) {
+      if (yPos > 270) {
+        drawFooter();
+        doc.addPage();
+        yPos = 24;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.setTextColor(28, 25, 23);
+      }
+      doc.text(line, marginLeft, yPos);
+      yPos += 4.9;
+    }
+
+    drawFooter();
+
+    const safeMatrikel = (ctx.matrikelNr || "muster")
+      .trim()
+      .replace(/[^a-zA-Z0-9_-]+/g, "-");
+    doc.save(`${activeTemplate.id}-${safeMatrikel}.pdf`);
+  };
+
   const handleWhatsAppShare = () => {
     const msg = `📝 Kostenlose Prüfungsamt- & Thesis-Vorlagen für Studierende (${activeTemplate.title}): https://karrierebuch.app/vorlagen`;
     window.open(
@@ -237,7 +395,7 @@ export function VorlagenGeneratorClient() {
   return (
     <div className="space-y-8">
       {/* Template Picker Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {TEMPLATES.map((tpl) => {
           const isSelected = tpl.id === selectedId;
           return (
@@ -383,7 +541,7 @@ export function VorlagenGeneratorClient() {
                 <h3 className="text-base font-black">{activeTemplate.title}</h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -400,6 +558,15 @@ export function VorlagenGeneratorClient() {
                       <span>Text kopieren</span>
                     </>
                   )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePdfDownload}
+                  className="px-3.5 py-2 rounded-xl bg-[#1C1917] dark:bg-white text-white dark:text-[#1C1917] hover:opacity-90 text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition-opacity cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Als PDF (.pdf)</span>
                 </button>
 
                 <button

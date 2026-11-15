@@ -63,7 +63,7 @@ function isThesisOrInternship(title: string): boolean {
 }
 
 function computeBachelorSummaries(): BachelorProgramSummary[] {
-  return VERIFIED_PROGRAMS.filter((p) => !p.degreeType.startsWith("M.")).map(
+  return VERIFIED_PROGRAMS.filter((p) => !(p.degreeType.startsWith("M.") || p.degreeType === "LL.M.")).map(
     (prog) => {
       const ds = prog.dataset;
       const core: Module[] = ds.core_mandatory || [];

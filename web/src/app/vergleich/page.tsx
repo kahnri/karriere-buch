@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title:
     "Studiengangs- & Uni-Vergleich (TUM vs. RWTH vs. KIT, Uni vs. FH) | KarriereBuch",
   description:
-    "Vergleiche 650 akkreditierte Studiengänge an 117 DACH-Hochschulen direkt nebeneinander: ECTS-Struktur, GOP/STEOP-Hürden, Praxissemester, Pflichtmodule und Einstiegsgehälter.",
+    "Vergleiche 700 akkreditierte Studiengänge an 125 DACH-Hochschulen direkt nebeneinander: ECTS-Struktur, GOP/STEOP-Hürden, Praxissemester, Pflichtmodule und Einstiegsgehälter.",
   keywords: [
     "TUM vs RWTH Informatik",
     "KIT vs RWTH Maschinenbau",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "DACH Studiengangs- & Hochschul-Vergleich | KarriereBuch",
     description:
-      "650 akkreditierte Curricula direkt vergleichen: Pflicht- vs. Wahlmodule, Voraussetzungsketten, GOP/STEOP und Einstiegsgehälter.",
+      "700 akkreditierte Curricula direkt vergleichen: Pflicht- vs. Wahlmodule, Voraussetzungsketten, GOP/STEOP und Einstiegsgehälter.",
     url: "https://karrierebuch.app/vergleich",
     type: "website",
   },
@@ -67,7 +67,7 @@ function computeComparisonItems(): ComparisonProgramItem[] {
     const thesisEcts =
       thesisMods.length > 0
         ? Math.max(...thesisMods.map((m) => Number(m.credits) || 0))
-        : prog.degreeType.startsWith("M.")
+        : prog.degreeType.startsWith("M.") || prog.degreeType === "LL.M."
         ? 30
         : 15;
 
@@ -97,7 +97,7 @@ function computeComparisonItems(): ComparisonProgramItem[] {
 
     const combinedText = `${prog.highlightsDe} ${prog.badge} ${all.map((m) => m.title).join(" ")}`;
     let orientationRule = "Reguläre Prüfungsordnung (PO)";
-    if (prog.degreeType.startsWith("M.")) {
+    if (prog.degreeType.startsWith("M.") || prog.degreeType === "LL.M.") {
       orientationRule = "Master-Zulassungs- & Auflagenprüfung";
     } else if (/GOP/i.test(combinedText)) {
       orientationRule = "GOP (Grundlagen- & Orientierungsprüfung)";
@@ -173,7 +173,7 @@ export default function VergleichPage() {
         url: canonicalUrl,
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
         description:
-          "Interaktiver Vergleich von 650 Bachelor- und Masterstudiengängen im DACH-Raum anhand von ECTS-Struktur, Siebklausuren, Praxisanteil und Einstiegsgehältern.",
+          "Interaktiver Vergleich von 700 Bachelor- und Masterstudiengängen im DACH-Raum anhand von ECTS-Struktur, Siebklausuren, Praxisanteil und Einstiegsgehältern.",
       },
       {
         "@type": "FAQPage",

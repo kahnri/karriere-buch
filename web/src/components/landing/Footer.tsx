@@ -153,6 +153,22 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href="/notenumrechner"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                >
+                  Auslandsnoten-Rechner (Bayerische Formel)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/bafoeg-check"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                >
+                  BAföG-Check, Werkstudent (20h) &amp; KVdS
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/gehaltsrechner"
                   className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
                 >
@@ -246,7 +262,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/hochschulen"
                   className="font-bold text-[#E5322D] hover:underline flex items-center justify-between"
                 >
-                  <span>Alle 117 Hochschulen</span>
+                  <span>Alle 125 Hochschulen</span>
                   <span>→</span>
                 </Link>
               </li>
@@ -255,7 +271,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/studiengaenge"
                   className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800"
                 >
-                  <span>650 Studiengänge (A–Z)</span>
+                  <span>700 Studiengänge (A–Z)</span>
                   <span>→</span>
                 </Link>
               </li>
