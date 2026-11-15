@@ -2,7 +2,21 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, HelpCircle, ArrowRight, Sparkles } from "lucide-react";
+import {
+  ChevronDown,
+  HelpCircle,
+  ArrowRight,
+  Sparkles,
+  Calculator,
+  Target,
+  Globe,
+  ShieldCheck,
+  ArrowLeftRight,
+  Scale,
+  TrendingUp,
+  FileText,
+  BookOpen,
+} from "lucide-react";
 import { Translations } from "@/locales";
 
 interface FAQSectionProps {
@@ -81,195 +95,260 @@ export function FAQSection({ t, onTryDemo }: FAQSectionProps) {
         </div>
 
         {/* Free Student Calculators & Helpers Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          <Link
-            href="/rechner"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div className="space-y-1">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
-                Kostenloses Tool
+                100 % Kostenlos &amp; Ohne Login
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                ECTS- &amp; Notenrechner
+              <h3 className="text-lg sm:text-2xl font-black tracking-tight text-[#1C1917] dark:text-white">
+                KarriereBuch Werkzeugkasten: Alle 9 kostenlosen Rechner &amp; Ratgeber
               </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Gewichtete Abschlussnote, Workload in Stunden &amp; 300-ECTS-Check.
-              </p>
             </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Zum Rechner</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            <Link
+              href="/studiengaenge"
+              className="text-xs font-extrabold text-[#E5322D] hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              <span>Alle 700 Curricula ansehen</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-          <Link
-            href="/abschlussnoten-rechner"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-                Zielnote &amp; Streichnoten
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <Link
+              href="/rechner"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
+                    Kostenloses Tool
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] flex items-center justify-center shrink-0">
+                    <Calculator className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  ECTS- &amp; Notenrechner
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  Gewichtete Abschlussnote, Workload in Stunden &amp; 300-ECTS-Check.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Zum Rechner</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                Wunschnote &amp; Abschlussnoten-Simulator
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Benötigter Rest-Schnitt, Thesis-Hebel &amp; schwächste Module streichen.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Zielnote berechnen</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/notenumrechner"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                14 Länder-Skalen
+            <Link
+              href="/abschlussnoten-rechner"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                    Zielnote &amp; Streichnoten
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-rose-100/80 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                    <Target className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  Wunschnote &amp; Abschlussnoten-Simulator
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  Benötigter Rest-Schnitt, Thesis-Hebel &amp; schwächste Module streichen.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Zielnote berechnen</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                Auslandsnoten-Rechner (Bayerische Formel)
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                KMK-Umrechnung für CH, AT, US, UK, TR &amp; Erasmus ECTS-Gesamtschnitt.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Note umrechnen</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/bafoeg-check"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-                Finanzen &amp; Amt
+            <Link
+              href="/notenumrechner"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                    14 Länder-Skalen
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                    <Globe className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  Auslandsnoten-Rechner (Bayerische Formel)
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  KMK-Umrechnung für CH, AT, US, UK, TR &amp; Erasmus ECTS-Gesamtschnitt.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Note umrechnen</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                BAföG-Check, Werkstudent (20h) &amp; KVdS
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Formblatt 5 nach 4. Semester, Flexibilitätssemester &amp; 556 € Minijob.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Anspruch prüfen</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/vergleich"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
-                700 Curricula
+            <Link
+              href="/bafoeg-check"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                    Finanzen &amp; Amt
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-violet-50 dark:bg-violet-950/40 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  BAföG-Check, Werkstudent (20h) &amp; KVdS
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  Formblatt 5 nach 4. Semester, Flexibilitätssemester &amp; 556 € Minijob.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Anspruch prüfen</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                Studiengangs- &amp; Hochschul-Vergleich
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                TUM vs. RWTH vs. KIT, Uni vs. FH: ECTS, GOP/STEOP &amp; Praxisanteil.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Direkt vergleichen</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/master-check"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                Bologna-Bilanz
+            <Link
+              href="/vergleich"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
+                    700 Curricula
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] flex items-center justify-center shrink-0">
+                    <ArrowLeftRight className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  Studiengangs- &amp; Hochschul-Vergleich
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  TUM vs. RWTH vs. KIT, Uni vs. FH: ECTS, GOP/STEOP &amp; Praxisanteil.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Direkt vergleichen</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                Master-Zulassungs- &amp; 300-ECTS-Check
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                Auflagen-Risiko in Mathe/Informatik &amp; 180+90=270 ECTS-Lücke prüfen.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Zulassung prüfen</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/gehaltsrechner"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                IG Metall &amp; DACH
+            <Link
+              href="/master-check"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    Bologna-Bilanz
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <Scale className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  Master-Zulassungs- &amp; 300-ECTS-Check
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  Auflagen-Risiko in Mathe/Informatik &amp; 180+90=270 ECTS-Lücke prüfen.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Zulassung prüfen</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                IG Metall &amp; DACH Einstiegsgehalt-Rechner
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                EG 9–15 nach Bundesland &amp; „Lohnt sich der Master?“-Rechner.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Gehalt prüfen</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/vorlagen"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                DIN-5008 PDF
+            <Link
+              href="/gehaltsrechner"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    IG Metall &amp; DACH
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <TrendingUp className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  IG Metall &amp; DACH Einstiegsgehalt-Rechner
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  EG 9–15 nach Bundesland &amp; „Lohnt sich der Master?“-Rechner.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Gehalt prüfen</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                Prüfungsamt- &amp; Thesis-Vorlagen (DIN-5008 PDF)
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                8 Muster-Anträge: Klausureinsicht, Frist, Härtefall &amp; Attest als PDF.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Vorlage kopieren</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
 
-          <Link
-            href="/lexikon"
-            className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-3 shadow-2xs"
-          >
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">
-                Wissen A–Z
+            <Link
+              href="/vorlagen"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                    DIN-5008 PDF
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <FileText className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  Prüfungsamt- &amp; Thesis-Vorlagen (DIN-5008 PDF)
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  8 Muster-Anträge: Klausureinsicht, Frist, Härtefall &amp; Attest als PDF.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Vorlage kopieren</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
-                Bologna &amp; PO Lexikon (50 Begriffe)
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-                GOP, STEOP, Turnus, Wahlpflichtkataloge &amp; Freiversuch erklärt.
-              </p>
-            </div>
-            <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
-              <span>Zum Lexikon</span>
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </Link>
+            </Link>
+
+            <Link
+              href="/lexikon"
+              className="group p-5 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 shadow-2xs"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-stone-500">
+                    Wissen A–Z
+                  </span>
+                  <div className="w-8 h-8 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 flex items-center justify-center shrink-0">
+                    <BookOpen className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-sm font-black group-hover:text-[#E5322D] transition-colors">
+                  Bologna &amp; PO Lexikon (50 Begriffe)
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                  GOP, STEOP, Turnus, Wahlpflichtkataloge &amp; Freiversuch erklärt.
+                </p>
+              </div>
+              <span className="text-xs font-extrabold text-[#E5322D] inline-flex items-center gap-1">
+                <span>Zum Lexikon</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+            </Link>
+          </div>
         </div>
 
         {/* Final Bottom Call-to-Action Card */}

@@ -33,6 +33,7 @@ import {
 import { getUniversityBySlug } from "@/data/seo_universities";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 import { Module } from "@/types/curriculum";
 
 export function generateStaticParams() {
@@ -322,13 +323,13 @@ export default async function ProgramDetailPage({
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <SubpageHeaderActions />
             <Link
               href="/studiengaenge"
-              className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
+              className="hidden sm:flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Alle Studiengänge</span>
-              <span className="sm:hidden">Katalog</span>
+              <span>Alle Studiengänge</span>
             </Link>
             <Link
               href={`/?program=${prog.slug}`}

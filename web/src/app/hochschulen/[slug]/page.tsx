@@ -25,6 +25,7 @@ import {
 } from "@/data/curricula_catalog";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 
 export function generateStaticParams() {
   return SEO_UNIVERSITIES.map((uni) => ({
@@ -205,10 +206,11 @@ export default async function UniversityDetailPage({
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <SubpageHeaderActions />
             <Link
               href="/hochschulen"
-              className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
+              className="hidden sm:flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Alle Hochschulen</span>

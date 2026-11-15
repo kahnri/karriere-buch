@@ -478,14 +478,14 @@ export function StudyPlanPanel({
             {onOpenIndustryAnalysis && (
               <button
                 onClick={onOpenIndustryAnalysis}
-                className="mt-2 w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#262626] hover:bg-[#F8F6F0] dark:hover:bg-[#2E2E2E] border border-amber-300 dark:border-amber-700 text-[11px] font-bold text-[#121212] dark:text-white transition-colors shadow-2xs group cursor-pointer"
+                className="mt-2 w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#262626] hover:bg-[#F8F6F0] dark:hover:bg-[#2E2E2E] border border-emerald-300 dark:border-emerald-700/70 text-[11px] font-bold text-[#121212] dark:text-white transition-colors shadow-2xs group cursor-pointer"
               >
-                <span className="flex items-center gap-1.5 text-amber-950 dark:text-amber-300">
-                  <BarChart3 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                  <span>{t?.industry?.openFromStudyPlan || "Sektör Uyum Raporunu İncele (PRO)"}</span>
+                <span className="flex items-center gap-1.5 text-emerald-950 dark:text-emerald-300">
+                  <BarChart3 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  <span>{(t?.industry?.openFromStudyPlan || "Sektör Uyum Raporunu İncele").replace(/\s*\(PRO\)/gi, "")}</span>
                 </span>
-                <span className="text-[8px] px-1 py-0.2 rounded bg-amber-400 text-amber-950 uppercase font-black">
-                  PRO
+                <span className="text-[8px] px-1.5 py-0.5 rounded bg-emerald-500 text-white uppercase font-black tracking-wide">
+                  {locale === "tr" ? "ÜCRETSİZ" : locale === "en" ? "FREE" : "KOSTENLOS"}
                 </span>
               </button>
             )}
@@ -612,6 +612,18 @@ export function StudyPlanPanel({
                     {semLp.toFixed(0)} LP
                   </span>
                 </div>
+              </div>
+              <div className="h-1 w-full bg-[#EFECE3] dark:bg-[#242220] overflow-hidden">
+                <div
+                  className={`h-full transition-all duration-300 ${
+                    semLp > 36
+                      ? "bg-rose-500"
+                      : semLp > 32
+                      ? "bg-amber-500"
+                      : "bg-emerald-500"
+                  }`}
+                  style={{ width: `${Math.min(100, Math.round((semLp / 30) * 100))}%` }}
+                />
               </div>
 
               {/* Inline Add Module Drawer for this Semester */}

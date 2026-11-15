@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { AbschlussnotenSimulatorClient } from "@/components/rechner/AbschlussnotenSimulatorClient";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 
 export const metadata: Metadata = {
   title:
@@ -132,10 +133,11 @@ export default function AbschlussnotenRechnerPage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <SubpageHeaderActions />
             <Link
               href="/rechner"
-              className="text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] transition-colors"
+              className="hidden md:block text-xs font-extrabold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] transition-colors"
             >
               ECTS-Rechner
             </Link>

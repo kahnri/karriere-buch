@@ -17,6 +17,7 @@ import {
 } from "@/components/vergleich/ProgramComparisonClient";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 import { Module } from "@/types/curriculum";
 
 export const metadata: Metadata = {
@@ -219,6 +220,7 @@ export default function VergleichPage() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <SubpageHeaderActions />
             <Link
               href="/studiengaenge"
               className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"

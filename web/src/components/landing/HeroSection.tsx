@@ -116,7 +116,7 @@ export function HeroSection({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="relative pt-10 sm:pt-16 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden"
+      className="relative pt-10 sm:pt-16 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] bg-editorial-grid bg-hero-glow font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden"
     >
       <input
         type="file"
@@ -150,6 +150,64 @@ export function HeroSection({
         <p className="text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] max-w-2xl mx-auto leading-relaxed font-normal">
           {t.hero.subtitle}
         </p>
+
+        {/* Editorial Key-Metrics Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-3xl mx-auto pt-1">
+          {[
+            {
+              value: `${verifiedPrograms.length}`,
+              label:
+                locale === "tr"
+                  ? "Doğrulanmış Müfredat"
+                  : locale === "en"
+                  ? "Verified Curricula"
+                  : "Verifizierte Curricula",
+              accent: "text-[#E5322D]",
+            },
+            {
+              value: "125",
+              label:
+                locale === "tr"
+                  ? "DACH Üniversitesi"
+                  : locale === "en"
+                  ? "DACH Universities"
+                  : "DACH-Hochschulen (DE/AT/CH)",
+              accent: "text-[#1C1917] dark:text-white",
+            },
+            {
+              value: "9",
+              label:
+                locale === "tr"
+                  ? "Ücretsiz Öğrenci Aracı"
+                  : locale === "en"
+                  ? "Free Student Tools"
+                  : "Kostenlose Studientools",
+              accent: "text-amber-600 dark:text-amber-400",
+            },
+            {
+              value: "0,00 €",
+              label:
+                locale === "tr"
+                  ? "Üyeliksiz & Reklamsız"
+                  : locale === "en"
+                  ? "No Login & Ad-Free"
+                  : "Ohne Login & Werbefrei",
+              accent: "text-emerald-600 dark:text-emerald-400",
+            },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="px-3 py-2.5 rounded-2xl bg-white/90 dark:bg-[#1A1918]/90 border border-stone-200/90 dark:border-stone-800 shadow-2xs backdrop-blur-xs text-center"
+            >
+              <p className={`font-mono text-lg sm:text-xl font-black tracking-tight ${stat.accent}`}>
+                {stat.value}
+              </p>
+              <p className="text-[11px] font-semibold text-stone-500 dark:text-stone-400 truncate mt-0.5">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
 
         {/* PRIMARY CENTERPIECE: Instant Pre-Verified Programs (0 Sek. Wait!) */}
         <div id="studiengaenge" className="pt-2 text-left space-y-4 scroll-mt-24">
@@ -359,7 +417,7 @@ export function HeroSection({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {displayedPrograms.map((prog) => {
                 const highlightText =
                   locale === "tr"
@@ -368,21 +426,41 @@ export function HeroSection({
                     ? prog.highlightsEn
                     : prog.highlightsDe;
 
+                const countryFlag =
+                  prog.country === "AT"
+                    ? "🇦🇹"
+                    : prog.country === "CH"
+                    ? "🇨🇭"
+                    : "🇩🇪";
+
                 return (
-                  <button
+                  <div
                     key={prog.slug}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => onSelectVerifiedProgram(prog.slug)}
-                    className="group text-left p-4 rounded-3xl bg-white dark:bg-[#1A1918] border-2 border-stone-200 dark:border-stone-800 hover:border-[#E5322D] dark:hover:border-[#E5322D] shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between gap-3 active:scale-[0.99]"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onSelectVerifiedProgram(prog.slug);
+                      }
+                    }}
+                    className="group text-left p-4 rounded-3xl bg-white dark:bg-[#1A1918] border-2 border-stone-200 dark:border-stone-800 hover:border-[#E5322D] dark:hover:border-[#E5322D] shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3 active:scale-[0.99]"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-1.5">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-[11px] font-extrabold truncate max-w-[60%]">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-[11px] font-extrabold truncate max-w-[62%]">
+                          <span className="shrink-0">{countryFlag}</span>
                           <span className="truncate">{prog.universityShort}</span>
                         </span>
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50 shrink-0">
-                          {prog.badge}
-                        </span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <span className="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-700">
+                            {prog.degreeType}
+                          </span>
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/50">
+                            {prog.credits} LP
+                          </span>
+                        </div>
                       </div>
 
                       <h2 className="text-sm sm:text-base font-black text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors leading-snug">
@@ -392,25 +470,36 @@ export function HeroSection({
                       <p className="text-[11px] text-stone-500 dark:text-stone-400 leading-relaxed line-clamp-2">
                         {highlightText}
                       </p>
+
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-stone-500 dark:text-stone-400 pt-0.5">
+                        <MapPin className="w-3 h-3 text-stone-400 shrink-0" />
+                        <span className="truncate">
+                          {prog.city} • {prog.semesters} Sem. • {prog.modulesCount} Mod. • {prog.badge}
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="pt-2 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-[11px]">
-                      <span className="font-mono text-[10px] text-stone-500 dark:text-stone-400 inline-flex items-center gap-1 truncate">
-                        <MapPin className="w-3 h-3 text-stone-400 shrink-0" />
-                        <span>{prog.credits} LP • {prog.semesters} Sem. • {prog.modulesCount} Mod.</span>
-                      </span>
+                    <div className="pt-2.5 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2 text-[11px]">
+                      <Link
+                        href={`/studiengaenge/${prog.slug}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] dark:hover:text-[#E5322D] inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FAF9F5] dark:bg-[#22201E] border border-stone-200 dark:border-stone-700 transition-colors"
+                      >
+                        <BookOpen className="w-3 h-3 text-stone-400" />
+                        <span>Modulhandbuch</span>
+                      </Link>
                       <span className="inline-flex items-center gap-1 font-extrabold text-[#E5322D] group-hover:translate-x-0.5 transition-transform shrink-0">
                         <span>
                           {locale === "tr"
-                            ? "Aç"
+                            ? "Planlayıcıda Aç"
                             : locale === "en"
-                            ? "Open"
-                            : "Start"}
+                            ? "Open Planner"
+                            : "Im Planer"}
                         </span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>

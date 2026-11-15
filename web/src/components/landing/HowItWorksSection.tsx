@@ -28,7 +28,8 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
         {/* Steps Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {/* Step 1: Upload */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 shadow-xs flex flex-col justify-between group">
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#E5322D] via-rose-400 to-rose-200/60" />
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center text-[#E5322D] shadow-2xs group-hover:scale-105 transition-transform">
@@ -69,7 +70,8 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
           </div>
 
           {/* Step 2: Prerequisites Radar */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 shadow-xs flex flex-col justify-between group">
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-200/60" />
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/60 flex items-center justify-center text-amber-600 shadow-2xs group-hover:scale-105 transition-transform">
@@ -106,7 +108,8 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
           </div>
 
           {/* Step 3: Cruise to Graduation */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 shadow-xs flex flex-col justify-between group">
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-200/60" />
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 flex items-center justify-center text-emerald-600 shadow-2xs group-hover:scale-105 transition-transform">

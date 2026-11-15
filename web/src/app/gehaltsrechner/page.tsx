@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { GehaltsRechnerClient } from "@/components/rechner/GehaltsRechnerClient";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 
 export const metadata: Metadata = {
   title:
@@ -114,7 +115,8 @@ export default function GehaltsrechnerPage() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            <SubpageHeaderActions />
             <Link
               href="/rechner"
               className="hidden md:inline-flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
@@ -124,10 +126,10 @@ export default function GehaltsrechnerPage() {
             </Link>
             <Link
               href="/"
-              className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
+              className="hidden sm:flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Startseite</span>
+              <span>Startseite</span>
             </Link>
             <Link
               href="/"

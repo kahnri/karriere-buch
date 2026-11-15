@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { GitFork, Calendar, Compass, BarChart3, ShieldCheck, ArrowRight, Sparkles } from "lucide-react";
 import { Translations } from "@/locales";
 
@@ -53,10 +54,19 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
         {/* Editorial Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Prerequisite Radar (Hero Bento - Spans 2 cols on lg) */}
-          <div className="lg:col-span-2 rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-6 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="lg:col-span-2 rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-6 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 shadow-xs flex flex-col justify-between group">
             <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center text-[#E5322D] shadow-2xs">
-                <GitFork className="w-5 h-5" />
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/60 flex items-center justify-center text-[#E5322D] shadow-2xs">
+                  <GitFork className="w-5 h-5" />
+                </div>
+                <Link
+                  href="/studiengaenge"
+                  className="text-[11px] font-extrabold text-[#E5322D] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>700 Modulhandbücher entdecken</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
               <div className="space-y-2">
                 <h3 className="text-lg sm:text-xl font-bold text-[#1C1917] dark:text-white tracking-tight">
@@ -93,7 +103,7 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
           </div>
 
           {/* Card 2: Interactive Seasonal Turnus Guard */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 shadow-xs flex flex-col justify-between group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/60 flex items-center justify-center text-amber-600 shadow-2xs">
@@ -134,26 +144,35 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-[#151413] border border-stone-200/80 dark:border-stone-800 text-[11px] font-mono space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 font-bold text-[10px]">
-                  1. Sem ({sampleTurnus})
-                </span>
-                <span className="text-stone-600 dark:text-stone-300 text-[10px] font-semibold">
-                  {sampleTurnus === "WiSe" ? "Mathe I (Nur WiSe)" : "Technische Mechanik"}
-                </span>
+            <div className="space-y-2.5">
+              <div className="p-3.5 rounded-2xl bg-stone-50 dark:bg-[#151413] border border-stone-200/80 dark:border-stone-800 text-[11px] font-mono space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 font-bold text-[10px]">
+                    1. Sem ({sampleTurnus})
+                  </span>
+                  <span className="text-stone-600 dark:text-stone-300 text-[10px] font-semibold">
+                    {sampleTurnus === "WiSe" ? "Mathe I (Nur WiSe)" : "Technische Mechanik"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-bold text-[10px]">
+                    2. Sem ({sampleTurnus === "WiSe" ? "SoSe" : "WiSe"})
+                  </span>
+                  <span className="text-emerald-600 font-bold text-[10px]">Automatisch angepasst ✓</span>
+                </div>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 font-bold text-[10px]">
-                  2. Sem ({sampleTurnus === "WiSe" ? "SoSe" : "WiSe"})
-                </span>
-                <span className="text-emerald-600 font-bold text-[10px]">Automatisch angepasst ✓</span>
-              </div>
+              <Link
+                href="/vergleich"
+                className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#E5322D] hover:underline"
+              >
+                <span>Hochschulen im Turnus-Vergleich</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
             </div>
           </div>
 
           {/* Card 3: Interactive Career Electives */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 shadow-xs flex flex-col justify-between group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 flex items-center justify-center text-indigo-600 shadow-2xs">
@@ -198,11 +217,18 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
                   </div>
                 ))}
               </div>
+              <Link
+                href="/gehaltsrechner"
+                className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#E5322D] hover:underline"
+              >
+                <span>IG Metall &amp; DACH Gehalts-Check</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
             </div>
           </div>
 
           {/* Card 4: ECTS & Weighted Grade Harmony */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 shadow-xs flex flex-col justify-between group">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 flex items-center justify-center text-emerald-600 shadow-2xs">
@@ -222,24 +248,41 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-stone-50 dark:bg-[#151413] border border-stone-200/80 dark:border-stone-800 space-y-1.5 font-mono text-[10px]">
-              <div className="flex justify-between text-stone-400">
-                <span>SEMESTER-WORKLOAD</span>
-                <span className="text-emerald-600 font-bold">OPTIMAL (180 LP)</span>
+            <div className="space-y-2.5">
+              <div className="p-3 rounded-2xl bg-stone-50 dark:bg-[#151413] border border-stone-200/80 dark:border-stone-800 space-y-1.5 font-mono text-[10px]">
+                <div className="flex justify-between text-stone-400">
+                  <span>SEMESTER-WORKLOAD</span>
+                  <span className="text-emerald-600 font-bold">OPTIMAL (180 LP)</span>
+                </div>
+                <div className="grid grid-cols-6 gap-1">
+                  {[1, 2, 3, 4, 5, 6].map((sem) => (
+                    <div key={sem} className="p-1 rounded bg-white dark:bg-[#1E1C1A] border border-stone-200 dark:border-stone-800 text-center">
+                      <span className="text-stone-400 block text-[8px]">S{sem}</span>
+                      <span className="font-bold text-stone-700 dark:text-stone-300 text-[10px]">30</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="grid grid-cols-6 gap-1">
-                {[1, 2, 3, 4, 5, 6].map((sem) => (
-                  <div key={sem} className="p-1 rounded bg-white dark:bg-[#1E1C1A] border border-stone-200 dark:border-stone-800 text-center">
-                    <span className="text-stone-400 block text-[8px]">S{sem}</span>
-                    <span className="font-bold text-stone-700 dark:text-stone-300 text-[10px]">30</span>
-                  </div>
-                ))}
+              <div className="flex items-center justify-between gap-2">
+                <Link
+                  href="/rechner"
+                  className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#E5322D] hover:underline"
+                >
+                  <span>ECTS-Rechner</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+                <Link
+                  href="/abschlussnoten-rechner"
+                  className="inline-flex items-center gap-1 text-[11px] font-extrabold text-stone-600 dark:text-stone-300 hover:text-[#E5322D]"
+                >
+                  <span>Wunschnote →</span>
+                </Link>
               </div>
             </div>
           </div>
 
           {/* Card 5: Local & Private */}
-          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 transition-all shadow-xs flex flex-col justify-between group">
+          <div className="rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 space-y-5 hover:border-stone-300 dark:hover:border-stone-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 shadow-xs flex flex-col justify-between group">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 flex items-center justify-center text-stone-700 dark:text-stone-300 shadow-2xs">
                 <ShieldCheck className="w-5 h-5" />

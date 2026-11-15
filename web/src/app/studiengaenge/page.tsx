@@ -17,6 +17,7 @@ import {
   StudiengaengeDirectoryClient,
   ProgramDirectoryItem,
 } from "@/components/studiengaenge/StudiengaengeDirectoryClient";
+import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 
 export const metadata: Metadata = {
   title:
@@ -91,7 +92,7 @@ export default function StudiengaengeDirectoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans">
+    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#141312] bg-editorial-grid text-[#1C1917] dark:text-[#F5F5F4] font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -116,9 +117,10 @@ export default function StudiengaengeDirectoryPage() {
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <SubpageHeaderActions />
             <Link
               href="/hochschulen"
-              className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
+              className="hidden sm:flex text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >
               <MapPin className="w-3.5 h-3.5" />
               <span>Hochschulen ({SEO_UNIVERSITIES.length})</span>

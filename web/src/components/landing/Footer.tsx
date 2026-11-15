@@ -15,6 +15,41 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
   return (
     <footer className="border-t border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-xs text-stone-500 dark:text-stone-400 font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-7xl mx-auto space-y-10">
+        {/* Pre-Footer Callout Banner */}
+        <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
+              100 % Kostenlos • DACH-weit
+            </span>
+            <h3 className="text-base sm:text-lg font-black text-[#1C1917] dark:text-white tracking-tight">
+              Finde deinen Studiengang, vergleiche Unis &amp; plane jedes Semester ohne Engpass
+            </h3>
+            <p className="text-xs text-stone-500 dark:text-stone-400">
+              Alle 700 verifizierten Modulhandbücher an 125 Hochschulen sofort ohne Registrierung entdecken.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/studiengaenge"
+              className="px-4 py-2 rounded-xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs shadow-xs transition-colors"
+            >
+              700 Studiengänge →
+            </Link>
+            <Link
+              href="/hochschulen"
+              className="px-4 py-2 rounded-xl bg-[#FAF9F5] dark:bg-[#22201E] hover:border-[#E5322D] border border-stone-200 dark:border-stone-700 text-[#1C1917] dark:text-stone-200 font-extrabold text-xs transition-colors"
+            >
+              125 Hochschulen
+            </Link>
+            <Link
+              href="/vergleich"
+              className="px-4 py-2 rounded-xl bg-[#FAF9F5] dark:bg-[#22201E] hover:border-[#E5322D] border border-stone-200 dark:border-stone-700 text-[#1C1917] dark:text-stone-200 font-extrabold text-xs transition-colors"
+            >
+              Uni-Vergleich
+            </Link>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-stone-200/80 dark:border-stone-800/80">
           {/* Col 1: Brand & Mission (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
@@ -111,10 +146,10 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href="/#studiengaenge"
+                  href="/studiengaenge"
                   className="font-bold text-[#E5322D] hover:underline"
                 >
-                  Alle 22 Studiengänge ansehen →
+                  Alle 700 Studiengänge ansehen →
                 </Link>
               </li>
               <li>

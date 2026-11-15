@@ -235,7 +235,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F4F5F8] text-[#111827] dark:bg-[#0F1115] dark:text-[#F3F4F6] font-sans transition-colors">
+      <body className="min-h-full flex flex-col bg-[#FAF9F5] text-[#1C1917] dark:bg-[#141312] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
         <ThemeProvider>
           {children}
         </ThemeProvider>

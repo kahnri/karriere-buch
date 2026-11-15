@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useCallback } from "react";
+import Link from "next/link";
 import {
   VERIFIED_PROGRAMS,
   TU_DORTMUND_MB_MSC,
@@ -31,7 +32,7 @@ import {
   getAvailableModulesForPlan,
 } from "@/utils/planner";
 import { computeGraphLayout, ViewMode, CatalogFilter } from "@/utils/graphLayout";
-import { ArrowLeft, Network, Calendar, ShieldCheck, UploadCloud } from "lucide-react";
+import { ArrowLeft, Network, Calendar, ShieldCheck, UploadCloud, BookOpen } from "lucide-react";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { AuthModal } from "@/components/auth/AuthModal";
@@ -805,6 +806,51 @@ function MainApp() {
                   </option>
                 ))}
               </optgroup>
+              <optgroup
+                label={
+                  locale === "tr"
+                    ? "🏗️ İnşaat, Mimarlık & Çevre (Bau & Architektur)"
+                    : locale === "en"
+                    ? "🏗️ Civil, Architecture & Environment"
+                    : "🏗️ Bau, Architektur & Umwelt (Verifiziert)"
+                }
+              >
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "bau_umwelt").map((vp) => (
+                  <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
+                    🎓 {vp.shortLabel} ({vp.credits} ECTS)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup
+                label={
+                  locale === "tr"
+                    ? "⚖️ Ekonomi, İşletme & Hukuk (BWL, VWL & Jura)"
+                    : locale === "en"
+                    ? "⚖️ Business, Economics & Law"
+                    : "⚖️ Wirtschaft & Recht (Verifiziert)"
+                }
+              >
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "wirtschaft_recht").map((vp) => (
+                  <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
+                    🎓 {vp.shortLabel} ({vp.credits} ECTS)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup
+                label={
+                  locale === "tr"
+                    ? "🧬 Doğa Bilimleri, Tıp & Psikoloji"
+                    : locale === "en"
+                    ? "🧬 Sciences, Medicine & Psychology"
+                    : "🧬 Naturwissenschaften & Gesundheit (Verifiziert)"
+                }
+              >
+                {VERIFIED_PROGRAMS.filter((vp) => vp.category === "natur_gesundheit").map((vp) => (
+                  <option key={vp.slug} value={`verified:${vp.slug}`} className="bg-white dark:bg-[#1C1C1C]">
+                    🎓 {vp.shortLabel} ({vp.credits} ECTS)
+                  </option>
+                ))}
+              </optgroup>
               {uploadedCurricula.length > 0 && (
                 <optgroup
                   label={
@@ -838,6 +884,23 @@ function MainApp() {
                 {currentDataset.qualityReport?.confidenceScore || 98}%
               </span>
             </button>
+
+            {activeProgramSlug && (
+              <Link
+                href={`/studiengaenge/${activeProgramSlug}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#1C1C1C] hover:bg-stone-100 dark:hover:bg-[#252422] text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-white/10 text-[11px] font-semibold transition-colors shrink-0"
+                title={
+                  locale === "tr"
+                    ? "Resmi Modulhandbuch sayfasını aç"
+                    : locale === "en"
+                    ? "Open official Modulhandbuch page"
+                    : "Offizielle Modulhandbuch-Seite öffnen"
+                }
+              >
+                <BookOpen className="w-3.5 h-3.5 text-[#E5322D]" />
+                <span className="hidden xl:inline">Modulhandbuch</span>
+              </Link>
+            )}
 
             {/* Quick Upload New PDF/JSON directly inside Workspace */}
             <label
