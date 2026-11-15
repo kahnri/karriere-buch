@@ -109,7 +109,7 @@ export default function HochschulenDirectoryPage() {
         "@type": "ItemList",
         name: "125 DACH Hochschulen & Studienverlaufspläne",
         numberOfItems: SEO_UNIVERSITIES.length,
-        itemListElement: SEO_UNIVERSITIES.slice(0, 30).map((uni, idx) => ({
+        itemListElement: SEO_UNIVERSITIES.map((uni, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           name: `${uni.shortUni} – ${uni.program}`,
@@ -240,6 +240,55 @@ export default function HochschulenDirectoryPage() {
             );
           })}
         </div>
+
+        {/* Server-rendered A-Z Crawl Index for all Universities & Programs */}
+        <details className="group rounded-2xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 p-5">
+          <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-stone-700 dark:text-stone-300">
+            <span>
+              Vollständiges Index-Verzeichnis ({SEO_UNIVERSITIES.length} Hochschulen &amp; {VERIFIED_PROGRAMS.length} Studiengänge)
+            </span>
+            <span className="text-[11px] font-mono text-stone-400 group-open:hidden">
+              Aufklappen ↓
+            </span>
+            <span className="text-[11px] font-mono text-stone-400 hidden group-open:inline">
+              Zuklappen ↑
+            </span>
+          </summary>
+          <div className="mt-4 pt-4 border-t border-stone-200/70 dark:border-stone-800 space-y-6">
+            <div>
+              <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-stone-400 mb-2.5">
+                Alle {SEO_UNIVERSITIES.length} DACH-Hochschulen
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-xs">
+                {SEO_UNIVERSITIES.map((uni) => (
+                  <Link
+                    key={uni.slug}
+                    href={`/hochschulen/${uni.slug}`}
+                    className="text-stone-600 dark:text-stone-400 hover:text-[#E5322D] dark:hover:text-[#E5322D] truncate py-0.5 transition-colors"
+                  >
+                    {uni.shortUni} – {uni.program}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-stone-400 mb-2.5">
+                Alle {VERIFIED_PROGRAMS.length} Verifizierten Studiengänge
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-xs">
+                {VERIFIED_PROGRAMS.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/studiengaenge/${p.slug}`}
+                    className="text-stone-600 dark:text-stone-400 hover:text-[#E5322D] dark:hover:text-[#E5322D] truncate py-0.5 transition-colors"
+                  >
+                    {p.shortLabel} ({p.credits} ECTS)
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </details>
 
         <StudentToolsDock currentPath="/hochschulen" />
 

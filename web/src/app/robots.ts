@@ -16,6 +16,8 @@ export default function robots(): MetadataRoute.Robots {
     "/lexikon",
     "/about",
     "/api/og",
+    "/api/indexnow",
+    "/karrierebuch2026indexnowkey.txt",
     "/sitemap.xml",
     "/llms.txt",
     "/llms-full.txt",

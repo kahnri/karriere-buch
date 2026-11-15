@@ -612,6 +612,106 @@ Entwickelt von Kağan Bağdemir (https://kaganbagdemir.de).
 - **h_da • B.Eng. Energiewirtschaft & Umwelt (210 ECTS)**: https://karrierebuch.app/studiengaenge/hochschule-darmstadt-energiewirtschaft-umwelttechnik-beng
 - **Uni Potsdam • M.Sc. Computational Science (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-potsdam-computational-science-msc
 - **Uni Klagenfurt • MSc Robotics & Autonomous Systems (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-klagenfurt-robotics-autonomous-systems-msc
+- **Uni Mannheim • B.Sc. Betriebswirtschaftslehre (BWL) (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-mannheim-bwl-bsc
+- **Uni Mannheim • M.Sc. Mannheim Master in Management (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-mannheim-management-msc
+- **LMU München • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-bwl-bsc
+- **Goethe-Uni Frankfurt • B.Sc. Wirtschaftswissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/goethe-frankfurt-wiwi-bsc
+- **Goethe-Uni Frankfurt • M.Sc. Money and Finance (120 ECTS)**: https://karrierebuch.app/studiengaenge/goethe-frankfurt-money-finance-msc
+- **Uni zu Köln • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-koeln-bwl-bsc
+- **Uni zu Köln • B.Sc. Volkswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-koeln-vwl-bsc
+- **Uni Münster • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-muenster-bwl-bsc
+- **Uni Münster • M.Sc. Business Administration (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-muenster-bwl-msc
+- **WU Wien • B.Sc. Wirtschafts- und Sozialwissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/wu-wien-wiso-bsc
+- **WU Wien • M.Sc. Quantitative Finance (120 ECTS)**: https://karrierebuch.app/studiengaenge/wu-wien-quant-finance-msc
+- **HSG St. Gallen • B.A. Business Administration (180 ECTS)**: https://karrierebuch.app/studiengaenge/hsg-st-gallen-bwl-bsc
+- **HSG St. Gallen • M.A. Banking and Finance (MBF) (90 ECTS)**: https://karrierebuch.app/studiengaenge/hsg-st-gallen-banking-finance-msc
+- **UZH Zürich • B.A. Business and Economics (180 ECTS)**: https://karrierebuch.app/studiengaenge/uzh-zuerich-business-economics-bsc
+- **HU Berlin • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/hu-berlin-bwl-bsc
+- **FU Berlin • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/fu-berlin-bwl-bsc
+- **Uni Hamburg • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-hamburg-bwl-bsc
+- **FAU Erlangen-Nürnberg • B.A. Wirtschaftswissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/fau-erlangen-wiwi-bsc
+- **Uni Stuttgart • B.Sc. Technisch orientierte BWL (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-stuttgart-tbwl-bsc
+- **Uni Stuttgart • M.Sc. Technisch orientierte BWL (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-stuttgart-tbwl-msc
+- **RWTH Aachen • B.Sc. Betriebswirtschaftslehre (180 ECTS)**: https://karrierebuch.app/studiengaenge/rwth-aachen-bwl-bsc
+- **TU Dortmund • B.Sc. Wirtschaftswissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-dortmund-wiwi-bsc
+- **RUB Bochum • B.Sc. Management and Economics (180 ECTS)**: https://karrierebuch.app/studiengaenge/rub-bochum-management-economics-bsc
+- **Hochschule München • B.A. Betriebswirtschaft (210 ECTS)**: https://karrierebuch.app/studiengaenge/hochschule-muenchen-bwl-bsc
+- **TH Köln • B.Sc. Banking and Finance (180 ECTS)**: https://karrierebuch.app/studiengaenge/th-koeln-banking-finance-bsc
+- **TU München (TUM) • B.A. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/tum-architektur-bsc
+- **TU München (TUM) • M.A. Architektur (120 ECTS)**: https://karrierebuch.app/studiengaenge/tum-architektur-msc
+- **RWTH Aachen • B.Sc. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/rwth-architektur-bsc
+- **RWTH Aachen • M.Sc. Architektur (120 ECTS)**: https://karrierebuch.app/studiengaenge/rwth-architektur-msc
+- **KIT Karlsruhe • B.Sc. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/kit-architektur-bsc
+- **ETH Zürich • B.Sc. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/eth-architektur-bsc
+- **ETH Zürich • M.Sc. Architektur (120 ECTS)**: https://karrierebuch.app/studiengaenge/eth-architektur-msc
+- **TU Wien • B.Sc. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-wien-architektur-bsc
+- **TU Wien • M.Sc. (Dipl.-Ing.) Architektur (120 ECTS)**: https://karrierebuch.app/studiengaenge/tu-wien-architektur-msc
+- **TU Berlin • B.Sc. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-berlin-architektur-bsc
+- **Uni Stuttgart • B.Sc. Architektur und Stadtplanung (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-stuttgart-architektur-bsc
+- **Bauhaus-Uni Weimar • B.Sc. Architektur (180 ECTS)**: https://karrierebuch.app/studiengaenge/bauhaus-weimar-architektur-bsc
+- **LMU München • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-psychologie-bsc
+- **LMU München • M.Sc. Klinische Psychologie & Psychotherapie (120 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-klinische-psychologie-msc
+- **HU Berlin • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/hu-berlin-psychologie-bsc
+- **FU Berlin • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/fu-berlin-psychologie-bsc
+- **Uni Heidelberg • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-heidelberg-psychologie-bsc
+- **Uni Mannheim • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-mannheim-psychologie-bsc
+- **Uni Wien • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-wien-psychologie-bsc
+- **Uni Wien • M.Sc. Psychologie (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-wien-psychologie-msc
+- **UZH Zürich • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/uzh-zuerich-psychologie-bsc
+- **RUB Bochum • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/rub-bochum-psychologie-bsc
+- **TU Dresden • B.Sc. Psychologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-dresden-psychologie-bsc
+- **TU Darmstadt • B.Sc. Cognitive Science (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-darmstadt-cognitive-science-bsc
+- **Uni Tübingen • B.Sc. Kognitionswissenschaft (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-tuebingen-kognitionswissenschaft-bsc
+- **Uni Mannheim • LL.B. Unternehmensjura (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-mannheim-unternehmensjura-llb
+- **Uni Köln • LL.B. Wirtschaftsrecht (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-koeln-wirtschaftsrecht-llb
+- **Goethe-Uni Frankfurt • LL.M. Wirtschaftsrecht (120 ECTS)**: https://karrierebuch.app/studiengaenge/goethe-frankfurt-wirtschaftsrecht-llm
+- **TH Köln • LL.B. Wirtschaftsrecht (210 ECTS)**: https://karrierebuch.app/studiengaenge/th-koeln-wirtschaftsrecht-llb
+- **HTW Berlin • LL.B. Wirtschaftsrecht (210 ECTS)**: https://karrierebuch.app/studiengaenge/htw-berlin-wirtschaftsrecht-llb
+- **HS Pforzheim • LL.B. Wirtschaftsrecht (210 ECTS)**: https://karrierebuch.app/studiengaenge/hs-pforzheim-wirtschaftsrecht-llb
+- **WU Wien • LL.B. Wirtschaftsrecht (180 ECTS)**: https://karrierebuch.app/studiengaenge/wu-wien-wirtschaftsrecht-llb
+- **WU Wien • LL.M. Wirtschaftsrecht (120 ECTS)**: https://karrierebuch.app/studiengaenge/wu-wien-wirtschaftsrecht-llm
+- **Uni Saarland • LL.M. Rechtsinformatik (90 ECTS)**: https://karrierebuch.app/studiengaenge/uni-saarland-rechtsinformatik-llm
+- **TU Darmstadt • M.Sc. Legal Tech & Digital Ethics (120 ECTS)**: https://karrierebuch.app/studiengaenge/tu-darmstadt-legal-tech-msc
+- **Uni Passau • LL.M. Legal Tech & Digitalisierung (90 ECTS)**: https://karrierebuch.app/studiengaenge/uni-passau-legal-tech-llm
+- **LMU München • B.Sc. Medieninformatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-medieninformatik-bsc
+- **LMU München • M.Sc. Medieninformatik (120 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-medieninformatik-msc
+- **Uni Tübingen • B.Sc. Medieninformatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-tuebingen-medieninformatik-bsc
+- **Bauhaus-Uni Weimar • B.Sc. Medieninformatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/bauhaus-weimar-medieninformatik-bsc
+- **TU Dresden • B.Sc. Medieninformatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/tu-dresden-medieninformatik-bsc
+- **TH Köln • B.Sc. Medieninformatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/th-koeln-medieninformatik-bsc
+- **LMU München • B.A. Kommunikationswissenschaft (180 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-kommunikationswissenschaft-ba
+- **FU Berlin • B.A. Publizistik & Kommunikation (180 ECTS)**: https://karrierebuch.app/studiengaenge/fu-berlin-publizistik-kommunikation-ba
+- **Uni Zürich (UZH) • B.A. Kommunikationswissenschaft (180 ECTS)**: https://karrierebuch.app/studiengaenge/uzh-kommunikationswissenschaft-ba
+- **Uni Wien • B.A. Publizistik & Kommunikation (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-wien-publizistik-kommunikation-ba
+- **Uni Mannheim • B.Sc. Wirtschaftspädagogik (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-mannheim-wirtschaftspaedagogik-bsc
+- **LMU München • B.Sc. Wirtschaftspädagogik (180 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-wirtschaftspaedagogik-bsc
+- **Goethe-Uni Frankfurt • B.Sc. Wirtschaftspädagogik (180 ECTS)**: https://karrierebuch.app/studiengaenge/goethe-frankfurt-wirtschaftspaedagogik-bsc
+- **Uni Köln • M.Sc. Wirtschaftspädagogik (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-koeln-wirtschaftspaedagogik-msc
+- **LMU München • M.Sc. Human Biology & Biomedizin (120 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-biomedizin-msc
+- **Uni Würzburg • B.Sc. Biomedizin (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-wuerzburg-biomedizin-bsc
+- **MedUni Wien • M.Sc. Molecular Precision Medicine (120 ECTS)**: https://karrierebuch.app/studiengaenge/meduni-wien-molecular-biology-msc
+- **ETH Zürich • B.Sc. Gesundheitswissenschaften & Tech (180 ECTS)**: https://karrierebuch.app/studiengaenge/eth-zurich-health-sciences-bsc
+- **Uni Heidelberg • M.Sc. Molecular Biosciences (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-heidelberg-molecular-biomed-msc
+- **LMU München • B.Sc. Pharmaceutical Sciences (180 ECTS)**: https://karrierebuch.app/studiengaenge/lmu-muenchen-pharmaceutical-sciences-bsc
+- **ETH Zürich • B.Sc. Pharmazeutische Wissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/eth-zurich-pharmazeutische-wiss-bsc
+- **Uni Basel • B.Sc. Pharmazeutische Wissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-basel-pharmazeutische-wiss-bsc
+- **Uni Freiburg • B.Sc. Pharmazeutische Wissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-freiburg-pharmazeutische-wiss-bsc
+- **TU Braunschweig • M.Sc. Pharma-Engineering (120 ECTS)**: https://karrierebuch.app/studiengaenge/tu-braunschweig-pharma-eng-msc
+- **Uni Heidelberg • B.Sc. Molekulare Biotechnologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-heidelberg-molekulare-biotech-bsc
+- **TUM • M.Sc. Molekulare Biotechnologie (120 ECTS)**: https://karrierebuch.app/studiengaenge/tum-molekulare-biotech-msc
+- **RWTH Aachen • B.Sc. Molekulare & Angewandte Biotech (180 ECTS)**: https://karrierebuch.app/studiengaenge/rwth-molekulare-biotech-bsc
+- **TU Dresden • M.Sc. Molecular Bioengineering (120 ECTS)**: https://karrierebuch.app/studiengaenge/tu-dresden-molekulare-biotech-msc
+- **BOKU Wien • M.Sc. Biotechnologie (120 ECTS)**: https://karrierebuch.app/studiengaenge/boku-wien-biotechnologie-msc
+- **ETH Zürich • B.Sc. Umweltnaturwissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/eth-zurich-umweltnaturwiss-bsc
+- **Uni Freiburg • B.Sc. Umweltnaturwissenschaften (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-freiburg-umweltnaturwiss-bsc
+- **Uni Augsburg • B.Sc. Geoinformatik (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-augsburg-geoinformatik-bsc
+- **Uni Münster • M.Sc. Geoinformatics (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-muenster-geoinformatik-msc
+- **Uni Bonn • B.Sc. Geodäsie & Geoinformation (180 ECTS)**: https://karrierebuch.app/studiengaenge/uni-bonn-geodaesie-geoinformatik-bsc
+- **KIT Karlsruhe • B.Sc. Geoökologie (180 ECTS)**: https://karrierebuch.app/studiengaenge/kit-geooekologie-bsc
+- **Uni Heidelberg / HS Heilbronn • B.Sc. Medizinische Informatik (210 ECTS)**: https://karrierebuch.app/studiengaenge/uni-heidelberg-medizininformatik-bsc
+- **TU Wien • M.Sc. Medical Informatics (120 ECTS)**: https://karrierebuch.app/studiengaenge/tu-wien-medical-informatics-msc
+- **Uni zu Lübeck • M.Sc. Medizinische Informatik (120 ECTS)**: https://karrierebuch.app/studiengaenge/uni-luebeck-medinf-msc
+- **FAU Erlangen • M.Sc. Medical Process & Data Science (120 ECTS)**: https://karrierebuch.app/studiengaenge/fau-erlangen-medical-data-msc
 
 ## Zusätzliche kostenlose Werkzeuge:
 - **ECTS- & Notendurchschnitt-Rechner**: https://karrierebuch.app/rechner

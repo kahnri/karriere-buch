@@ -12,6 +12,7 @@ import {
   Target,
   TrendingUp,
 } from "lucide-react";
+import { ViralShareBar } from "@/components/seo/ViralShareBar";
 
 export interface StudentToolsDockProps {
   currentPath?: string;
@@ -216,6 +217,33 @@ export function StudentToolsDock({
           );
         })}
       </div>
+
+      <ViralShareBar
+        contextLabel={
+          universityShort && degreeShort
+            ? `${universityShort} • ${degreeShort}`
+            : universityShort || "KarriereBuch Studientools"
+        }
+        title={
+          universityShort && degreeShort
+            ? `${universityShort} ${degreeShort} – Studienplan & Rechner`
+            : "KarriereBuch DACH-Studienplaner & Rechner"
+        }
+        shareText={
+          universityShort && degreeShort
+            ? `Kostenloser interaktiver Studienverlaufsplan, ECTS-Rechner & GOP/Turnus-Check für ${degreeShort} an der ${universityShort}:`
+            : universityShort
+            ? `Kostenlose Studientools, Modulhandbücher & ECTS-Rechner passend zur ${universityShort}:`
+            : "Kostenlose DACH-Studientools (ECTS- & Notenrechner, Bayerische Formel, BAföG-Check, 700 Modulhandbücher):"
+        }
+        url={
+          programSlug
+            ? `https://karrierebuch.app/studiengaenge/${programSlug}`
+            : currentPath
+            ? `https://karrierebuch.app${currentPath}`
+            : "https://karrierebuch.app"
+        }
+      />
 
       {/* Wichtige Prüfungsordnungs-Ratgeber (Lexikon) */}
       <div className="pt-4 border-t border-stone-200/80 dark:border-stone-800 space-y-2.5">

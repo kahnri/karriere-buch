@@ -33,6 +33,7 @@ import {
 import { getUniversityBySlug } from "@/data/seo_universities";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { ViralShareBar } from "@/components/seo/ViralShareBar";
 import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 import { Module } from "@/types/curriculum";
 
@@ -56,8 +57,8 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${program.shortLabel} Modulhandbuch & Studienverlaufsplan | KarriereBuch`;
-  const description = `Offizielles Modulhandbuch für ${program.degreeShort} an der ${program.universityShort} (${program.credits} ECTS, ${program.semesters} Semester). Interaktiver Studienverlaufsplan, WiSe/SoSe-Turnus, Voraussetzungsketten und Karrierepfade.`;
+  const title = `${program.shortLabel} Modulhandbuch, Studienplan & ECTS 2026 | KarriereBuch`;
+  const description = `Offizielles Modulhandbuch für ${program.degreeShort} an der ${program.universityShort} (${program.credits} ECTS, ${program.semesters} Semester, 2026). Interaktiver Studienverlaufsplan, GOP/STEOP-Check, WiSe/SoSe-Turnus, Voraussetzungsketten und Karrierepfade kostenlos planen.`;
   const canonicalUrl = `https://karrierebuch.app/studiengaenge/${program.slug}`;
   const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
     program.shortLabel
@@ -442,6 +443,13 @@ export default async function ProgramDetailPage({
               )}
             </div>
           </div>
+
+          <ViralShareBar
+            compact
+            url={canonicalUrl}
+            title={prog.shortLabel}
+            shareText={`Interaktiver Studienverlaufsplan, Modulhandbuch & ECTS-Rechner für ${prog.degreeShort} an der ${prog.universityShort} (${prog.credits} ECTS):`}
+          />
         </section>
 
         {/* Key Metrics Grid */}

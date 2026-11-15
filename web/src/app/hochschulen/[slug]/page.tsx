@@ -25,6 +25,7 @@ import {
 } from "@/data/curricula_catalog";
 import { AICitationBox } from "@/components/seo/AICitationBox";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
+import { ViralShareBar } from "@/components/seo/ViralShareBar";
 import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 
 export function generateStaticParams() {
@@ -271,6 +272,13 @@ export default async function UniversityDetailPage({
             </span>
           </div>
         </div>
+
+        <ViralShareBar
+          compact
+          url={canonicalUrl}
+          title={`${uni.shortUni} – ${uni.program}`}
+          shareText={`Modulhandbuch, Kernmodule & Studienverlaufspläne an der ${uni.shortUni} (${uni.city}):`}
+        />
 
         {/* AI Citation & Quick Summary Box (GEO / LLMO Optimized) */}
         <AICitationBox

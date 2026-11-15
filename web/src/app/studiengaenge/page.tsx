@@ -17,6 +17,7 @@ import {
   StudiengaengeDirectoryClient,
   ProgramDirectoryItem,
 } from "@/components/studiengaenge/StudiengaengeDirectoryClient";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
 
 export const metadata: Metadata = {
@@ -64,7 +65,7 @@ export default function StudiengaengeDirectoryPage() {
         description:
           `Verzeichnis aller ${VERIFIED_PROGRAMS.length} offiziell akkreditierten Bachelor- und Masterstudiengänge auf KarriereBuch.`,
         numberOfItems: VERIFIED_PROGRAMS.length,
-        itemListElement: VERIFIED_PROGRAMS.slice(0, 100).map((prog, index) => ({
+        itemListElement: VERIFIED_PROGRAMS.map((prog, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: prog.shortLabel,
@@ -155,6 +156,34 @@ export default function StudiengaengeDirectoryPage() {
 
         {/* Client Search & Grid */}
         <StudiengaengeDirectoryClient programs={serializablePrograms} />
+
+        {/* Server-rendered A-Z Crawl Index for Googlebot & AI Search Engines */}
+        <details className="group rounded-2xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 p-5">
+          <summary className="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-stone-700 dark:text-stone-300">
+            <span>
+              Vollständiges A–Z Crawl-Verzeichnis aller {VERIFIED_PROGRAMS.length} Studiengänge
+            </span>
+            <span className="text-[11px] font-mono text-stone-400 group-open:hidden">
+              Aufklappen ↓
+            </span>
+            <span className="text-[11px] font-mono text-stone-400 hidden group-open:inline">
+              Zuklappen ↑
+            </span>
+          </summary>
+          <div className="mt-4 pt-4 border-t border-stone-200/70 dark:border-stone-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-xs">
+            {VERIFIED_PROGRAMS.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/studiengaenge/${p.slug}`}
+                className="text-stone-600 dark:text-stone-400 hover:text-[#E5322D] dark:hover:text-[#E5322D] truncate py-0.5 transition-colors"
+              >
+                {p.shortLabel} ({p.credits} ECTS)
+              </Link>
+            ))}
+          </div>
+        </details>
+
+        <StudentToolsDock currentPath="/studiengaenge" />
 
         {/* Custom Upload Callout */}
         <section className="p-8 rounded-3xl bg-gradient-to-br from-[#1C1917] to-[#292524] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
