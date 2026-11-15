@@ -707,19 +707,19 @@ function MainApp() {
   // Workspace View
   if (viewMode === "workspace") {
     return (
-      <div className="flex flex-col h-screen w-full max-w-[100vw] bg-[#F8F6F0] dark:bg-[#0D0D0D] text-[#121212] dark:text-[#F5F5F5] overflow-hidden font-sans transition-colors">
+      <div className="flex flex-col h-screen w-full max-w-[100vw] bg-[#FAF9F5] dark:bg-[#121211] text-[#1C1917] dark:text-stone-100 overflow-hidden font-sans transition-colors">
         {/* Workspace Return & Instant Program Switcher Bar */}
-        <div className="bg-[#F8F6F0] dark:bg-[#141414] border-b border-[#E6E0D2] dark:border-[#262626] px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-xs transition-colors">
+        <div className="bg-[#FAF9F5] dark:bg-[#141312] border-b border-stone-200/80 dark:border-stone-800 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-xs transition-colors">
           <button
             onClick={handleBackToLanding}
-            className="flex items-center gap-1.5 text-[#444444] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white font-medium px-2 py-1 rounded-lg hover:bg-[#F1EDE2] dark:hover:bg-[#262626] transition-colors cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 text-stone-600 dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-white font-medium px-2 py-1 rounded-lg hover:bg-stone-200/60 dark:hover:bg-stone-800 transition-colors cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{t.workspace.backToHome}</span>
           </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <span className="text-[#737373] dark:text-[#A3A3A3] hidden xl:inline shrink-0">
+            <span className="text-stone-500 dark:text-stone-400 hidden xl:inline shrink-0">
               {t.workspace.activeProgram}:
             </span>
 
@@ -744,7 +744,7 @@ function MainApp() {
                   }
                 }
               }}
-              className="font-semibold text-[#121212] dark:text-[#F5F5F5] bg-white dark:bg-[#1C1C1C] px-2.5 py-1 rounded-lg border border-[#E6E0D2] dark:border-[#333333] max-w-[185px] sm:max-w-xs md:max-w-md truncate text-[11px] sm:text-xs cursor-pointer focus:outline-none"
+              className="font-semibold text-[#1C1917] dark:text-stone-100 bg-white dark:bg-[#181816] px-2.5 py-1 rounded-lg border border-stone-200/80 dark:border-stone-800 max-w-[185px] sm:max-w-xs md:max-w-md truncate text-[11px] sm:text-xs cursor-pointer focus:outline-none focus:border-stone-400"
             >
               <optgroup
                 label={
@@ -904,7 +904,7 @@ function MainApp() {
 
             {/* Quick Upload New PDF/JSON directly inside Workspace */}
             <label
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#121212] dark:bg-white hover:bg-[#333333] dark:hover:bg-[#E5E5E5] text-white dark:text-[#121212] text-[11px] font-bold transition-colors cursor-pointer shrink-0 shadow-2xs"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1C1917] dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-white dark:text-[#1C1917] text-[11px] font-bold transition-colors cursor-pointer shrink-0 shadow-2xs"
               title={
                 locale === "tr"
                   ? "Kendi Modulhandbuch PDF veya JSON dosyanı yükle"
@@ -961,13 +961,13 @@ function MainApp() {
         />
 
         {/* Mobile View Switcher Tab for Workspace (Graph vs Study Plan) */}
-        <div className="lg:hidden flex items-center border-b border-[#E6E0D2] dark:border-[#262626] bg-white dark:bg-[#181818] p-1.5 gap-2 shrink-0">
+        <div className="lg:hidden flex items-center border-b border-stone-200/80 dark:border-stone-800 bg-white dark:bg-[#181816] p-1.5 gap-2 shrink-0">
           <button
             onClick={() => setMobileWorkspaceTab("graph")}
-            className={`flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               mobileWorkspaceTab === "graph"
-                ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-xs"
-                : "text-[#666666] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
+                ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917] shadow-2xs"
+                : "text-stone-500 dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-white"
             }`}
           >
             <Network className="w-3.5 h-3.5" />
@@ -975,10 +975,10 @@ function MainApp() {
           </button>
           <button
             onClick={() => setMobileWorkspaceTab("plan")}
-            className={`flex-1 py-1.5 px-2 text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
               mobileWorkspaceTab === "plan"
-                ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] shadow-xs"
-                : "text-[#666666] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
+                ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917] shadow-2xs"
+                : "text-stone-500 dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-white"
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -1122,7 +1122,7 @@ function MainApp() {
 
   // Landing Page View
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FAF9F5] dark:bg-[#141312] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FAF9F5] dark:bg-[#121211] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
       {/* Clean Student Navbar */}
       <Navbar
         currentLocale={locale}

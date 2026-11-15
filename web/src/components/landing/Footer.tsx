@@ -13,57 +13,22 @@ interface FooterProps {
 
 export function Footer({ t, onOpenLegal }: FooterProps) {
   return (
-    <footer className="border-t border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-xs text-stone-500 dark:text-stone-400 font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
+    <footer className="bg-[#FAF9F5] dark:bg-[#121211] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-xs text-stone-500 dark:text-stone-400 font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
       <div className="max-w-7xl mx-auto space-y-10">
-        {/* Pre-Footer Callout Banner */}
-        <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-1">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E5322D]">
-              100 % Kostenlos • DACH-weit
-            </span>
-            <h3 className="text-base sm:text-lg font-black text-[#1C1917] dark:text-white tracking-tight">
-              Finde deinen Studiengang, vergleiche Unis &amp; plane jedes Semester ohne Engpass
-            </h3>
-            <p className="text-xs text-stone-500 dark:text-stone-400">
-              Alle 700 verifizierten Modulhandbücher an 125 Hochschulen sofort ohne Registrierung entdecken.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              href="/studiengaenge"
-              className="px-4 py-2 rounded-xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs shadow-xs transition-colors"
-            >
-              700 Studiengänge →
-            </Link>
-            <Link
-              href="/hochschulen"
-              className="px-4 py-2 rounded-xl bg-[#FAF9F5] dark:bg-[#22201E] hover:border-[#E5322D] border border-stone-200 dark:border-stone-700 text-[#1C1917] dark:text-stone-200 font-extrabold text-xs transition-colors"
-            >
-              125 Hochschulen
-            </Link>
-            <Link
-              href="/vergleich"
-              className="px-4 py-2 rounded-xl bg-[#FAF9F5] dark:bg-[#22201E] hover:border-[#E5322D] border border-stone-200 dark:border-stone-700 text-[#1C1917] dark:text-stone-200 font-extrabold text-xs transition-colors"
-            >
-              Uni-Vergleich
-            </Link>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-stone-200/80 dark:border-stone-800/80">
           {/* Col 1: Brand & Mission (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-xl overflow-hidden shadow-xs border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1E1C1A] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-[#181816] flex items-center justify-center shrink-0">
                 <Image
                   src="/logo.png"
                   alt="KarriereBuch Logo"
-                  width={36}
-                  height={36}
+                  width={32}
+                  height={32}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="font-extrabold text-base text-[#1C1917] dark:text-white">
+              <span className="font-black text-base text-[#1C1917] dark:text-stone-100">
                 Karriere<span className="text-[#E5322D]">Buch</span>
               </span>
             </div>
@@ -73,7 +38,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
             <div className="pt-1 flex items-center gap-4 text-xs">
               <Link
                 href="/about"
-                className="font-bold text-[#1C1917] dark:text-white hover:text-[#E5322D] transition-colors"
+                className="font-semibold text-[#1C1917] dark:text-stone-200 hover:text-[#E5322D] transition-colors"
               >
                 {t.nav.about}
               </Link>
@@ -81,7 +46,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                 href="https://kaganbagdemir.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#E5322D] transition-colors inline-flex items-center gap-1 font-bold text-[#1C1917] dark:text-white"
+                className="hover:text-[#E5322D] transition-colors inline-flex items-center gap-1 font-semibold text-[#1C1917] dark:text-stone-200"
               >
                 <span>kaganbagdemir.de</span>
                 <ExternalLink className="w-3 h-3" />
@@ -91,7 +56,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
 
           {/* Col 2: Instant Verified Curricula (3 cols) */}
           <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-extrabold text-xs uppercase tracking-wider text-[#1C1917] dark:text-white flex items-center gap-1.5">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-[#E5322D]" />
               <span>Direktstart: Studiengänge</span>
             </h4>
@@ -99,7 +64,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/?program=tu-dortmund-mb-msc"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   TU Dortmund • M.Sc. Maschinenbau
                 </Link>
@@ -107,7 +72,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/?program=tu-dortmund-inf-bsc"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   TU Dortmund • B.Sc. Informatik
                 </Link>
@@ -115,7 +80,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/?program=tum-inf-bsc"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   TU München (TUM) • B.Sc. Informatik
                 </Link>
@@ -123,7 +88,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/?program=rwth-wing-bsc"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   RWTH Aachen • B.Sc. Wing (MB)
                 </Link>
@@ -131,7 +96,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/?program=eth-inf-bsc"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   ETH Zürich • B.Sc. Informatik
                 </Link>
@@ -139,7 +104,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/?program=stg-fahrzeug-bsc"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   Uni Stuttgart • B.Sc. Fahrzeugtechnik
                 </Link>
@@ -165,7 +130,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
 
           {/* Col 3: Free Student Tools (3 cols) */}
           <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-extrabold text-xs uppercase tracking-wider text-[#1C1917] dark:text-white flex items-center gap-1.5">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
               <Calculator className="w-3.5 h-3.5 text-[#E5322D]" />
               <span>Kostenlose Studientools</span>
             </h4>
@@ -173,23 +138,23 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/rechner"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  ECTS- & Notendurchschnitt-Rechner
+                  ECTS- &amp; Notendurchschnitt-Rechner
                 </Link>
               </li>
               <li>
                 <Link
                   href="/abschlussnoten-rechner"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  Wunschnote & Abschlussnoten-Simulator
+                  Wunschnote &amp; Abschlussnoten-Simulator
                 </Link>
               </li>
               <li>
                 <Link
                   href="/notenumrechner"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   Auslandsnoten-Rechner (Bayerische Formel)
                 </Link>
@@ -197,7 +162,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/bafoeg-check"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
                   BAföG-Check, Werkstudent (20h) &amp; KVdS
                 </Link>
@@ -205,9 +170,9 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/gehaltsrechner"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-stone-700 dark:text-stone-300"
+                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  IG Metall & DACH Einstiegsgehalt-Rechner
+                  IG Metall &amp; DACH Einstiegsgehalt-Rechner
                 </Link>
               </li>
               <li>
@@ -231,7 +196,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/vorlagen"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  Prüfungsamt- & Thesis-Vorlagen (Muster)
+                  Prüfungsamt- &amp; Thesis-Vorlagen (Muster)
                 </Link>
               </li>
               <li>
@@ -239,7 +204,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/lexikon"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  Studien- & Prüfungsordnungs-Lexikon (50 Begriffe)
+                  Studien- &amp; Prüfungsordnungs-Lexikon (50 Begriffe)
                 </Link>
               </li>
             </ul>
@@ -247,7 +212,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
 
           {/* Col 4: DACH Hochschulen (3 cols) */}
           <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-extrabold text-xs uppercase tracking-wider text-[#1C1917] dark:text-white flex items-center gap-1.5">
+            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
               <GraduationCap className="w-3.5 h-3.5 text-[#E5322D]" />
               <span>DACH Hochschulen</span>
             </h4>
@@ -257,7 +222,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/hochschulen/tu-dortmund-maschinenbau"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  TU Dortmund • Maschinenbau & Info
+                  TU Dortmund • Maschinenbau &amp; Info
                 </Link>
               </li>
               <li>
@@ -265,7 +230,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/hochschulen/rwth-aachen-maschinenbau"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  RWTH Aachen • Maschinenbau & Wing
+                  RWTH Aachen • Maschinenbau &amp; Wing
                 </Link>
               </li>
               <li>
@@ -273,7 +238,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/hochschulen/tu-muenchen-informatik"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  TU München (TUM) • Informatik & GOP
+                  TU München (TUM) • Informatik &amp; GOP
                 </Link>
               </li>
               <li>
@@ -295,7 +260,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/hochschulen"
-                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between"
+                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1"
                 >
                   <span>Alle 125 Hochschulen</span>
                   <span>→</span>
@@ -304,7 +269,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               <li>
                 <Link
                   href="/studiengaenge"
-                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800"
+                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200/80 dark:border-stone-800"
                 >
                   <span>700 Studiengänge (A–Z)</span>
                   <span>→</span>

@@ -64,7 +64,7 @@ const progressLabels: Record<string, Record<string, string>> = {
     resetConfirm: "Fortschritt und Noten für diesen Studiengang wirklich zurücksetzen?",
     markPassed: "Als bestanden markieren",
     markOpen: "Als offen markieren",
-    hint: "Tipp: Hake bestandene Module ab, trage Noten ein oder verschiebe Kurse flexibel zwischen Semestern.",
+    hint: "Tipp: Module abhaken, Noten eintragen oder Semester flexibel wechseln.",
     graduated: "Alle Module bestanden – herzlichen Glückwunsch!",
     avgGrade: "Ø Note",
     gradePlaceholder: "Note",
@@ -79,10 +79,10 @@ const progressLabels: Record<string, Record<string, string>> = {
     createAddBtn: "Hinzufügen",
     removeModuleTitle: "Aus Studienplan entfernen",
     moveSemesterTitle: "Semester wechseln",
-    customPlanBadge: "Angepasster Plan",
-    resetOptimalBtn: "KI-Optimalplan",
+    customPlanBadge: "Angepasst",
+    resetOptimalBtn: "Optimal",
     resetOptimalTitle: "Manuelle Änderungen verwerfen und KI-Optimalplan wiederherstellen",
-    conflictsHeader: "Prüfungsordnungs- & Turnus-Hinweise",
+    jobMatchCta: "Job-Match →",
   },
   tr: {
     progress: "Öğrenim İlerlemesi",
@@ -93,11 +93,11 @@ const progressLabels: Record<string, Record<string, string>> = {
     resetConfirm: "Bu bölüm için ilerlemeyi ve notları sıfırlamak istediğine emin misin?",
     markPassed: "Geçildi olarak işaretle",
     markOpen: "Açık olarak işaretle",
-    hint: "İpucu: Geçtiğin dersleri işaretle, notunu gir veya derslerin dönemini (S1..S6) özgürce değiştir.",
+    hint: "İpucu: Geçtiğin dersleri işaretle, notunu gir veya dönemini değiştir.",
     graduated: "Tüm dersler tamamlandı – tebrikler!",
     avgGrade: "Ø Not",
     gradePlaceholder: "Not",
-    addModuleBtn: "+ Ders Ekle",
+    addModuleBtn: "+ Ders",
     addModuleTitle: "Döneme Ders Ekle",
     customModuleTab: "Özel Ders Oluştur",
     handbookTab: "Modulhandbuch Havuzu",
@@ -108,10 +108,10 @@ const progressLabels: Record<string, Record<string, string>> = {
     createAddBtn: "Plana Ekle",
     removeModuleTitle: "Plandan çıkar",
     moveSemesterTitle: "Dönemi değiştir",
-    customPlanBadge: "Özelleştirilmiş Plan",
-    resetOptimalBtn: "AI Optimal Plan",
+    customPlanBadge: "Özel",
+    resetOptimalBtn: "Optimal",
     resetOptimalTitle: "Manuel değişiklikleri sıfırla ve AI optimal planına dön",
-    conflictsHeader: "Yönetmelik & Dönem (Turnus) Uyarıları",
+    jobMatchCta: "Sektör Analizi →",
   },
   en: {
     progress: "Degree Progress",
@@ -122,7 +122,7 @@ const progressLabels: Record<string, Record<string, string>> = {
     resetConfirm: "Really reset progress and grades for this program?",
     markPassed: "Mark as passed",
     markOpen: "Mark as open",
-    hint: "Tip: Tick off passed modules, enter grades, or freely move courses across semesters.",
+    hint: "Tip: Tick passed modules, enter grades, or adjust semesters.",
     graduated: "All modules passed – congratulations!",
     avgGrade: "Ø Grade",
     gradePlaceholder: "Grade",
@@ -137,10 +137,10 @@ const progressLabels: Record<string, Record<string, string>> = {
     createAddBtn: "Add to Plan",
     removeModuleTitle: "Remove from plan",
     moveSemesterTitle: "Change semester",
-    customPlanBadge: "Customized Plan",
-    resetOptimalBtn: "AI Optimal Plan",
+    customPlanBadge: "Custom",
+    resetOptimalBtn: "Optimal",
     resetOptimalTitle: "Discard manual changes and restore AI optimal plan",
-    conflictsHeader: "Regulation & Turnus Advisories",
+    jobMatchCta: "Job-Match →",
   },
 };
 
@@ -207,7 +207,7 @@ export function StudyPlanPanel({
     try {
       localStorage.setItem(lsKey, JSON.stringify(Array.from(next)));
     } catch {
-      /* storage unavailable – keep in memory only */
+      /* storage unavailable */
     }
   };
 
@@ -256,10 +256,9 @@ export function StudyPlanPanel({
 
   const getSemModules = (sem: number) => plan.filter((p) => p.semester === sem);
 
-  const { totalCredits, doneCredits, doneCount, weightedAvg } = useMemo(() => {
+  const { totalCredits, doneCredits, weightedAvg } = useMemo(() => {
     let total = 0;
     let done = 0;
-    let count = 0;
     let gradePointsSum = 0;
     let gradedCreditsSum = 0;
 
@@ -268,7 +267,6 @@ export function StudyPlanPanel({
       total += c;
       if (completed.has(p.module_id)) {
         done += c;
-        count += 1;
         const g = parseFloat(grades[p.module_id]);
         if (!isNaN(g) && g >= 1.0 && g <= 4.0 && c > 0) {
           gradePointsSum += g * c;
@@ -277,7 +275,7 @@ export function StudyPlanPanel({
       }
     }
     const avg = gradedCreditsSum > 0 ? (gradePointsSum / gradedCreditsSum).toFixed(2) : null;
-    return { totalCredits: total, doneCredits: done, doneCount: count, weightedAvg: avg };
+    return { totalCredits: total, doneCredits: done, weightedAvg: avg };
   }, [plan, completed, grades]);
 
   const percent = totalCredits > 0 ? Math.round((doneCredits / totalCredits) * 100) : 0;
@@ -300,7 +298,6 @@ export function StudyPlanPanel({
     return map;
   }, [validation.conflicts]);
 
-  // First semester that still has open modules = "current" semester
   const currentSem = useMemo(() => {
     if (completed.size === 0) return null;
     for (const sem of semList) {
@@ -360,28 +357,59 @@ export function StudyPlanPanel({
     setAddingToSemester(null);
   };
 
+  const isCompliant = validation.isValid && (!validation.conflicts || validation.conflicts.length === 0);
+  const issueCount = (validation.conflicts?.length || 0) + (validation.errors?.length || 0) + (validation.warnings?.length || 0);
+
   return (
-    <div className="w-full lg:w-[420px] bg-white dark:bg-[#141414] border-l border-[#E6E0D2] dark:border-[#262626] flex flex-col h-full overflow-hidden text-[#121212] dark:text-[#F5F5F5] font-sans transition-colors">
-      {/* Panel Header */}
-      <div className="p-4 border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#181818] space-y-2.5 transition-colors">
+    <div className="w-full lg:w-[420px] bg-white dark:bg-[#141312] border-l border-stone-200/80 dark:border-stone-800 flex flex-col h-full overflow-hidden text-[#1C1917] dark:text-stone-100 font-sans transition-colors">
+      {/* Consolidated Studio Panel Header */}
+      <div className="p-3.5 border-b border-stone-200/80 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] space-y-2.5 transition-colors">
+        {/* Row 1: Title + Inline PO Pill + Action Buttons */}
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Calendar className="w-4 h-4 text-[#121212] dark:text-white shrink-0" />
-            <h3 className="font-bold text-sm text-[#121212] dark:text-white truncate">
-              {t?.studyPlan?.title || "Kariyer Dönem Planı"}
+          <div className="flex items-center gap-1.5 min-w-0">
+            <Calendar className="w-4 h-4 text-[#1C1917] dark:text-stone-100 shrink-0" />
+            <h3 className="font-bold text-sm text-[#1C1917] dark:text-stone-100 truncate">
+              {t?.studyPlan?.title || "Studienplan"}
             </h3>
+
+            {/* Inline PO Validation Pill */}
+            <span
+              title={
+                isCompliant
+                  ? t?.studyPlan?.compliantPill || "%100 Prüfungsordnung Uyumlu"
+                  : validation.errors[0] || validation.warnings[0] || "Prüfungsordnungs-Hinweis"
+              }
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border shrink-0 ${
+                isCompliant
+                  ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/70"
+                  : "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/70"
+              }`}
+            >
+              {isCompliant ? (
+                <>
+                  <CheckCircle2 className="w-3 h-3 shrink-0" />
+                  <span>{validation.totalCredits} LP</span>
+                </>
+              ) : (
+                <>
+                  <AlertTriangle className="w-3 h-3 shrink-0" />
+                  <span>{issueCount} · {validation.totalCredits} LP</span>
+                </>
+              )}
+            </span>
+
             {isCustomPlan && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800 shrink-0">
+              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 shrink-0">
                 {L.customPlanBadge}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             {isCustomPlan && onResetToOptimalPlan && (
               <button
                 onClick={onResetToOptimalPlan}
-                className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-800 transition-colors font-bold cursor-pointer"
+                className="flex items-center gap-1 text-[10px] px-2 py-1 rounded-lg bg-white dark:bg-[#181816] hover:bg-stone-100 dark:hover:bg-[#22201E] text-amber-700 dark:text-amber-300 border border-stone-200/80 dark:border-stone-800 transition-colors font-semibold cursor-pointer"
                 title={L.resetOptimalTitle}
               >
                 <Wand2 className="w-3 h-3" />
@@ -392,7 +420,7 @@ export function StudyPlanPanel({
             {onOpenSavedPlans && (
               <button
                 onClick={onOpenSavedPlans}
-                className="flex items-center gap-1 text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#F1EDE2] dark:hover:bg-[#2C2C2C] text-[#121212] dark:text-[#F5F5F5] border border-[#E6E0D2] dark:border-[#333333] transition-colors shadow-2xs font-semibold cursor-pointer"
+                className="flex items-center gap-1 text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-[#181816] hover:bg-stone-100 dark:hover:bg-[#22201E] text-[#1C1917] dark:text-stone-200 border border-stone-200/80 dark:border-stone-800 transition-colors font-semibold cursor-pointer"
                 title={
                   locale === "tr"
                     ? "Planı Kaydet / .JSON Yedekle"
@@ -408,125 +436,82 @@ export function StudyPlanPanel({
 
             <button
               onClick={() => setIsExportModalOpen(true)}
-              className="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#222222] hover:bg-[#F1EDE2] dark:hover:bg-[#2C2C2C] text-[#121212] dark:text-[#F5F5F5] border border-[#E6E0D2] dark:border-[#333333] transition-colors shadow-2xs font-semibold cursor-pointer"
+              className="flex items-center gap-1 text-[11px] px-2 py-1 rounded-lg bg-white dark:bg-[#181816] hover:bg-stone-100 dark:hover:bg-[#22201E] text-[#1C1917] dark:text-stone-200 border border-stone-200/80 dark:border-stone-800 transition-colors font-semibold cursor-pointer"
               title={t?.studyPlan?.exportTitle || "Planı PDF, iCal veya Excel Olarak Dışa Aktar"}
             >
-              <Download className="w-3 h-3 text-[#121212] dark:text-[#F5F5F5]" />
-              <span>{t?.studyPlan?.exportBtn || "Dışa Aktar"}</span>
+              <Download className="w-3 h-3" />
+              <span>{t?.studyPlan?.exportBtn || "Export"}</span>
             </button>
           </div>
         </div>
 
-        {/* Degree Progress & ECTS-Weighted Grade Tracker */}
-        <div className="p-3 rounded-xl bg-white dark:bg-[#1F1F1F] border border-[#E6E0D2] dark:border-[#333333] space-y-2">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-bold flex items-center gap-1.5">
-              <Trophy className={`w-3.5 h-3.5 ${percent === 100 ? "text-amber-500" : "text-[#E5322D]"}`} />
-              {L.progress}
-            </span>
-            <div className="flex items-center gap-1.5">
-              {weightedAvg && (
-                <span className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-                  {L.avgGrade}: {weightedAvg}
-                </span>
-              )}
-              <span className="font-mono font-semibold text-[11px] text-[#555555] dark:text-[#A3A3A3]">
-                {doneCredits.toFixed(0)} / {totalCredits.toFixed(0)} LP · {percent}%
+        {/* Row 2: Combined Progress & Career Strip */}
+        <div className="p-2.5 rounded-xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 space-y-2">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold flex items-center gap-1.5 text-stone-700 dark:text-stone-200">
+                <Trophy className={`w-3.5 h-3.5 ${percent === 100 ? "text-amber-500" : "text-[#E5322D]"}`} />
+                {L.progress}
               </span>
-              {completed.size > 0 && (
+              <div className="flex items-center gap-1.5">
+                {weightedAvg && (
+                  <span className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
+                    {L.avgGrade}: {weightedAvg}
+                  </span>
+                )}
+                <span className="font-mono font-semibold text-[11px] text-stone-600 dark:text-stone-400">
+                  {doneCredits.toFixed(0)}/{totalCredits.toFixed(0)} LP · {percent}%
+                </span>
+                {completed.size > 0 && (
+                  <button
+                    onClick={handleReset}
+                    title={L.reset}
+                    aria-label={L.reset}
+                    className="p-0.5 rounded text-stone-400 hover:text-[#E5322D] transition-colors cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                  </button>
+                )}
+              </div>
+            </div>
+            <div
+              className="w-full h-1.5 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden"
+              role="progressbar"
+              aria-valuenow={percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${percent === 100 ? "bg-amber-500" : "bg-emerald-500"}`}
+                style={{ width: `${percent}%` }}
+              />
+            </div>
+          </div>
+
+          {career && (
+            <div className="pt-1.5 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-1.5 min-w-0 text-stone-700 dark:text-stone-300 font-medium">
+                <Sparkles className="w-3 h-3 text-amber-500 shrink-0" />
+                <span className="truncate">{career.title}</span>
+              </div>
+
+              {onOpenIndustryAnalysis && (
                 <button
-                  onClick={handleReset}
-                  title={L.reset}
-                  aria-label={L.reset}
-                  className="p-1 rounded-md text-[#888888] hover:text-[#E5322D] hover:bg-[#F1EDE2] dark:hover:bg-[#2A2A2A] transition-colors cursor-pointer"
+                  onClick={onOpenIndustryAnalysis}
+                  className="inline-flex items-center gap-1 font-bold text-[#E5322D] hover:underline cursor-pointer shrink-0"
+                  title={t?.industry?.openFromStudyPlan || "Sektör Analizini İncele"}
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <BarChart3 className="w-3 h-3" />
+                  <span>{L.jobMatchCta}</span>
                 </button>
               )}
             </div>
-          </div>
-          <div
-            className="w-full h-2 rounded-full bg-[#F1EDE2] dark:bg-[#2A2A2A] overflow-hidden"
-            role="progressbar"
-            aria-valuenow={percent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div
-              className={`h-full rounded-full transition-all duration-500 ${percent === 100 ? "bg-amber-500" : "bg-emerald-500"}`}
-              style={{ width: `${percent}%` }}
-            />
-          </div>
-          <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">
-            {percent === 100
-              ? L.graduated
-              : completed.size === 0
-              ? L.hint
-              : `${doneCount} / ${plan.length} Module ${L.passed}`}
-          </p>
-        </div>
-
-        {/* Career Badge */}
-        {career && (
-          <div className="p-2.5 rounded-xl bg-[#F1EDE2] dark:bg-[#1F1F1F] border border-[#E6E0D2] dark:border-[#333333] text-xs">
-            <div className="flex items-center gap-1.5 text-[#121212] dark:text-white font-semibold mb-0.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#121212] dark:text-amber-400" />
-              <span className="truncate">{career.title}</span>
-            </div>
-            <p className="text-[11px] text-[#666666] dark:text-[#A3A3A3] line-clamp-1">{career.description}</p>
-
-            {onOpenIndustryAnalysis && (
-              <button
-                onClick={onOpenIndustryAnalysis}
-                className="mt-2 w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#262626] hover:bg-[#F8F6F0] dark:hover:bg-[#2E2E2E] border border-emerald-300 dark:border-emerald-700/70 text-[11px] font-bold text-[#121212] dark:text-white transition-colors shadow-2xs group cursor-pointer"
-              >
-                <span className="flex items-center gap-1.5 text-emerald-950 dark:text-emerald-300">
-                  <BarChart3 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>{(t?.industry?.openFromStudyPlan || "Sektör Uyum Raporunu İncele").replace(/\s*\(PRO\)/gi, "")}</span>
-                </span>
-                <span className="text-[8px] px-1.5 py-0.5 rounded bg-emerald-500 text-white uppercase font-black tracking-wide">
-                  {locale === "tr" ? "ÜCRETSİZ" : locale === "en" ? "FREE" : "KOSTENLOS"}
-                </span>
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Validation Status Pill */}
-        <div
-          className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold ${
-            validation.isValid && (!validation.conflicts || validation.conflicts.length === 0)
-              ? "bg-white dark:bg-[#1F1F1F] border-2 border-[#121212] dark:border-white text-[#121212] dark:text-white shadow-2xs"
-              : "bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-200"
-          }`}
-        >
-          <div className="flex items-center gap-2 min-w-0">
-            {validation.isValid && (!validation.conflicts || validation.conflicts.length === 0) ? (
-              <>
-                <CheckCircle2 className="w-4 h-4 text-[#121212] dark:text-emerald-400 shrink-0" />
-                <span className="truncate">
-                  {t?.studyPlan?.compliantPill || "%100 Prüfungsordnung Uyumlu"} ({validation.totalCredits} ECTS)
-                </span>
-              </>
-            ) : (
-              <>
-                <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
-                <span className="truncate">
-                  {validation.errors[0] ||
-                    validation.warnings[0] ||
-                    `${validation.totalCredits} / ${validation.targetCredits || 90} ECTS`}
-                </span>
-              </>
-            )}
-          </div>
-          <span className="font-mono text-[10px] shrink-0">
-            {validation.totalCredits}/{validation.targetCredits || 90} LP
-          </span>
+          )}
         </div>
 
         {/* Live Conflict / Turnus Advisories Box */}
         {validation.conflicts && validation.conflicts.length > 0 && (
-          <div className="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/70 space-y-1 max-h-24 overflow-y-auto">
+          <div className="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/70 space-y-1 max-h-20 overflow-y-auto">
             {validation.conflicts.slice(0, 3).map((conf, idx) => (
               <p key={idx} className="text-[10px] text-rose-900 dark:text-rose-200 flex items-start gap-1.5 leading-snug">
                 <AlertTriangle className="w-3 h-3 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
@@ -537,8 +522,8 @@ export function StudyPlanPanel({
         )}
       </div>
 
-      {/* Semester Modules List (Dynamically renders 1..6 for Bachelor, 1..3/4 for Master) */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white dark:bg-[#141414] transition-colors">
+      {/* Semester Modules List */}
+      <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-white dark:bg-[#141312] transition-colors">
         {semList.map((sem) => {
           const semModules = getSemModules(sem);
           const semTurnus =
@@ -557,16 +542,16 @@ export function StudyPlanPanel({
           return (
             <div
               key={sem}
-              className={`rounded-xl bg-[#F8F6F0] dark:bg-[#181818] border overflow-hidden shadow-2xs transition-colors ${
+              className={`rounded-xl bg-[#FAF9F5] dark:bg-[#181816] border overflow-hidden transition-colors ${
                 isCurrent
-                  ? "border-[#E5322D] ring-2 ring-[#E5322D]/15"
+                  ? "border-[#E5322D] ring-1 ring-[#E5322D]/20"
                   : semDone
-                  ? "border-emerald-300 dark:border-emerald-800"
-                  : "border-[#E6E0D2] dark:border-[#262626]"
+                  ? "border-emerald-300/80 dark:border-emerald-800"
+                  : "border-stone-200/80 dark:border-stone-800"
               }`}
             >
-              <div className="px-3 py-2 bg-white dark:bg-[#1C1C1C] border-b border-[#E6E0D2] dark:border-[#2D2D2D] flex items-center justify-between text-xs transition-colors">
-                <span className="font-bold text-[#121212] dark:text-white flex items-center gap-1.5">
+              <div className="px-3 py-2 bg-white dark:bg-[#1C1B19] border-b border-stone-200/80 dark:border-stone-800 flex items-center justify-between text-xs transition-colors">
+                <span className="font-bold text-[#1C1917] dark:text-white flex items-center gap-1.5">
                   {semDone && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
                   {sem}. {t?.studyPlan?.semester || "Semester"} ({semTurnus})
                   {isCurrent && (
@@ -589,10 +574,10 @@ export function StudyPlanPanel({
                         setAddingToSemester(isAddingHere ? null : sem);
                         setPickerSearch("");
                       }}
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded transition-colors cursor-pointer flex items-center gap-0.5 border ${
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded-md transition-colors cursor-pointer flex items-center gap-0.5 border ${
                         isAddingHere
-                          ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212] border-[#121212] dark:border-white"
-                          : "bg-[#F8F6F0] dark:bg-[#262626] hover:bg-[#EAE4D5] dark:hover:bg-[#333333] text-[#121212] dark:text-[#E5E5E5] border-[#E6E0D2] dark:border-[#3E3E3E]"
+                          ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917] border-[#1C1917] dark:border-stone-100"
+                          : "bg-[#FAF9F5] dark:bg-stone-800 hover:bg-stone-200/70 dark:hover:bg-stone-700 text-[#1C1917] dark:text-stone-200 border-stone-200/80 dark:border-stone-700"
                       }`}
                     >
                       {isAddingHere ? <X className="w-2.5 h-2.5" /> : null}
@@ -601,19 +586,19 @@ export function StudyPlanPanel({
                   )}
 
                   <span
-                    className={`font-mono font-semibold px-2 py-0.5 rounded text-[11px] border ${
+                    className={`font-mono font-semibold px-2 py-0.5 rounded-md text-[11px] border ${
                       semLp > 36
-                        ? "bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-700"
+                        ? "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800"
                         : semLp >= 25
-                        ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700"
-                        : "bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#F5F5F5] border-[#E6E0D2] dark:border-[#3E3E3E]"
+                        ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800"
+                        : "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border-stone-200/80 dark:border-stone-700"
                     }`}
                   >
                     {semLp.toFixed(0)} LP
                   </span>
                 </div>
               </div>
-              <div className="h-1 w-full bg-[#EFECE3] dark:bg-[#242220] overflow-hidden">
+              <div className="h-0.5 w-full bg-stone-200/70 dark:bg-stone-800 overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${
                     semLp > 36
@@ -628,16 +613,16 @@ export function StudyPlanPanel({
 
               {/* Inline Add Module Drawer for this Semester */}
               {isAddingHere && onAddModuleToPlan && (
-                <div className="p-3 bg-white dark:bg-[#161616] border-b border-[#E6E0D2] dark:border-[#2D2D2D] space-y-2.5 animate-in fade-in duration-150">
+                <div className="p-3 bg-white dark:bg-[#141312] border-b border-stone-200/80 dark:border-stone-800 space-y-2.5 animate-in fade-in duration-150">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex gap-1 p-0.5 rounded-lg bg-[#F8F6F0] dark:bg-[#222222] border border-[#E6E0D2] dark:border-[#333333]">
+                    <div className="flex gap-1 p-0.5 rounded-lg bg-[#FAF9F5] dark:bg-[#1C1B19] border border-stone-200/80 dark:border-stone-800">
                       <button
                         type="button"
                         onClick={() => setAddMode("handbook")}
                         className={`text-[10px] font-bold px-2 py-1 rounded-md cursor-pointer transition-colors ${
                           addMode === "handbook"
-                            ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]"
-                            : "text-[#666666] dark:text-[#A3A3A3]"
+                            ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917]"
+                            : "text-stone-500 dark:text-stone-400"
                         }`}
                       >
                         {L.handbookTab} ({availableModules.length})
@@ -647,8 +632,8 @@ export function StudyPlanPanel({
                         onClick={() => setAddMode("custom")}
                         className={`text-[10px] font-bold px-2 py-1 rounded-md cursor-pointer transition-colors ${
                           addMode === "custom"
-                            ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]"
-                            : "text-[#666666] dark:text-[#A3A3A3]"
+                            ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917]"
+                            : "text-stone-500 dark:text-stone-400"
                         }`}
                       >
                         {L.customModuleTab}
@@ -659,18 +644,18 @@ export function StudyPlanPanel({
                   {addMode === "handbook" ? (
                     <div className="space-y-2">
                       <div className="relative">
-                        <Search className="w-3.5 h-3.5 text-[#888888] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                        <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                         <input
                           type="text"
                           value={pickerSearch}
                           onChange={(e) => setPickerSearch(e.target.value)}
                           placeholder={L.searchAvailablePlaceholder}
-                          className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] text-xs text-[#121212] dark:text-white focus:outline-none"
+                          className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-[#FAF9F5] dark:bg-[#1C1B19] border border-stone-200/80 dark:border-stone-800 text-xs text-[#1C1917] dark:text-white focus:outline-none"
                         />
                       </div>
 
                       {filteredCandidates.length === 0 ? (
-                        <p className="text-[11px] text-[#737373] dark:text-[#A3A3A3] py-2 text-center">
+                        <p className="text-[11px] text-stone-500 dark:text-stone-400 py-2 text-center">
                           {L.noAvailableModules}
                         </p>
                       ) : (
@@ -682,28 +667,26 @@ export function StudyPlanPanel({
                                 onAddModuleToPlan(cand.module, sem, cand.catalog);
                                 setAddingToSemester(null);
                               }}
-                              className="p-2 rounded-lg bg-[#F8F6F0] dark:bg-[#202020] hover:bg-[#EAE4D5] dark:hover:bg-[#2A2A2A] border border-[#E6E0D2] dark:border-[#333333] flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                              className="p-2 rounded-lg bg-[#FAF9F5] dark:bg-[#1C1B19] hover:bg-stone-100 dark:hover:bg-stone-800 border border-stone-200/80 dark:border-stone-800 flex items-center justify-between gap-2 cursor-pointer transition-colors"
                             >
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="font-mono font-bold text-[10px] text-[#121212] dark:text-white">
+                                  <span className="font-mono font-bold text-[10px] text-[#1C1917] dark:text-white">
                                     {cand.module.id}
                                   </span>
                                   {cand.isCareerPriority && (
-                                    <span className="text-[8px] font-bold px-1 py-0.2 rounded bg-amber-100 text-amber-900">
-                                      ✨ Career
-                                    </span>
+                                    <span className="text-[9px] font-bold text-amber-500">★</span>
                                   )}
-                                  <span className="text-[9px] text-[#737373] dark:text-[#A3A3A3]">
+                                  <span className="text-[9px] text-stone-500 dark:text-stone-400">
                                     {cand.module.turnus}
                                   </span>
                                 </div>
-                                <p className="text-[11px] font-medium text-[#121212] dark:text-[#E5E5E5] truncate">
+                                <p className="text-[11px] font-medium text-[#1C1917] dark:text-stone-200 truncate">
                                   {cand.module.title}
                                 </p>
                               </div>
                               <div className="flex items-center gap-1.5 shrink-0">
-                                <span className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#141414] border border-[#E6E0D2] dark:border-[#333333]">
+                                <span className="font-mono font-semibold text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#141312] border border-stone-200/80 dark:border-stone-800">
                                   {cand.module.credits} LP
                                 </span>
                                 <Plus className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -721,7 +704,7 @@ export function StudyPlanPanel({
                         value={customTitle}
                         onChange={(e) => setCustomTitle(e.target.value)}
                         placeholder={L.customTitlePlaceholder}
-                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] text-xs text-[#121212] dark:text-white focus:outline-none"
+                        className="w-full px-2.5 py-1.5 rounded-lg bg-[#FAF9F5] dark:bg-[#1C1B19] border border-stone-200/80 dark:border-stone-800 text-xs text-[#1C1917] dark:text-white focus:outline-none"
                       />
                       <div className="flex gap-2">
                         <input
@@ -729,7 +712,7 @@ export function StudyPlanPanel({
                           value={customCode}
                           onChange={(e) => setCustomCode(e.target.value)}
                           placeholder={L.customCodePlaceholder}
-                          className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] text-xs text-[#121212] dark:text-white focus:outline-none"
+                          className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#FAF9F5] dark:bg-[#1C1B19] border border-stone-200/80 dark:border-stone-800 text-xs text-[#1C1917] dark:text-white focus:outline-none"
                         />
                         <input
                           type="number"
@@ -737,11 +720,11 @@ export function StudyPlanPanel({
                           max={30}
                           value={customCredits}
                           onChange={(e) => setCustomCredits(e.target.value)}
-                          className="w-16 px-2 py-1.5 rounded-lg bg-[#F8F6F0] dark:bg-[#202020] border border-[#E6E0D2] dark:border-[#333333] text-xs font-mono text-[#121212] dark:text-white focus:outline-none"
+                          className="w-16 px-2 py-1.5 rounded-lg bg-[#FAF9F5] dark:bg-[#1C1B19] border border-stone-200/80 dark:border-stone-800 text-xs font-mono text-[#1C1917] dark:text-white focus:outline-none"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1.5 rounded-lg bg-[#121212] dark:bg-white text-white dark:text-[#121212] text-xs font-bold cursor-pointer shrink-0"
+                          className="px-3 py-1.5 rounded-lg bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917] text-xs font-bold cursor-pointer shrink-0"
                         >
                           {L.createAddBtn}
                         </button>
@@ -767,16 +750,12 @@ export function StudyPlanPanel({
                     <div
                       key={pmod.module_id}
                       onClick={() => onSelectModule(pmod.module_id)}
-                      className={`p-2.5 rounded-lg transition-all cursor-pointer flex items-center justify-between gap-2 text-xs border group ${
+                      className={`p-2 rounded-lg transition-all cursor-pointer flex items-center justify-between gap-2 text-xs border group ${
                         conflictMsg
-                          ? "bg-rose-50/70 dark:bg-rose-950/25 border-rose-400 dark:border-rose-700 text-[#121212] dark:text-white"
+                          ? "bg-rose-50/70 dark:bg-rose-950/25 border-rose-300 dark:border-rose-700 text-[#1C1917] dark:text-white"
                           : isDone
-                          ? "bg-emerald-50/60 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-900 text-[#121212] dark:text-white"
-                          : isPri
-                          ? "bg-[#FFFDF7] dark:bg-[#201A12] border-1.5 border-amber-400 dark:border-amber-600/70 hover:border-amber-600 dark:hover:border-amber-400 text-[#121212] dark:text-white shadow-2xs"
-                          : isMandatory
-                          ? "bg-white dark:bg-[#1E1E1E] border-1.5 border-[#121212] dark:border-[#444444] text-[#121212] dark:text-white"
-                          : "bg-white dark:bg-[#1A1A1A] border-[#CBD5E1] dark:border-[#2E2E2E] hover:border-[#94A3B8] dark:hover:border-[#555555] text-[#121212] dark:text-white"
+                          ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-900 text-[#1C1917] dark:text-white"
+                          : "bg-white dark:bg-[#1C1B19] border-stone-200/80 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-600 text-[#1C1917] dark:text-white"
                       }`}
                     >
                       {/* Passed checkbox */}
@@ -789,18 +768,18 @@ export function StudyPlanPanel({
                         title={isDone ? L.markOpen : L.markPassed}
                         aria-label={isDone ? L.markOpen : L.markPassed}
                         aria-pressed={isDone}
-                        className={`w-5 h-5 shrink-0 rounded-md border-2 flex items-center justify-center transition-all cursor-pointer ${
+                        className={`w-4 h-4 shrink-0 rounded border flex items-center justify-center transition-all cursor-pointer ${
                           isDone
-                            ? "bg-emerald-500 border-emerald-500 text-white scale-105"
-                            : "border-[#CBD5E1] dark:border-[#444444] hover:border-emerald-500 bg-white dark:bg-[#141414]"
+                            ? "bg-emerald-500 border-emerald-500 text-white"
+                            : "border-stone-300 dark:border-stone-600 hover:border-emerald-500 bg-white dark:bg-[#141312]"
                         }`}
                       >
-                        {isDone && <Check className="w-3 h-3" strokeWidth={3} />}
+                        {isDone && <Check className="w-2.5 h-2.5" strokeWidth={3} />}
                       </button>
 
                       <div className="space-y-0.5 truncate flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[11px] font-bold text-[#121212] dark:text-white">
+                          <span className="font-mono text-[10px] font-bold text-stone-500 dark:text-stone-400">
                             {pmod.module_id}
                           </span>
                           {conflictMsg && (
@@ -808,25 +787,23 @@ export function StudyPlanPanel({
                               <AlertTriangle className="w-3 h-3" />
                             </span>
                           )}
-                          {isPri ? (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700 font-bold flex items-center gap-0.5">
-                              {t?.studyPlan?.badgeCareer || "✨ Kariyer"}
+                          {isPri && (
+                            <span
+                              className="text-[10px] text-amber-500 leading-none"
+                              title={t?.studyPlan?.badgeCareer || "Kariyer Hedefi"}
+                            >
+                              ★
                             </span>
-                          ) : isMandatory ? (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#121212] dark:bg-white text-white dark:text-[#121212] font-semibold">
-                              {t?.studyPlan?.badgeMandatory || "Pflicht"}
-                            </span>
-                          ) : (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-medium">
-                              {t?.studyPlan?.badgeCore || "Fachmodul"}
-                            </span>
+                          )}
+                          {!isPri && isMandatory && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#1C1917] dark:bg-stone-300 shrink-0" title={t?.studyPlan?.badgeMandatory || "Pflicht"} />
                           )}
                         </div>
                         <p
                           className={`font-medium text-[11px] truncate ${
                             isDone
-                              ? "line-through text-[#737373] dark:text-[#8A8A8A]"
-                              : "text-[#121212] dark:text-[#E5E5E5]"
+                              ? "line-through text-stone-400 dark:text-stone-500"
+                              : "text-[#1C1917] dark:text-stone-100"
                           }`}
                         >
                           {pmod.module.title}
@@ -844,7 +821,7 @@ export function StudyPlanPanel({
                             }}
                             title={L.gradePlaceholder}
                             aria-label={L.gradePlaceholder}
-                            className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#141414] text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 cursor-pointer focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                            className="font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#141312] text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 cursor-pointer focus:outline-none"
                           >
                             <option value="">{L.gradePlaceholder}</option>
                             {GERMAN_GRADES.map((g) => (
@@ -863,7 +840,7 @@ export function StudyPlanPanel({
                             }}
                             title={L.moveSemesterTitle}
                             aria-label={L.moveSemesterTitle}
-                            className="font-mono font-semibold text-[10px] px-1 py-0.5 rounded bg-[#F8F6F0] dark:bg-[#222222] text-[#555555] dark:text-[#CCCCCC] border border-[#E6E0D2] dark:border-[#333333] hover:border-[#121212] dark:hover:border-white cursor-pointer focus:outline-none"
+                            className="font-mono font-semibold text-[10px] px-1 py-0.5 rounded bg-[#FAF9F5] dark:bg-stone-800 text-stone-600 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700 cursor-pointer focus:outline-none"
                           >
                             {semList.map((s) => (
                               <option key={s} value={s}>
@@ -872,12 +849,12 @@ export function StudyPlanPanel({
                             ))}
                           </select>
                         ) : (
-                          <span className="text-[10px] text-[#737373] dark:text-[#A3A3A3]">
+                          <span className="text-[10px] text-stone-400">
                             {pmod.catalog.replace("katalog", "")}
                           </span>
                         )}
 
-                        <span className="font-mono font-bold text-[11px] px-1.5 py-0.5 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#E5E5E5] border border-[#E6E0D2] dark:border-[#3E3E3E]">
+                        <span className="font-mono font-semibold text-[10px] px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
                           {pmod.module.credits} LP
                         </span>
 
@@ -890,7 +867,7 @@ export function StudyPlanPanel({
                             }}
                             title={L.removeModuleTitle}
                             aria-label={L.removeModuleTitle}
-                            className="opacity-0 group-hover:opacity-100 p-1 rounded text-[#888888] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-all cursor-pointer"
+                            className="opacity-0 group-hover:opacity-100 p-1 rounded text-stone-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-all cursor-pointer"
                           >
                             <X className="w-3 h-3" />
                           </button>

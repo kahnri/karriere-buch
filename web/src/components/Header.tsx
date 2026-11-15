@@ -82,47 +82,46 @@ export function Header({
   };
 
   return (
-    <header className="border-b border-[#E6E0D2] dark:border-[#262626] bg-[#F8F6F0] dark:bg-[#141414] sticky top-0 z-40 px-3 sm:px-4 py-2 font-sans transition-colors w-full max-w-[100vw]">
+    <header className="border-b border-stone-200/80 dark:border-stone-800 bg-[#FAF9F5] dark:bg-[#141312] sticky top-0 z-40 px-3 sm:px-4 py-2 font-sans transition-colors w-full max-w-[100vw]">
       <div className="max-w-[1700px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-2">
-        {/* Left: Brand & Mobile Quick Actions */}
-        <div className="flex items-center gap-2 w-full lg:w-auto justify-between lg:justify-start shrink-0">
+        {/* Mobile Brand Bar (hidden on Desktop to avoid duplicate program title) */}
+        <div className="flex lg:hidden items-center gap-2 w-full justify-between shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="relative w-8 h-8 rounded-xl overflow-hidden shadow-xs border border-[#E6E0D2] dark:border-[#333333] bg-white dark:bg-[#1A1A1A] flex items-center justify-center shrink-0">
+            <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-[#181816] flex items-center justify-center shrink-0">
               <Image
                 src="/logo.png"
                 alt="KarriereBuch Logo"
-                width={32}
-                height={32}
+                width={28}
+                height={28}
                 className="w-full h-full object-cover"
                 priority
               />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-sm tracking-tight text-[#121212] dark:text-white truncate">
+                <span className="font-bold text-xs tracking-tight text-[#1C1917] dark:text-white truncate">
                   KarriereBuch
                 </span>
-                <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded bg-[#F1EDE2] dark:bg-[#262626] text-[#121212] dark:text-[#E5E5E5] border border-[#E6E0D2] dark:border-[#333333] shrink-0">
+                <span className="text-[9px] font-semibold px-1.5 py-0.2 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200/80 dark:border-stone-700 shrink-0">
                   {programVersion || "PO"}
                 </span>
               </div>
-              <p className="text-[10px] text-[#737373] dark:text-[#A3A3A3] truncate max-w-[160px] xl:max-w-[230px]">
+              <p className="text-[10px] text-stone-500 dark:text-stone-400 truncate max-w-[160px]">
                 {programSubtitle || "TU Dortmund • M.Sc. Maschinenbau"}
               </p>
             </div>
           </div>
 
-          {/* Mobile Right Controls */}
-          <div className="flex items-center gap-1.5 lg:hidden shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={handleShareLink}
-              className="p-1.5 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] text-[#121212] dark:text-white cursor-pointer"
+              className="p-1.5 rounded-xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 text-[#1C1917] dark:text-white cursor-pointer"
               title={currentLocale === "tr" ? "Bölüm linkini paylaş" : "Direktlink teilen"}
             >
-              {copiedShare ? <Check className="w-4 h-4 text-emerald-600" /> : <Share2 className="w-4 h-4" />}
+              {copiedShare ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5" />}
             </button>
 
-            <ThemeToggle />
+            <ThemeToggle compact />
 
             <LanguageSelector
               currentLocale={currentLocale}
@@ -141,156 +140,160 @@ export function Header({
           </div>
         </div>
 
-        {/* Center & Right Controls: Compact Single-Row on Desktop */}
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-end gap-2 w-full lg:w-auto">
-          {/* Profile / Schwerpunkt Select */}
-          <div className="relative flex-1 sm:flex-initial min-w-0">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] hover:border-[#D5CCBA] dark:hover:border-[#555555] transition-colors shadow-2xs">
-              <Compass className="w-3.5 h-3.5 text-[#121212] dark:text-[#E5E5E5] shrink-0" />
-              <div className="text-left min-w-0">
-                <p className="text-[8px] text-[#737373] dark:text-[#A3A3A3] uppercase font-bold leading-none">
-                  {t.header.specializationProfile}
-                </p>
-                <select
-                  value={selectedProfile}
-                  onChange={(e) => onSelectProfile(e.target.value)}
-                  className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer pr-3 max-w-[145px] xl:max-w-[190px] truncate block"
-                >
-                  {profiles.map((p) => (
-                    <option
-                      key={p}
-                      value={p}
-                      className="bg-white dark:bg-[#1C1C1C] text-[#121212] dark:text-[#F5F5F5]"
-                    >
-                      {p}
-                    </option>
-                  ))}
-                </select>
+        {/* Desktop Unified Control Bar (Left selectors + Right search & utilities) */}
+        <div className="w-full flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 flex-1 lg:flex-initial">
+            {/* Profile / Schwerpunkt Select */}
+            <div className="relative flex-1 sm:flex-initial min-w-0">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 transition-colors">
+                <Compass className="w-3.5 h-3.5 text-stone-600 dark:text-stone-300 shrink-0" />
+                <div className="text-left min-w-0">
+                  <p className="text-[8px] text-stone-400 dark:text-stone-500 uppercase font-bold leading-none">
+                    {t.header.specializationProfile}
+                  </p>
+                  <select
+                    value={selectedProfile}
+                    onChange={(e) => onSelectProfile(e.target.value)}
+                    className="bg-transparent text-xs font-semibold text-[#1C1917] dark:text-stone-100 focus:outline-none cursor-pointer pr-3 max-w-[145px] xl:max-w-[190px] truncate block"
+                  >
+                    {profiles.map((p) => (
+                      <option
+                        key={p}
+                        value={p}
+                        className="bg-white dark:bg-[#181816] text-[#1C1917] dark:text-stone-100"
+                      >
+                        {p}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Career Target Select (100% Unlocked & Free) */}
-          <div className="relative flex-1 sm:flex-initial min-w-0">
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] hover:border-[#D5CCBA] dark:hover:border-[#555555] transition-colors shadow-2xs">
-              <Briefcase className="w-3.5 h-3.5 text-[#E5322D] shrink-0" />
-              <div className="text-left min-w-0">
-                <p className="text-[8px] text-[#737373] dark:text-[#A3A3A3] uppercase font-bold leading-none">
-                  {t.header.targetCareer}
-                </p>
-                <select
-                  value={selectedCareerId}
-                  onChange={(e) => onSelectCareer(e.target.value)}
-                  className="bg-transparent text-xs font-semibold text-[#121212] dark:text-[#F5F5F5] focus:outline-none cursor-pointer pr-3 max-w-[145px] xl:max-w-[190px] truncate block"
-                >
-                  {careers.map((c) => (
-                    <option
-                      key={c.id}
-                      value={c.id}
-                      className="bg-white dark:bg-[#1C1C1C] text-[#121212] dark:text-[#F5F5F5]"
-                    >
-                      {c.title}
-                    </option>
-                  ))}
-                </select>
+            {/* Career Target Select */}
+            <div className="relative flex-1 sm:flex-initial min-w-0">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 transition-colors">
+                <Briefcase className="w-3.5 h-3.5 text-[#E5322D] shrink-0" />
+                <div className="text-left min-w-0">
+                  <p className="text-[8px] text-stone-400 dark:text-stone-500 uppercase font-bold leading-none">
+                    {t.header.targetCareer}
+                  </p>
+                  <select
+                    value={selectedCareerId}
+                    onChange={(e) => onSelectCareer(e.target.value)}
+                    className="bg-transparent text-xs font-semibold text-[#1C1917] dark:text-stone-100 focus:outline-none cursor-pointer pr-3 max-w-[145px] xl:max-w-[190px] truncate block"
+                  >
+                    {careers.map((c) => (
+                      <option
+                        key={c.id}
+                        value={c.id}
+                        className="bg-white dark:bg-[#181816] text-[#1C1917] dark:text-stone-100"
+                      >
+                        {c.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Industry Skill-Gap & Job Market Button (100% Free) */}
-          {onOpenIndustryAnalysis && (
-            <button
-              onClick={onOpenIndustryAnalysis}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1C1C1C] hover:bg-[#F1EDE2] dark:hover:bg-[#262626] border border-[#E6E0D2] dark:border-[#333333] text-[#121212] dark:text-[#F5F5F5] text-xs font-bold transition-all shadow-2xs active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
-              title={t.industry.modalTitle}
-            >
-              <BarChart3 className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span className="hidden xl:inline">{t.industry.navToolTitle}</span>
-            </button>
-          )}
-
-          {/* Turnus Switch */}
-          <div className="flex items-center gap-1 px-2 py-1 rounded-xl bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] shadow-2xs shrink-0">
-            <Calendar className="w-3.5 h-3.5 text-[#737373] dark:text-[#A3A3A3]" />
-            <button
-              onClick={() => onToggleTurnus("WiSe")}
-              className={`text-[11px] px-2 py-0.5 rounded-lg font-bold transition-colors cursor-pointer ${
-                startTurnus === "WiSe"
-                  ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]"
-                  : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
-              }`}
-            >
-              WiSe
-            </button>
-            <button
-              onClick={() => onToggleTurnus("SoSe")}
-              className={`text-[11px] px-2 py-0.5 rounded-lg font-bold transition-colors cursor-pointer ${
-                startTurnus === "SoSe"
-                  ? "bg-[#121212] dark:bg-white text-white dark:text-[#121212]"
-                  : "text-[#737373] dark:text-[#A3A3A3] hover:text-[#121212] dark:hover:text-white"
-              }`}
-            >
-              SoSe
-            </button>
-          </div>
-
-          {/* Quick Search */}
-          <div className="relative flex-1 sm:w-[130px] xl:w-[160px] shrink-0">
-            <Search className="w-3.5 h-3.5 text-[#737373] dark:text-[#A3A3A3] absolute left-2.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder={t.header.searchPlaceholder}
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="w-full bg-white dark:bg-[#1C1C1C] border border-[#E6E0D2] dark:border-[#333333] rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-[#121212] dark:text-[#F5F5F5] placeholder-[#888888] focus:outline-none focus:border-[#121212] shadow-2xs"
-            />
-          </div>
-
-          {/* Desktop Right Utilities */}
-          <div className="hidden lg:flex items-center gap-1.5 shrink-0">
-            <button
-              onClick={handleShareLink}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#F1EDE2] dark:bg-[#1C1C1C] dark:hover:bg-[#262626] border border-[#E6E0D2] dark:border-[#333333] text-[#121212] dark:text-[#F5F5F5] text-xs font-bold transition-colors cursor-pointer shrink-0 shadow-2xs"
-              title={
-                currentLocale === "tr"
-                  ? "WhatsApp / Fachschaft grubunda paylaşmak için direkt linki kopyala"
-                  : currentLocale === "en"
-                  ? "Copy direct program link to share with classmates"
-                  : "Direktlink für WhatsApp / Kommilitonen kopieren"
-              }
-            >
-              {copiedShare ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span className="text-emerald-700 dark:text-emerald-400">
-                    {currentLocale === "tr" ? "Kopyalandı!" : currentLocale === "en" ? "Copied!" : "Kopiert!"}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-3.5 h-3.5 text-[#E5322D]" />
-                  <span>
-                    {currentLocale === "tr" ? "Paylaş" : currentLocale === "en" ? "Share" : "Teilen"}
-                  </span>
-                </>
-              )}
-            </button>
-
-            <LanguageSelector
-              currentLocale={currentLocale}
-              onLocaleChange={onLocaleChange}
-              compact
-            />
-
-            <ThemeToggle />
-
-            {onOpenAuth && (
-              <UserMenu
-                t={t}
-                onOpenAuth={onOpenAuth}
-                onOpenSavedPlans={onOpenSavedPlans}
-              />
+            {/* Industry Skill-Gap & Job Market Button */}
+            {onOpenIndustryAnalysis && (
+              <button
+                onClick={onOpenIndustryAnalysis}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#181816] hover:bg-stone-100 dark:hover:bg-[#22201E] border border-stone-200/80 dark:border-stone-800 text-[#1C1917] dark:text-stone-100 text-xs font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                title={t.industry.modalTitle}
+              >
+                <BarChart3 className="w-3.5 h-3.5 text-[#E5322D]" />
+                <span className="hidden xl:inline">{t.industry.navToolTitle}</span>
+              </button>
             )}
+
+            {/* Turnus Switch */}
+            <div className="flex items-center gap-1 px-2 py-1 rounded-xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 shrink-0">
+              <Calendar className="w-3.5 h-3.5 text-stone-400" />
+              <button
+                onClick={() => onToggleTurnus("WiSe")}
+                className={`text-[11px] px-2 py-0.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                  startTurnus === "WiSe"
+                    ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917]"
+                    : "text-stone-500 dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-white"
+                }`}
+              >
+                WiSe
+              </button>
+              <button
+                onClick={() => onToggleTurnus("SoSe")}
+                className={`text-[11px] px-2 py-0.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                  startTurnus === "SoSe"
+                    ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917]"
+                    : "text-stone-500 dark:text-stone-400 hover:text-[#1C1917] dark:hover:text-white"
+                }`}
+              >
+                SoSe
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-end">
+            {/* Module Search */}
+            <div className="relative flex-1 sm:w-[160px] xl:w-[210px] shrink-0">
+              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder={t.header.searchPlaceholder}
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                className="w-full bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-[#1C1917] dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-stone-400"
+              />
+            </div>
+
+            {/* Desktop Right Utilities */}
+            <div className="hidden lg:flex items-center gap-1.5 shrink-0">
+              <button
+                onClick={handleShareLink}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-stone-100 dark:bg-[#181816] dark:hover:bg-[#22201E] border border-stone-200/80 dark:border-stone-800 text-[#1C1917] dark:text-stone-100 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                title={
+                  currentLocale === "tr"
+                    ? "WhatsApp / Fachschaft grubunda paylaşmak için direkt linki kopyala"
+                    : currentLocale === "en"
+                    ? "Copy direct program link to share with classmates"
+                    : "Direktlink für WhatsApp / Kommilitonen kopieren"
+                }
+              >
+                {copiedShare ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-700 dark:text-emerald-400">
+                      {currentLocale === "tr" ? "Kopyalandı!" : currentLocale === "en" ? "Copied!" : "Kopiert!"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3.5 h-3.5 text-[#E5322D]" />
+                    <span>
+                      {currentLocale === "tr" ? "Paylaş" : currentLocale === "en" ? "Share" : "Teilen"}
+                    </span>
+                  </>
+                )}
+              </button>
+
+              <LanguageSelector
+                currentLocale={currentLocale}
+                onLocaleChange={onLocaleChange}
+                compact
+              />
+
+              <ThemeToggle compact />
+
+              {onOpenAuth && (
+                <UserMenu
+                  t={t}
+                  onOpenAuth={onOpenAuth}
+                  onOpenSavedPlans={onOpenSavedPlans}
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>
