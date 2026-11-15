@@ -1,3 +1,5 @@
+import { EXPANDED_LEXIKON_TERMS } from "./lexikon_terms_expanded";
+
 export interface LexikonTerm {
   slug: string;
   term: string;
@@ -306,6 +308,7 @@ export const LEXIKON_TERMS: LexikonTerm[] = [
     relatedToolPath: "/rechner",
     relatedToolLabel: "Auswirkung einer Notenverbesserung im ECTS-Rechner testen",
   },
+  ...EXPANDED_LEXIKON_TERMS,
 ];
 
 export function getLexikonTermBySlug(slug: string): LexikonTerm | undefined {

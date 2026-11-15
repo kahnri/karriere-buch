@@ -22,8 +22,15 @@ export interface ProgramDirectoryItem {
   badge: string;
   city: string;
   country: "DE" | "AT" | "CH";
-  category: "informatik" | "maschinenbau" | "elektrotechnik" | "wing_winfo" | "bau_umwelt";
-  degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc";
+  category:
+    | "informatik"
+    | "maschinenbau"
+    | "elektrotechnik"
+    | "wing_winfo"
+    | "bau_umwelt"
+    | "wirtschaft_recht"
+    | "natur_gesundheit";
+  degreeType: "B.Sc." | "M.Sc." | "B.Eng." | "M.Eng." | "BSc" | "B.A." | "M.A.";
   credits: number;
   semesters: number;
   modulesCount: number;
@@ -57,9 +64,9 @@ export function StudiengaengeDirectoryClient({ programs }: Props) {
       // Degree match
       if (selectedDegree !== "all") {
         if (selectedDegree === "bachelor") {
-          if (!["B.Sc.", "B.Eng.", "BSc"].includes(p.degreeType)) return false;
+          if (!["B.Sc.", "B.Eng.", "BSc", "B.A."].includes(p.degreeType)) return false;
         } else if (selectedDegree === "master") {
-          if (!["M.Sc.", "M.Eng."].includes(p.degreeType)) return false;
+          if (!["M.Sc.", "M.Eng.", "M.A."].includes(p.degreeType)) return false;
         }
       }
 
@@ -150,6 +157,8 @@ export function StudiengaengeDirectoryClient({ programs }: Props) {
               { key: "elektrotechnik", label: "⚡ Elektrotechnik" },
               { key: "wing_winfo", label: "📊 WING & Winfo" },
               { key: "bau_umwelt", label: "🏗️ Bau & Umwelt" },
+              { key: "wirtschaft_recht", label: "💼 BWL, VWL & Finance" },
+              { key: "natur_gesundheit", label: "🏛️ Architektur & Psychologie" },
             ].map((cat) => (
               <button
                 key={cat.key}

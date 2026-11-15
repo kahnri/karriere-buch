@@ -20,16 +20,16 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "600 Verifizierte Studiengänge & Modulhandbücher (TUM, RWTH, ETH, KIT, TU Wien, HPI) | KarriereBuch",
+    "650 Verifizierte Studiengänge & Modulhandbücher (TUM, RWTH, ETH, KIT, TU Wien, HPI) | KarriereBuch",
   description:
-    "Durchsuche 600 Bologna-akkreditierte Bachelor- und Master-Studiengänge an 115 Universitäten in Deutschland, Österreich und der Schweiz. Interaktive Studienverlaufspläne, ECTS-Kataloge und Voraussetzungsgraphen in 0 Sekunden.",
+    "Durchsuche 650 Bologna-akkreditierte Bachelor- und Master-Studiengänge an 117 Universitäten in Deutschland, Österreich und der Schweiz. Interaktive Studienverlaufspläne, ECTS-Kataloge und Voraussetzungsgraphen in 0 Sekunden.",
   alternates: {
     canonical: "https://karrierebuch.app/studiengaenge",
   },
   openGraph: {
-    title: "600 Verifizierte Studiengänge & Modulhandbücher | KarriereBuch",
+    title: "650 Verifizierte Studiengänge & Modulhandbücher | KarriereBuch",
     description:
-      "0-Sekunden Direktstart für 600 Studiengänge an 115 DACH-Hochschulen: Bauingenieurwesen, Informatik, AI, Maschinenbau, Elektrotechnik, Aerospace, Digital Health, WING & Data Science.",
+      "0-Sekunden Direktstart für 650 Studiengänge an 117 DACH-Hochschulen: BWL/VWL, Psychologie, Architektur, Informatik, AI, Maschinenbau, Elektrotechnik, Aerospace, Digital Health & Data Science.",
     url: "https://karrierebuch.app/studiengaenge",
     type: "website",
   },
@@ -121,7 +121,7 @@ export default function StudiengaengeDirectoryPage() {
               className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#1C1B19]"
             >
               <MapPin className="w-3.5 h-3.5" />
-              <span>Hochschulen (110)</span>
+              <span>Hochschulen ({SEO_UNIVERSITIES.length})</span>
             </Link>
             <Link
               href="/"

@@ -19,6 +19,7 @@ import { Translations } from "@/locales";
 import {
   exportPlanToPdf,
   exportPlanToICal,
+  exportExamScheduleToICal,
   exportPlanToCSV,
   exportPlanToJSON,
 } from "@/utils/exportPlan";
@@ -89,6 +90,11 @@ export function ExportPlanModal({
   const handleICalDownload = () => {
     exportPlanToICal(exportOpts);
     triggerFeedback("iCal (.ics)");
+  };
+
+  const handleExamICalDownload = () => {
+    exportExamScheduleToICal(exportOpts);
+    triggerFeedback("Klausuren-Countdown (.ics)");
   };
 
   const handleCSVDownload = () => {
@@ -265,13 +271,22 @@ export function ExportPlanModal({
                 </div>
               </div>
 
-              <button
-                onClick={handleICalDownload}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8F6F0] dark:bg-[#242424] hover:bg-[#F1EDE2] dark:hover:bg-[#2E2E2E] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333] text-xs font-bold transition-colors cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>{labels.icalBtn}</span>
-              </button>
+              <div className="space-y-2">
+                <button
+                  onClick={handleICalDownload}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#F8F6F0] dark:bg-[#242424] hover:bg-[#F1EDE2] dark:hover:bg-[#2E2E2E] text-[#121212] dark:text-white border border-[#E6E0D2] dark:border-[#333333] text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{labels.icalBtn}</span>
+                </button>
+                <button
+                  onClick={handleExamICalDownload}
+                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/50 text-[#E5322D] dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Klausurenphasen- &amp; Lern-Countdown (.ics)</span>
+                </button>
+              </div>
             </div>
 
             {/* Option 3: CSV / Excel */}

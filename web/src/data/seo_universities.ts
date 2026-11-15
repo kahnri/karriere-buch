@@ -8167,6 +8167,162 @@ export const SEO_UNIVERSITIES: UniversitySeoPage[] = [
         "answer": "Das Institut für Vernetzte und Eingebettete Systeme betreibt eine der modernsten Drohnenflug-Arenen Europas im Lakeside Science & Technology Park."
       }
     ]
+  },
+  {
+    "slug": "wu-wien",
+    "university": "WU Wien (Wirtschaftsuniversität Wien)",
+    "shortUni": "WU Wien",
+    "city": "Wien (Österreich)",
+    "program": "Wirtschafts- und Sozialwissenschaften (BWL, IBWL) & Quantitative Finance",
+    "degrees": [
+      "B.Sc. (180 ECTS)",
+      "M.Sc. (120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 120 ECTS (Master)",
+    "semestersText": "6 Semester (B.Sc.) / 4 Semester (M.Sc.)",
+    "metaTitle": "WU Wien B.Sc. WiSo & Quantitative Finance Modulhandbuch | KarriereBuch",
+    "metaDescription": "WU Wien Studienverlaufsplan & Modulhandbuch: STEOP-Phase, Spezielle BWL (SBWL), Quantitative Finance & ECTS-Planer für den Campus Welthandelsplatz.",
+    "heroBadge": "WU Wien • Welthandelsplatz Campus",
+    "heroTitle": "WU Wien: Modulhandbuch, STEOP & SBWL-Planer",
+    "heroSubtitle": "Plane dein Studium an Europas größter Wirtschaftsuniversität mit STEOP-Überblick, SBWL-Kombinationen und Quantitative-Finance-Pfaden.",
+    "keyModules": [
+      {
+        "name": "STEOP: Einführung in die Betriebswirtschaft & Statistik",
+        "ects": 16,
+        "turnus": "WiSe / SoSe",
+        "category": "STEOP"
+      },
+      {
+        "name": "Accounting & Management Control (AMC)",
+        "ects": 12,
+        "turnus": "WiSe / SoSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "Corporate Finance & Kapitalmärkte",
+        "ects": 10,
+        "turnus": "WiSe / SoSe",
+        "category": "Finance"
+      },
+      {
+        "name": "SBWL I & II (Spezielle BWL-Vertiefungen)",
+        "ects": 40,
+        "turnus": "WiSe / SoSe",
+        "category": "Schwerpunkt"
+      },
+      {
+        "name": "Bachelorarbeit WU Wien",
+        "ects": 15,
+        "turnus": "Jedes Semester",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Finance, Banking & Quantitative Finance",
+      "Strategy, Innovation & Management Control",
+      "International Business & CEE Economics",
+      "Data Science & Business Analytics"
+    ],
+    "careerPaths": [
+      {
+        "role": "Strategy Consultant / Investment Banking Analyst (Wien/Frankfurt/Zürich)",
+        "salaryRange": "60.000 € – 92.000 €",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Quantitative Risk & Asset Management Specialist",
+        "salaryRange": "65.000 € – 105.000 €",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Ohne vollständigen STEOP-Abschluss besteht eine strikte Anmeldungssperre für alle Hauptstudiums-Kurse und SBWLs.",
+      "Plätze in begehrten SBWLs (z.B. Finance, Strategy) erfordern frühzeitige Noten- und Voraussetzungsplanung."
+    ],
+    "faqs": [
+      {
+        "question": "Wie funktioniert das SBWL-System an der WU Wien?",
+        "answer": "Nach der STEOP und dem Common Body of Knowledge wählen Studierende zwei Spezielle Betriebswirtschaftslehren (SBWL zu je 20 ECTS), die das Karriereprofil stark prägen."
+      }
+    ]
+  },
+  {
+    "slug": "hsg-st-gallen",
+    "university": "Universität St. Gallen (HSG)",
+    "shortUni": "HSG St. Gallen",
+    "city": "St. Gallen (Schweiz)",
+    "program": "Business Administration, Banking and Finance & Economics",
+    "degrees": [
+      "B.A. HSG (180 ECTS)",
+      "M.A. HSG (90 / 120 ECTS)"
+    ],
+    "ectsText": "180 ECTS (Bachelor) / 90 ECTS (MBF Master)",
+    "semestersText": "6 Semester (B.A.) / 3 Semester (M.A. MBF)",
+    "metaTitle": "HSG St. Gallen BWL & MBF Banking and Finance Modulhandbuch | KarriereBuch",
+    "metaDescription": "Universität St. Gallen (HSG) Studienverlaufsplan: Assessmentjahr, St. Galler Management-Modell, Kontextstudium & Master in Banking and Finance (MBF).",
+    "heroBadge": "HSG St. Gallen • Rosenberg Campus",
+    "heroTitle": "HSG St. Gallen: Modulhandbuch, Assessment & MBF-Planer",
+    "heroSubtitle": "Plane das anspruchsvolle Assessmentjahr, dein Major-Studium in Business Administration sowie das Kontextstudium an der führenden Business School im DACH-Raum.",
+    "keyModules": [
+      {
+        "name": "Assessmentjahr: BWL, VWL, Recht & Mathematik",
+        "ects": 60,
+        "turnus": "WiSe / SoSe",
+        "category": "Assessment"
+      },
+      {
+        "name": "Corporate Finance, Valuation & Capital Markets",
+        "ects": 12,
+        "turnus": "WiSe",
+        "category": "Kernpflicht"
+      },
+      {
+        "name": "St. Galler Management-Modell & Strategy",
+        "ects": 10,
+        "turnus": "SoSe",
+        "category": "Strategie"
+      },
+      {
+        "name": "Kontextstudium (Geistes-/Sozialwissenschaften)",
+        "ects": 24,
+        "turnus": "WiSe / SoSe",
+        "category": "Kontext"
+      },
+      {
+        "name": "Bachelor- / Masterarbeit HSG",
+        "ects": 24,
+        "turnus": "WiSe / SoSe",
+        "category": "Abschluss"
+      }
+    ],
+    "specializations": [
+      "Banking and Finance (MBF)",
+      "Strategy & International Management (SIM)",
+      "Accounting and Finance (MAccFin)",
+      "Business Innovation & Entrepreneurship"
+    ],
+    "careerPaths": [
+      {
+        "role": "Investment Banking / M&A Associate (Zürich/London/Frankfurt)",
+        "salaryRange": "105.000 CHF – 145.000 CHF",
+        "demand": "Extrem hoch"
+      },
+      {
+        "role": "Strategy Consultant (McKinsey/BCG/Bain)",
+        "salaryRange": "100.000 CHF – 130.000 CHF",
+        "demand": "Sehr hoch"
+      }
+    ],
+    "pitfalls": [
+      "Das zweisemestrige Assessmentjahr ist die kritische Selektionshürde vor dem Hauptstudium und erlaubt kaum Verzögerungen.",
+      "Im MBF (90 ECTS, 3 Semester) müssen Pflicht-, Wahlpflicht- und Kontextstudium-Quoten exakt ausbalanciert werden."
+    ],
+    "faqs": [
+      {
+        "question": "Was ist das Besondere am Kontextstudium an der HSG?",
+        "answer": "Alle HSG-Studierenden belegen neben Kernfächern Kurse in Philosophie, Recht, Geschichte oder Kulturwissenschaften, um ganzheitliche Führungskompetenz aufzubauen."
+      }
+    ]
   }
 ];
 

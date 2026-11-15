@@ -328,6 +328,91 @@ export function exportPlanToICal({
 }
 
 /**
+ * Generates an iCalendar (.ics) exam preparation & countdown timeline
+ * containing Lernstart, Altklausuren-Sprint, and Klausurfenster per module
+ * with a 24h VALARM reminder.
+ */
+export function exportExamScheduleToICal({
+  plan,
+  profileName,
+  startTurnus,
+}: ExportOptions): void {
+  const currentYear = new Date().getFullYear();
+
+  const events = plan.flatMap((pmod, idx) => {
+    const sem = pmod.semester;
+    const isWise = startTurnus === "WiSe" ? sem % 2 === 1 : sem % 2 === 0;
+    const yearOffset = Math.floor((sem - 1) / 2);
+    const semYear = currentYear + yearOffset;
+    const examYear = isWise ? semYear + 1 : semYear;
+
+    const phases = [
+      {
+        key: "lernstart",
+        dtStart: isWise ? `${examYear}0110` : `${examYear}0615`,
+        dtEnd: isWise ? `${examYear}0111` : `${examYear}0616`,
+        summary: `[Lernstart] ${pmod.module.title} (${pmod.module.credits} ECTS)`,
+        description: `Vorbereitungsstart T-3 Wochen fuer ${pmod.module.title} (${pmod.module.credits} ECTS, ${sem}. Semester ${isWise ? "WiSe" : "SoSe"}). Empfohlene Lernphase: Skripte & Zusammenfassungen finalisieren.`,
+      },
+      {
+        key: "altklausuren",
+        dtStart: isWise ? `${examYear}0125` : `${examYear}0701`,
+        dtEnd: isWise ? `${examYear}0126` : `${examYear}0702`,
+        summary: `[Altklausuren-Sprint] ${pmod.module.title}`,
+        description: `T-1 Woche vor Pruefungsphase: Altklausuren unter Zeitdruck rechnen fuer ${pmod.module.title}.`,
+      },
+      {
+        key: "klausurfenster",
+        dtStart: isWise ? `${examYear}0201` : `${examYear}0708`,
+        dtEnd: isWise ? `${examYear}0220` : `${examYear}0725`,
+        summary: `[Klausurfenster] ${pmod.module.title} (${pmod.module.credits} ECTS)`,
+        description: `Regulaerer Pruefungszeitraum (${isWise ? "WiSe" : "SoSe"}) laut Hochschulkalender. Studiengang: ${profileName}.`,
+      },
+    ];
+
+    return phases.map((phase) =>
+      [
+        "BEGIN:VEVENT",
+        `UID:kb_exam_${phase.key}_${pmod.module_id}_sem${sem}_${idx}@karrierebuch.app`,
+        `DTSTAMP:${currentYear}0101T000000Z`,
+        `DTSTART;VALUE=DATE:${phase.dtStart}`,
+        `DTEND;VALUE=DATE:${phase.dtEnd}`,
+        `SUMMARY:${phase.summary}`,
+        `DESCRIPTION:${phase.description}`,
+        "LOCATION:Universitaet / Pruefungsamt",
+        "CATEGORIES:Klausurenphase,Studium,KarriereBuch",
+        "STATUS:CONFIRMED",
+        "TRANSP:TRANSPARENT",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT24H",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Erinnerung: ${pmod.module.title}`,
+        "END:VALARM",
+        "END:VEVENT",
+      ].join("\r\n")
+    );
+  });
+
+  const icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//KarriereBuch//Klausurenphase Countdown 1.0//DE",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    `X-WR-CALNAME:KarriereBuch Klausurenphase - ${profileName}`,
+    "X-WR-TIMEZONE:Europe/Berlin",
+    ...events,
+    "END:VCALENDAR",
+  ].join("\r\n");
+
+  downloadBlob(
+    icsContent,
+    `KarriereBuch_Klausurenphase_${sanitizeFileName(profileName)}.ics`,
+    "text/calendar;charset=utf-8"
+  );
+}
+
+/**
  * Export 3: UTF-8 BOM CSV Table for Excel & Sheets
  */
 export function exportPlanToCSV({

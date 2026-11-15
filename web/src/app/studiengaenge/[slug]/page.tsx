@@ -22,6 +22,8 @@ import {
   ShieldCheck,
   Calendar,
   Award,
+  ArrowLeftRight,
+  Scale,
 } from "lucide-react";
 import {
   VERIFIED_PROGRAMS,
@@ -55,6 +57,15 @@ export async function generateMetadata({
   const title = `${program.shortLabel} Modulhandbuch & Studienverlaufsplan | KarriereBuch`;
   const description = `Offizielles Modulhandbuch für ${program.degreeShort} an der ${program.universityShort} (${program.credits} ECTS, ${program.semesters} Semester). Interaktiver Studienverlaufsplan, WiSe/SoSe-Turnus, Voraussetzungsketten und Karrierepfade.`;
   const canonicalUrl = `https://karrierebuch.app/studiengaenge/${program.slug}`;
+  const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
+    program.shortLabel
+  )}&subtitle=${encodeURIComponent(
+    `${program.universityShort} · Modulhandbuch & Studienverlaufsplan`
+  )}&badge=${encodeURIComponent(
+    program.badge || program.degreeType
+  )}&ects=${encodeURIComponent(
+    `${program.credits} ECTS · ${program.semesters} Sem.`
+  )}&country=${encodeURIComponent(program.country)}`;
 
   return {
     title,
@@ -67,6 +78,20 @@ export async function generateMetadata({
       description,
       url: canonicalUrl,
       type: "article",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${program.shortLabel} – Studienverlaufsplan`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImageUrl],
     },
   };
 }
@@ -143,6 +168,10 @@ export default async function ProgramDetailPage({
       ? "Elektrotechnik & IT"
       : prog.category === "bau_umwelt"
       ? "Bau- & Umweltingenieurwesen"
+      : prog.category === "wirtschaft_recht"
+      ? "BWL, VWL & Finance"
+      : prog.category === "natur_gesundheit"
+      ? "Architektur, Psychologie & Life Sciences"
       : "Wirtschaftsingenieur & Winfo";
 
   // Dynamic FAQs for Program
@@ -381,6 +410,22 @@ export default async function ProgramDetailPage({
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>Hochschul-Profil</span>
+                </Link>
+              )}
+              <Link
+                href={`/vergleich?a=${prog.slug}`}
+                className="px-4 py-3.5 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5 text-[#E5322D]" />
+                <span>Mit anderer Uni vergleichen</span>
+              </Link>
+              {!prog.degreeType.startsWith("M.") && (
+                <Link
+                  href={`/master-check?bachelor=${prog.slug}`}
+                  className="px-4 py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <Scale className="w-3.5 h-3.5" />
+                  <span>Master-Check (300 ECTS)</span>
                 </Link>
               )}
             </div>

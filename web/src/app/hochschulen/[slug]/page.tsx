@@ -45,6 +45,16 @@ export async function generateMetadata({
     };
   }
 
+  const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
+    `${uni.shortUni} · ${uni.program}`
+  )}&subtitle=${encodeURIComponent(
+    uni.heroSubtitle || uni.metaDescription
+  )}&badge=${encodeURIComponent(
+    uni.heroBadge || "HOCHSCHUL-PROFIL"
+  )}&ects=${encodeURIComponent(
+    uni.ectsText || "180 ECTS"
+  )}&country=${encodeURIComponent(uni.city || "DACH")}`;
+
   return {
     title: uni.metaTitle,
     description: uni.metaDescription,
@@ -56,6 +66,20 @@ export async function generateMetadata({
       description: uni.metaDescription,
       url: `https://karrierebuch.app/hochschulen/${uni.slug}`,
       type: "article",
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: `${uni.shortUni} – ${uni.program}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: uni.metaTitle,
+      description: uni.metaDescription,
+      images: [ogImageUrl],
     },
   };
 }

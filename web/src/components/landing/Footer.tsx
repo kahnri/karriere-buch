@@ -161,6 +161,22 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href="/vergleich"
+                  className="hover:text-[#E5322D] transition-colors"
+                >
+                  Studiengangs- &amp; Hochschul-Vergleich
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/master-check"
+                  className="hover:text-[#E5322D] transition-colors"
+                >
+                  Master-Zulassungs- &amp; 300-ECTS-Rechner
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/vorlagen"
                   className="hover:text-[#E5322D] transition-colors"
                 >
@@ -172,7 +188,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/lexikon"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  Studien- & Prüfungsordnungs-Lexikon (A–Z)
+                  Studien- & Prüfungsordnungs-Lexikon (50 Begriffe)
                 </Link>
               </li>
             </ul>
@@ -230,7 +246,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/hochschulen"
                   className="font-bold text-[#E5322D] hover:underline flex items-center justify-between"
                 >
-                  <span>Alle 110 Hochschulen</span>
+                  <span>Alle 117 Hochschulen</span>
                   <span>→</span>
                 </Link>
               </li>
@@ -239,7 +255,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                   href="/studiengaenge"
                   className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200 dark:border-stone-800"
                 >
-                  <span>600 Studiengänge (A–Z)</span>
+                  <span>650 Studiengänge (A–Z)</span>
                   <span>→</span>
                 </Link>
               </li>

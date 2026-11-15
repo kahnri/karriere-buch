@@ -61,6 +61,8 @@ export function HeroSection({
       maschinenbau: verifiedPrograms.filter((p) => p.category === "maschinenbau").length,
       wing_winfo: verifiedPrograms.filter((p) => p.category === "wing_winfo").length,
       bau_umwelt: verifiedPrograms.filter((p) => p.category === "bau_umwelt").length,
+      wirtschaft_recht: verifiedPrograms.filter((p) => p.category === "wirtschaft_recht").length,
+      natur_gesundheit: verifiedPrograms.filter((p) => p.category === "natur_gesundheit").length,
     };
   }, [verifiedPrograms]);
 
@@ -285,6 +287,24 @@ export function HeroSection({
                           : locale === "en"
                           ? `🏗️ Civil & Environmental (${categoryCounts.bau_umwelt})`
                           : `🏗️ Bau & Umwelt (${categoryCounts.bau_umwelt})`,
+                    },
+                    {
+                      id: "wirtschaft_recht" as const,
+                      label:
+                        locale === "tr"
+                          ? `💼 İşletme, İktisat & Finans (${categoryCounts.wirtschaft_recht})`
+                          : locale === "en"
+                          ? `💼 Business, Econ & Finance (${categoryCounts.wirtschaft_recht})`
+                          : `💼 BWL & Finance (${categoryCounts.wirtschaft_recht})`,
+                    },
+                    {
+                      id: "natur_gesundheit" as const,
+                      label:
+                        locale === "tr"
+                          ? `🏛️ Mimarlık & Psikoloji (${categoryCounts.natur_gesundheit})`
+                          : locale === "en"
+                          ? `🏛️ Architecture & Psych (${categoryCounts.natur_gesundheit})`
+                          : `🏛️ Architektur & Psych. (${categoryCounts.natur_gesundheit})`,
                     },
                   ]
                 ).map((cat) => (

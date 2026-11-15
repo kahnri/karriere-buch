@@ -14,6 +14,8 @@ import {
   Sparkles,
   BookOpen,
   Target,
+  ArrowLeftRight,
+  Scale,
 } from "lucide-react";
 import { Locale, localeLabels, Translations } from "@/locales";
 import { UserMenu } from "@/components/auth/UserMenu";
@@ -216,10 +218,44 @@ export function Navbar({
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
-                      600 Studiengänge & Modulhandbücher
+                      650 Studiengänge & Modulhandbücher
                     </div>
                     <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
                       Verifizierte Curricula, ECTS-Verteilung, Engpässe & PO-Pläne
+                    </p>
+                  </div>
+                </Link>
+                <Link
+                  href="/vergleich"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-rose-100/80 dark:bg-rose-950/60 text-[#E5322D] dark:text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <ArrowLeftRight className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      Studiengangs- & Uni-Vergleich
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      TUM vs. RWTH vs. KIT, Uni vs. FH direkt vergleichen
+                    </p>
+                  </div>
+                </Link>
+                <Link
+                  href="/master-check"
+                  onClick={() => setIsToolsMenuOpen(false)}
+                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF9F5] dark:hover:bg-[#242220] transition-colors group"
+                >
+                  <div className="w-8 h-8 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <Scale className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-extrabold text-[#1C1917] dark:text-white group-hover:text-[#E5322D] transition-colors">
+                      Master-Zulassungs- & 300-ECTS-Check
+                    </div>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400 whitespace-normal leading-snug mt-0.5">
+                      Auflagen-Risiko, Mathe-/CS-Quoten & Bologna-Bilanz
                     </p>
                   </div>
                 </Link>
@@ -434,8 +470,24 @@ export function Navbar({
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
             >
-              <span>600 Studiengänge & Curricula</span>
+              <span>650 Studiengänge & Curricula</span>
               <BookOpen className="w-4 h-4 text-stone-400" />
+            </Link>
+            <Link
+              href="/vergleich"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              <span>Studiengangs-Vergleich</span>
+              <ArrowLeftRight className="w-4 h-4 text-stone-400" />
+            </Link>
+            <Link
+              href="/master-check"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-bold text-[#374151] dark:text-[#D1D5DB] hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] transition-colors"
+            >
+              <span>Master-Zulassungs-Check</span>
+              <Scale className="w-4 h-4 text-stone-400" />
             </Link>
             <Link
               href="/hochschulen"
