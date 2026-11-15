@@ -18,10 +18,12 @@ import {
   Scale,
   Globe,
   ShieldCheck,
+  Search,
 } from "lucide-react";
 import { Locale, localeLabels, Translations } from "@/locales";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { QuickSearchModal } from "@/components/navigation/QuickSearchModal";
 
 interface NavbarProps {
   currentLocale: Locale;
@@ -45,9 +47,21 @@ export function Navbar({
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const langRef = useRef<HTMLDivElement>(null);
   const toolsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -63,7 +77,8 @@ export function Navbar({
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#FAF9F5]/95 dark:bg-[#141312]/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 font-sans h-16 sm:h-[68px] px-3 sm:px-6 lg:px-8 flex items-center justify-between shadow-2xs transition-colors w-full max-w-[100vw]">
+    <>
+      <nav className="sticky top-0 z-50 bg-[#FAF9F5]/95 dark:bg-[#141312]/95 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 font-sans h-16 sm:h-[68px] px-3 sm:px-6 lg:px-8 flex items-center justify-between shadow-2xs transition-colors w-full max-w-[100vw]">
       <div className="max-w-[1520px] w-full mx-auto flex items-center justify-between gap-4">
         {/* Left Side: Brand Logo + Free Badge */}
         <div className="flex items-center gap-2.5 shrink-0">
@@ -347,6 +362,19 @@ export function Navbar({
 
         {/* Right Side: Compact Controls */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsSearchOpen(true)}
+            aria-label="Globale Suche öffnen"
+            className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#374151] dark:text-[#D1D5DB] hover:text-[#E5322D] dark:hover:text-white hover:bg-[#F4F5F8] dark:hover:bg-[#22252D] border border-[#E5E7EB] dark:border-[#262A33] transition-colors cursor-pointer shadow-2xs"
+          >
+            <Search className="w-3.5 h-3.5 text-[#E5322D]" />
+            <span className="hidden sm:inline">Suche...</span>
+            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded text-stone-500">
+              ⌘K
+            </kbd>
+          </button>
+
           <ThemeToggle />
 
           {/* Language Selector */}
@@ -600,5 +628,10 @@ export function Navbar({
         </div>
       )}
     </nav>
+      <QuickSearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
+    </>
   );
 }

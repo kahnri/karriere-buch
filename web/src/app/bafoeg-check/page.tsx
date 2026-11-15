@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import BafoegCheckClient from "@/components/rechner/BafoegCheckClient";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export const metadata: Metadata = {
   title:
@@ -196,6 +197,8 @@ export default function BafoegCheckPage() {
             ))}
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/bafoeg-check" />
       </main>
     </div>
   );

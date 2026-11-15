@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AbschlussnotenSimulatorClient } from "@/components/rechner/AbschlussnotenSimulatorClient";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export const metadata: Metadata = {
   title:
@@ -244,6 +245,8 @@ export default function AbschlussnotenRechnerPage() {
             </div>
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/abschlussnoten-rechner" />
       </main>
     </div>
   );

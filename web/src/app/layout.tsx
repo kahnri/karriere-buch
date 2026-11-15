@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | KarriereBuch",
   },
   description:
-    "KarriereBuch (karrierebuch.app) ist das führende KI- & Algorithmen-Werkzeug für Bologna- & ECTS-Studienplanung. Lade dein PDF-Modulhandbuch hoch, entdecke versteckte Voraussetzungsketten und erstelle fehlerfreie Semesterverlaufspläne.",
+    "KarriereBuch (karrierebuch.app) bietet 700 verifizierte Studiengänge an 125 DACH-Hochschulen, den KI-PDF-Modulhandbuch-Scanner, Voraussetzungsgraphen sowie kostenlose Rechner (Bayerische Formel, Wunschnote, BAföG-Check, Master-Check & Uni-Vergleich).",
   keywords: [
     "Karrierebuch",
     "KarriereBuch",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     url: "https://karrierebuch.app",
     title: "KarriereBuch - Offizieller Bologna & ECTS Studienplan- & Modulhandbuch-Navigator",
     description:
-      "Analysiere offizielle Hochschul-Modulhandbücher (PDF), visualisiere Voraussetzungsketten als interaktiven Graphen und plane dein Studium fehlerfrei.",
+      "700 verifizierte Studiengänge an 125 DACH-Hochschulen, KI-PDF-Modulhandbuch-Scanner, Voraussetzungsgraph sowie kostenlose Rechner für Auslandsnoten, Wunschnote, BAföG & Master-Check.",
     siteName: "KarriereBuch",
     images: [
       {
@@ -125,7 +125,8 @@ const jsonLdSchema = {
           name: "100% Kostenlos für alle Studierenden",
           price: "0",
           priceCurrency: "EUR",
-          description: "22 vorab verifizierte Studiengänge an 18 DACH-Hochschulen (TU Dortmund, TUM, RWTH Aachen, KIT, ETH Zürich, TU Wien u. v. m.), eigener PDF-Modulhandbuch-Scanner, interaktiver Curriculum-Graph, Wahlkatalog-Filter und DACH-Gehaltsanalyse komplett kostenlos und ohne Anmeldung.",
+          description:
+            "700 vorab verifizierte Studiengänge an 125 DACH-Hochschulen (TUM, RWTH Aachen, KIT, ETH Zürich, Uni Mannheim, HU/FU Berlin, TU Wien, HSG St. Gallen u. v. m.), eigener PDF-Modulhandbuch-Scanner, interaktiver Curriculum-Graph, Studiengangs-Vergleich, Master-Zulassungs-Check, Auslandsnoten-Rechner (Bayerische Formel), BAföG-Check und DACH-Gehaltsanalyse komplett kostenlos und ohne Anmeldung.",
         },
       ],
     },
@@ -155,6 +156,14 @@ const jsonLdSchema = {
       publisher: {
         "@id": "https://karrierebuch.app/#org",
       },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: "https://karrierebuch.app/studiengaenge?q={search_term_string}",
+        },
+        "query-input": "required name=search_term_string",
+      },
     },
     {
       "@type": "FAQPage",
@@ -181,7 +190,7 @@ const jsonLdSchema = {
           name: "Welche Hochschulen und ECTS-Studiengänge werden unterstützt?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "KarriereBuch unterstützt alle akkreditierten Universitäten und Fachhochschulen im Bologna-ECTS-Raum (Deutschland, Österreich, Schweiz) für Bachelor- (B.Sc., B.Eng., B.A.) sowie Master-Studiengänge (M.Sc., M.Eng., M.A.).",
+            text: "KarriereBuch unterstützt alle akkreditierten Universitäten und Fachhochschulen im Bologna-ECTS-Raum (Deutschland, Österreich, Schweiz) für Bachelor- (B.Sc., B.Eng., B.A., LL.B.) sowie Master-Studiengänge (M.Sc., M.Eng., M.A., LL.M.) – darunter 700 sofort startbare, verifizierte Curricula an 125 DACH-Hochschulen.",
           },
         },
         {

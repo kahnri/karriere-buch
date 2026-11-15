@@ -10,6 +10,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { VorlagenGeneratorClient } from "@/components/vorlagen/VorlagenGeneratorClient";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export const metadata: Metadata = {
   title:
@@ -107,6 +108,8 @@ export default function VorlagenPage() {
         </div>
 
         <VorlagenGeneratorClient />
+
+        <StudentToolsDock currentPath="/vorlagen" />
       </main>
     </div>
   );

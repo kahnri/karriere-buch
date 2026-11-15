@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { LEXIKON_TERMS, getLexikonTermBySlug } from "@/data/lexikon_terms";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export function generateStaticParams() {
   return LEXIKON_TERMS.map((t) => ({
@@ -274,6 +275,10 @@ export default async function LexikonDetailPage({
               </div>
             </div>
           </aside>
+        </div>
+
+        <div className="mt-10">
+          <StudentToolsDock currentPath="/lexikon" />
         </div>
       </main>
     </div>

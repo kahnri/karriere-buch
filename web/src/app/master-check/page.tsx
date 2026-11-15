@@ -16,6 +16,7 @@ import MasterCheckClient, {
   BachelorProgramSummary,
 } from "@/components/rechner/MasterCheckClient";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 import { Module } from "@/types/curriculum";
 
 export const metadata: Metadata = {
@@ -296,6 +297,8 @@ export default function MasterCheckPage() {
             ))}
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/master-check" />
       </main>
     </div>
   );

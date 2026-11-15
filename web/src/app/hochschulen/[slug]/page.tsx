@@ -24,6 +24,7 @@ import {
   getVerifiedProgramsForSeoSlug,
 } from "@/data/curricula_catalog";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export function generateStaticParams() {
   return SEO_UNIVERSITIES.map((uni) => ({
@@ -430,6 +431,11 @@ export default async function UniversityDetailPage({
             ))}
           </div>
         </div>
+
+        <StudentToolsDock
+          programSlug={matchedPrograms[0]?.slug}
+          universityShort={uni.shortUni}
+        />
       </main>
     </div>
   );

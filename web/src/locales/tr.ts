@@ -33,7 +33,7 @@ export const tr = {
     badge: "%100 Ücretsiz • Reklamsız • Kayıt Gerekmez",
     slogan: "Karmaşık ders katalogları yüzünden bir dönem daha kaybetmeyin.",
     subtitle:
-      "115 DACH üniversitesinden 600 doğrulanmış hazır bölümü seçip 0 saniyede önkoşul zincirlerini, WiSe/SoSe dönem uyumunu ve kariyer rotalarını inceleyin — veya kendi Modulhandbuch PDF'inizi tarayın.",
+      "125 DACH üniversitesinden 700 doğrulanmış hazır bölümü seçip 0 saniyede önkoşul zincirlerini, WiSe/SoSe dönem uyumunu ve kariyer rotalarını inceleyin — veya kendi Modulhandbuch PDF'inizi tarayın.",
     dropzoneTitle: "Kendi Modulhandbuch PDF Dosyanızı İçe Aktarın",
     dropzoneSubtitle: "Resmi Bachelor veya Master Modulhandbuch dosyanızı yükleyin (maks. 50 MB)",
     dropzoneBtn: "Kendi Modulhandbuch (PDF) Dosyanı Tara",
@@ -446,7 +446,7 @@ export const tr = {
     q2: "KarriereBuch önkoşul zinciri hatalarını ve dönem uzamasını nasıl engeller?",
     a2: "Birçok ders yalnızca kış veya yaz döneminde açılır ve diğer derslerin tamamlanmasını şart koşar. KarriereBuch'un yönlü graf (DAG) motoru, kritik bağımlılıkları ve darboğazları anında tespit ederek mezuniyetinizin gecikmesini önler.",
     q3: "Hangi üniversiteler ve bölümler destekleniyor?",
-    a3: "Bologna ve ECTS kredi sistemini kullanan tüm Almanya, Avusturya ve İsviçre (DACH) üniversiteleri desteklenmektedir. Ayrıca TUM, RWTH Aachen, KIT, ETH Zürich, TU Berlin, Uni Stuttgart, TU Darmstadt, TU Wien, TU Graz, EPFL, HPI Potsdam, LMU, UZH, Frankfurt UAS, TH Köln ve HKA dahil 115 seçkin üniversiteden 600 doğrulanmış müfredat anında 0 saniyede açılabilir.",
+    a3: "Bologna ve ECTS kredi sistemini kullanan tüm Almanya, Avusturya ve İsviçre (DACH) üniversiteleri (B.Sc., B.Eng., B.A., LL.B., M.Sc., M.Eng., M.A., LL.M.) desteklenmektedir. Ayrıca TUM, RWTH Aachen, KIT, ETH Zürich, Uni Mannheim, HU/FU Berlin, Uni Köln, Goethe-Uni Frankfurt, TU Wien, HSG St. Gallen, HPI dahil 125 seçkin üniversiteden 700 doğrulanmış müfredat anında 0 saniyede açılabilir.",
     q4: "KarriereBuch kim tarafından geliştirildi?",
     a4: "KarriereBuch, yazılım mühendisi Kağan Bağdemir (kaganbagdemir.de) tarafından geliştirilmiş bağımsız ve yenilikçi bir akademik teknolojidir.",
     q5: "KarriereBuch tamamen ücretsiz mi?",

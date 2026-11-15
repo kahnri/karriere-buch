@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import NotenumrechnerClient from "@/components/rechner/NotenumrechnerClient";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export const metadata: Metadata = {
   title:
@@ -197,6 +198,8 @@ export default function NotenumrechnerPage() {
             ))}
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/notenumrechner" />
       </main>
     </div>
   );

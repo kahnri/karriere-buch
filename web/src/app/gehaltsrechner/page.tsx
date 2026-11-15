@@ -11,6 +11,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { GehaltsRechnerClient } from "@/components/rechner/GehaltsRechnerClient";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export const metadata: Metadata = {
   title:
@@ -209,6 +210,8 @@ export default function GehaltsrechnerPage() {
             </table>
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/gehaltsrechner" />
       </main>
     </div>
   );

@@ -12,6 +12,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { EctsRechnerClient } from "@/components/rechner/EctsRechnerClient";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 
 export const metadata: Metadata = {
   title:
@@ -298,6 +299,8 @@ export default function RechnerPage() {
             </div>
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/rechner" />
       </main>
     </div>
   );

@@ -16,6 +16,7 @@ import {
   ComparisonProgramItem,
 } from "@/components/vergleich/ProgramComparisonClient";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 import { Module } from "@/types/curriculum";
 
 export const metadata: Metadata = {
@@ -305,6 +306,8 @@ export default function VergleichPage() {
             ))}
           </div>
         </section>
+
+        <StudentToolsDock currentPath="/vergleich" />
       </main>
     </div>
   );

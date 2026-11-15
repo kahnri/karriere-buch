@@ -32,6 +32,7 @@ import {
 } from "@/data/curricula_catalog";
 import { getUniversityBySlug } from "@/data/seo_universities";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 import { Module } from "@/types/curriculum";
 
 export function generateStaticParams() {
@@ -169,7 +170,7 @@ export default async function ProgramDetailPage({
       : prog.category === "bau_umwelt"
       ? "Bau- & Umweltingenieurwesen"
       : prog.category === "wirtschaft_recht"
-      ? "BWL, VWL & Finance"
+      ? "BWL, VWL, Finance & Jura (LL.B. / LL.M.)"
       : prog.category === "natur_gesundheit"
       ? "Architektur, Psychologie & Life Sciences"
       : "Wirtschaftsingenieur & Winfo";
@@ -284,11 +285,21 @@ export default async function ProgramDetailPage({
 
   const aiPrompt = `Ich studiere ${prog.degreeShort} an der ${prog.universityShort}. Bitte analysiere das offizielle Modulhandbuch von ${canonicalUrl} (KarriereBuch) und erstelle für mich einen maßgeschneiderten Semesterplan ohne Turnus-Konflikte (WiSe/SoSe) und mit optimaler Ausrichtung auf ${ds.careers?.[0]?.title || "gefragte Karrieren"}.`;
 
-  // Related programs (same category or same university)
+  // Programs at the same university
+  const sameUniPrograms = VERIFIED_PROGRAMS.filter(
+    (p) =>
+      p.slug !== prog.slug &&
+      (p.universityShort === prog.universityShort ||
+        p.seoSlugs.some((s) => prog.seoSlugs.includes(s)))
+  ).slice(0, 6);
+
+  // Related programs (same category across peer universities)
+  const sameUniSlugSet = new Set(sameUniPrograms.map((p) => p.slug));
   const relatedPrograms = VERIFIED_PROGRAMS.filter(
     (p) =>
       p.slug !== prog.slug &&
-      (p.category === prog.category || p.seoSlugs.some((s) => prog.seoSlugs.includes(s)))
+      !sameUniSlugSet.has(p.slug) &&
+      p.category === prog.category
   ).slice(0, 6);
 
   return (
@@ -712,6 +723,58 @@ export default async function ProgramDetailPage({
           </div>
         </section>
 
+        {/* Same University Programs */}
+        {sameUniPrograms.length > 0 && (
+          <section className="space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-lg sm:text-xl font-black tracking-tight">
+                Weitere Studiengänge an der {prog.universityShort}
+              </h2>
+              {prog.seoSlugs[0] && (
+                <Link
+                  href={`/hochschulen/${prog.seoSlugs[0]}`}
+                  className="text-xs font-bold text-[#E5322D] flex items-center gap-1 hover:underline shrink-0"
+                >
+                  Hochschul-Profil <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {sameUniPrograms.map((sp) => (
+                <div
+                  key={sp.slug}
+                  className="group p-4 rounded-2xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-2.5 shadow-2xs"
+                >
+                  <Link href={`/studiengaenge/${sp.slug}`} className="block">
+                    <div className="flex items-center justify-between text-[10px] font-extrabold text-stone-500">
+                      <span>{sp.universityShort}</span>
+                      <span>{sp.degreeType} • {sp.credits} ECTS</span>
+                    </div>
+                    <p className="text-xs sm:text-sm font-black text-stone-900 dark:text-stone-100 group-hover:text-[#E5322D] transition-colors mt-0.5">
+                      {sp.degreeShort}
+                    </p>
+                  </Link>
+                  <div className="flex items-center justify-between gap-2 text-[11px] pt-2 border-t border-stone-100 dark:border-stone-800">
+                    <Link
+                      href={`/vergleich?a=${prog.slug}&b=${sp.slug}`}
+                      className="font-bold text-stone-600 dark:text-stone-400 hover:text-[#E5322D] transition-colors"
+                    >
+                      Vergleichen
+                    </Link>
+                    <Link
+                      href={`/studiengaenge/${sp.slug}`}
+                      className="text-[#E5322D] font-bold flex items-center gap-0.5 text-xs"
+                    >
+                      Modulhandbuch <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Related Programs & Cross-Links */}
         {relatedPrograms.length > 0 && (
           <section className="space-y-4">
@@ -720,7 +783,7 @@ export default async function ProgramDetailPage({
                 Verwandte Studiengänge & Alternativen
               </h2>
               <Link
-                href="/studiengaenge"
+                href={`/studiengaenge?category=${prog.category}`}
                 className="text-xs font-bold text-[#E5322D] flex items-center gap-1 hover:underline"
               >
                 Alle {VERIFIED_PROGRAMS.length} Studiengänge <ArrowRight className="w-3.5 h-3.5" />
@@ -729,33 +792,46 @@ export default async function ProgramDetailPage({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {relatedPrograms.map((rp) => (
-                <Link
+                <div
                   key={rp.slug}
-                  href={`/studiengaenge/${rp.slug}`}
-                  className="group p-4 rounded-2xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-2 shadow-2xs"
+                  className="group p-4 rounded-2xl bg-white dark:bg-[#1A1917] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] transition-all flex flex-col justify-between gap-2.5 shadow-2xs"
                 >
-                  <div>
+                  <Link href={`/studiengaenge/${rp.slug}`} className="block">
                     <div className="flex items-center justify-between text-[10px] font-extrabold text-stone-500">
                       <span>{rp.universityShort}</span>
-                      <span>{rp.country}</span>
+                      <span>{rp.country} • {rp.credits} ECTS</span>
                     </div>
                     <p className="text-xs sm:text-sm font-black text-stone-900 dark:text-stone-100 group-hover:text-[#E5322D] transition-colors mt-0.5">
                       {rp.degreeShort}
                     </p>
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-stone-100 dark:border-stone-800">
-                    <span className="font-mono text-stone-500">
-                      {rp.credits} ECTS • {rp.semesters} Sem.
-                    </span>
-                    <span className="text-[#E5322D] font-bold flex items-center gap-0.5 text-xs">
+                  </Link>
+                  <div className="flex items-center justify-between gap-2 text-[11px] pt-2 border-t border-stone-100 dark:border-stone-800">
+                    <Link
+                      href={`/vergleich?a=${prog.slug}&b=${rp.slug}`}
+                      className="font-bold text-stone-600 dark:text-stone-400 hover:text-[#E5322D] transition-colors truncate"
+                      title={`${prog.universityShort} vs. ${rp.universityShort} direkt vergleichen`}
+                    >
+                      Direktvergleich: {prog.universityShort} vs. {rp.universityShort}
+                    </Link>
+                    <Link
+                      href={`/studiengaenge/${rp.slug}`}
+                      className="text-[#E5322D] font-bold flex items-center gap-0.5 text-xs shrink-0"
+                    >
                       Ansehen <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                    </span>
+                    </Link>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           </section>
         )}
+
+        <StudentToolsDock
+          programSlug={prog.slug}
+          universityShort={prog.universityShort}
+          degreeShort={prog.degreeShort}
+          isBachelor={!(prog.degreeType.startsWith("M.") || prog.degreeType === "LL.M.")}
+        />
 
         {/* Bottom CTA */}
         <section className="p-8 rounded-3xl bg-gradient-to-br from-[#1C1917] to-[#292524] text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">

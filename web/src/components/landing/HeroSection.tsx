@@ -292,19 +292,19 @@ export function HeroSection({
                       id: "wirtschaft_recht" as const,
                       label:
                         locale === "tr"
-                          ? `💼 İşletme, İktisat & Finans (${categoryCounts.wirtschaft_recht})`
+                          ? `💼 İşletme, Hukuk & Finans (${categoryCounts.wirtschaft_recht})`
                           : locale === "en"
-                          ? `💼 Business, Econ & Finance (${categoryCounts.wirtschaft_recht})`
-                          : `💼 BWL & Finance (${categoryCounts.wirtschaft_recht})`,
+                          ? `💼 Business, Law & Finance (${categoryCounts.wirtschaft_recht})`
+                          : `💼 BWL, Finance & Recht (${categoryCounts.wirtschaft_recht})`,
                     },
                     {
                       id: "natur_gesundheit" as const,
                       label:
                         locale === "tr"
-                          ? `🏛️ Mimarlık & Psikoloji (${categoryCounts.natur_gesundheit})`
+                          ? `🏛️ Mimarlık, Psikoloji & Yaşam Bil. (${categoryCounts.natur_gesundheit})`
                           : locale === "en"
-                          ? `🏛️ Architecture & Psych (${categoryCounts.natur_gesundheit})`
-                          : `🏛️ Architektur & Psych. (${categoryCounts.natur_gesundheit})`,
+                          ? `🏛️ Arch., Psych & Life Sci. (${categoryCounts.natur_gesundheit})`
+                          : `🏛️ Arch., Psych. & Life Sci. (${categoryCounts.natur_gesundheit})`,
                     },
                   ]
                 ).map((cat) => (
@@ -455,10 +455,10 @@ export function HeroSection({
             >
               <span>
                 {locale === "tr"
-                  ? "Tüm 110 DACH Üniversitesi Rehberi →"
+                  ? "Tüm 125 DACH Üniversitesi Rehberi →"
                   : locale === "en"
-                  ? "Browse all 110 DACH university guides →"
-                  : "Alle 110 DACH-Hochschul-Guides ansehen →"}
+                  ? "Browse all 125 DACH university guides →"
+                  : "Alle 125 DACH-Hochschul-Guides ansehen →"}
               </span>
             </Link>
             <Link
@@ -467,10 +467,10 @@ export function HeroSection({
             >
               <span>
                 {locale === "tr"
-                  ? "600 Bölüm Dizini & Modül Planları →"
+                  ? "700 Bölüm Dizini & Modül Planları →"
                   : locale === "en"
-                  ? "600 Degree Programs & Module Plans →"
-                  : "600 Studiengänge & Curricula →"}
+                  ? "700 Degree Programs & Module Plans →"
+                  : "700 Studiengänge & Curricula →"}
               </span>
             </Link>
           </div>
@@ -519,6 +519,37 @@ export function HeroSection({
                 <span>{t.hero.dropzoneBtn}</span>
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Direct Access: Free Student Tools Pill Bar */}
+        <div className="pt-1 space-y-2">
+          <p className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+            {locale === "tr"
+              ? "Hızlı Erişim: Ücretsiz Öğrenci Araçları"
+              : locale === "en"
+              ? "Direct Access: Free Student Calculators & Guides"
+              : "Direktzugriff: Kostenlose Studientools"}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {[
+              { href: "/vergleich", label: "⚖️ Uni-Vergleich" },
+              { href: "/master-check", label: "🎓 Master-Check (300 ECTS)" },
+              { href: "/abschlussnoten-rechner", label: "🎯 Wunschnoten-Simulator" },
+              { href: "/notenumrechner", label: "🌍 Bayerische Formel" },
+              { href: "/bafoeg-check", label: "🛡️ BAföG & 20h-Check" },
+              { href: "/gehaltsrechner", label: "💶 IG Metall Gehaltsrechner" },
+              { href: "/vorlagen", label: "📄 Prüfungsamt-Vorlagen (PDF)" },
+              { href: "/lexikon", label: "📖 PO-Lexikon (50 Begriffe)" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#1A1918] border border-stone-200 dark:border-stone-800 hover:border-[#E5322D] hover:text-[#E5322D] text-xs font-bold text-stone-700 dark:text-stone-300 shadow-2xs transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
 
