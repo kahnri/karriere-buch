@@ -1,6 +1,7 @@
 export interface GeminiAttempt {
   model: string;
   status: number | null;
+  latencyMs: number;
   errorSnippet?: string;
 }
 
@@ -13,15 +14,15 @@ export interface GeminiTextResult {
 }
 
 const STATIC_FLASH_MODELS = [
-  "gemini-flash-latest",
-  "gemini-2.5-flash",
-  "gemini-2.5-flash-lite",
   "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash-lite",
   "gemini-3.7-flash",
+  "gemini-flash-latest",
 ];
 
 const EXCLUDED_MODEL_RE =
-  /(tts|image|audio|live|embedding|robotics|computer-use|vision|exp-03)/i;
+  /(tts|image|audio|live|embedding|robotics|computer-use|vision|exp-03|gemini-2\.)/i;
 
 let cachedDiscovery: { models: string[]; cachedAt: number } | null = null;
 const DISCOVERY_TTL_MS = 30 * 60 * 1000;
@@ -33,14 +34,13 @@ function sanitizeErrorText(raw: string, apiKey: string): string {
 
 function modelSortScore(name: string): number {
   let score = 0;
-  if (name === "gemini-flash-latest") score += 1000;
   const verMatch = name.match(/gemini-(\d+(?:\.\d+)?)/);
   if (verMatch) {
     score += parseFloat(verMatch[1]) * 100;
   }
   if (!name.includes("lite")) score += 20;
   if (!name.includes("preview") && !name.includes("exp")) score += 10;
-  if (name === "gemini-flash-lite-latest") score += 50;
+  if (name === "gemini-flash-latest") score += 350;
   return score;
 }
 
@@ -104,6 +104,7 @@ export async function generateGeminiText(params: {
   temperature?: number;
   maxOutputTokens?: number;
   timeoutMs?: number;
+  minimalThinking?: boolean;
 }): Promise<GeminiTextResult> {
   const { apiKey } = params;
   const attempts: GeminiAttempt[] = [];
@@ -117,10 +118,11 @@ export async function generateGeminiText(params: {
     ),
   );
 
-  const tryModel = async (
+  const sendOnce = async (
     model: string,
-  ): Promise<{ ok: true; text: string } | { ok: false }> => {
-    tried.add(model);
+    includeMinimalThinking: boolean,
+  ): Promise<{ ok: true; text: string } | { ok: false; retryWithoutThinking?: boolean }> => {
+    const started = Date.now();
     try {
       const generationConfig: Record<string, unknown> = {
         temperature: params.temperature ?? 0.2,
@@ -130,6 +132,13 @@ export async function generateGeminiText(params: {
       }
       if (params.maxOutputTokens) {
         generationConfig.maxOutputTokens = params.maxOutputTokens;
+      }
+      if (
+        includeMinimalThinking &&
+        (model.includes("gemini-3") || model.includes("flash-latest")) &&
+        !model.includes("lite")
+      ) {
+        generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
       }
 
       const res = await fetch(
@@ -141,10 +150,12 @@ export async function generateGeminiText(params: {
             contents: [{ role: "user", parts: params.parts }],
             generationConfig,
           }),
-          signal: AbortSignal.timeout(params.timeoutMs ?? 25000),
+          signal: AbortSignal.timeout(params.timeoutMs ?? 20000),
           cache: "no-store",
         },
       );
+
+      const latencyMs = Date.now() - started;
 
       if (!res.ok) {
         const rawErr = await res.text().catch(() => "");
@@ -153,11 +164,17 @@ export async function generateGeminiText(params: {
           const j = JSON.parse(rawErr) as { error?: { message?: string } };
           if (j?.error?.message) parsedMsg = j.error.message;
         } catch {
-          // keep text
+          // keep raw
         }
+
+        if (res.status === 400 && includeMinimalThinking && /thinking/i.test(parsedMsg)) {
+          return { ok: false, retryWithoutThinking: true };
+        }
+
         attempts.push({
           model,
           status: res.status,
+          latencyMs,
           errorSnippet: sanitizeErrorText(parsedMsg || `HTTP ${res.status}`, apiKey),
         });
         return { ok: false };
@@ -178,22 +195,34 @@ export async function generateGeminiText(params: {
         attempts.push({
           model,
           status: res.status,
+          latencyMs,
           errorSnippet: "Empty candidate text",
         });
         return { ok: false };
       }
 
-      attempts.push({ model, status: res.status });
+      attempts.push({ model, status: res.status, latencyMs });
       return { ok: true, text };
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Request failed";
       attempts.push({
         model,
         status: null,
+        latencyMs: Date.now() - started,
         errorSnippet: sanitizeErrorText(msg, apiKey),
       });
       return { ok: false };
     }
+  };
+
+  const tryModel = async (model: string) => {
+    tried.add(model);
+    const useMinimal = params.minimalThinking !== false;
+    const first = await sendOnce(model, useMinimal);
+    if (!first.ok && first.retryWithoutThinking) {
+      return sendOnce(model, false);
+    }
+    return first;
   };
 
   for (const model of staticCandidates) {

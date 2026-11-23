@@ -462,7 +462,8 @@ Antworte exakt in diesem JSON-Format (alle LocalizedText-Felder mit "de", "en" u
     parts,
     jsonMode: true,
     temperature: 0.2,
-    timeoutMs: 32000,
+    timeoutMs: 18000,
+    minimalThinking: true,
   });
 
   if (!res.ok || !res.text || !res.model) {

@@ -44,8 +44,9 @@ async function probeGemini(): Promise<{
       parts: [{ text: "Reply OK." }],
       jsonMode: false,
       temperature: 0,
-      maxOutputTokens: 16,
+      maxOutputTokens: 256,
       timeoutMs: 10000,
+      minimalThinking: true,
     }),
   ]);
 
