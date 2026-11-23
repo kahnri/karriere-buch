@@ -2,22 +2,28 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
-  --background: #faf9f5;
-  --foreground: #1c1917;
+  --background: #faf9f6;
+  --foreground: #141413;
   --surface: #ffffff;
-  --surface-muted: #f5f3ed;
-  --border-subtle: rgba(28, 25, 23, 0.08);
-  --brand-red: #e5322d;
-  --brand-red-hover: #d42a25;
+  --surface-muted: #f3f1ec;
+  --border-subtle: rgba(20, 20, 19, 0.1);
+  --brand-red: #d92d20;
+  --brand-red-hover: #b42318;
 }
 
 html.dark {
-  --background: #121211;
-  --foreground: #f5f5f4;
-  --surface: #181816;
-  --surface-muted: #201f1d;
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  --background: #10100f;
+  --foreground: #f2f1ed;
+  --surface: #171715;
+  --surface-muted: #1e1e1b;
+  --border-subtle: rgba(255, 255, 255, 0.1);
   color-scheme: dark;
 }
 
@@ -32,7 +38,7 @@ body {
   max-width: 100vw;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
@@ -40,49 +46,13 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Calm Studio Architectural Grid & Soft Atmospheric Glow */
+/* Kept as clean matte paper utilities so legacy subpages stay calm & free of noisy grids */
 .bg-editorial-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(28, 25, 23, 0.022) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(28, 25, 23, 0.022) 1px,
-      transparent 1px
-    );
-  background-size: 32px 32px;
-}
-
-html.dark .bg-editorial-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(245, 245, 244, 0.022) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(245, 245, 244, 0.022) 1px,
-      transparent 1px
-    );
-  background-size: 32px 32px;
+  background-image: none;
 }
 
 .bg-hero-glow {
-  background-image: radial-gradient(
-    80% 50% at 50% 0%,
-    rgba(229, 50, 45, 0.045),
-    transparent 70%
-  );
-}
-
-html.dark .bg-hero-glow {
-  background-image: radial-gradient(
-    80% 50% at 50% 0%,
-    rgba(229, 50, 45, 0.08),
-    transparent 70%
-  );
+  background-image: none;
 }
 
 .surface-card {

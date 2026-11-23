@@ -2,23 +2,9 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Compass,
-  Flame,
-  HelpCircle,
-  Shield,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Zap,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ALL_AI_CAREER_ROLES, getAiRoleBySlug } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
-import { ViralShareBar } from "@/components/seo/ViralShareBar";
 
 export function generateStaticParams() {
   return ALL_AI_CAREER_ROLES.map((role) => ({ slug: role.slug }));
@@ -79,7 +65,7 @@ export default async function BerufDetailPage({
   const resilienceScore = 100 - role.baseAutomationRisk;
   const relatedRoles = ALL_AI_CAREER_ROLES.filter(
     (r) => r.slug !== role.slug
-  ).slice(0, 3);
+  ).slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -107,7 +93,7 @@ export default async function BerufDetailPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] dark:bg-[#121211] bg-editorial-grid text-[#1C1917] dark:text-[#F5F5F4] font-sans">
+    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] text-[#141413] dark:text-[#F2F1ED] font-sans">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -115,152 +101,117 @@ export default async function BerufDetailPage({
 
       <CareerHubNavbar locale="de" activePath="/berufe" />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         {/* Breadcrumb */}
-        <nav className="flex items-center justify-between gap-2 text-xs text-stone-500">
+        <div className="flex items-center justify-between text-xs text-stone-500">
           <Link
             href="/berufe"
-            className="inline-flex items-center gap-1.5 font-bold hover:text-[#E5322D] transition-colors"
+            className="inline-flex items-center gap-1.5 hover:text-[#141413] dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Alle Berufe 2026</span>
+            <span>Alle Berufe</span>
           </Link>
-          <span className="font-mono">{role.badge}</span>
-        </nav>
+          <span className="font-mono">{role.badge} · Report 2026</span>
+        </div>
 
-        {/* Hero */}
-        <section className="rounded-3xl bg-white dark:bg-[#181816] border border-stone-200/90 dark:border-stone-800 p-6 sm:p-8 shadow-xs space-y-6">
+        {/* Editorial Article Header */}
+        <header className="space-y-6">
           <div className="space-y-3">
-            <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] text-xs font-extrabold border border-rose-200/80 dark:border-rose-900/60">
-                {role.marketShiftBadge.de}
+            <h1 className="font-serif text-3xl sm:text-5xl font-normal tracking-tight leading-[1.08] text-[#141413] dark:text-white">
+              {role.title.de}{" "}
+              <span className="italic text-stone-500 dark:text-stone-400">
+                im KI-Zeitalter
               </span>
-              <span className="px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-xs font-mono font-bold">
-                DACH Report 2026
-              </span>
-            </div>
-
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-[#1C1917] dark:text-white">
-              Ersetzt KI {role.title.de}? Aufgaben-Röntgen &amp; 90-Tage-Plan
             </h1>
-
             <p className="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed">
               {role.shortSummary.de}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-4 rounded-2xl bg-[#FAF9F5] dark:bg-[#141413] border border-stone-200/80 dark:border-stone-800">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                AI-Resilienz-Basis
-              </span>
-              <div className="mt-1 text-3xl font-black font-mono text-[#1C1917] dark:text-white">
+          {/* 3-Column Hairline Metrics */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800 py-5">
+            <div className="pb-4 sm:pb-0 sm:pr-6">
+              <span className="text-xs text-stone-500 block">Resilienz-Basis</span>
+              <span className="font-mono text-3xl font-semibold text-[#141413] dark:text-white">
                 {resilienceScore}
-                <span className="text-xs text-stone-400">/100</span>
-              </div>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#FAF9F5] dark:bg-[#141413] border border-stone-200/80 dark:border-stone-800">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                Automatisierungs-Anteil
+                <span className="text-sm text-stone-400 font-normal">/100</span>
               </span>
-              <div className="mt-1 text-3xl font-black font-mono text-[#E5322D]">
-                {role.baseAutomationRisk}%
-              </div>
             </div>
-            <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/60">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
+            <div className="py-4 sm:py-0 sm:px-6">
+              <span className="text-xs text-stone-500 block">Automatisierbar</span>
+              <span className="font-mono text-3xl font-semibold text-[#D92D20]">
+                {role.baseAutomationRisk}%
+              </span>
+            </div>
+            <div className="pt-4 sm:pt-0 sm:pl-6">
+              <span className="text-xs text-stone-500 block">
                 AI-Ready Gehalt ({role.salaryUpliftPct})
               </span>
-              <div className="mt-1 text-2xl font-black font-mono text-emerald-900 dark:text-emerald-300">
+              <span className="font-mono text-2xl sm:text-3xl font-semibold text-[#141413] dark:text-white block">
                 {role.dachSalaryAiReady}
-              </div>
-              <p className="text-[11px] text-emerald-800/80 dark:text-emerald-400/80 mt-0.5">
-                Standard heute: {role.dachSalaryCurrent}
-              </p>
+              </span>
+              <span className="text-[11px] font-mono text-stone-400">
+                heute: {role.dachSalaryCurrent}
+              </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4 text-sm">
             <Link
               href={`/hub?role=${role.slug}`}
-              className="px-6 py-3.5 rounded-2xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md transition-all"
+              className="px-5 py-2.5 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white font-medium inline-flex items-center gap-2 transition-colors"
             >
-              <Sparkles className="w-4 h-4" />
-              <span>90-Tage-Plan im Karriere-Hub starten</span>
+              <span>90-Tage-Plan im Hub starten</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/#xray"
-              className="px-5 py-3.5 rounded-2xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-[#1C1917] dark:text-stone-100 font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
+              href="/#check"
+              className="font-medium text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white transition-colors"
             >
-              <span>Eigene Aufgaben interaktiv gewichten</span>
+              Eigene Aufgaben gewichten →
             </Link>
           </div>
-        </section>
+        </header>
 
-        <ViralShareBar
-          compact
-          url={canonicalUrl}
-          title={`${role.title.de} im KI-Zeitalter 2026`}
-          shareText={`Konkretes Aufgaben-Röntgen & 90-Tage-Plan für ${role.title.de} im KI-Zeitalter (AI-Ready Gehalt ${role.dachSalaryAiReady}):`}
-        />
-
-        {/* Task Breakdown */}
+        {/* Task Breakdown Table */}
         <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-            Aufgaben-Röntgen: Automatisierung vs. 10x-Hebel vs. Human Moat
+          <h2 className="text-xs font-mono uppercase tracking-wider text-stone-400">
+            01 · Aufgaben-Röntgen
           </h2>
-          <div className="space-y-3">
+          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
             {role.tasks.map((task) => {
-              const badge =
+              const zoneText =
                 task.zone === "automate"
-                  ? {
-                      text: "Automatisierungs-Risiko",
-                      icon: Flame,
-                      cls: "bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] border-rose-200/80 dark:border-rose-900/60",
-                    }
+                  ? "Automatisierung"
                   : task.zone === "augment"
-                  ? {
-                      text: "10x KI-Hebel",
-                      icon: Zap,
-                      cls: "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-900/60",
-                    }
-                  : {
-                      text: "Human Moat (Sicher)",
-                      icon: Shield,
-                      cls: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-900/60",
-                    };
-              const Icon = badge.icon;
+                  ? "KI-Hebel"
+                  : "Human Moat";
               return (
                 <div
                   key={task.id}
-                  className="rounded-2xl bg-white dark:bg-[#181816] border border-stone-200/90 dark:border-stone-800 p-5 space-y-2.5"
+                  className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm sm:text-base font-extrabold text-[#1C1917] dark:text-white">
+                  <div className="sm:col-span-8 space-y-1">
+                    <h3 className="text-sm font-medium text-[#141413] dark:text-white">
                       {task.label.de}
                     </h3>
-                    <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badge.cls}`}
-                    >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>
-                        {badge.text} · {task.automationPct}%
-                      </span>
-                    </span>
+                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                      {task.tacticalMove.de}
+                    </p>
                   </div>
-                  <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                    {task.tacticalMove.de}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {task.aiTools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="px-2.5 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#141413] border border-stone-200 dark:border-stone-800 text-[11px] font-mono font-semibold text-stone-700 dark:text-stone-300"
-                      >
-                        {tool}
-                      </span>
-                    ))}
+                  <div className="sm:col-span-4 sm:text-right font-mono space-y-1">
+                    <span
+                      className={`text-xs block font-medium ${
+                        task.zone === "automate"
+                          ? "text-[#D92D20]"
+                          : "text-[#141413] dark:text-stone-200"
+                      }`}
+                    >
+                      {zoneText} · {task.automationPct}%
+                    </span>
+                    <span className="text-[11px] text-stone-400 block">
+                      {task.aiTools.join(" · ")}
+                    </span>
                   </div>
                 </div>
               );
@@ -268,90 +219,68 @@ export default async function BerufDetailPage({
           </div>
         </section>
 
-        {/* 90-Day Skill Roadmap Preview */}
+        {/* 90-Day Roadmap List */}
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-              Konkrete 90-Tage Skill-Roadmap &amp; Praxis-Missionen
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-stone-400">
+              02 · 90-Tage-Praxisplan
             </h2>
             <Link
               href={`/hub?role=${role.slug}`}
-              className="text-xs font-extrabold text-[#E5322D] hover:underline inline-flex items-center gap-1"
+              className="text-xs font-medium text-[#D92D20] hover:underline"
             >
-              <span>Interaktiv abhaken im Hub</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Interaktiv abhaken →
             </Link>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {role.skillRoadmap.map((node) => (
-              <div
-                key={node.id}
-                className="rounded-2xl bg-white dark:bg-[#181816] border border-stone-200/90 dark:border-stone-800 p-5 space-y-3"
-              >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                  <span className="font-bold text-[#E5322D]">
-                    PHASE {node.phase} · {node.impactLabel.de}
+          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+            {role.skillRoadmap.map((node, idx) => (
+              <div key={node.id} className="py-5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-400">
+                  <span>
+                    0{idx + 1} · PHASE {node.phase} · {node.impactLabel.de}
                   </span>
-                  <span className="text-stone-400 inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3" />~{node.estimatedHours}h
-                  </span>
+                  <span>~{node.estimatedHours}h</span>
                 </div>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#1C1917] dark:text-white">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   {node.title.de}
                 </h3>
                 <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                  <strong className="text-stone-800 dark:text-stone-200">
-                    Praxis-Mission:{" "}
-                  </strong>
                   {node.microMission.de}
                 </p>
-                <div className="pt-2 border-t border-stone-100 dark:border-stone-800 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>Proof-of-Work: {node.proofOfWorkArtifact.de}</span>
-                </div>
+                <p className="text-xs font-mono text-stone-500 pt-1">
+                  Ergebnis: {node.proofOfWorkArtifact.de}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Pivot Matrix */}
+        {/* Pivots */}
         <section className="space-y-4">
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-2">
-            <Compass className="w-5 h-5 text-[#E5322D]" />
-            <span>Stärkste Karriere-Pivots aus dieser Rolle</span>
+          <h2 className="text-xs font-mono uppercase tracking-wider text-stone-400">
+            03 · Stärkste Karriere-Pivots
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
             {role.pivotPaths.map((pivot) => (
               <div
                 key={pivot.targetRole.de}
-                className="rounded-2xl bg-white dark:bg-[#181816] border border-stone-200/90 dark:border-stone-800 p-5 space-y-3"
+                className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-black text-[#1C1917] dark:text-white">
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                     {pivot.targetRole.de}
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-xs font-mono font-bold shrink-0">
-                    {pivot.overlapPct}% Match
-                  </span>
+                  <p className="text-xs font-mono text-stone-400">
+                    {pivot.missingSkills.join(" · ")}
+                  </p>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
-                  <span className="text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
-                    <TrendingUp className="w-3.5 h-3.5" />
+                <div className="sm:text-right font-mono text-xs shrink-0 space-y-0.5">
+                  <span className="block font-medium text-[#141413] dark:text-white">
                     {pivot.salaryDelta}
                   </span>
-                  <span className="text-stone-500">{pivot.riskDrop}</span>
-                  <span className="text-stone-400">· {pivot.timeframe.de}</span>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {pivot.missingSkills.map((sk) => (
-                    <span
-                      key={sk}
-                      className="px-2.5 py-1 rounded-lg bg-[#FAF9F5] dark:bg-[#141413] border border-stone-200/80 dark:border-stone-800 text-[11px] font-semibold"
-                    >
-                      + {sk}
-                    </span>
-                  ))}
+                  <span className="block text-stone-400">
+                    {pivot.overlapPct}% Match · {pivot.timeframe.de}
+                  </span>
                 </div>
               </div>
             ))}
@@ -359,18 +288,14 @@ export default async function BerufDetailPage({
         </section>
 
         {/* FAQs */}
-        <section className="rounded-3xl bg-white dark:bg-[#181816] border border-stone-200/90 dark:border-stone-800 p-6 sm:p-8 space-y-4">
-          <h2 className="text-lg sm:text-xl font-black flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-[#E5322D]" />
-            <span>Häufige Fragen zu {role.title.de} &amp; KI</span>
+        <section className="space-y-4">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-stone-400">
+            04 · Häufige Fragen
           </h2>
-          <div className="space-y-4">
+          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
             {role.faqs.map((faq) => (
-              <div
-                key={faq.question}
-                className="pb-4 last:pb-0 border-b last:border-b-0 border-stone-200/70 dark:border-stone-800 space-y-1.5"
-              >
-                <h3 className="text-sm font-extrabold text-[#1C1917] dark:text-white">
+              <div key={faq.question} className="py-5 space-y-1.5">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
                   {faq.question}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
@@ -382,49 +307,21 @@ export default async function BerufDetailPage({
         </section>
 
         {/* Related Roles */}
-        <section className="space-y-3">
-          <h2 className="text-base font-extrabold text-stone-500 uppercase tracking-wider">
-            Weitere 2026 Berufe-Reports
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <section className="pt-4 space-y-3">
+          <p className="text-xs font-mono uppercase tracking-wider text-stone-400">
+            Weitere Reports
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {relatedRoles.map((r) => (
               <Link
                 key={r.slug}
                 href={`/berufe/${r.slug}`}
-                className="p-4 rounded-2xl bg-white dark:bg-[#181816] border border-stone-200/80 dark:border-stone-800 hover:border-[#E5322D] transition-colors space-y-1.5"
+                className="text-stone-600 dark:text-stone-300 hover:text-[#D92D20] underline underline-offset-4 transition-colors"
               >
-                <span className="text-[10px] font-mono text-stone-400">
-                  {r.badge} · {r.salaryUpliftPct}
-                </span>
-                <p className="text-xs sm:text-sm font-extrabold text-[#1C1917] dark:text-white">
-                  {r.title.de}
-                </p>
+                {r.title.de}
               </Link>
             ))}
           </div>
-        </section>
-
-        {/* Bottom CTA */}
-        <section className="rounded-3xl bg-[#1C1917] dark:bg-[#0D0D0C] text-white p-7 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-stone-800">
-          <div className="space-y-1.5 max-w-xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-400">
-              <Target className="w-4 h-4" />
-              <span>KOSTENLOSER PROTOTYP · OHNE LOGIN</span>
-            </span>
-            <h2 className="text-xl sm:text-2xl font-black">
-              Starte jetzt deine 90-Tage-Transformation als {role.title.de}
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-300">
-              Hake Missionen ab, sammle Proof-of-Work-Artefakte und verfolge deinen Live AI-Readiness-Score im Karriere-Hub.
-            </p>
-          </div>
-          <Link
-            href={`/hub?role=${role.slug}`}
-            className="px-6 py-3.5 rounded-2xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-sm inline-flex items-center gap-2 shrink-0 shadow-lg transition-colors"
-          >
-            <span>Im Karriere-Hub starten</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </section>
       </main>
     </div>

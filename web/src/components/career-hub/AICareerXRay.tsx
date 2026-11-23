@@ -3,25 +3,10 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import {
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  Compass,
-  Copy,
-  Flame,
-  MessageCircle,
-  Share2,
-  Shield,
-  Sparkles,
-  TrendingUp,
-  Zap,
-} from "lucide-react";
-import {
-  AI_ROLE_CATEGORIES,
   ALL_AI_CAREER_ROLES,
   HubLocale,
-  RoleCategoryId,
   pickText,
 } from "@/data/ai_career_roles";
 
@@ -48,109 +33,105 @@ interface AICareerXRayProps {
 const COPY: Record<
   HubLocale,
   {
-    step1: string;
-    step2: string;
-    step3: string;
-    seniorityLabels: Record<SeniorityLevel, string>;
-    readinessLabel: string;
-    automateLabel: string;
-    augmentLabel: string;
-    moatLabel: string;
-    salaryNow: string;
+    roleLabel: string;
+    levelLabel: string;
+    tasksLabel: string;
+    tasksHint: string;
+    levels: Record<SeniorityLevel, string>;
+    ctaAnalyze: string;
+    ctaNote: string;
+    backToEdit: string;
+    resilience: string;
+    automatable: string;
     salaryAi: string;
-    taskHeading: string;
-    pivotHeading: string;
-    shareTitle: string;
-    shareLinkedIn: string;
-    shareWhatsApp: string;
-    copyLink: string;
-    copied: string;
+    salaryToday: string;
+    zoneAutomate: string;
+    zoneAugment: string;
+    zoneMoat: string;
+    tasksResultHeading: string;
+    pivotsHeading: string;
     launchHub: string;
+    hubHint: string;
+    copyResult: string;
+    copied: string;
+    shareLinkedIn: string;
     fullReport: string;
-    selectHint: string;
-    overlap: string;
   }
 > = {
   de: {
-    step1: "1. Wähle deinen Beruf",
-    step2: "2. Erfahrungslevel",
-    step3: "3. Welche Aufgaben machst du wirklich wöchentlich?",
-    seniorityLabels: {
-      junior: "Junior / Einstieg",
-      mid: "Mid-Level (3–6 J.)",
-      senior: "Senior / Lead",
-    },
-    readinessLabel: "AI-Resilienz-Score",
-    automateLabel: "Automatisierungs-Risiko",
-    augmentLabel: "10x KI-Hebel",
-    moatLabel: "Human Moat (Sicher)",
-    salaryNow: "DACH Markt heute",
-    salaryAi: "AI-Ready Profil",
-    taskHeading: "Dein Aufgaben-Röntgen & konkrete Tools",
-    pivotHeading: "Stärkste Karriere-Pivots (höheres Gehalt · weniger Risiko)",
-    shareTitle: "Teile deine AI-Career-Card",
-    shareLinkedIn: "Auf LinkedIn teilen",
-    shareWhatsApp: "WhatsApp",
-    copyLink: "Link kopieren",
-    copied: "Kopiert!",
-    launchHub: "90-Tage-Plan im Karriere-Hub starten",
-    fullReport: "Kompletten Berufs-Report öffnen",
-    selectHint: "Klicke Aufgaben an/ab — der Score rechnet live neu.",
-    overlap: "Skill-Overlap",
+    roleLabel: "Beruf",
+    levelLabel: "Level",
+    tasksLabel: "Was machst du in einer normalen Arbeitswoche?",
+    tasksHint: "Wähle deine echten Aufgaben aus — daraus berechnen wir dein persönliches Profil.",
+    levels: { junior: "Junior", mid: "Mid-Level", senior: "Senior / Lead" },
+    ctaAnalyze: "Auswertung anzeigen",
+    ctaNote: "Sofortiges Ergebnis · ohne Anmeldung",
+    backToEdit: "Aufgaben anpassen",
+    resilience: "Resilienz-Score",
+    automatable: "Automatisierbar",
+    salaryAi: "AI-Ready Gehalt",
+    salaryToday: "heute",
+    zoneAutomate: "Automatisierung",
+    zoneAugment: "KI-Hebel",
+    zoneMoat: "Sicher (Moat)",
+    tasksResultHeading: "Aufgaben im Detail",
+    pivotsHeading: "Sinnvolle nächste Rollen (Pivots)",
+    launchHub: "90-Tage-Plan im Hub starten",
+    hubHint: "6 konkrete Praxis-Missionen + wöchentlicher Radar für deine Rolle.",
+    copyResult: "Link kopieren",
+    copied: "Kopiert",
+    shareLinkedIn: "LinkedIn",
+    fullReport: "Vollständiger Report",
   },
   en: {
-    step1: "1. Select your role",
-    step2: "2. Experience level",
-    step3: "3. Which tasks do you actually do every week?",
-    seniorityLabels: {
-      junior: "Junior / Entry",
-      mid: "Mid-Level (3–6y)",
-      senior: "Senior / Lead",
-    },
-    readinessLabel: "AI Resilience Score",
-    automateLabel: "Automation Risk",
-    augmentLabel: "10x AI Leverage",
-    moatLabel: "Human Moat",
-    salaryNow: "DACH Market Today",
-    salaryAi: "AI-Ready Profile",
-    taskHeading: "Your Task-by-Task X-Ray & Real Tools",
-    pivotHeading: "Highest-Leverage Career Pivots",
-    shareTitle: "Share your AI Career Card",
-    shareLinkedIn: "Share on LinkedIn",
-    shareWhatsApp: "WhatsApp",
-    copyLink: "Copy link",
-    copied: "Copied!",
-    launchHub: "Start 90-Day Plan in Career Hub",
-    fullReport: "Read full role report",
-    selectHint: "Toggle your real tasks — scores update live.",
-    overlap: "Skill match",
+    roleLabel: "Role",
+    levelLabel: "Level",
+    tasksLabel: "What do you actually do in a normal workweek?",
+    tasksHint: "Check your real weekly tasks to generate your breakdown.",
+    levels: { junior: "Junior", mid: "Mid-Level", senior: "Senior / Lead" },
+    ctaAnalyze: "Show breakdown",
+    ctaNote: "Instant result · no signup",
+    backToEdit: "Edit tasks",
+    resilience: "Resilience",
+    automatable: "Automatable",
+    salaryAi: "AI-Ready Pay",
+    salaryToday: "today",
+    zoneAutomate: "Automated",
+    zoneAugment: "AI Leverage",
+    zoneMoat: "Human Moat",
+    tasksResultHeading: "Task breakdown",
+    pivotsHeading: "Strongest adjacent pivots",
+    launchHub: "Open 90-day plan in Hub",
+    hubHint: "6 hands-on missions + noise-free weekly radar for your role.",
+    copyResult: "Copy link",
+    copied: "Copied",
+    shareLinkedIn: "LinkedIn",
+    fullReport: "Full role report",
   },
   tr: {
-    step1: "1. Mesleğini seç",
-    step2: "2. Deneyim seviyesi",
-    step3: "3. Haftalık gerçekten hangi işleri yapıyorsun?",
-    seniorityLabels: {
-      junior: "Junior / Yeni Mezun",
-      mid: "Mid-Level (3–6 Yıl)",
-      senior: "Senior / Lead",
-    },
-    readinessLabel: "AI Dayanıklılık Skoru",
-    automateLabel: "Otomasyon Riski",
-    augmentLabel: "10x AI Kaldıracı",
-    moatLabel: "İnsan Kalesi (Güvenli)",
-    salaryNow: "DACH Mevcut Bant",
-    salaryAi: "AI-Ready Profil",
-    taskHeading: "Görev Bazlı Röntgen & Gerçek Araçlar",
-    pivotHeading: "En Güçlü Kariyer Geçişleri (Yüksek Maaş · Düşük Risk)",
-    shareTitle: "AI Kariyer Kartını Paylaş",
-    shareLinkedIn: "LinkedIn'de Paylaş",
-    shareWhatsApp: "WhatsApp",
-    copyLink: "Linki Kopyala",
-    copied: "Kopyalandı!",
-    launchHub: "90 Günlük Planı Kariyer Hub'da Başlat",
-    fullReport: "Tam meslek raporunu aç",
-    selectHint: "Yaptığın görevleri işaretle — skor anında güncellenir.",
-    overlap: "Beceri uyumu",
+    roleLabel: "Meslek",
+    levelLabel: "Seviye",
+    tasksLabel: "Normal bir iş haftasında gerçekten neleri yapıyorsun?",
+    tasksHint: "Kendi haftalık işlerini işaretle — sonucu ona göre hesaplayalım.",
+    levels: { junior: "Junior", mid: "Mid-Level", senior: "Senior / Lead" },
+    ctaAnalyze: "Sonucu göster",
+    ctaNote: "Anında sonuç · kayıt yok",
+    backToEdit: "Görevleri düzenle",
+    resilience: "Dayanıklılık",
+    automatable: "Otomasyon Payı",
+    salaryAi: "AI-Ready Maaş",
+    salaryToday: "bugün",
+    zoneAutomate: "Otomasyon",
+    zoneAugment: "AI Kaldıracı",
+    zoneMoat: "İnsan Kalesi",
+    tasksResultHeading: "Görev bazlı döküm",
+    pivotsHeading: "En mantıklı kariyer geçişleri",
+    launchHub: "90 günlük planı Hub'da aç",
+    hubHint: "Mesleğine özel 6 pratik görev ve gürültüsüz haftalık radar.",
+    copyResult: "Linki kopyala",
+    copied: "Kopyalandı",
+    shareLinkedIn: "LinkedIn",
+    fullReport: "Tam rapor",
   },
 };
 
@@ -158,13 +139,14 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
   const router = useRouter();
   const c = COPY[locale];
 
-  const [category, setCategory] = useState<RoleCategoryId | "all">("all");
+  const [step, setStep] = useState<"input" | "result">("input");
   const [roleSlug, setRoleSlug] = useState<string>(
     initialRoleSlug && ALL_AI_CAREER_ROLES.some((r) => r.slug === initialRoleSlug)
       ? initialRoleSlug
       : ALL_AI_CAREER_ROLES[0].slug
   );
   const [seniority, setSeniority] = useState<SeniorityLevel>("mid");
+  const [selectedTaskMap, setSelectedTaskMap] = useState<Record<string, string[]>>({});
   const [copied, setCopied] = useState(false);
 
   const activeRole = useMemo(
@@ -174,18 +156,11 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
     [roleSlug]
   );
 
-  const [selectedTaskMap, setSelectedTaskMap] = useState<Record<string, string[]>>({});
-
   const selectedTaskIds = useMemo(() => {
     const custom = selectedTaskMap[activeRole.slug];
     if (custom && custom.length > 0) return custom;
     return activeRole.tasks.filter((t) => t.defaultSelected).map((t) => t.id);
   }, [activeRole, selectedTaskMap]);
-
-  const filteredRoles = useMemo(() => {
-    if (category === "all") return ALL_AI_CAREER_ROLES;
-    return ALL_AI_CAREER_ROLES.filter((r) => r.category === category);
-  }, [category]);
 
   const toggleTask = (taskId: string) => {
     setSelectedTaskMap((prev) => {
@@ -202,17 +177,14 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
     });
   };
 
-  // Compute deterministic task-weighted scores
   const analysis = useMemo(() => {
     const picked = activeRole.tasks.filter((t) => selectedTaskIds.includes(t.id));
     const total = picked.length || 1;
     const autoCount = picked.filter((t) => t.zone === "automate").length;
     const augCount = picked.filter((t) => t.zone === "augment").length;
-    const moatCount = picked.filter((t) => t.zone === "moat").length;
 
     const rawAvgAutomation =
       picked.reduce((acc, t) => acc + t.automationPct, 0) / total;
-
     const seniorityOffset =
       seniority === "junior" ? 9 : seniority === "senior" ? -10 : 0;
 
@@ -243,28 +215,18 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
     };
   }, [activeRole, selectedTaskIds, seniority]);
 
-  const roleShareUrl = `https://karrierebuch.app/berufe/${activeRole.slug}`;
-  const shareSummary =
-    locale === "tr"
-      ? `${pickText(activeRole.title, locale)} için 2026 AI Kariyer Röntgenim: Dayanıklılık ${analysis.resilienceScore}/100 · Otomasyon Riski %${analysis.automationExposure}. Kendi mesleğini 30 saniyede test et:`
-      : locale === "en"
-      ? `My 2026 AI Career X-Ray for ${pickText(activeRole.title, locale)}: Resilience ${analysis.resilienceScore}/100 · Automation Exposure ${analysis.automationExposure}%. Check your exact role tasks:`
-      : `Mein 2026 KI-Karriere-Röntgen als ${pickText(activeRole.title, locale)}: Resilienz ${analysis.resilienceScore}/100 · Automatisierungs-Anteil ${analysis.automationExposure}%. Prüfe deine eigenen Aufgaben in 30 Sek.:`;
-
+  const roleUrl = `https://karrierebuch.app/berufe/${activeRole.slug}`;
   const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
-    roleShareUrl
-  )}`;
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `${shareSummary} ${roleShareUrl}`
+    roleUrl
   )}`;
 
-  const handleCopyShare = async () => {
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(`${shareSummary} ${roleShareUrl}`);
+      await navigator.clipboard.writeText(roleUrl);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // ignore clipboard errors
+      // ignore
     }
   };
 
@@ -279,7 +241,8 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
         seniority,
         selectedTaskIds,
         completedNodeIds:
-          existing.roleSlug === activeRole.slug && Array.isArray(existing.completedNodeIds)
+          existing.roleSlug === activeRole.slug &&
+          Array.isArray(existing.completedNodeIds)
             ? existing.completedNodeIds
             : [],
         completedRadarIds: Array.isArray(existing.completedRadarIds)
@@ -291,468 +254,342 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
       };
       localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(nextState));
     } catch {
-      // ignore storage errors
+      // ignore
     }
     router.push(`/hub?role=${activeRole.slug}`);
   };
 
-  return (
-    <div
-      id="xray"
-      className="rounded-3xl bg-white dark:bg-[#181816] border border-stone-200/90 dark:border-stone-800 shadow-[0_12px_40px_-12px_rgba(28,25,23,0.08)] dark:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.45)] overflow-hidden"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-stone-200/80 dark:divide-stone-800">
-        {/* LEFT COLUMN: Interactive Role & Task Configurator */}
-        <div className="lg:col-span-5 p-5 sm:p-7 space-y-6 bg-[#FAF9F5]/60 dark:bg-[#141413]">
-          {/* Step 1: Category + Role Picker */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                {c.step1}
-              </span>
-              <span className="text-[11px] font-mono text-stone-400">
-                {filteredRoles.length} / {ALL_AI_CAREER_ROLES.length}
-              </span>
-            </div>
-
-            {/* Category filter pills */}
-            <div className="flex flex-wrap gap-1.5">
-              {AI_ROLE_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setCategory(cat.id);
-                    if (
-                      cat.id !== "all" &&
-                      activeRole.category !== cat.id
-                    ) {
-                      const firstInCat = ALL_AI_CAREER_ROLES.find(
-                        (r) => r.category === cat.id
-                      );
-                      if (firstInCat) setRoleSlug(firstInCat.slug);
-                    }
-                  }}
-                  className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer ${
-                    category === cat.id
-                      ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917]"
-                      : "bg-white dark:bg-[#1C1B19] text-stone-600 dark:text-stone-300 border border-stone-200/80 dark:border-stone-800 hover:border-stone-400"
-                  }`}
-                >
-                  {pickText(cat.label, locale)}
-                </button>
+  // STEP 1: Calm, uncluttered input sheet
+  if (step === "input") {
+    return (
+      <div
+        id="check"
+        className="max-w-2xl mx-auto bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 rounded-xl p-6 sm:p-8 space-y-7"
+      >
+        {/* Role & Level row */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div className="sm:col-span-7 space-y-1.5">
+            <label
+              htmlFor="xray-role-select"
+              className="block text-xs font-medium text-stone-500 dark:text-stone-400"
+            >
+              {c.roleLabel}
+            </label>
+            <select
+              id="xray-role-select"
+              value={roleSlug}
+              onChange={(e) => setRoleSlug(e.target.value)}
+              className="w-full h-11 px-3 rounded-lg bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#141413] dark:focus:border-stone-300 cursor-pointer"
+            >
+              {ALL_AI_CAREER_ROLES.map((role) => (
+                <option key={role.slug} value={role.slug}>
+                  {pickText(role.title, locale)}
+                </option>
               ))}
-            </div>
-
-            {/* Role cards grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 max-h-[235px] overflow-y-auto pr-1">
-              {filteredRoles.map((role) => {
-                const isSelected = role.slug === activeRole.slug;
-                return (
-                  <button
-                    key={role.slug}
-                    type="button"
-                    onClick={() => setRoleSlug(role.slug)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-2 cursor-pointer ${
-                      isSelected
-                        ? "bg-white dark:bg-[#1E1D1B] border-[#E5322D] shadow-xs ring-1 ring-[#E5322D]/20"
-                        : "bg-white/70 dark:bg-[#181816]/80 border-stone-200/80 dark:border-stone-800/80 hover:border-stone-300 dark:hover:border-stone-700"
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#1C1917] dark:text-stone-100 truncate">
-                        {pickText(role.title, locale)}
-                      </div>
-                      <div className="text-[10px] text-stone-500 dark:text-stone-400 flex items-center gap-1.5 mt-0.5">
-                        <span>{role.badge}</span>
-                        <span>·</span>
-                        <span className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-                          {role.salaryUpliftPct}
-                        </span>
-                      </div>
-                    </div>
-                    {isSelected && (
-                      <span className="w-2 h-2 rounded-full bg-[#E5322D] shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            </select>
           </div>
 
-          {/* Step 2: Seniority */}
-          <div className="space-y-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400 block">
-              {c.step2}
+          <div className="sm:col-span-5 space-y-1.5">
+            <span className="block text-xs font-medium text-stone-500 dark:text-stone-400">
+              {c.levelLabel}
             </span>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 h-11 rounded-lg border border-stone-300 dark:border-stone-700 bg-[#FAF9F6] dark:bg-[#10100F] p-0.5 text-xs">
               {(["junior", "mid", "senior"] as SeniorityLevel[]).map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
                   onClick={() => setSeniority(lvl)}
-                  className={`px-2.5 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
+                  className={`rounded-md font-medium transition-colors cursor-pointer ${
                     seniority === lvl
-                      ? "bg-[#1C1917] dark:bg-stone-100 text-white dark:text-[#1C1917] border-[#1C1917] dark:border-stone-100"
-                      : "bg-white dark:bg-[#181816] text-stone-600 dark:text-stone-300 border-stone-200/80 dark:border-stone-800 hover:border-stone-300"
+                      ? "bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413]"
+                      : "text-stone-600 dark:text-stone-400 hover:text-[#141413] dark:hover:text-white"
                   }`}
                 >
-                  {c.seniorityLabels[lvl]}
+                  {c.levels[lvl].split(" ")[0]}
                 </button>
               ))}
             </div>
           </div>
-
-          {/* Step 3: Interactive Real Weekly Tasks */}
-          <div className="space-y-2.5">
-            <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400 block">
-                {c.step3}
-              </span>
-              <p className="text-[11px] text-stone-400 dark:text-stone-500 mt-0.5">
-                {c.selectHint}
-              </p>
-            </div>
-            <div className="space-y-1.5">
-              {activeRole.tasks.map((task) => {
-                const checked = selectedTaskIds.includes(task.id);
-                const zoneDot =
-                  task.zone === "automate"
-                    ? "bg-[#E5322D]"
-                    : task.zone === "augment"
-                    ? "bg-amber-500"
-                    : "bg-emerald-500";
-                return (
-                  <button
-                    key={task.id}
-                    type="button"
-                    onClick={() => toggleTask(task.id)}
-                    className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-start gap-2.5 cursor-pointer ${
-                      checked
-                        ? "bg-white dark:bg-[#1E1D1B] border-stone-300 dark:border-stone-700"
-                        : "bg-transparent border-stone-200/60 dark:border-stone-800/60 opacity-60 hover:opacity-100"
-                    }`}
-                  >
-                    <span
-                      className={`mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
-                        checked
-                          ? "bg-[#1C1917] dark:bg-stone-100 border-[#1C1917] dark:border-stone-100 text-white dark:text-[#1C1917]"
-                          : "border-stone-300 dark:border-stone-700"
-                      }`}
-                    >
-                      {checked && <Check className="w-3 h-3 stroke-[3]" />}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-xs font-semibold text-[#1C1917] dark:text-stone-100 leading-snug block">
-                        {pickText(task.label, locale)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-mono text-stone-500 dark:text-stone-400 mt-1">
-                        <span className={`w-1.5 h-1.5 rounded-full ${zoneDot}`} />
-                        <span>{task.automationPct}% AI</span>
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
 
-        {/* RIGHT COLUMN: Live Visual X-Ray Result, Pivot Matrix & Shareable Card */}
-        <div className="lg:col-span-7 p-5 sm:p-7 space-y-6">
-          {/* Header & Score KPI Strip */}
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#E5322D]">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{pickText(activeRole.marketShiftBadge, locale)}</span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#1C1917] dark:text-white">
-                  {pickText(activeRole.title, locale)}
-                </h2>
-                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
-                  {pickText(activeRole.shortSummary, locale)}
-                </p>
-              </div>
-              <Link
-                href={`/berufe/${activeRole.slug}`}
-                className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#E5322D] inline-flex items-center gap-1 shrink-0"
-              >
-                <span>{c.fullReport}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            {/* 3 KPI Boxes */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-[#FAF9F5] dark:bg-[#141413] border border-stone-200/80 dark:border-stone-800">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                  {c.readinessLabel}
-                </span>
-                <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-3xl font-black font-mono tracking-tight text-[#1C1917] dark:text-white">
-                    {analysis.resilienceScore}
-                  </span>
-                  <span className="text-xs font-mono text-stone-400">/100</span>
-                </div>
-                <div className="mt-2 h-1.5 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${
-                      analysis.resilienceScore >= 65
-                        ? "bg-emerald-500"
-                        : analysis.resilienceScore >= 45
-                        ? "bg-amber-500"
-                        : "bg-[#E5322D]"
-                    }`}
-                    style={{ width: `${analysis.resilienceScore}%` }}
-                  />
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#FAF9F5] dark:bg-[#141413] border border-stone-200/80 dark:border-stone-800">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
-                  {c.automateLabel}
-                </span>
-                <div className="mt-1 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-black font-mono tracking-tight text-[#E5322D]">
-                    {analysis.automationExposure}%
-                  </span>
-                  <span className="text-[11px] text-stone-500">
-                    ({c.seniorityLabels[seniority].split(" ")[0]})
-                  </span>
-                </div>
-                <p className="mt-1.5 text-[11px] text-stone-500 dark:text-stone-400">
-                  {analysis.picked.length} gewählte Kernaufgaben
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/60">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-                  {c.salaryAi} ({activeRole.salaryUpliftPct})
-                </span>
-                <div className="mt-1 text-2xl font-black font-mono tracking-tight text-emerald-900 dark:text-emerald-300">
-                  {activeRole.dachSalaryAiReady}
-                </div>
-                <p className="mt-1.5 text-[11px] text-emerald-800/80 dark:text-emerald-400/80">
-                  {c.salaryNow}: <span className="font-mono font-bold">{activeRole.dachSalaryCurrent}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* 3-Zone Proportional Breakdown Bar */}
-            <div className="space-y-2">
-              <div className="h-3 rounded-full overflow-hidden flex bg-stone-100 dark:bg-stone-800">
-                {analysis.automateShare > 0 && (
-                  <div
-                    className="bg-[#E5322D] transition-all duration-300"
-                    style={{ width: `${analysis.automateShare}%` }}
-                  />
-                )}
-                {analysis.augmentShare > 0 && (
-                  <div
-                    className="bg-amber-500 transition-all duration-300"
-                    style={{ width: `${analysis.augmentShare}%` }}
-                  />
-                )}
-                {analysis.moatShare > 0 && (
-                  <div
-                    className="bg-emerald-600 transition-all duration-300"
-                    style={{ width: `${analysis.moatShare}%` }}
-                  />
-                )}
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-stone-600 dark:text-stone-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#E5322D]" />
-                  {c.automateLabel}: <strong className="font-mono">{analysis.automateShare}%</strong>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
-                  {c.augmentLabel}: <strong className="font-mono">{analysis.augmentShare}%</strong>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                  {c.moatLabel}: <strong className="font-mono">{analysis.moatShare}%</strong>
-                </span>
-              </div>
-            </div>
+        {/* Clean Task Checklist — zero visual clutter, zero spoilers */}
+        <div className="space-y-3">
+          <div>
+            <p className="text-sm font-medium text-[#141413] dark:text-white">
+              {c.tasksLabel}
+            </p>
+            <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+              {c.tasksHint}
+            </p>
           </div>
 
-          {/* Task-by-Task Breakdown */}
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-              {c.taskHeading}
-            </h3>
-            <div className="space-y-2">
-              {analysis.picked.map((task) => {
-                const badgeConfig =
-                  task.zone === "automate"
-                    ? {
-                        label: c.automateLabel,
-                        icon: Flame,
-                        cls: "bg-rose-50 dark:bg-rose-950/40 text-[#E5322D] border-rose-200/80 dark:border-rose-900/60",
-                      }
-                    : task.zone === "augment"
-                    ? {
-                        label: c.augmentLabel,
-                        icon: Zap,
-                        cls: "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-900/60",
-                      }
-                    : {
-                        label: c.moatLabel,
-                        icon: Shield,
-                        cls: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-900/60",
-                      };
-                const ZoneIcon = badgeConfig.icon;
-                return (
-                  <div
-                    key={task.id}
-                    className="p-3.5 rounded-2xl bg-[#FAF9F5]/80 dark:bg-[#141413] border border-stone-200/80 dark:border-stone-800 space-y-2"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs sm:text-sm font-bold text-[#1C1917] dark:text-stone-100">
-                        {pickText(task.label, locale)}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeConfig.cls}`}
-                      >
-                        <ZoneIcon className="w-3 h-3" />
-                        <span>
-                          {badgeConfig.label} · {task.automationPct}%
-                        </span>
-                      </span>
-                    </div>
-                    <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
-                      {pickText(task.tacticalMove, locale)}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      {task.aiTools.map((tool) => (
-                        <span
-                          key={tool}
-                          className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-[#1E1D1B] border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Career Pivot Paths */}
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span>{c.pivotHeading}</span>
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {activeRole.pivotPaths.map((pivot) => (
-                <div
-                  key={pivot.targetRole.de}
-                  className="p-4 rounded-2xl bg-white dark:bg-[#141413] border border-stone-200/90 dark:border-stone-800 space-y-2.5"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-xs sm:text-sm font-extrabold text-[#1C1917] dark:text-stone-100 leading-snug">
-                      {pickText(pivot.targetRole, locale)}
-                    </h4>
-                    <span className="px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-[10px] font-mono font-bold text-stone-700 dark:text-stone-300 shrink-0">
-                      {pivot.overlapPct}% {c.overlap}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                    <span className="text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
-                      <TrendingUp className="w-3 h-3" />
-                      {pivot.salaryDelta}
-                    </span>
-                    <span className="text-stone-400">·</span>
-                    <span className="text-stone-600 dark:text-stone-300">
-                      {pivot.riskDrop}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1 pt-1 border-t border-stone-100 dark:border-stone-800">
-                    {pivot.missingSkills.map((sk) => (
-                      <span
-                        key={sk}
-                        className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#FAF9F5] dark:bg-[#1E1D1B] text-stone-600 dark:text-stone-300 border border-stone-200/70 dark:border-stone-800"
-                      >
-                        + {sk}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Primary Conversion Action + Viral Share Strip */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#1C1917] dark:bg-[#0D0D0C] text-white space-y-4 border border-stone-800">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>90-Tage Skill-Graph · 6 Praxis-Missionen bereit</span>
-                </div>
-                <p className="text-xs sm:text-sm font-bold text-stone-100">
-                  Mach aus diesem Röntgen deinen konkreten 90-Tage-Plan inkl. Proof-of-Work &amp; wöchentlichem KI-Radar.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleLaunchHub}
-                className="px-5 py-3 rounded-xl bg-[#E5322D] hover:bg-[#D42A25] text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-all shadow-lg cursor-pointer"
-              >
-                <span>{c.launchHub}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="pt-3 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-stone-400 inline-flex items-center gap-1.5">
-                <Share2 className="w-3.5 h-3.5 text-stone-400" />
-                {c.shareTitle} ({analysis.resilienceScore}/100)
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={linkedInHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors"
-                >
-                  {c.shareLinkedIn}
-                </a>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
-                >
-                  <MessageCircle className="w-3 h-3" />
-                  <span>{c.shareWhatsApp}</span>
-                </a>
+          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+            {activeRole.tasks.map((task) => {
+              const checked = selectedTaskIds.includes(task.id);
+              return (
                 <button
+                  key={task.id}
                   type="button"
-                  onClick={handleCopyShare}
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  onClick={() => toggleTask(task.id)}
+                  className="w-full py-3.5 text-left flex items-start gap-3 group cursor-pointer"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-300">{c.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>{c.copyLink}</span>
-                    </>
-                  )}
+                  <span
+                    className={`mt-0.5 w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
+                      checked
+                        ? "bg-[#141413] dark:bg-stone-100 border-[#141413] dark:border-stone-100 text-white dark:text-[#141413]"
+                        : "border-stone-300 dark:border-stone-700 group-hover:border-stone-500"
+                    }`}
+                  >
+                    {checked && <Check className="w-3 h-3 stroke-[2.5]" />}
+                  </span>
+                  <span
+                    className={`text-sm leading-snug transition-colors ${
+                      checked
+                        ? "text-[#141413] dark:text-stone-100 font-medium"
+                        : "text-stone-400 dark:text-stone-500"
+                    }`}
+                  >
+                    {pickText(task.label, locale)}
+                  </span>
                 </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
+
+        {/* Single Clear Primary CTA */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <span className="text-xs text-stone-400 dark:text-stone-500">
+            {c.ctaNote}
+          </span>
+          <button
+            type="button"
+            onClick={() => setStep("result")}
+            className="px-6 py-3 rounded-lg bg-[#D92D20] hover:bg-[#B42318] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>{c.ctaAnalyze}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // STEP 2: Editorial Report Sheet (clean typography + hairline dividers)
+  return (
+    <div
+      id="check"
+      className="max-w-3xl mx-auto bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 rounded-xl p-6 sm:p-10 space-y-8"
+    >
+      {/* Top Action Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <button
+          type="button"
+          onClick={() => setStep("input")}
+          className="inline-flex items-center gap-1.5 text-stone-500 hover:text-[#141413] dark:hover:text-white font-medium transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{c.backToEdit}</span>
+        </button>
+
+        <div className="flex items-center gap-4 text-stone-500">
+          <a
+            href={linkedInHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#141413] dark:hover:text-white transition-colors"
+          >
+            {c.shareLinkedIn}
+          </a>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1 hover:text-[#141413] dark:hover:text-white transition-colors cursor-pointer"
+          >
+            {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? c.copied : c.copyResult}</span>
+          </button>
+          <Link
+            href={`/berufe/${activeRole.slug}`}
+            className="hover:text-[#141413] dark:hover:text-white transition-colors"
+          >
+            {c.fullReport} →
+          </Link>
+        </div>
+      </div>
+
+      {/* Report Header */}
+      <div className="space-y-2">
+        <p className="text-xs font-mono uppercase tracking-wider text-stone-400">
+          {activeRole.badge} · {c.levels[seniority]}
+        </p>
+        <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#141413] dark:text-white">
+          {pickText(activeRole.title, locale)}
+        </h2>
+        <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
+          {pickText(activeRole.shortSummary, locale)}
+        </p>
+      </div>
+
+      {/* 3-Column Hairline KPI Strip — zero nested boxes */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800 py-5">
+        <div className="pb-4 sm:pb-0 sm:pr-6">
+          <span className="text-xs text-stone-500 block">{c.resilience}</span>
+          <div className="mt-1 font-mono text-3xl font-semibold text-[#141413] dark:text-white">
+            {analysis.resilienceScore}
+            <span className="text-sm text-stone-400 font-normal">/100</span>
+          </div>
+        </div>
+
+        <div className="py-4 sm:py-0 sm:px-6">
+          <span className="text-xs text-stone-500 block">{c.automatable}</span>
+          <div className="mt-1 font-mono text-3xl font-semibold text-[#D92D20]">
+            {analysis.automationExposure}%
+          </div>
+        </div>
+
+        <div className="pt-4 sm:pt-0 sm:pl-6">
+          <span className="text-xs text-stone-500 block">
+            {c.salaryAi} ({activeRole.salaryUpliftPct})
+          </span>
+          <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-[#141413] dark:text-white">
+            {activeRole.dachSalaryAiReady}
+          </div>
+          <span className="text-[11px] font-mono text-stone-400">
+            {c.salaryToday}: {activeRole.dachSalaryCurrent}
+          </span>
+        </div>
+      </div>
+
+      {/* Minimal 4px Proportional Bar */}
+      <div className="space-y-2.5">
+        <div className="h-1.5 w-full bg-stone-100 dark:bg-stone-800 overflow-hidden flex rounded-full">
+          {analysis.automateShare > 0 && (
+            <div
+              className="bg-[#D92D20]"
+              style={{ width: `${analysis.automateShare}%` }}
+            />
+          )}
+          {analysis.augmentShare > 0 && (
+            <div
+              className="bg-stone-400 dark:bg-stone-500"
+              style={{ width: `${analysis.augmentShare}%` }}
+            />
+          )}
+          {analysis.moatShare > 0 && (
+            <div
+              className="bg-[#141413] dark:bg-stone-100"
+              style={{ width: `${analysis.moatShare}%` }}
+            />
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs font-mono text-stone-500">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#D92D20]" />
+            {c.zoneAutomate} {analysis.automateShare}%
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-stone-400 dark:bg-stone-500" />
+            {c.zoneAugment} {analysis.augmentShare}%
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#141413] dark:bg-stone-100" />
+            {c.zoneMoat} {analysis.moatShare}%
+          </span>
+        </div>
+      </div>
+
+      {/* Clean Tabular Task Breakdown */}
+      <div className="space-y-3">
+        <h3 className="text-xs font-mono uppercase tracking-wider text-stone-400">
+          {c.tasksResultHeading}
+        </h3>
+        <div className="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800">
+          {analysis.picked.map((task) => {
+            const zoneLabel =
+              task.zone === "automate"
+                ? c.zoneAutomate
+                : task.zone === "augment"
+                ? c.zoneAugment
+                : c.zoneMoat;
+            const zoneColor =
+              task.zone === "automate"
+                ? "text-[#D92D20]"
+                : task.zone === "augment"
+                ? "text-stone-600 dark:text-stone-300"
+                : "text-[#141413] dark:text-white";
+            return (
+              <div
+                key={task.id}
+                className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-start"
+              >
+                <div className="sm:col-span-8 space-y-1">
+                  <p className="text-sm font-medium text-[#141413] dark:text-white">
+                    {pickText(task.label, locale)}
+                  </p>
+                  <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+                    {pickText(task.tacticalMove, locale)}
+                  </p>
+                </div>
+                <div className="sm:col-span-4 sm:text-right space-y-1">
+                  <span className={`text-xs font-mono font-medium block ${zoneColor}`}>
+                    {zoneLabel} · {task.automationPct}%
+                  </span>
+                  <span className="text-[11px] font-mono text-stone-400 block">
+                    {task.aiTools.join(" · ")}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Clean Career Pivot Rows */}
+      <div className="space-y-3">
+        <h3 className="text-xs font-mono uppercase tracking-wider text-stone-400">
+          {c.pivotsHeading}
+        </h3>
+        <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+          {activeRole.pivotPaths.map((pivot) => (
+            <div
+              key={pivot.targetRole.de}
+              className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <div className="space-y-0.5">
+                <p className="text-sm font-medium text-[#141413] dark:text-white">
+                  {pickText(pivot.targetRole, locale)}
+                </p>
+                <p className="text-xs font-mono text-stone-400">
+                  {pivot.missingSkills.join(" · ")}
+                </p>
+              </div>
+              <div className="sm:text-right font-mono text-xs shrink-0 space-y-0.5">
+                <span className="block font-semibold text-[#141413] dark:text-white">
+                  {pivot.salaryDelta}
+                </span>
+                <span className="block text-stone-400">
+                  {pivot.overlapPct}% Match · {pivot.riskDrop}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Quiet Editorial Next Step */}
+      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p className="text-xs text-stone-500 dark:text-stone-400 max-w-md">
+          {c.hubHint}
+        </p>
+        <button
+          type="button"
+          onClick={handleLaunchHub}
+          className="px-6 py-3 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer"
+        >
+          <span>{c.launchHub}</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );

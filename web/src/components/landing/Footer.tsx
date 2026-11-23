@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, GraduationCap, Calculator, Zap } from "lucide-react";
 import { Translations } from "@/locales";
 
 interface FooterProps {
@@ -13,32 +11,24 @@ interface FooterProps {
 
 export function Footer({ t, onOpenLegal }: FooterProps) {
   return (
-    <footer className="bg-[#FAF9F5] dark:bg-[#121211] px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-xs text-stone-500 dark:text-stone-400 font-sans transition-colors w-full max-w-[100vw] overflow-x-hidden">
-      <div className="max-w-7xl mx-auto space-y-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-stone-200/80 dark:border-stone-800/80">
-          {/* Col 1: Brand & Mission (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-[#181816] flex items-center justify-center shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt="KarriereBuch Logo"
-                  width={32}
-                  height={32}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span className="font-black text-base text-[#1C1917] dark:text-stone-100">
-                Karriere<span className="text-[#E5322D]">Buch</span>
-              </span>
-            </div>
-            <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-              {t.footer.desc}
+    <footer className="bg-[#FAF9F6] dark:bg-[#10100F] border-t border-stone-200 dark:border-stone-800 px-4 sm:px-6 py-12 text-xs text-stone-500 dark:text-stone-400 font-sans">
+      <div className="max-w-5xl mx-auto space-y-10">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8">
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-4 space-y-2.5">
+            <Link
+              href="/"
+              className="text-sm font-semibold tracking-tight text-[#141413] dark:text-[#F2F1ED] inline-block"
+            >
+              Karriere<span className="text-[#D92D20]">Buch</span>
+            </Link>
+            <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed max-w-xs">
+              Karriere-Navigation für das KI-Zeitalter — Aufgaben-Röntgen, 90-Tage-Pläne und DACH-Gehaltsbenchmarks.
             </p>
             <div className="pt-1 flex items-center gap-4 text-xs">
               <Link
                 href="/about"
-                className="font-semibold text-[#1C1917] dark:text-stone-200 hover:text-[#E5322D] transition-colors"
+                className="text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white transition-colors"
               >
                 {t.nav.about}
               </Link>
@@ -46,262 +36,112 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
                 href="https://kaganbagdemir.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#E5322D] transition-colors inline-flex items-center gap-1 font-semibold text-[#1C1917] dark:text-stone-200"
+                className="text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white transition-colors"
               >
-                <span>kaganbagdemir.de</span>
-                <ExternalLink className="w-3 h-3" />
+                kaganbagdemir.de ↗
               </a>
             </div>
           </div>
 
-          {/* Col 2: AI-Era Career Hub & Top 2026 Role Reports (3 cols) */}
-          <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span>AI Career OS &amp; Berufe 2026</span>
-            </h4>
-            <ul className="space-y-2 text-xs">
+          {/* Hub */}
+          <div className="col-span-1 md:col-span-3 space-y-2.5">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-stone-400">
+              Karriere-Hub
+            </p>
+            <ul className="space-y-2">
               <li>
-                <Link
-                  href="/#xray"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-[#1C1917] dark:text-stone-200"
-                >
-                  30-Sekunden AI-Job-Röntgen
+                <Link href="/#check" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  Aufgaben-Check
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/hub"
-                  className="hover:text-[#E5322D] transition-colors font-semibold text-[#1C1917] dark:text-stone-200"
-                >
-                  Persönlicher Karriere-Hub (90-Tage-Plan)
+                <Link href="/hub" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  90-Tage-Hub
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/berufe/software-engineer"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  Software Engineer im KI-Zeitalter
+                <Link href="/berufe" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  16 Berufe-Reports 2026
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/berufe/maschinenbau-ingenieur"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  Maschinenbau &amp; R&amp;D im KI-Zeitalter
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/berufe/data-controlling"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  Data Analyst &amp; Controlling 2026
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/berufe/accounting-tax"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  Steuerberatung &amp; Accounting 2026
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/berufe"
-                  className="font-bold text-[#E5322D] hover:underline"
-                >
-                  Alle Berufe-Reports 2026 ansehen →
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/studiengaenge"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  700 Verifizierte DACH-Studiengänge
+                <Link href="/gehaltsrechner" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  IG Metall &amp; DACH Gehalt
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Free Student Tools (3 cols) */}
-          <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
-              <Calculator className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span>Kostenlose Studientools</span>
-            </h4>
-            <ul className="space-y-2 text-xs">
+          {/* Studium */}
+          <div className="col-span-1 md:col-span-3 space-y-2.5">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-stone-400">
+              Studium &amp; Rechner
+            </p>
+            <ul className="space-y-2">
               <li>
-                <Link
-                  href="/rechner"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  ECTS- &amp; Notendurchschnitt-Rechner
+                <Link href="/studiengaenge" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  700 Studiengänge
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/abschlussnoten-rechner"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  Wunschnote &amp; Abschlussnoten-Simulator
+                <Link href="/hochschulen" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  125 Hochschulen
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/notenumrechner"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  Auslandsnoten-Rechner (Bayerische Formel)
+                <Link href="/bafoeg-check" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  BAföG &amp; 20h Check
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/bafoeg-check"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  BAföG-Check, Werkstudent (20h) &amp; KVdS
+                <Link href="/notenumrechner" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  Bayerische Formel
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/gehaltsrechner"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
-                >
-                  IG Metall &amp; DACH Einstiegsgehalt-Rechner
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/vergleich"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  Studiengangs- &amp; Hochschul-Vergleich
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/master-check"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  Master-Zulassungs- &amp; 300-ECTS-Rechner
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/vorlagen"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  Prüfungsamt- &amp; Thesis-Vorlagen (Muster)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/lexikon"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  Studien- &amp; Prüfungsordnungs-Lexikon (50 Begriffe)
+                <Link href="/vorlagen" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  Prüfungsamt-Vorlagen
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: DACH Hochschulen (3 cols) */}
-          <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
-              <GraduationCap className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span>DACH Hochschulen</span>
-            </h4>
-            <ul className="space-y-1.5 text-xs">
+          {/* Rechtliches */}
+          <div className="col-span-2 md:col-span-2 space-y-2.5">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-stone-400">
+              Rechtliches
+            </p>
+            <ul className="space-y-2">
               <li>
-                <Link
-                  href="/hochschulen/tu-dortmund-maschinenbau"
-                  className="hover:text-[#E5322D] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal("impressum")}
+                  className="hover:text-[#141413] dark:hover:text-white transition-colors cursor-pointer"
                 >
-                  TU Dortmund • Maschinenbau &amp; Info
-                </Link>
+                  {t.nav.impressum}
+                </button>
               </li>
               <li>
-                <Link
-                  href="/hochschulen/rwth-aachen-maschinenbau"
-                  className="hover:text-[#E5322D] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal("datenschutz")}
+                  className="hover:text-[#141413] dark:hover:text-white transition-colors cursor-pointer"
                 >
-                  RWTH Aachen • Maschinenbau &amp; Wing
-                </Link>
+                  {t.nav.datenschutz}
+                </button>
               </li>
               <li>
-                <Link
-                  href="/hochschulen/tu-muenchen-informatik"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  TU München (TUM) • Informatik &amp; GOP
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/hochschulen/kit-karlsruhe-maschinenbau"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  KIT Karlsruhe • Maschinenbau
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/hochschulen/fh-dortmund-wirtschaftsinformatik"
-                  className="hover:text-[#E5322D] transition-colors"
-                >
-                  FH Dortmund • Wirtschaftsinformatik
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/hochschulen"
-                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1"
-                >
-                  <span>Alle 125 Hochschulen</span>
-                  <span>→</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/studiengaenge"
-                  className="font-bold text-[#E5322D] hover:underline flex items-center justify-between pt-1 border-t border-stone-200/80 dark:border-stone-800"
-                >
-                  <span>700 Studiengänge (A–Z)</span>
-                  <span>→</span>
+                <Link href="/lexikon" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  Lexikon
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Legal & Copyright Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs">
-            <button
-              onClick={() => onOpenLegal("impressum")}
-              className="hover:text-[#1C1917] dark:hover:text-white transition-colors cursor-pointer font-semibold"
-            >
-              {t.nav.impressum}
-            </button>
-            <button
-              onClick={() => onOpenLegal("datenschutz")}
-              className="hover:text-[#1C1917] dark:hover:text-white transition-colors cursor-pointer font-semibold"
-            >
-              {t.nav.datenschutz}
-            </button>
-            <span className="text-stone-400 dark:text-stone-500">
-              100% Kostenlos • Keine Werbung • Kein Datenverkauf
-            </span>
-          </div>
-
-          <div className="text-center sm:text-right text-[11px] text-stone-400 dark:text-stone-500">
-            © {new Date().getFullYear()} KarriereBuch • {t.footer.developedBy}
-          </div>
+        <div className="pt-6 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-400">
+          <span>© {new Date().getFullYear()} KarriereBuch · {t.footer.developedBy}</span>
+          <span className="font-mono">Keine Werbung · Kein Datenverkauf</span>
         </div>
       </div>
     </footer>
