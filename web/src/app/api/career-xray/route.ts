@@ -12,6 +12,7 @@ import {
   type TaskZone,
 } from "@/data/ai_career_roles";
 import { recordFunnelEvent } from "@/lib/hubAnalytics";
+import { generateGeminiText } from "@/lib/geminiClient";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -456,72 +457,46 @@ Antworte exakt in diesem JSON-Format (alle LocalizedText-Felder mit "de", "en" u
     });
   }
 
-  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
-  for (const model of models) {
-    try {
-      const generationConfig: Record<string, unknown> = {
-        temperature: 0.2,
-        responseMimeType: "application/json",
-      };
-      if (model.includes("2.5")) {
-        generationConfig.thinkingConfig = { thinkingBudget: 0 };
-      }
+  const res = await generateGeminiText({
+    apiKey,
+    parts,
+    jsonMode: true,
+    temperature: 0.2,
+    timeoutMs: 32000,
+  });
 
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts }],
-            generationConfig,
-          }),
-          signal: AbortSignal.timeout(38000),
-        },
-      );
-
-      if (!res.ok) continue;
-      const data = (await res.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-        }>;
-      };
-      const rawText = data.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text || "")
-        .join("")
-        .trim();
-      if (!rawText) continue;
-
-      const cleaned = rawText
-        .replace(/^```json\s*/i, "")
-        .replace(/```$/i, "")
-        .trim();
-      const parsed = JSON.parse(cleaned) as Record<string, unknown>;
-      const benchmarkSlug =
-        typeof parsed.matchedBenchmarkSlug === "string"
-          ? parsed.matchedBenchmarkSlug.trim()
-          : "";
-      const benchmark =
-        getAiRoleBySlug(benchmarkSlug) ||
-        pickBestBenchmarkRole(
-          `${params.text} ${JSON.stringify(parsed.title || "")}`,
-        );
-      const hash = crypto
-        .createHash("sha1")
-        .update(`${benchmark.slug}:${params.seniority}:${Date.now()}`)
-        .digest("hex")
-        .slice(0, 8);
-
-      return {
-        role: sanitizeRoleFromGemini(parsed, benchmark, hash),
-        modelUsed: model,
-      };
-    } catch {
-      continue;
-    }
+  if (!res.ok || !res.text || !res.model) {
+    return null;
   }
 
-  return null;
+  try {
+    const cleaned = res.text
+      .replace(/^```json\s*/i, "")
+      .replace(/```$/i, "")
+      .trim();
+    const parsed = JSON.parse(cleaned) as Record<string, unknown>;
+    const benchmarkSlug =
+      typeof parsed.matchedBenchmarkSlug === "string"
+        ? parsed.matchedBenchmarkSlug.trim()
+        : "";
+    const benchmark =
+      getAiRoleBySlug(benchmarkSlug) ||
+      pickBestBenchmarkRole(
+        `${params.text} ${JSON.stringify(parsed.title || "")}`,
+      );
+    const hash = crypto
+      .createHash("sha1")
+      .update(`${benchmark.slug}:${params.seniority}:${Date.now()}`)
+      .digest("hex")
+      .slice(0, 8);
+
+    return {
+      role: sanitizeRoleFromGemini(parsed, benchmark, hash),
+      modelUsed: res.model,
+    };
+  } catch {
+    return null;
+  }
 }
 
 const ERRORS: Record<

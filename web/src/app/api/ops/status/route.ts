@@ -2,6 +2,11 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
 import { getFunnelSnapshot, pingKv } from "@/lib/hubAnalytics";
+import {
+  discoverActiveFlashModels,
+  generateGeminiText,
+  type GeminiAttempt,
+} from "@/lib/geminiClient";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export const runtime = "nodejs";
@@ -17,7 +22,8 @@ function safeSecretEqual(a: string, b: string): boolean {
 async function probeGemini(): Promise<{
   ok: boolean;
   model: string | null;
-  statusCode: number | null;
+  discoveredFlashModels: string[];
+  attempts: GeminiAttempt[];
   note: string;
 }> {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -25,59 +31,41 @@ async function probeGemini(): Promise<{
     return {
       ok: false,
       model: null,
-      statusCode: null,
+      discoveredFlashModels: [],
+      attempts: [],
       note: "GEMINI_API_KEY is not configured in environment.",
     };
   }
 
-  const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
-  let lastStatus: number | null = null;
-  let lastNote = "No response from Gemini API.";
+  const [discoveredFlashModels, genResult] = await Promise.all([
+    discoverActiveFlashModels(apiKey),
+    generateGeminiText({
+      apiKey,
+      parts: [{ text: "Reply OK." }],
+      jsonMode: false,
+      temperature: 0,
+      maxOutputTokens: 16,
+      timeoutMs: 10000,
+    }),
+  ]);
 
-  for (const model of models) {
-    try {
-      const generationConfig: Record<string, unknown> = {
-        temperature: 0,
-        maxOutputTokens: 16,
-      };
-      if (model.includes("2.5")) {
-        generationConfig.thinkingConfig = { thinkingBudget: 0 };
-      }
-
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: "Reply OK." }] }],
-            generationConfig,
-          }),
-          signal: AbortSignal.timeout(10000),
-          cache: "no-store",
-        },
-      );
-
-      lastStatus = res.status;
-      if (res.ok) {
-        return {
-          ok: true,
-          model,
-          statusCode: res.status,
-          note: "Gemini live generation succeeded.",
-        };
-      }
-      lastNote = `HTTP ${res.status} from ${model}`;
-    } catch (err) {
-      lastNote = err instanceof Error ? err.message : "Gemini request timed out";
-    }
+  if (genResult.ok && genResult.model) {
+    return {
+      ok: true,
+      model: genResult.model,
+      discoveredFlashModels,
+      attempts: genResult.attempts,
+      note: "Gemini live generation succeeded.",
+    };
   }
 
+  const lastAttempt = genResult.attempts[genResult.attempts.length - 1];
   return {
     ok: false,
-    model: models[0],
-    statusCode: lastStatus,
-    note: lastNote,
+    model: lastAttempt?.model || null,
+    discoveredFlashModels,
+    attempts: genResult.attempts,
+    note: lastAttempt?.errorSnippet || "All candidate Flash models failed.",
   };
 }
 
