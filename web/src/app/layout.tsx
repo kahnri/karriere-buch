@@ -6,11 +6,11 @@ import { ThemeProvider } from "@/context/ThemeContext";
 export const metadata: Metadata = {
   metadataBase: new URL("https://karrierebuch.app"),
   title: {
-    default: "KarriereBuch - Offizieller Bologna & ECTS Studienplan- & Modulhandbuch-Navigator",
+    default: "KarriereBuch — Career OS für das KI-Zeitalter | AI-Job-Röntgen & 90-Tage Skill-Hub",
     template: "%s | KarriereBuch",
   },
   description:
-    "KarriereBuch (karrierebuch.app) bietet 700 verifizierte Studiengänge an 125 DACH-Hochschulen, den KI-PDF-Modulhandbuch-Scanner, Voraussetzungsgraphen sowie kostenlose Rechner (Bayerische Formel, Wunschnote, BAföG-Check, Master-Check & Uni-Vergleich).",
+    "Steuere deine Karriere aktiv im KI-Zeitalter: 30-Sekunden Aufgaben-Röntgen (Automatisierung vs. 10x-Hebel vs. Human Moat), interaktive 90-Tage Skill-Roadmaps, rauschfreier Wochen-Radar & DACH-Gehaltshebel.",
   keywords: [
     "Karrierebuch",
     "KarriereBuch",
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
     locale: "de_DE",
     alternateLocale: ["tr_TR", "en_US"],
     url: "https://karrierebuch.app",
-    title: "KarriereBuch - Offizieller Bologna & ECTS Studienplan- & Modulhandbuch-Navigator",
+    title: "KarriereBuch — Career OS für das KI-Zeitalter | AI-Job-Röntgen & Skill-Hub",
     description:
-      "700 verifizierte Studiengänge an 125 DACH-Hochschulen, KI-PDF-Modulhandbuch-Scanner, Voraussetzungsgraph sowie kostenlose Rechner für Auslandsnoten, Wunschnote, BAföG & Master-Check.",
+      "30-Sekunden Aufgaben-Röntgen (Automatisierung vs. 10x-Hebel vs. Human Moat), 90-Tage Skill-Roadmaps, wöchentlicher KI-Radar & DACH-Gehaltshebel.",
     siteName: "KarriereBuch",
     images: [
       {

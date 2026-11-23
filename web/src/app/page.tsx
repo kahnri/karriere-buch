@@ -11,15 +11,10 @@ import {
 import { CurriculumDataset, CareerTarget, Module, PlannedModule } from "@/types/curriculum";
 import { SavedStudyPlan } from "@/types/auth";
 import { Locale, translations } from "@/locales";
-import { Navbar } from "@/components/landing/Navbar";
-import { HeroSection } from "@/components/landing/HeroSection";
 import { AnalysisLoadingModal } from "@/components/landing/AnalysisLoadingModal";
-import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
-import { FeaturesSection } from "@/components/landing/FeaturesSection";
-import { FounderStorySection } from "@/components/landing/FounderStorySection";
-import { FAQSection } from "@/components/landing/FAQSection";
 import { Footer } from "@/components/landing/Footer";
 import { LegalModal } from "@/components/landing/LegalModal";
+import { CareerHubLanding } from "@/components/career-hub/CareerHubLanding";
 
 import { Header } from "@/components/Header";
 import { CurriculumGraph } from "@/components/CurriculumGraph";
@@ -1120,42 +1115,13 @@ function MainApp() {
     );
   }
 
-  // Landing Page View
+  // Landing Page View — New AI-Era Career Hub Prototype
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FAF9F5] dark:bg-[#121211] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
-      {/* Clean Student Navbar */}
-      <Navbar
-        currentLocale={locale}
-        onLocaleChange={setLocale}
-        t={t}
-        onOpenWorkspace={() => setViewMode("workspace")}
-        onOpenLegal={setLegalModalType}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
-        onOpenSavedPlans={() => setIsSavedPlansModalOpen(true)}
-      />
-
-      {/* Hero Section: Instant Pre-Verified Programs + Custom PDF Import */}
-      <HeroSection
-        t={t}
+      <CareerHubLanding
         locale={locale}
-        verifiedPrograms={VERIFIED_PROGRAMS}
-        onSelectVerifiedProgram={handleSelectVerifiedProgram}
-        onUploadFile={(file) => handleUploadCustomFile(file)}
-      />
-
-      {/* How it Works */}
-      <HowItWorksSection t={t} />
-
-      {/* Features Showcase */}
-      <FeaturesSection t={t} />
-
-      {/* Founder Story & Authentic Student Mission */}
-      <FounderStorySection t={t} />
-
-      {/* FAQ & Free Student Calculators (Zero Fake Forum, Zero Pricing) */}
-      <FAQSection
-        t={t}
-        onTryDemo={() => handleSelectVerifiedProgram("tu-dortmund-mb-msc")}
+        onLocaleChange={setLocale}
+        onOpenStudyPlanner={() => setViewMode("workspace")}
       />
 
       {/* Footer */}

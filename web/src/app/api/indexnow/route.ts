@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
+import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,6 +15,8 @@ const BASE_URL = `https://${INDEXNOW_HOST}`;
 function collectAllCanonicalUrls(): string[] {
   const staticPaths = [
     "/",
+    "/hub",
+    "/berufe",
     "/studiengaenge",
     "/hochschulen",
     "/rechner",
@@ -34,6 +37,9 @@ function collectAllCanonicalUrls(): string[] {
     staticPaths.map((p) => (p === "/" ? BASE_URL : `${BASE_URL}${p}`))
   );
 
+  for (const role of ALL_AI_CAREER_ROLES) {
+    urls.add(`${BASE_URL}/berufe/${role.slug}`);
+  }
   for (const prog of VERIFIED_PROGRAMS) {
     urls.add(`${BASE_URL}/studiengaenge/${prog.slug}`);
   }

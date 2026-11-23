@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
 import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
+import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://karrierebuch.app";
@@ -20,6 +21,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
           en: `${baseUrl}/?lang=en`,
         },
       },
+    },
+    {
+      url: `${baseUrl}/hub`,
+      lastModified: currentDate,
+      changeFrequency: "daily",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/berufe`,
+      lastModified: currentDate,
+      changeFrequency: "daily",
+      priority: 0.98,
     },
     {
       url: `${baseUrl}/rechner`,
@@ -107,6 +120,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const aiRoleRoutes: MetadataRoute.Sitemap = ALL_AI_CAREER_ROLES.map((role) => ({
+    url: `${baseUrl}/berufe/${role.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly",
+    priority: 0.95,
+  }));
+
   const programRoutes: MetadataRoute.Sitemap = VERIFIED_PROGRAMS.map((prog) => ({
     url: `${baseUrl}/studiengaenge/${prog.slug}`,
     lastModified: currentDate,
@@ -130,6 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...aiRoleRoutes,
     ...programRoutes,
     ...universityRoutes,
     ...lexikonRoutes,

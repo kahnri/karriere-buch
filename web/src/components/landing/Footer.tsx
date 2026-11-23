@@ -54,75 +54,75 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
             </div>
           </div>
 
-          {/* Col 2: Instant Verified Curricula (3 cols) */}
+          {/* Col 2: AI-Era Career Hub & Top 2026 Role Reports (3 cols) */}
           <div className="lg:col-span-3 space-y-2.5">
             <h4 className="font-bold text-xs uppercase tracking-wider text-[#1C1917] dark:text-stone-200 flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-[#E5322D]" />
-              <span>Direktstart: Studiengänge</span>
+              <span>AI Career OS &amp; Berufe 2026</span>
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link
-                  href="/?program=tu-dortmund-mb-msc"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
+                  href="/#xray"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-[#1C1917] dark:text-stone-200"
                 >
-                  TU Dortmund • M.Sc. Maschinenbau
+                  30-Sekunden AI-Job-Röntgen
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/?program=tu-dortmund-inf-bsc"
-                  className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
+                  href="/hub"
+                  className="hover:text-[#E5322D] transition-colors font-semibold text-[#1C1917] dark:text-stone-200"
                 >
-                  TU Dortmund • B.Sc. Informatik
+                  Persönlicher Karriere-Hub (90-Tage-Plan)
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/?program=tum-inf-bsc"
+                  href="/berufe/software-engineer"
                   className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  TU München (TUM) • B.Sc. Informatik
+                  Software Engineer im KI-Zeitalter
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/?program=rwth-wing-bsc"
+                  href="/berufe/maschinenbau-ingenieur"
                   className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  RWTH Aachen • B.Sc. Wing (MB)
+                  Maschinenbau &amp; R&amp;D im KI-Zeitalter
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/?program=eth-inf-bsc"
+                  href="/berufe/data-controlling"
                   className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  ETH Zürich • B.Sc. Informatik
+                  Data Analyst &amp; Controlling 2026
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/?program=stg-fahrzeug-bsc"
+                  href="/berufe/accounting-tax"
                   className="hover:text-[#E5322D] transition-colors font-medium text-stone-700 dark:text-stone-300"
                 >
-                  Uni Stuttgart • B.Sc. Fahrzeugtechnik
+                  Steuerberatung &amp; Accounting 2026
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/berufe"
+                  className="font-bold text-[#E5322D] hover:underline"
+                >
+                  Alle Berufe-Reports 2026 ansehen →
                 </Link>
               </li>
               <li>
                 <Link
                   href="/studiengaenge"
-                  className="font-bold text-[#E5322D] hover:underline"
-                >
-                  Alle 700 Studiengänge ansehen →
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#eigenes-pdf"
                   className="hover:text-[#E5322D] transition-colors"
                 >
-                  Eigenes Modulhandbuch (PDF) importieren
+                  700 Verifizierte DACH-Studiengänge
                 </Link>
               </li>
             </ul>
