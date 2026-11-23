@@ -3,9 +3,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Check, Copy, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, Eye, Globe, Loader2, RotateCcw } from "lucide-react";
 import {
   ALL_AI_CAREER_ROLES,
+  AiCareerRole,
   HubLocale,
   SkillNode,
   pickText,
@@ -58,14 +59,28 @@ const COPY: Record<
     radarMark: string;
     digestHeading: string;
     digestBody: string;
-    digestBtn: string;
-    digestSaved: string;
-    nameLabel: string;
-    headlineLabel: string;
     copyLinkedIn: string;
     copied: string;
     emptyPortfolio: string;
     artifactsHeading: string;
+    digestBtn: string;
+    digestSubscribing: string;
+    digestSaved: string;
+    digestSentNote: string;
+    digestReadyNote: string;
+    digestPreviewToggle: string;
+    digestPreviewHide: string;
+    digestChangeEmail: string;
+    nameLabel: string;
+    headlineLabel: string;
+    handleLabel: string;
+    proofLinkPlaceholder: string;
+    publishBtn: string;
+    publishingBtn: string;
+    publishedReady: string;
+    openPublicProfile: string;
+    copyPublicUrl: string;
+    customSwitchHint: string;
   }
 > = {
   de: {
@@ -92,9 +107,16 @@ const COPY: Record<
     radarMark: "Abhaken",
     digestHeading: "Montags-Radar per E-Mail",
     digestBody:
-      "Ein 3-Minuten-Briefing pro Woche exklusiv für diese Rolle. Prototyp-Vormerkung.",
-    digestBtn: "Vormerken",
-    digestSaved: "Vorgemerkt für diese Rolle.",
+      "Ein ruhiges 3-Minuten-Briefing pro Woche exklusiv für diese Rolle (DSGVO-Abmeldung mit 1 Klick).",
+    digestBtn: "Aktivieren",
+    digestSubscribing: "Wird aktiviert...",
+    digestSaved: "Aktiv für diese Rolle",
+    digestSentNote: "Erstes Briefing wurde soeben versendet.",
+    digestReadyNote:
+      "Vorgemerkt & Briefing-Vorschau bereit (Live-Versand aktiv sobald Mail-Provider hinterlegt).",
+    digestPreviewToggle: "Briefing-Vorschau",
+    digestPreviewHide: "Vorschau schließen",
+    digestChangeEmail: "Adresse ändern",
     nameLabel: "Name",
     headlineLabel: "Rolle / Positionierung",
     copyLinkedIn: "LinkedIn-Update kopieren",
@@ -102,6 +124,14 @@ const COPY: Record<
     emptyPortfolio:
       "Schließe im 90-Tage-Plan mindestens eine Mission ab, um dein erstes Ergebnis hier anzuzeigen.",
     artifactsHeading: "Abgeschlossene Nachweise",
+    handleLabel: "Profil-Handle (/u/...)",
+    proofLinkPlaceholder: "Optionaler Nachweis-Link (https://github.com/... oder Demo)",
+    publishBtn: "Öffentliches Profil veröffentlichen",
+    publishingBtn: "Veröffentliche...",
+    publishedReady: "Profil live abrufbar",
+    openPublicProfile: "Öffentliche Seite ansehen",
+    copyPublicUrl: "Profil-Link kopieren",
+    customSwitchHint: "Eigene KI-Analyse aktiv",
   },
   en: {
     tabs: {
@@ -127,9 +157,16 @@ const COPY: Record<
     radarMark: "Mark done",
     digestHeading: "Monday Radar via Email",
     digestBody:
-      "One 3-minute briefing per week filtered strictly to this role.",
-    digestBtn: "Reserve",
-    digestSaved: "Reserved for this role.",
+      "One calm 3-minute briefing per week filtered strictly to this role (1-click unsubscribe).",
+    digestBtn: "Subscribe",
+    digestSubscribing: "Subscribing...",
+    digestSaved: "Active for this role",
+    digestSentNote: "First welcome briefing has just been sent.",
+    digestReadyNote:
+      "Saved & briefing preview ready (live delivery runs once Resend API key is configured).",
+    digestPreviewToggle: "Briefing preview",
+    digestPreviewHide: "Close preview",
+    digestChangeEmail: "Change email",
     nameLabel: "Name",
     headlineLabel: "Role / Positioning",
     copyLinkedIn: "Copy LinkedIn update",
@@ -137,6 +174,14 @@ const COPY: Record<
     emptyPortfolio:
       "Complete at least one mission in the 90-Day Plan to display your first artifact here.",
     artifactsHeading: "Verified Artifacts",
+    handleLabel: "Profile handle (/u/...)",
+    proofLinkPlaceholder: "Optional proof URL (https://github.com/... or live demo)",
+    publishBtn: "Publish public profile",
+    publishingBtn: "Publishing...",
+    publishedReady: "Public profile live",
+    openPublicProfile: "View public page",
+    copyPublicUrl: "Copy profile link",
+    customSwitchHint: "Custom AI X-Ray active",
   },
   tr: {
     tabs: {
@@ -162,9 +207,16 @@ const COPY: Record<
     radarMark: "İşaretle",
     digestHeading: "Pazartesi E-posta Radarı",
     digestBody:
-      "Haftada 1 kez, 3 dakikalık ve sadece bu mesleğe özel özet.",
-    digestBtn: "Kaydet",
-    digestSaved: "Bu meslek için kaydedildi.",
+      "Haftada 1 kez, sadece bu mesleğe özel 3 dakikalık sakin özet (tek tıkla abonelik iptali).",
+    digestBtn: "Aktifleştir",
+    digestSubscribing: "Kaydediliyor...",
+    digestSaved: "Bu meslek için aktif",
+    digestSentNote: "İlk brifing e-postası gönderildi.",
+    digestReadyNote:
+      "Kaydedildi ve bülten önizlemesi hazır (canlı gönderim mail sağlayıcı eklendiğinde çalışır).",
+    digestPreviewToggle: "Bülten önizlemesi",
+    digestPreviewHide: "Önizlemeyi kapat",
+    digestChangeEmail: "Adresi değiştir",
     nameLabel: "Ad Soyad",
     headlineLabel: "Rol / Konumlandırma",
     copyLinkedIn: "LinkedIn metnini kopyala",
@@ -172,6 +224,14 @@ const COPY: Record<
     emptyPortfolio:
       "İlk somut çıktını burada görmek için 90 Günlük Plan'da en az 1 görevi tamamla.",
     artifactsHeading: "Tamamlanan Kanıtlar",
+    handleLabel: "Profil adresi (/u/...)",
+    proofLinkPlaceholder: "İsteğe bağlı kanıt linki (https://github.com/... veya demo)",
+    publishBtn: "Açık profili yayınla",
+    publishingBtn: "Yayınlanıyor...",
+    publishedReady: "Profil yayında",
+    openPublicProfile: "Açık sayfayı gör",
+    copyPublicUrl: "Profil linkini kopyala",
+    customSwitchHint: "Özel AI analizi aktif",
   },
 };
 
@@ -186,6 +246,7 @@ export function CareerHubClient() {
       ? queryRole
       : ALL_AI_CAREER_ROLES[0].slug
   );
+  const [customRole, setCustomRole] = useState<AiCareerRole | null>(null);
   const [completedNodeIds, setCompletedNodeIds] = useState<string[]>([]);
   const [completedRadarIds, setCompletedRadarIds] = useState<string[]>([]);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
@@ -193,6 +254,23 @@ export function CareerHubClient() {
   const [headline, setHeadline] = useState<string>("");
   const [radarEmail, setRadarEmail] = useState<string>("");
   const [emailSaved, setEmailSaved] = useState<boolean>(false);
+  const [radarSubmitting, setRadarSubmitting] = useState<boolean>(false);
+  const [radarError, setRadarError] = useState<string | null>(null);
+  const [radarResult, setRadarResult] = useState<{
+    emailSent: boolean;
+    subject: string;
+    previewHtml: string;
+  } | null>(null);
+  const [showRadarPreview, setShowRadarPreview] = useState<boolean>(false);
+  const [artifactLinks, setArtifactLinks] = useState<Record<string, string>>({});
+  const [profileHandle, setProfileHandle] = useState<string>("alex-weber");
+  const [publishingProfile, setPublishingProfile] = useState<boolean>(false);
+  const [publishError, setPublishError] = useState<string | null>(null);
+  const [publishedShare, setPublishedShare] = useState<{
+    relativePath: string;
+    shareUrl: string;
+  } | null>(null);
+  const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState<boolean>(false);
 
@@ -203,10 +281,17 @@ export function CareerHubClient() {
       const raw = localStorage.getItem(HUB_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<SavedHubState>;
-        if (
+        if (parsed.customRole && parsed.customRole.slug) {
+          setCustomRole(parsed.customRole);
+        }
+
+        if (queryRole === "custom" && parsed.customRole?.slug) {
+          setRoleSlug(parsed.customRole.slug);
+        } else if (
           !queryRole &&
           parsed.roleSlug &&
-          ALL_AI_CAREER_ROLES.some((r) => r.slug === parsed.roleSlug)
+          (ALL_AI_CAREER_ROLES.some((r) => r.slug === parsed.roleSlug) ||
+            parsed.customRole?.slug === parsed.roleSlug)
         ) {
           setRoleSlug(parsed.roleSlug);
         }
@@ -222,6 +307,18 @@ export function CareerHubClient() {
           setRadarEmail(parsed.radarEmail);
           setEmailSaved(true);
         }
+        if (parsed.artifactLinks && typeof parsed.artifactLinks === "object") {
+          setArtifactLinks(parsed.artifactLinks);
+        }
+        if (parsed.publishedProfileHandle) {
+          setProfileHandle(parsed.publishedProfileHandle);
+        }
+        if (parsed.publishedProfileUrl) {
+          setPublishedShare({
+            relativePath: parsed.publishedProfileUrl.replace(/^https?:\/\/[^/]+/, ""),
+            shareUrl: parsed.publishedProfileUrl,
+          });
+        }
       }
     } catch {
       // ignore
@@ -229,12 +326,20 @@ export function CareerHubClient() {
     setHydrated(true);
   }, [queryRole]);
 
-  const activeRole = useMemo(
-    () =>
+  const activeRole = useMemo(() => {
+    if (
+      customRole &&
+      (roleSlug === customRole.slug || queryRole === "custom")
+    ) {
+      if (roleSlug === customRole.slug || !ALL_AI_CAREER_ROLES.some((r) => r.slug === roleSlug)) {
+        return customRole;
+      }
+    }
+    return (
       ALL_AI_CAREER_ROLES.find((r) => r.slug === roleSlug) ||
-      ALL_AI_CAREER_ROLES[0],
-    [roleSlug]
-  );
+      ALL_AI_CAREER_ROLES[0]
+    );
+  }, [roleSlug, customRole, queryRole]);
 
   useEffect(() => {
     setSelectedNodeId((prev) => {
@@ -261,6 +366,10 @@ export function CareerHubClient() {
         displayName,
         headline,
         radarEmail: emailSaved ? radarEmail : existing.radarEmail,
+        customRole: customRole ?? existing.customRole,
+        artifactLinks,
+        publishedProfileHandle: profileHandle,
+        publishedProfileUrl: publishedShare?.shareUrl || existing.publishedProfileUrl,
       };
       localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(next));
     } catch {
@@ -275,6 +384,10 @@ export function CareerHubClient() {
     headline,
     radarEmail,
     emailSaved,
+    customRole,
+    artifactLinks,
+    profileHandle,
+    publishedShare,
   ]);
 
   const roleCompletedNodes = useMemo(
@@ -316,7 +429,12 @@ export function CareerHubClient() {
     const lines = roleCompletedNodes
       .map((n) => `– ${pickText(n.proofOfWorkArtifact, locale)}`)
       .join("\n");
-    const text = `${pickText(activeRole.title, locale)} · 90-Tage-Fortschritt (${completedCount}/${totalNodes}, Resilienz ${liveScore}/100)\n\n${lines}\n\nhttps://karrierebuch.app/berufe/${activeRole.slug}`;
+    const targetUrl =
+      publishedShare?.shareUrl ||
+      (activeRole.slug.startsWith("custom-")
+        ? "https://www.karrierebuch.app/hub"
+        : `https://www.karrierebuch.app/berufe/${activeRole.slug}`);
+    const text = `${pickText(activeRole.title, locale)} · 90-Tage-Fortschritt (${completedCount}/${totalNodes}, Resilienz ${liveScore}/100)\n\n${lines}\n\n${targetUrl}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -348,20 +466,31 @@ export function CareerHubClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              {activeRole.slug.startsWith("custom-") && (
+                <span className="font-mono text-[11px] px-2.5 py-1 rounded border border-[#D92D20]/40 text-[#D92D20]">
+                  {c.customSwitchHint}
+                </span>
+              )}
               <RoleSearchCombobox
                 compact
                 locale={locale}
-                value={roleSlug}
+                value={
+                  ALL_AI_CAREER_ROLES.some((r) => r.slug === activeRole.slug)
+                    ? activeRole.slug
+                    : ALL_AI_CAREER_ROLES[0].slug
+                }
                 onChange={setRoleSlug}
               />
 
-              <Link
-                href={`/berufe/${activeRole.slug}`}
-                className="text-xs font-medium text-stone-500 hover:text-[#141413] dark:hover:text-white inline-flex items-center gap-1 transition-colors"
-              >
-                <span>{c.fullReport}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              {!activeRole.slug.startsWith("custom-") && (
+                <Link
+                  href={`/berufe/${activeRole.slug}`}
+                  className="text-xs font-medium text-stone-500 hover:text-[#141413] dark:hover:text-white inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>{c.fullReport}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
             </div>
           </div>
 
@@ -642,50 +771,143 @@ export function CareerHubClient() {
               })}
             </div>
 
-            {/* Minimal Email Radar Signup */}
-            <div className="bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 rounded-xl p-6 space-y-3">
-              <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
-                {c.digestHeading}
-              </h3>
-              <p className="text-xs text-stone-500 dark:text-stone-400">
-                {c.digestBody}
-              </p>
-              {emailSaved ? (
-                <p className="text-xs font-mono text-[#141413] dark:text-stone-200 pt-1">
-                  ✓ {c.digestSaved} ({radarEmail})
+            {/* Real Email Radar Signup + Preview */}
+            <div className="bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 rounded-xl p-6 space-y-4">
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold text-[#141413] dark:text-white">
+                  {c.digestHeading}
+                </h3>
+                <p className="text-xs text-stone-500 dark:text-stone-400">
+                  {c.digestBody}
                 </p>
+              </div>
+
+              {emailSaved ? (
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div className="space-y-0.5">
+                      <p className="font-mono text-[#141413] dark:text-stone-100">
+                        ✓ {c.digestSaved} ({radarEmail})
+                      </p>
+                      <p className="text-stone-500 dark:text-stone-400">
+                        {radarResult?.emailSent ? c.digestSentNote : c.digestReadyNote}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      {radarResult?.previewHtml && (
+                        <button
+                          type="button"
+                          onClick={() => setShowRadarPreview((p) => !p)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 text-[#141413] dark:text-stone-100 hover:border-[#141413] transition-colors cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>
+                            {showRadarPreview ? c.digestPreviewHide : c.digestPreviewToggle}
+                          </span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEmailSaved(false);
+                          setShowRadarPreview(false);
+                        }}
+                        className="text-stone-400 hover:text-[#141413] dark:hover:text-white underline underline-offset-4 cursor-pointer"
+                      >
+                        {c.digestChangeEmail}
+                      </button>
+                    </div>
+                  </div>
+
+                  {showRadarPreview && radarResult?.previewHtml && (
+                    <div className="border border-stone-200 dark:border-stone-800 rounded-lg overflow-hidden bg-[#FAF9F6]">
+                      <div className="px-3.5 py-2 border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-[#141413] text-[11px] font-mono text-stone-500">
+                        Subject: {radarResult.subject}
+                      </div>
+                      <iframe
+                        srcDoc={radarResult.previewHtml}
+                        sandbox=""
+                        title="Radar Email Preview"
+                        className="w-full h-[520px] bg-[#FAF9F6]"
+                      />
+                    </div>
+                  )}
+                </div>
               ) : (
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    if (radarEmail.includes("@")) setEmailSaved(true);
+                    setRadarError(null);
+                    setRadarSubmitting(true);
+                    try {
+                      const res = await fetch("/api/radar/subscribe", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          email: radarEmail.trim(),
+                          roleSlug: activeRole.slug,
+                          customRole: activeRole.slug.startsWith("custom-")
+                            ? activeRole
+                            : undefined,
+                          locale,
+                        }),
+                      });
+                      const data = (await res.json()) as {
+                        ok?: boolean;
+                        emailSent?: boolean;
+                        subject?: string;
+                        previewHtml?: string;
+                        error?: string;
+                      };
+                      if (!res.ok || !data.ok) {
+                        setRadarError(data.error || "Anmeldung fehlgeschlagen.");
+                        return;
+                      }
+                      setRadarResult({
+                        emailSent: Boolean(data.emailSent),
+                        subject: data.subject || "",
+                        previewHtml: data.previewHtml || "",
+                      });
+                      setEmailSaved(true);
+                    } catch {
+                      setRadarError("Netzwerkfehler bei der Anmeldung.");
+                    } finally {
+                      setRadarSubmitting(false);
+                    }
                   }}
-                  className="flex flex-col sm:flex-row gap-2 pt-1"
+                  className="space-y-2 pt-1"
                 >
-                  <input
-                    type="email"
-                    required
-                    value={radarEmail}
-                    onChange={(e) => setRadarEmail(e.target.value)}
-                    placeholder="name@beispiel.de"
-                    className="flex-1 h-10 px-3 rounded-lg bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-sm focus:outline-none focus:border-[#141413]"
-                  />
-                  <button
-                    type="submit"
-                    className="h-10 px-5 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white text-xs font-medium transition-colors cursor-pointer"
-                  >
-                    {c.digestBtn}
-                  </button>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="email"
+                      required
+                      value={radarEmail}
+                      onChange={(e) => setRadarEmail(e.target.value)}
+                      placeholder="name@beispiel.de"
+                      className="flex-1 h-10 px-3 rounded-lg bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-sm focus:outline-none focus:border-[#141413]"
+                    />
+                    <button
+                      type="submit"
+                      disabled={radarSubmitting}
+                      className="h-10 px-5 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] disabled:opacity-60 text-white dark:text-[#141413] dark:hover:text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {radarSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                      <span>{radarSubmitting ? c.digestSubscribing : c.digestBtn}</span>
+                    </button>
+                  </div>
+                  {radarError && (
+                    <p className="text-xs text-[#D92D20]">{radarError}</p>
+                  )}
                 </form>
               )}
             </div>
           </section>
         )}
 
-        {/* TAB 3: Read.cv-Style Clean Proof-of-Work Sheet */}
+        {/* TAB 3: Read.cv-Style Clean Proof-of-Work Sheet + Public URL Publishing */}
         {activeTab === "portfolio" && (
           <section className="max-w-3xl space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1">
                 <label className="text-xs text-stone-500 block">
                   {c.nameLabel}
@@ -707,6 +929,26 @@ export function CareerHubClient() {
                   onChange={(e) => setHeadline(e.target.value)}
                   placeholder={`AI-Ready ${pickText(activeRole.title, locale)}`}
                   className="w-full h-10 px-3 rounded-lg bg-white dark:bg-[#171715] border border-stone-300 dark:border-stone-700 text-sm focus:outline-none focus:border-[#141413]"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs text-stone-500 block">
+                  {c.handleLabel}
+                </label>
+                <input
+                  type="text"
+                  value={profileHandle}
+                  onChange={(e) =>
+                    setProfileHandle(
+                      e.target.value
+                        .toLowerCase()
+                        .replace(/[^a-z0-9_-]+/g, "-")
+                        .replace(/^-+/, "")
+                        .slice(0, 40)
+                    )
+                  }
+                  placeholder="alex-weber"
+                  className="w-full h-10 px-3 rounded-lg bg-white dark:bg-[#171715] border border-stone-300 dark:border-stone-700 font-mono text-xs focus:outline-none focus:border-[#141413]"
                 />
               </div>
             </div>
@@ -747,37 +989,163 @@ export function CareerHubClient() {
                   </p>
                   <div className="divide-y divide-stone-200 dark:divide-stone-800 border-t border-stone-200 dark:border-stone-800">
                     {roleCompletedNodes.map((node) => (
-                      <div
-                        key={node.id}
-                        className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                      >
-                        <span className="text-sm font-medium text-[#141413] dark:text-white">
-                          {pickText(node.proofOfWorkArtifact, locale)}
-                        </span>
-                        <span className="text-xs font-mono text-stone-400">
-                          {node.tools.join(" · ")}
-                        </span>
+                      <div key={node.id} className="py-4 space-y-2">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <span className="text-sm font-medium text-[#141413] dark:text-white">
+                            {pickText(node.proofOfWorkArtifact, locale)}
+                          </span>
+                          <span className="text-xs font-mono text-stone-400">
+                            {node.tools.join(" · ")}
+                          </span>
+                        </div>
+                        <input
+                          type="url"
+                          value={artifactLinks[node.id] || ""}
+                          onChange={(e) =>
+                            setArtifactLinks((prev) => ({
+                              ...prev,
+                              [node.id]: e.target.value,
+                            }))
+                          }
+                          placeholder={c.proofLinkPlaceholder}
+                          className="w-full h-9 px-3 rounded-md bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-200 dark:border-stone-800 font-mono text-xs text-[#141413] dark:text-stone-200 placeholder:text-stone-400 focus:outline-none focus:border-[#141413]"
+                        />
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              <div className="pt-4 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-3">
-                <span className="text-xs font-mono text-stone-400">
-                  karrierebuch.app/@
-                  {(displayName || "profil")
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")}
-                </span>
-                <button
-                  type="button"
-                  onClick={handleCopyLinkedIn}
-                  className="text-xs font-medium text-[#141413] dark:text-white hover:text-[#D92D20] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? c.copied : c.copyLinkedIn}</span>
-                </button>
+              <div className="pt-4 border-t border-stone-200 dark:border-stone-800 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <span className="text-xs font-mono text-stone-400">
+                    karrierebuch.app/u/{profileHandle || "karriere-profil"}
+                  </span>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={handleCopyLinkedIn}
+                      className="text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copied ? c.copied : c.copyLinkedIn}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={publishingProfile}
+                      onClick={async () => {
+                        setPublishError(null);
+                        setPublishingProfile(true);
+                        try {
+                          const targetRisk = Math.max(8, 100 - liveScore);
+                          const res = await fetch("/api/profile", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              handle: profileHandle || displayName,
+                              displayName,
+                              roleSlug: activeRole.slug,
+                              roleTitle: pickText(activeRole.title, locale),
+                              targetAiReadyRole:
+                                headline || `AI-Ready ${pickText(activeRole.title, locale)}`,
+                              currentRisk: activeRole.baseAutomationRisk,
+                              targetRisk,
+                              completedCount,
+                              totalNodes,
+                              artifacts: roleCompletedNodes.map((n) => ({
+                                nodeId: n.id,
+                                title: pickText(n.title, locale),
+                                artifact: pickText(n.proofOfWorkArtifact, locale),
+                                phase: n.phase,
+                                proofUrl: artifactLinks[n.id]?.trim() || undefined,
+                              })),
+                              locale,
+                            }),
+                          });
+                          const data = (await res.json()) as {
+                            ok?: boolean;
+                            handle?: string;
+                            relativePath?: string;
+                            shareUrl?: string;
+                            error?: string;
+                          };
+                          if (!res.ok || !data.relativePath || !data.shareUrl) {
+                            setPublishError(data.error || "Veröffentlichung fehlgeschlagen.");
+                            return;
+                          }
+                          if (data.handle) setProfileHandle(data.handle);
+                          setPublishedShare({
+                            relativePath: data.relativePath,
+                            shareUrl: data.shareUrl,
+                          });
+                        } catch {
+                          setPublishError("Netzwerkfehler beim Veröffentlichen.");
+                        } finally {
+                          setPublishingProfile(false);
+                        }
+                      }}
+                      className="px-4 py-2 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] disabled:opacity-60 text-white dark:text-[#141413] dark:hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {publishingProfile ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <Globe className="w-3.5 h-3.5" />
+                      )}
+                      <span>
+                        {publishingProfile ? c.publishingBtn : c.publishBtn}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                {publishError && (
+                  <p className="text-xs text-[#D92D20]">{publishError}</p>
+                )}
+
+                {publishedShare && (
+                  <div className="rounded-lg border border-stone-200 dark:border-stone-800 bg-[#FAF9F6] dark:bg-[#10100F] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="space-y-0.5 min-w-0">
+                      <span className="font-mono text-[#D92D20] uppercase tracking-wider text-[10px] block">
+                        ✓ {c.publishedReady}
+                      </span>
+                      <p className="font-mono text-stone-600 dark:text-stone-300 truncate">
+                        {publishedShare.shareUrl}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(publishedShare.shareUrl);
+                            setCopiedShareUrl(true);
+                            window.setTimeout(() => setCopiedShareUrl(false), 2000);
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                        className="px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#171715] text-[#141413] dark:text-stone-100 inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        {copiedShareUrl ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                        <span>{copiedShareUrl ? c.copied : c.copyPublicUrl}</span>
+                      </button>
+                      <Link
+                        href={publishedShare.relativePath}
+                        target="_blank"
+                        className="px-3 py-1.5 rounded-md bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413] inline-flex items-center gap-1.5 font-medium"
+                      >
+                        <span>{c.openPublicProfile}</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>

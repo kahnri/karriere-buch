@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, FileText, Loader2, Upload, X } from "lucide-react";
 import {
   ALL_AI_CAREER_ROLES,
+  AiCareerRole,
   HubLocale,
   pickText,
 } from "@/data/ai_career_roles";
@@ -22,6 +23,10 @@ export interface SavedHubState {
   displayName?: string;
   headline?: string;
   radarEmail?: string;
+  customRole?: AiCareerRole | null;
+  artifactLinks?: Record<string, string>;
+  publishedProfileHandle?: string;
+  publishedProfileUrl?: string;
 }
 
 export const HUB_STORAGE_KEY = "kb_ai_hub_state_v1";
@@ -57,6 +62,15 @@ const COPY: Record<
     copied: string;
     shareLinkedIn: string;
     fullReport: string;
+    modeCatalog: string;
+    modeCustom: string;
+    customTextLabel: string;
+    customTextPlaceholder: string;
+    customFileLabel: string;
+    customFilePick: string;
+    customAnalyzeBtn: string;
+    customAnalyzing: string;
+    customNote: string;
   }
 > = {
   de: {
@@ -83,6 +97,16 @@ const COPY: Record<
     copied: "Kopiert",
     shareLinkedIn: "LinkedIn",
     fullReport: "Vollständiger Report",
+    modeCatalog: "50 Berufe",
+    modeCustom: "Eigener CV / Jobtext",
+    customTextLabel: "Lebenslauf oder Stellenanzeige einfügen",
+    customTextPlaceholder:
+      "Position, Aufgaben, Tech-Stack oder Text einer Stellenanzeige hier einfügen (mind. 20 Zeichen)...",
+    customFileLabel: "Oder PDF / TXT hochladen (max. 10 MB)",
+    customFilePick: "Datei auswählen",
+    customAnalyzeBtn: "Eigenes Profil zerlegen",
+    customAnalyzing: "Profil wird zerlegt...",
+    customNote: "DSGVO-konforme Analyse · keine Speicherung auf Servern",
   },
   en: {
     roleLabel: "Role",
@@ -108,6 +132,16 @@ const COPY: Record<
     copied: "Copied",
     shareLinkedIn: "LinkedIn",
     fullReport: "Full role report",
+    modeCatalog: "50 Roles",
+    modeCustom: "Own CV / Job Text",
+    customTextLabel: "Paste CV or job description",
+    customTextPlaceholder:
+      "Paste role, daily tasks, tools, or a job posting here (min. 20 chars)...",
+    customFileLabel: "Or upload PDF / TXT (max 10 MB)",
+    customFilePick: "Choose file",
+    customAnalyzeBtn: "Analyze my profile",
+    customAnalyzing: "Analyzing profile...",
+    customNote: "Instant X-Ray · no signup required",
   },
   tr: {
     roleLabel: "Meslek",
@@ -133,6 +167,16 @@ const COPY: Record<
     copied: "Kopyalandı",
     shareLinkedIn: "LinkedIn",
     fullReport: "Tam rapor",
+    modeCatalog: "50 Meslek",
+    modeCustom: "Kendi CV / İş İlanı",
+    customTextLabel: "Özgeçmiş veya iş ilanı metni yapıştır",
+    customTextPlaceholder:
+      "Pozisyon, günlük işler, kullandığın araçlar veya iş ilanını yapıştır (en az 20 karakter)...",
+    customFileLabel: "Veya PDF / TXT yükle (maks. 10 MB)",
+    customFilePick: "Dosya seç",
+    customAnalyzeBtn: "Profilimi analiz et",
+    customAnalyzing: "Profil analiz ediliyor...",
+    customNote: "Anında kişisel analiz · kayıt gerektirmez",
   },
 };
 
@@ -141,6 +185,7 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
   const c = COPY[locale];
 
   const [step, setStep] = useState<"input" | "result">("input");
+  const [inputMode, setInputMode] = useState<"catalog" | "custom">("catalog");
   const [roleSlug, setRoleSlug] = useState<string>(
     initialRoleSlug && ALL_AI_CAREER_ROLES.some((r) => r.slug === initialRoleSlug)
       ? initialRoleSlug
@@ -150,12 +195,22 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
   const [selectedTaskMap, setSelectedTaskMap] = useState<Record<string, string[]>>({});
   const [copied, setCopied] = useState(false);
 
-  const activeRole = useMemo(
-    () =>
+  const [customRole, setCustomRole] = useState<AiCareerRole | null>(null);
+  const [customText, setCustomText] = useState("");
+  const [customFile, setCustomFile] = useState<File | null>(null);
+  const [customLoading, setCustomLoading] = useState(false);
+  const [customError, setCustomError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const activeRole = useMemo(() => {
+    if (customRole && roleSlug === customRole.slug) {
+      return customRole;
+    }
+    return (
       ALL_AI_CAREER_ROLES.find((r) => r.slug === roleSlug) ||
-      ALL_AI_CAREER_ROLES[0],
-    [roleSlug]
-  );
+      ALL_AI_CAREER_ROLES[0]
+    );
+  }, [roleSlug, customRole]);
 
   const selectedTaskIds = useMemo(() => {
     const custom = selectedTaskMap[activeRole.slug];
@@ -216,7 +271,10 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
     };
   }, [activeRole, selectedTaskIds, seniority]);
 
-  const roleUrl = `https://karrierebuch.app/berufe/${activeRole.slug}`;
+  const isCustomRole = activeRole.slug.startsWith("custom-");
+  const roleUrl = isCustomRole
+    ? "https://karrierebuch.app/hub?role=custom"
+    : `https://karrierebuch.app/berufe/${activeRole.slug}`;
   const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
     roleUrl
   )}`;
@@ -228,6 +286,55 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // ignore
+    }
+  };
+
+  const handleCustomAnalyze = async () => {
+    setCustomError(null);
+    setCustomLoading(true);
+    try {
+      let res: Response;
+      if (customFile) {
+        const fd = new FormData();
+        fd.append("file", customFile);
+        if (customText.trim()) fd.append("text", customText.trim());
+        fd.append("seniority", seniority);
+        fd.append("locale", locale);
+        res = await fetch("/api/career-xray", { method: "POST", body: fd });
+      } else {
+        res = await fetch("/api/career-xray", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: customText.trim(),
+            seniority,
+            locale,
+          }),
+        });
+      }
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        role?: AiCareerRole;
+        error?: string;
+      };
+
+      if (!res.ok || !data.role) {
+        setCustomError(data.error || "Analyse fehlgeschlagen.");
+        return;
+      }
+
+      setCustomRole(data.role);
+      setRoleSlug(data.role.slug);
+      setSelectedTaskMap((prev) => ({
+        ...prev,
+        [data.role!.slug]: data.role!.tasks.map((t) => t.id),
+      }));
+      setStep("result");
+    } catch {
+      setCustomError("Netzwerkfehler bei der Analyse.");
+    } finally {
+      setCustomLoading(false);
     }
   };
 
@@ -252,12 +359,16 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
         displayName: existing.displayName,
         headline: existing.headline,
         radarEmail: existing.radarEmail,
+        customRole: isCustomRole ? activeRole : existing.customRole,
+        artifactLinks: existing.artifactLinks,
+        publishedProfileHandle: existing.publishedProfileHandle,
+        publishedProfileUrl: existing.publishedProfileUrl,
       };
       localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(nextState));
     } catch {
       // ignore
     }
-    router.push(`/hub?role=${activeRole.slug}`);
+    router.push(isCustomRole ? "/hub?role=custom" : `/hub?role=${activeRole.slug}`);
   };
 
   // STEP 1: Calm, uncluttered input sheet
@@ -267,105 +378,259 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
         id="check"
         className="max-w-2xl mx-auto bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 rounded-xl p-6 sm:p-8 space-y-7"
       >
-        {/* Role & Level row */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-          <div className="sm:col-span-7 space-y-1.5">
-            <label
-              htmlFor="xray-role-select"
-              className="block text-xs font-medium text-stone-500 dark:text-stone-400"
-            >
-              {c.roleLabel}
-            </label>
-            <RoleSearchCombobox
-              id="xray-role-select"
-              locale={locale}
-              value={roleSlug}
-              onChange={setRoleSlug}
-            />
-          </div>
-
-          <div className="sm:col-span-5 space-y-1.5">
-            <span className="block text-xs font-medium text-stone-500 dark:text-stone-400">
-              {c.levelLabel}
-            </span>
-            <div className="grid grid-cols-3 h-11 rounded-lg border border-stone-300 dark:border-stone-700 bg-[#FAF9F6] dark:bg-[#10100F] p-0.5 text-xs">
-              {(["junior", "mid", "senior"] as SeniorityLevel[]).map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => setSeniority(lvl)}
-                  className={`rounded-md font-medium transition-colors cursor-pointer ${
-                    seniority === lvl
-                      ? "bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413]"
-                      : "text-stone-600 dark:text-stone-400 hover:text-[#141413] dark:hover:text-white"
-                  }`}
-                >
-                  {c.levels[lvl].split(" ")[0]}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Clean Task Checklist — zero visual clutter, zero spoilers */}
-        <div className="space-y-3">
-          <div>
-            <p className="text-sm font-medium text-[#141413] dark:text-white">
-              {c.tasksLabel}
-            </p>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
-              {c.tasksHint}
-            </p>
-          </div>
-
-          <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
-            {activeRole.tasks.map((task) => {
-              const checked = selectedTaskIds.includes(task.id);
-              return (
-                <button
-                  key={task.id}
-                  type="button"
-                  onClick={() => toggleTask(task.id)}
-                  className="w-full py-3.5 text-left flex items-start gap-3 group cursor-pointer"
-                >
-                  <span
-                    className={`mt-0.5 w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
-                      checked
-                        ? "bg-[#141413] dark:bg-stone-100 border-[#141413] dark:border-stone-100 text-white dark:text-[#141413]"
-                        : "border-stone-300 dark:border-stone-700 group-hover:border-stone-500"
-                    }`}
-                  >
-                    {checked && <Check className="w-3 h-3 stroke-[2.5]" />}
-                  </span>
-                  <span
-                    className={`text-sm leading-snug transition-colors ${
-                      checked
-                        ? "text-[#141413] dark:text-stone-100 font-medium"
-                        : "text-stone-400 dark:text-stone-500"
-                    }`}
-                  >
-                    {pickText(task.label, locale)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Single Clear Primary CTA */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <span className="text-xs text-stone-400 dark:text-stone-500">
-            {c.ctaNote}
-          </span>
+        {/* Quiet Swiss Mode Switch */}
+        <div className="flex items-center gap-6 border-b border-stone-200 dark:border-stone-800 text-xs sm:text-sm">
           <button
             type="button"
-            onClick={() => setStep("result")}
-            className="px-6 py-3 rounded-lg bg-[#D92D20] hover:bg-[#B42318] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            onClick={() => {
+              setInputMode("catalog");
+              setCustomError(null);
+              if (roleSlug.startsWith("custom-")) {
+                setRoleSlug(ALL_AI_CAREER_ROLES[0].slug);
+              }
+            }}
+            className={`pb-3 font-medium transition-colors border-b-2 -mb-px cursor-pointer ${
+              inputMode === "catalog"
+                ? "border-[#141413] dark:border-stone-100 text-[#141413] dark:text-white"
+                : "border-transparent text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
+            }`}
           >
-            <span>{c.ctaAnalyze}</span>
-            <ArrowRight className="w-4 h-4" />
+            {c.modeCatalog}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setInputMode("custom");
+              setCustomError(null);
+            }}
+            className={`pb-3 font-medium transition-colors border-b-2 -mb-px cursor-pointer ${
+              inputMode === "custom"
+                ? "border-[#D92D20] text-[#141413] dark:text-white"
+                : "border-transparent text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
+            }`}
+          >
+            {c.modeCustom}
           </button>
         </div>
+
+        {inputMode === "catalog" ? (
+          <>
+            {/* Role & Level row */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div className="sm:col-span-7 space-y-1.5">
+                <label
+                  htmlFor="xray-role-select"
+                  className="block text-xs font-medium text-stone-500 dark:text-stone-400"
+                >
+                  {c.roleLabel}
+                </label>
+                <RoleSearchCombobox
+                  id="xray-role-select"
+                  locale={locale}
+                  value={roleSlug}
+                  onChange={setRoleSlug}
+                />
+              </div>
+
+              <div className="sm:col-span-5 space-y-1.5">
+                <span className="block text-xs font-medium text-stone-500 dark:text-stone-400">
+                  {c.levelLabel}
+                </span>
+                <div className="grid grid-cols-3 h-11 rounded-lg border border-stone-300 dark:border-stone-700 bg-[#FAF9F6] dark:bg-[#10100F] p-0.5 text-xs">
+                  {(["junior", "mid", "senior"] as SeniorityLevel[]).map((lvl) => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setSeniority(lvl)}
+                      className={`rounded-md font-medium transition-colors cursor-pointer ${
+                        seniority === lvl
+                          ? "bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413]"
+                          : "text-stone-600 dark:text-stone-400 hover:text-[#141413] dark:hover:text-white"
+                      }`}
+                    >
+                      {c.levels[lvl].split(" ")[0]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Task Checklist — zero visual clutter, zero spoilers */}
+            <div className="space-y-3">
+              <div>
+                <p className="text-sm font-medium text-[#141413] dark:text-white">
+                  {c.tasksLabel}
+                </p>
+                <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                  {c.tasksHint}
+                </p>
+              </div>
+
+              <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
+                {activeRole.tasks.map((task) => {
+                  const checked = selectedTaskIds.includes(task.id);
+                  return (
+                    <button
+                      key={task.id}
+                      type="button"
+                      onClick={() => toggleTask(task.id)}
+                      className="w-full py-3.5 text-left flex items-start gap-3 group cursor-pointer"
+                    >
+                      <span
+                        className={`mt-0.5 w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-colors ${
+                          checked
+                            ? "bg-[#141413] dark:bg-stone-100 border-[#141413] dark:border-stone-100 text-white dark:text-[#141413]"
+                            : "border-stone-300 dark:border-stone-700 group-hover:border-stone-500"
+                        }`}
+                      >
+                        {checked && <Check className="w-3 h-3 stroke-[2.5]" />}
+                      </span>
+                      <span
+                        className={`text-sm leading-snug transition-colors ${
+                          checked
+                            ? "text-[#141413] dark:text-stone-100 font-medium"
+                            : "text-stone-400 dark:text-stone-500"
+                        }`}
+                      >
+                        {pickText(task.label, locale)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Single Clear Primary CTA */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <span className="text-xs text-stone-400 dark:text-stone-500">
+                {c.ctaNote}
+              </span>
+              <button
+                type="button"
+                onClick={() => setStep("result")}
+                className="px-6 py-3 rounded-lg bg-[#D92D20] hover:bg-[#B42318] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>{c.ctaAnalyze}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="space-y-5">
+            {/* Level selector for Custom CV/JD */}
+            <div className="space-y-1.5">
+              <span className="block text-xs font-medium text-stone-500 dark:text-stone-400">
+                {c.levelLabel}
+              </span>
+              <div className="grid grid-cols-3 h-10 max-w-sm rounded-lg border border-stone-300 dark:border-stone-700 bg-[#FAF9F6] dark:bg-[#10100F] p-0.5 text-xs">
+                {(["junior", "mid", "senior"] as SeniorityLevel[]).map((lvl) => (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => setSeniority(lvl)}
+                    className={`rounded-md font-medium transition-colors cursor-pointer ${
+                      seniority === lvl
+                        ? "bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413]"
+                        : "text-stone-600 dark:text-stone-400 hover:text-[#141413] dark:hover:text-white"
+                    }`}
+                  >
+                    {c.levels[lvl].split(" ")[0]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Paste CV or Job Description */}
+            <div className="space-y-1.5">
+              <label
+                htmlFor="xray-custom-text"
+                className="block text-xs font-medium text-stone-500 dark:text-stone-400"
+              >
+                {c.customTextLabel}
+              </label>
+              <textarea
+                id="xray-custom-text"
+                rows={5}
+                value={customText}
+                onChange={(e) => setCustomText(e.target.value)}
+                placeholder={c.customTextPlaceholder}
+                className="w-full rounded-lg bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 p-3.5 text-sm text-[#141413] dark:text-[#F2F1ED] placeholder:text-stone-400 focus:outline-none focus:border-[#141413] dark:focus:border-stone-400 resize-y"
+              />
+            </div>
+
+            {/* Discreet PDF / TXT Upload */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-dashed border-stone-300 dark:border-stone-700 rounded-lg px-4 py-3 bg-[#FAF9F6] dark:bg-[#10100F]">
+              <div className="flex items-center gap-2.5 text-xs text-stone-600 dark:text-stone-400 min-w-0">
+                <FileText className="w-4 h-4 shrink-0 text-stone-400" />
+                <span className="truncate">
+                  {customFile ? customFile.name : c.customFileLabel}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".pdf,.txt,.md,application/pdf,text/plain"
+                  className="hidden"
+                  onChange={(e) => {
+                    const picked = e.target.files?.[0] || null;
+                    setCustomFile(picked);
+                    setCustomError(null);
+                  }}
+                />
+                {customFile && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomFile(null);
+                      if (fileInputRef.current) fileInputRef.current.value = "";
+                    }}
+                    className="p-1.5 rounded-md text-stone-400 hover:text-[#D92D20] transition-colors cursor-pointer"
+                    aria-label="Remove file"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#171715] text-xs font-medium text-[#141413] dark:text-[#F2F1ED] hover:border-[#141413] transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{c.customFilePick}</span>
+                </button>
+              </div>
+            </div>
+
+            {customError && (
+              <p className="text-xs text-[#D92D20] font-medium">{customError}</p>
+            )}
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <span className="text-xs text-stone-400 dark:text-stone-500">
+                {c.customNote}
+              </span>
+              <button
+                type="button"
+                disabled={customLoading}
+                onClick={handleCustomAnalyze}
+                className="px-6 py-3 rounded-lg bg-[#D92D20] hover:bg-[#B42318] disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                {customLoading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>{c.customAnalyzing}</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{c.customAnalyzeBtn}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -404,12 +669,14 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? c.copied : c.copyResult}</span>
           </button>
-          <Link
-            href={`/berufe/${activeRole.slug}`}
-            className="hover:text-[#141413] dark:hover:text-white transition-colors"
-          >
-            {c.fullReport} →
-          </Link>
+          {!isCustomRole && (
+            <Link
+              href={`/berufe/${activeRole.slug}`}
+              className="hover:text-[#141413] dark:hover:text-white transition-colors"
+            >
+              {c.fullReport} →
+            </Link>
+          )}
         </div>
       </div>
 
