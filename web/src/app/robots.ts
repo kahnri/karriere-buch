@@ -1,10 +1,12 @@
 import { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export default function robots(): MetadataRoute.Robots {
   const allowedPaths = [
     "/",
     "/hub",
     "/berufe",
+    "/u/",
     "/hochschulen",
     "/studiengaenge",
     "/rechner",
@@ -54,6 +56,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://karrierebuch.app/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -11,6 +11,7 @@ import {
   type SkillNode,
   type TaskZone,
 } from "@/data/ai_career_roles";
+import { recordFunnelEvent } from "@/lib/hubAnalytics";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -625,6 +626,10 @@ export async function POST(req: NextRequest) {
     });
 
     if (geminiResult) {
+      await Promise.allSettled([
+        recordFunnelEvent("xray_custom_run", geminiResult.role.slug),
+        recordFunnelEvent("xray_custom_gemini", geminiResult.role.slug),
+      ]);
       return NextResponse.json({
         ok: true,
         source: "gemini",
@@ -638,6 +643,11 @@ export async function POST(req: NextRequest) {
       fileName,
       seniority,
     });
+
+    await Promise.allSettled([
+      recordFunnelEvent("xray_custom_run", fallbackRole.slug),
+      recordFunnelEvent("xray_custom_fallback", fallbackRole.slug),
+    ]);
 
     return NextResponse.json({
       ok: true,

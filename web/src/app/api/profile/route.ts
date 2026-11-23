@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { HubLocale } from "@/data/ai_career_roles";
+import { recordFunnelEvent } from "@/lib/hubAnalytics";
 import {
   loadPublicProfile,
   savePublicProfile,
@@ -106,6 +107,7 @@ export async function POST(req: NextRequest) {
     };
 
     const saved = await savePublicProfile(payload, resolveBaseUrl(req));
+    await recordFunnelEvent("profile_publish", payload.roleSlug).catch(() => {});
     return NextResponse.json({
       ok: true,
       ...saved,

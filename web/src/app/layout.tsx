@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { SITE_URL, buildOgImageUrl } from "@/lib/siteConfig";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,41 +23,52 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const rootOgImage = buildOgImageUrl({
+  title: "KarriereBuch — Career OS für das KI-Zeitalter",
+  subtitle:
+    "50 DACH-Berufe im Aufgaben-Röntgen · CV-Scanner · 90-Tage Skill-Hub",
+  badge: "CAREER OS · DACH 2026",
+  ects: "50 Berufe · Free",
+  country: "DACH",
+});
+
+const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
+const umamiScriptUrl =
+  process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL || "https://cloud.umami.is/script.js";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://karrierebuch.app"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "KarriereBuch — Career OS für das KI-Zeitalter | AI-Job-Röntgen & 90-Tage Skill-Hub",
     template: "%s | KarriereBuch",
   },
   description:
-    "Steuere deine Karriere aktiv im KI-Zeitalter: 30-Sekunden Aufgaben-Röntgen (Automatisierung vs. 10x-Hebel vs. Human Moat), interaktive 90-Tage Skill-Roadmaps, rauschfreier Wochen-Radar & DACH-Gehaltshebel.",
+    "Steuere deine Karriere aktiv im KI-Zeitalter: Aufgaben-basiertes KI-Röntgen für 50 DACH-Berufe & deinen CV, interaktive 90-Tage Skill-Roadmaps, wöchentlicher Radar & Proof-of-Work Profil.",
   keywords: [
-    "Karrierebuch",
     "KarriereBuch",
+    "Karrierebuch",
     "karrierebuch.app",
-    "karriere buch",
+    "Ersetzt KI meinen Beruf",
+    "KI Karriere Hub",
+    "AI Career OS DACH",
+    "Aufgaben Röntgen KI Risiko",
+    "90 Tage Skill Roadmap KI",
+    "AI-Ready Gehalt DACH",
+    "Lebenslauf KI Check PDF",
     "Modulhandbuch analysieren",
-    "Modulhandbuch PDF",
     "Studienverlaufsplan erstellen",
-    "Studienplaner",
     "Bologna ECTS Rechner",
-    "ECTS Punkte berechnen",
-    "ECTS Planer",
-    "Voraussetzungsbaum",
-    "Curriculum Graph",
-    "Prüfungsordnung ECTS",
-    "Hochschule Studienplan Optimierung",
-    "Kağan Bağdemir",
     "DACH Hochschulen",
-    "Bachelor Master Studienplan",
+    "Kağan Bağdemir",
   ],
   authors: [
     { name: "Kağan Bağdemir", url: "https://kaganbagdemir.de" },
-    { name: "KarriereBuch", url: "https://karrierebuch.app" },
+    { name: "KarriereBuch", url: SITE_URL },
   ],
   creator: "Kağan Bağdemir",
   publisher: "KarriereBuch",
-  category: "Education",
+  category: "Career & Education",
   applicationName: "KarriereBuch",
   formatDetection: {
     email: false,
@@ -64,13 +76,20 @@ export const metadata: Metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: "https://karrierebuch.app",
+    canonical: SITE_URL,
     languages: {
-      "de-DE": "https://karrierebuch.app/?lang=de",
-      "tr-TR": "https://karrierebuch.app/?lang=tr",
-      "en-US": "https://karrierebuch.app/?lang=en",
+      "de-DE": `${SITE_URL}/?lang=de`,
+      "tr-TR": `${SITE_URL}/?lang=tr`,
+      "en-US": `${SITE_URL}/?lang=en`,
     },
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -86,26 +105,26 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     alternateLocale: ["tr_TR", "en_US"],
-    url: "https://karrierebuch.app",
+    url: SITE_URL,
     title: "KarriereBuch — Career OS für das KI-Zeitalter | AI-Job-Röntgen & Skill-Hub",
     description:
-      "30-Sekunden Aufgaben-Röntgen (Automatisierung vs. 10x-Hebel vs. Human Moat), 90-Tage Skill-Roadmaps, wöchentlicher KI-Radar & DACH-Gehaltshebel.",
+      "50 DACH-Berufe im Aufgaben-Röntgen (Automatisierung vs. KI-Hebel vs. Human Moat), CV-PDF-Scanner, 90-Tage Skill-Roadmaps & Proof-of-Work Profil.",
     siteName: "KarriereBuch",
     images: [
       {
-        url: "/logo.png",
-        width: 1024,
-        height: 1024,
-        alt: "KarriereBuch - Offizieller Studien- und Karriere-Navigator",
+        url: rootOgImage,
+        width: 1200,
+        height: 630,
+        alt: "KarriereBuch — Career OS für das KI-Zeitalter",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "KarriereBuch - Bologna & ECTS Studienplan-Navigator",
+    title: "KarriereBuch — Career OS für das KI-Zeitalter",
     description:
-      "PDF-Modulhandbuch analysieren & optimieren. Nie wieder Voraussetzungsfallen im Studium.",
-    images: ["/logo.png"],
+      "Aufgaben-Röntgen für 50 DACH-Berufe & deinen CV PDF-Scan, 90-Tage Skill-Roadmap und rauschfreier Wochen-Radar.",
+    images: [rootOgImage],
   },
   icons: {
     icon: [
@@ -123,16 +142,16 @@ const jsonLdSchema = {
   "@graph": [
     {
       "@type": "WebApplication",
-      "@id": "https://karrierebuch.app/#webapp",
+      "@id": `${SITE_URL}/#webapp`,
       name: "KarriereBuch",
-      alternateName: ["Karrierebuch", "Karriere Buch", "KarriereBuch App", "KarriereBuch Platform"],
-      url: "https://karrierebuch.app",
-      applicationCategory: "EducationalApplication",
+      alternateName: ["Karrierebuch", "Karriere Buch", "KarriereBuch App", "KarriereBuch Career OS"],
+      url: SITE_URL,
+      applicationCategory: "BusinessApplication",
       operatingSystem: "All",
       browserRequirements: "Requires JavaScript. Requires HTML5.",
       inLanguage: ["de", "tr", "en"],
       description:
-        "Offizielle KI- und Algorithmen-gestützte Plattform zur Modulhandbuch-Analyse, ECTS-Berechnung und Studienverlaufsplanung im Bologna-Hochschulraum.",
+        "Career OS für den DACH-Raum im KI-Zeitalter: Aufgaben-basiertes AI-Job-Röntgen für 50 Berufe & eigene CVs, interaktiver 90-Tage Skill-Hub, teilbare Proof-of-Work Profile sowie Bologna-ECTS-Studienplaner für 700 DACH-Studiengänge.",
       author: {
         "@type": "Person",
         name: "Kağan Bağdemir",
@@ -141,21 +160,21 @@ const jsonLdSchema = {
       offers: [
         {
           "@type": "Offer",
-          name: "100% Kostenlos für alle Studierenden",
+          name: "Kostenloser Einstieg (Career Hub & Studienplaner)",
           price: "0",
           priceCurrency: "EUR",
           description:
-            "700 vorab verifizierte Studiengänge an 125 DACH-Hochschulen (TUM, RWTH Aachen, KIT, ETH Zürich, Uni Mannheim, HU/FU Berlin, TU Wien, HSG St. Gallen u. v. m.), eigener PDF-Modulhandbuch-Scanner, interaktiver Curriculum-Graph, Studiengangs-Vergleich, Master-Zulassungs-Check, Auslandsnoten-Rechner (Bayerische Formel), BAföG-Check und DACH-Gehaltsanalyse komplett kostenlos und ohne Anmeldung.",
+            "50 DACH-Berufe im Aufgaben-Röntgen, eigener CV/Stellenanzeigen-Scanner, 90-Tage Skill-Roadmap, Proof-of-Work Profil (/u/[handle]), wöchentlicher KI-Radar sowie 700 verifizierte Studiengänge an 125 DACH-Hochschulen.",
         },
       ],
     },
     {
       "@type": "Organization",
-      "@id": "https://karrierebuch.app/#org",
+      "@id": `${SITE_URL}/#org`,
       name: "KarriereBuch",
       alternateName: "Karrierebuch",
-      url: "https://karrierebuch.app",
-      logo: "https://karrierebuch.app/logo.png",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
       founder: {
         "@type": "Person",
         name: "Kağan Bağdemir",
@@ -168,64 +187,64 @@ const jsonLdSchema = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://karrierebuch.app/#website",
+      "@id": `${SITE_URL}/#website`,
       name: "KarriereBuch",
       alternateName: "Karrierebuch",
-      url: "https://karrierebuch.app",
+      url: SITE_URL,
       publisher: {
-        "@id": "https://karrierebuch.app/#org",
+        "@id": `${SITE_URL}/#org`,
       },
       potentialAction: {
         "@type": "SearchAction",
         target: {
           "@type": "EntryPoint",
-          urlTemplate: "https://karrierebuch.app/studiengaenge?q={search_term_string}",
+          urlTemplate: `${SITE_URL}/berufe?q={search_term_string}`,
         },
         "query-input": "required name=search_term_string",
       },
     },
     {
       "@type": "FAQPage",
-      "@id": "https://karrierebuch.app/#faq",
+      "@id": `${SITE_URL}/#faq`,
       mainEntity: [
         {
           "@type": "Question",
-          name: "Was ist KarriereBuch und wie unterscheidet es sich von herkömmlichen Studienplänen?",
+          name: "Wie funktioniert das Aufgaben-Röntgen und der CV-Scanner von KarriereBuch?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "KarriereBuch ist die führende Plattform für Bologna- & ECTS-Studienplanung. Statt statische Modulhandbücher händisch zu durchforsten, parst KarriereBuch offizielle PDF-Handbücher automatisch, deckt versteckte Voraussetzungsketten auf und generiert fehlerfreie Semesterverlaufspläne.",
+            text: "Statt pauschaler Prognosen zerlegt KarriereBuch deinen Beruf oder deinen hochgeladenen Lebenslauf bzw. eine Stellenanzeige in konkrete Wochenaufgaben: Automatisierungsrisiko, KI-10x-Hebel und menschlichen Wettbewerbsvorteil (Human Moat) inklusive DACH-Gehaltsband.",
           },
         },
         {
           "@type": "Question",
-          name: "Wie schützt KarriereBuch vor Studienverzögerungen durch Voraussetzungsfallen?",
+          name: "Was bietet der 90-Tage Career Hub mit Proof-of-Work Profil?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Viele Module bauen aufeinander auf oder werden nur im WiSe bzw. SoSe angeboten. Der interaktive Curriculum-Graph von KarriereBuch markiert kritische Pfade und Engpässe sofort, sodass du Module mit hohem Abhängigkeitsrisiko rechtzeitig belegst.",
+            text: "Im Career Hub erhältst du für 50 DACH-Berufe oder dein eigenes Profil eine 3-phasige 90-Tage-Roadmap mit 20-Minuten-Praxis-Missionen, einen wöchentlichen KI-Karriere-Radar per E-Mail und ein teilbares öffentliches Proof-of-Work Profil (/u/[handle]).",
           },
         },
         {
           "@type": "Question",
-          name: "Welche Hochschulen und ECTS-Studiengänge werden unterstützt?",
+          name: "Welche DACH-Berufe und Gehälter deckt KarriereBuch ab?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "KarriereBuch unterstützt alle akkreditierten Universitäten und Fachhochschulen im Bologna-ECTS-Raum (Deutschland, Österreich, Schweiz) für Bachelor- (B.Sc., B.Eng., B.A., LL.B.) sowie Master-Studiengänge (M.Sc., M.Eng., M.A., LL.M.) – darunter 700 sofort startbare, verifizierte Curricula an 125 DACH-Hochschulen.",
+            text: "Aktuell umfasst der Katalog 50 Kernberufe aus Tech, Engineering, Finance & Recht, Business & Design, Gesundheit & Bildung sowie Berufseinstieg mit konkreten DACH-Gehaltsspannen heute vs. AI-Ready.",
           },
         },
         {
           "@type": "Question",
-          name: "Wer hat KarriereBuch entwickelt?",
+          name: "Gibt es weiterhin die kostenlosen Studien- & Bologna-ECTS-Tools?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "KarriereBuch wurde von dem deutschen Software-Architekten Kağan Bağdemir (kaganbagdemir.de) entwickelt, um Transparenz und verlässliche akademische Planung für alle Studierenden zugänglich zu machen.",
+            text: "Ja. 700 verifizierte Studiengänge an 125 DACH-Hochschulen, der PDF-Modulhandbuch-Scanner, ECTS-/Notenrechner, BAföG-Check und DIN-5008-Vorlagen stehen weiterhin kostenlos unter Studium & Rechner zur Verfügung.",
           },
         },
         {
           "@type": "Question",
-          name: "Ist KarriereBuch kostenlos nutzbar?",
+          name: "Wer hat KarriereBuch entwickelt und ist die Nutzung kostenlos?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Ja! Die Modulhandbuch-Analyse, der interaktive Voraussetzungsgraph und der grundlegende Studienplaner sind für alle Studierenden dauerhaft kostenlos.",
+            text: "KarriereBuch wurde von Kağan Bağdemir (kaganbagdemir.de) entwickelt. Aufgaben-Röntgen, 50 Berufs-Reports, 90-Tage-Hub und alle Studienrechner sind kostenlos ohne Pflicht-Registrierung nutzbar.",
           },
         },
       ],
@@ -245,13 +264,27 @@ export default function RootLayout({
       className={`h-full antialiased ${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <link rel="llms-txt" href="https://karrierebuch.app/llms.txt" />
+        <link rel="llms-txt" href={`${SITE_URL}/llms.txt`} />
         <link
           rel="alternate"
           type="text/plain"
-          href="https://karrierebuch.app/llms-full.txt"
+          href={`${SITE_URL}/llms-full.txt`}
           title="KarriereBuch Full LLM & AI Knowledge Base"
         />
+        {plausibleDomain && (
+          <script
+            defer
+            data-domain={plausibleDomain}
+            src="https://plausible.io/js/script.js"
+          />
+        )}
+        {umamiWebsiteId && (
+          <script
+            defer
+            src={umamiScriptUrl}
+            data-website-id={umamiWebsiteId}
+          />
+        )}
         <script src="https://accounts.google.com/gsi/client" async defer></script>
         <script
           type="application/ld+json"

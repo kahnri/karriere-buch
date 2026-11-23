@@ -1,11 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ALL_AI_CAREER_ROLES, HubLocale, pickText } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { AICareerXRay } from "@/components/career-hub/AICareerXRay";
+import { trackFunnelEvent } from "@/lib/trackEvent";
 
 interface CareerHubLandingProps {
   locale: HubLocale;
@@ -151,6 +152,10 @@ export function CareerHubLanding({
 }: CareerHubLandingProps) {
   const c = COPY[locale];
   const tableRoles = ALL_AI_CAREER_ROLES.slice(0, 8);
+
+  useEffect(() => {
+    trackFunnelEvent("home_view");
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] text-[#141413] dark:text-[#F2F1ED] font-sans">

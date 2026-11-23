@@ -7,6 +7,7 @@ import {
   type HubLocale,
 } from "@/data/ai_career_roles";
 import { saveRadarSubscriber } from "@/lib/hubStorage";
+import { recordFunnelEvent } from "@/lib/hubAnalytics";
 import {
   buildRadarEmailHtml,
   buildRadarEmailSubject,
@@ -122,6 +123,8 @@ export async function POST(req: NextRequest) {
       subject,
       html: previewHtml,
     });
+
+    await recordFunnelEvent("radar_subscribe", role.slug).catch(() => {});
 
     return NextResponse.json({
       ok: true,

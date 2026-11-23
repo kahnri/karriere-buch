@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ALL_AI_CAREER_ROLES, getAiRoleBySlug } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
+import { SITE_URL, buildOgImageUrl } from "@/lib/siteConfig";
 
 export function generateStaticParams() {
   return ALL_AI_CAREER_ROLES.map((role) => ({ slug: role.slug }));
@@ -23,14 +24,14 @@ export async function generateMetadata({
 
   const title = `Ersetzt KI ${role.title.de} 2026? Aufgaben-Röntgen, Gehalt & 90-Tage-Plan | KarriereBuch`;
   const description = `${role.shortSummary.de} DACH-Gehalt AI-Ready: ${role.dachSalaryAiReady} (${role.salaryUpliftPct}). Interaktive 90-Tage-Skill-Roadmap & Karriere-Pivots.`;
-  const canonicalUrl = `https://karrierebuch.app/berufe/${role.slug}`;
-  const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
-    `${role.title.de} im KI-Zeitalter 2026`
-  )}&subtitle=${encodeURIComponent(
-    `KI-Risiko ${role.baseAutomationRisk}% · AI-Ready Gehalt ${role.dachSalaryAiReady} (${role.salaryUpliftPct})`
-  )}&badge=${encodeURIComponent(role.badge)}&ects=${encodeURIComponent(
-    `Resilienz ${100 - role.baseAutomationRisk}/100`
-  )}&country=DACH`;
+  const canonicalUrl = `${SITE_URL}/berufe/${role.slug}`;
+  const ogImageUrl = buildOgImageUrl({
+    title: `${role.title.de} im KI-Zeitalter 2026`,
+    subtitle: `KI-Risiko ${role.baseAutomationRisk}% · AI-Ready Gehalt ${role.dachSalaryAiReady} (${role.salaryUpliftPct})`,
+    badge: role.badge,
+    ects: `Resilienz ${100 - role.baseAutomationRisk}/100`,
+    country: "DACH",
+  });
 
   return {
     title,
@@ -61,7 +62,7 @@ export default async function BerufDetailPage({
   const role = getAiRoleBySlug(slug);
   if (!role) notFound();
 
-  const canonicalUrl = `https://karrierebuch.app/berufe/${role.slug}`;
+  const canonicalUrl = `${SITE_URL}/berufe/${role.slug}`;
   const resilienceScore = 100 - role.baseAutomationRisk;
   const sameCategoryRoles = ALL_AI_CAREER_ROLES.filter(
     (r) => r.slug !== role.slug && r.category === role.category
@@ -82,8 +83,8 @@ export default async function BerufDetailPage({
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "KarriereBuch", item: "https://karrierebuch.app" },
-          { "@type": "ListItem", position: 2, name: "Berufe 2026", item: "https://karrierebuch.app/berufe" },
+          { "@type": "ListItem", position: 1, name: "KarriereBuch", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Berufe 2026", item: `${SITE_URL}/berufe` },
           { "@type": "ListItem", position: 3, name: role.title.de, item: canonicalUrl },
         ],
       },

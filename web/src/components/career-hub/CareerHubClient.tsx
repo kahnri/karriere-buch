@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Check, Copy, ExternalLink, Eye, Globe, Loader2, RotateCcw } from "lucide-react";
@@ -13,6 +13,8 @@ import {
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
+import { SITE_URL } from "@/lib/siteConfig";
+import { trackFunnelEvent } from "@/lib/trackEvent";
 import {
   HUB_STORAGE_KEY,
   SavedHubState,
@@ -273,6 +275,7 @@ export function CareerHubClient() {
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState<boolean>(false);
+  const hubTrackedRef = useRef<boolean>(false);
 
   const c = COPY[locale];
 
@@ -340,6 +343,12 @@ export function CareerHubClient() {
       ALL_AI_CAREER_ROLES[0]
     );
   }, [roleSlug, customRole, queryRole]);
+
+  useEffect(() => {
+    if (!hydrated || hubTrackedRef.current) return;
+    hubTrackedRef.current = true;
+    trackFunnelEvent("hub_view", activeRole.slug);
+  }, [hydrated, activeRole.slug]);
 
   useEffect(() => {
     setSelectedNodeId((prev) => {
@@ -414,9 +423,13 @@ export function CareerHubClient() {
   );
 
   const toggleNode = (id: string) => {
+    const isAdding = !completedNodeIds.includes(id);
     setCompletedNodeIds((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
     );
+    if (isAdding) {
+      trackFunnelEvent("mission_complete", activeRole.slug);
+    }
   };
 
   const toggleRadar = (id: string) => {
@@ -432,8 +445,8 @@ export function CareerHubClient() {
     const targetUrl =
       publishedShare?.shareUrl ||
       (activeRole.slug.startsWith("custom-")
-        ? "https://www.karrierebuch.app/hub"
-        : `https://www.karrierebuch.app/berufe/${activeRole.slug}`);
+        ? `${SITE_URL}/hub`
+        : `${SITE_URL}/berufe/${activeRole.slug}`);
     const text = `${pickText(activeRole.title, locale)} · 90-Tage-Fortschritt (${completedCount}/${totalNodes}, Resilienz ${liveScore}/100)\n\n${lines}\n\n${targetUrl}`;
     try {
       await navigator.clipboard.writeText(text);

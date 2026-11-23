@@ -11,6 +11,8 @@ import {
   pickText,
 } from "@/data/ai_career_roles";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
+import { SITE_URL } from "@/lib/siteConfig";
+import { trackFunnelEvent } from "@/lib/trackEvent";
 
 export type SeniorityLevel = "junior" | "mid" | "senior";
 
@@ -273,8 +275,8 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
 
   const isCustomRole = activeRole.slug.startsWith("custom-");
   const roleUrl = isCustomRole
-    ? "https://karrierebuch.app/hub?role=custom"
-    : `https://karrierebuch.app/berufe/${activeRole.slug}`;
+    ? `${SITE_URL}/hub?role=custom`
+    : `${SITE_URL}/berufe/${activeRole.slug}`;
   const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
     roleUrl
   )}`;
@@ -368,6 +370,7 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
     } catch {
       // ignore
     }
+    trackFunnelEvent("hub_launch", activeRole.slug);
     router.push(isCustomRole ? "/hub?role=custom" : `/hub?role=${activeRole.slug}`);
   };
 
@@ -507,7 +510,10 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
               </span>
               <button
                 type="button"
-                onClick={() => setStep("result")}
+                onClick={() => {
+                  trackFunnelEvent("xray_catalog_run", activeRole.slug);
+                  setStep("result");
+                }}
                 className="px-6 py-3 rounded-lg bg-[#D92D20] hover:bg-[#B42318] text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>{c.ctaAnalyze}</span>

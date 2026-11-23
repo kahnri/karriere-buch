@@ -3,14 +3,15 @@ import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
 import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
+import { SITE_HOST, SITE_URL } from "@/lib/siteConfig";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const INDEXNOW_HOST = "karrierebuch.app";
+const INDEXNOW_HOST = SITE_HOST;
 const INDEXNOW_KEY = "karrierebuch2026indexnowkey";
-const INDEXNOW_KEY_LOCATION = `https://${INDEXNOW_HOST}/${INDEXNOW_KEY}.txt`;
-const BASE_URL = `https://${INDEXNOW_HOST}`;
+const INDEXNOW_KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
+const BASE_URL = SITE_URL;
 
 function collectAllCanonicalUrls(): string[] {
   const staticPaths = [

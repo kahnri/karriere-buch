@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import type { HubLocale } from "@/data/ai_career_roles";
+import { recordFunnelEvent } from "@/lib/hubAnalytics";
 import { loadPublicProfile } from "@/lib/hubStorage";
+import { buildOgImageUrl } from "@/lib/siteConfig";
 
 export const dynamic = "force-dynamic";
 
@@ -102,13 +104,13 @@ export async function generateMetadata({
 
   const title = `${profile.displayName} · ${profile.roleTitle}`;
   const subtitle = `${profile.completedCount}/${profile.totalNodes} Meilensteine · Routine-Risiko ${profile.currentRisk}% -> ${profile.targetRisk}%`;
-  const ogUrl = `https://www.karrierebuch.app/api/og?title=${encodeURIComponent(
+  const ogUrl = buildOgImageUrl({
     title,
-  )}&subtitle=${encodeURIComponent(subtitle)}&badge=${encodeURIComponent(
-    "PROOF-OF-WORK",
-  )}&ects=${encodeURIComponent(
-    `${profile.completedCount}/${profile.totalNodes}`,
-  )}&country=DACH`;
+    subtitle,
+    badge: "PROOF-OF-WORK",
+    ects: `${profile.completedCount}/${profile.totalNodes}`,
+    country: "DACH",
+  });
 
   return {
     title: `${title} | Karrierebuch`,
@@ -191,6 +193,8 @@ export default async function PublicProfilePage({
     100,
     Math.round((profile.completedCount / Math.max(1, profile.totalNodes)) * 100),
   );
+
+  await recordFunnelEvent("public_profile_view", profile.roleSlug).catch(() => {});
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] text-[#141413] dark:text-[#F2F1ED]">

@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
 import type { HubLocale } from "@/data/ai_career_roles";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export interface PublicProfileArtifact {
   nodeId: string;
@@ -62,7 +63,7 @@ const RESERVED_HANDLES = new Set([
   "sitemap",
 ]);
 
-function getKvConfig(): { url: string; token: string } | null {
+export function getKvConfig(): { url: string; token: string } | null {
   const url =
     process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || "";
   const token =
@@ -81,7 +82,7 @@ export function getStorageCapabilities(): {
   };
 }
 
-async function kvCommand<T = unknown>(
+export async function kvCommand<T = unknown>(
   command: (string | number)[],
 ): Promise<T | null> {
   const cfg = getKvConfig();
@@ -288,7 +289,7 @@ export function decodeProfileSnapshot(token?: string | null): PublicProfilePaylo
 
 export async function savePublicProfile(
   input: PublicProfilePayload,
-  baseUrl = "https://www.karrierebuch.app",
+  baseUrl = SITE_URL,
 ): Promise<{
   handle: string;
   token: string;

@@ -3,9 +3,10 @@ import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
 import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://karrierebuch.app";
+  const baseUrl = SITE_URL;
   const currentDate = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
