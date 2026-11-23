@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { ALL_AI_CAREER_ROLES, HubLocale, pickText } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { AICareerXRay } from "@/components/career-hub/AICareerXRay";
+import { localizeBadge, localizeSalaryText } from "@/lib/roleLocalization";
 import { trackFunnelEvent } from "@/lib/trackEvent";
 
 interface CareerHubLandingProps {
@@ -248,7 +249,7 @@ export function CareerHubLanding({
                     {pickText(role.title, locale)}
                   </span>
                   <span className="text-[11px] font-mono text-stone-400 shrink-0 hidden md:inline">
-                    {role.badge}
+                    {localizeBadge(role.badge, locale)}
                   </span>
                 </div>
 
@@ -258,7 +259,9 @@ export function CareerHubLanding({
                 </div>
 
                 <div className="sm:col-span-3 sm:text-right font-mono text-xs text-[#141413] dark:text-stone-100 flex sm:block items-center gap-2">
-                  <span className="font-medium">{role.dachSalaryAiReady}</span>
+                  <span className="font-medium">
+                    {localizeSalaryText(role.dachSalaryAiReady, locale)}
+                  </span>
                   <span className="text-stone-400 ml-1.5">{role.salaryUpliftPct}</span>
                 </div>
 
@@ -303,19 +306,19 @@ export function CareerHubLanding({
               {c.studentPlanner}
             </button>
             <Link href="/studiengaenge" className="hover:text-[#D92D20] transition-colors">
-              700 Studiengänge
+              {locale === "en" ? "700 Programs" : locale === "tr" ? "700 Bölüm" : "700 Studiengänge"}
             </Link>
             <Link href="/gehaltsrechner" className="hover:text-[#D92D20] transition-colors">
-              Gehaltsrechner
+              {locale === "en" ? "Salary Calculator" : locale === "tr" ? "Maaş Hesaplayıcı" : "Gehaltsrechner"}
             </Link>
             <Link href="/bafoeg-check" className="hover:text-[#D92D20] transition-colors">
-              BAföG-Check
+              {locale === "en" ? "BAföG Check" : locale === "tr" ? "BAföG Kontrolü" : "BAföG-Check"}
             </Link>
             <Link href="/notenumrechner" className="hover:text-[#D92D20] transition-colors">
-              Bayerische Formel
+              {locale === "en" ? "Bavarian Formula" : locale === "tr" ? "Bavyera Formülü" : "Bayerische Formel"}
             </Link>
             <Link href="/vorlagen" className="hover:text-[#D92D20] transition-colors">
-              PDF-Vorlagen
+              {locale === "en" ? "PDF Templates" : locale === "tr" ? "PDF Şablonlar" : "PDF-Vorlagen"}
             </Link>
           </div>
         </section>

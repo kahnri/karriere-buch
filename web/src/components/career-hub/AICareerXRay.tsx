@@ -11,6 +11,12 @@ import {
   pickText,
 } from "@/data/ai_career_roles";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
+import {
+  localizeBadge,
+  localizeRiskDrop,
+  localizeSalaryText,
+  localizeToolChip,
+} from "@/lib/roleLocalization";
 import { SITE_URL } from "@/lib/siteConfig";
 import { trackFunnelEvent } from "@/lib/trackEvent";
 
@@ -322,7 +328,14 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
       };
 
       if (!res.ok || !data.role) {
-        setCustomError(data.error || "Analyse fehlgeschlagen.");
+        setCustomError(
+          data.error ||
+            (locale === "en"
+              ? "Analysis failed."
+              : locale === "tr"
+              ? "Analiz başarısız oldu."
+              : "Analyse fehlgeschlagen.")
+        );
         return;
       }
 
@@ -334,7 +347,13 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
       }));
       setStep("result");
     } catch {
-      setCustomError("Netzwerkfehler bei der Analyse.");
+      setCustomError(
+        locale === "en"
+          ? "Network error while analyzing."
+          : locale === "tr"
+          ? "Analiz sırasında ağ hatası oluştu."
+          : "Netzwerkfehler bei der Analyse."
+      );
     } finally {
       setCustomLoading(false);
     }
@@ -689,7 +708,7 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
       {/* Report Header */}
       <div className="space-y-2">
         <p className="text-xs font-mono uppercase tracking-wider text-stone-400">
-          {activeRole.badge} · {c.levels[seniority]}
+          {localizeBadge(activeRole.badge, locale)} · {c.levels[seniority]}
         </p>
         <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#141413] dark:text-white">
           {pickText(activeRole.title, locale)}
@@ -721,10 +740,10 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
             {c.salaryAi} ({activeRole.salaryUpliftPct})
           </span>
           <div className="mt-1 font-mono text-2xl sm:text-3xl font-semibold text-[#141413] dark:text-white">
-            {activeRole.dachSalaryAiReady}
+            {localizeSalaryText(activeRole.dachSalaryAiReady, locale)}
           </div>
           <span className="text-[11px] font-mono text-stone-400">
-            {c.salaryToday}: {activeRole.dachSalaryCurrent}
+            {c.salaryToday}: {localizeSalaryText(activeRole.dachSalaryCurrent, locale)}
           </span>
         </div>
       </div>
@@ -804,7 +823,7 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
                     {zoneLabel} · {task.automationPct}%
                   </span>
                   <span className="text-[11px] font-mono text-stone-400 block">
-                    {task.aiTools.join(" · ")}
+                    {task.aiTools.map((tool) => localizeToolChip(tool, locale)).join(" · ")}
                   </span>
                 </div>
               </div>
@@ -829,15 +848,16 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
                   {pickText(pivot.targetRole, locale)}
                 </p>
                 <p className="text-xs font-mono text-stone-400">
-                  {pivot.missingSkills.join(" · ")}
+                  {pivot.missingSkills.map((skill) => localizeToolChip(skill, locale)).join(" · ")}
                 </p>
               </div>
               <div className="sm:text-right font-mono text-xs shrink-0 space-y-0.5">
                 <span className="block font-semibold text-[#141413] dark:text-white">
-                  {pivot.salaryDelta}
+                  {localizeSalaryText(pivot.salaryDelta, locale)}
                 </span>
                 <span className="block text-stone-400">
-                  {pivot.overlapPct}% Match · {pivot.riskDrop}
+                  {pivot.overlapPct}% {locale === "tr" ? "Eşleşme" : "Match"} ·{" "}
+                  {localizeRiskDrop(pivot.riskDrop, locale)}
                 </span>
               </div>
             </div>

@@ -13,6 +13,14 @@ import {
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
+import { readSavedLocale, writeSavedLocale } from "@/lib/localeStorage";
+import {
+  localizeBadge,
+  localizeImpactLevel,
+  localizeSalaryText,
+  localizeToolChip,
+  localizeWeekLabel,
+} from "@/lib/roleLocalization";
 import { SITE_URL } from "@/lib/siteConfig";
 import { trackFunnelEvent } from "@/lib/trackEvent";
 import {
@@ -280,6 +288,11 @@ export function CareerHubClient() {
   const c = COPY[locale];
 
   useEffect(() => {
+    const savedLocale = readSavedLocale();
+    if (savedLocale !== "de") {
+      setLocale(savedLocale);
+    }
+
     try {
       const raw = localStorage.getItem(HUB_STORAGE_KEY);
       if (raw) {
@@ -438,6 +451,13 @@ export function CareerHubClient() {
     );
   };
 
+  const hoursUnit = locale === "en" ? "h" : locale === "tr" ? " sa" : " Std.";
+
+  const handleLocaleChange = (next: HubLocale) => {
+    setLocale(next);
+    writeSavedLocale(next);
+  };
+
   const handleCopyLinkedIn = async () => {
     const lines = roleCompletedNodes
       .map((n) => `– ${pickText(n.proofOfWorkArtifact, locale)}`)
@@ -447,7 +467,14 @@ export function CareerHubClient() {
       (activeRole.slug.startsWith("custom-")
         ? `${SITE_URL}/hub`
         : `${SITE_URL}/berufe/${activeRole.slug}`);
-    const text = `${pickText(activeRole.title, locale)} · 90-Tage-Fortschritt (${completedCount}/${totalNodes}, Resilienz ${liveScore}/100)\n\n${lines}\n\n${targetUrl}`;
+    const roleLabel = pickText(activeRole.title, locale);
+    const headerLine =
+      locale === "en"
+        ? `${roleLabel} · 90-Day Progress (${completedCount}/${totalNodes}, Resilience ${liveScore}/100)`
+        : locale === "tr"
+        ? `${roleLabel} · 90 Günlük İlerleme (${completedCount}/${totalNodes}, Dayanıklılık ${liveScore}/100)`
+        : `${roleLabel} · 90-Tage-Fortschritt (${completedCount}/${totalNodes}, Resilienz ${liveScore}/100)`;
+    const text = `${headerLine}\n\n${lines}\n\n${targetUrl}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -461,7 +488,7 @@ export function CareerHubClient() {
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] text-[#141413] dark:text-[#F2F1ED] font-sans">
       <CareerHubNavbar
         locale={locale}
-        onLocaleChange={setLocale}
+        onLocaleChange={handleLocaleChange}
         activePath="/hub"
       />
 
@@ -471,7 +498,8 @@ export function CareerHubClient() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
               <p className="text-xs font-mono uppercase tracking-wider text-stone-400">
-                {activeRole.badge} · {c.targetSalary}: {activeRole.dachSalaryAiReady}
+                {localizeBadge(activeRole.badge, locale)} · {c.targetSalary}:{" "}
+                {localizeSalaryText(activeRole.dachSalaryAiReady, locale)}
               </p>
               <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-[#141413] dark:text-white">
                 {pickText(activeRole.title, locale)}
@@ -619,7 +647,8 @@ export function CareerHubClient() {
                                   {pickText(node.title, locale)}
                                 </span>
                                 <span className="text-[11px] font-mono text-stone-400">
-                                  {pickText(node.impactLabel, locale)} · ~{node.estimatedHours}h
+                                  {pickText(node.impactLabel, locale)} · ~{node.estimatedHours}
+                                  {hoursUnit}
                                 </span>
                               </div>
                             </div>
@@ -642,7 +671,8 @@ export function CareerHubClient() {
               <aside className="lg:col-span-6 lg:sticky lg:top-20 bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 rounded-xl p-6 sm:p-8 space-y-6">
                 <div className="space-y-2 pb-5 border-b border-stone-200 dark:border-stone-800">
                   <p className="text-[11px] font-mono uppercase tracking-wider text-stone-400">
-                    {PHASE_META[locale][selectedNode.phase]} · ~{selectedNode.estimatedHours}h
+                    {PHASE_META[locale][selectedNode.phase]} · ~{selectedNode.estimatedHours}
+                    {hoursUnit}
                   </p>
                   <h2 className="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-[#141413] dark:text-white">
                     {pickText(selectedNode.title, locale)}
@@ -672,7 +702,7 @@ export function CareerHubClient() {
                     {c.toolsHeading}
                   </p>
                   <p className="text-xs font-mono text-stone-600 dark:text-stone-300">
-                    {selectedNode.tools.join("  ·  ")}
+                    {selectedNode.tools.map((tool) => localizeToolChip(tool, locale)).join("  ·  ")}
                   </p>
                 </div>
 
@@ -739,7 +769,7 @@ export function CareerHubClient() {
                   <article key={item.id} className="py-6 space-y-3">
                     <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-stone-400">
                       <span>
-                        {item.weekLabel} · {item.tag}
+                        {localizeWeekLabel(item.weekLabel, locale)} · {item.tag}
                       </span>
                       <span
                         className={
@@ -748,7 +778,7 @@ export function CareerHubClient() {
                             : ""
                         }
                       >
-                        {item.impactLevel}
+                        {localizeImpactLevel(item.impactLevel, locale)}
                       </span>
                     </div>
 
@@ -835,7 +865,8 @@ export function CareerHubClient() {
                   {showRadarPreview && radarResult?.previewHtml && (
                     <div className="border border-stone-200 dark:border-stone-800 rounded-lg overflow-hidden bg-[#FAF9F6]">
                       <div className="px-3.5 py-2 border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-[#141413] text-[11px] font-mono text-stone-500">
-                        Subject: {radarResult.subject}
+                        {locale === "tr" ? "Konu" : locale === "en" ? "Subject" : "Betreff"}:{" "}
+                        {radarResult.subject}
                       </div>
                       <iframe
                         srcDoc={radarResult.previewHtml}
@@ -873,7 +904,14 @@ export function CareerHubClient() {
                         error?: string;
                       };
                       if (!res.ok || !data.ok) {
-                        setRadarError(data.error || "Anmeldung fehlgeschlagen.");
+                        setRadarError(
+                          data.error ||
+                            (locale === "en"
+                              ? "Subscription failed."
+                              : locale === "tr"
+                              ? "Abonelik kaydı başarısız oldu."
+                              : "Anmeldung fehlgeschlagen.")
+                        );
                         return;
                       }
                       setRadarResult({
@@ -883,7 +921,13 @@ export function CareerHubClient() {
                       });
                       setEmailSaved(true);
                     } catch {
-                      setRadarError("Netzwerkfehler bei der Anmeldung.");
+                      setRadarError(
+                        locale === "en"
+                          ? "Network error while subscribing."
+                          : locale === "tr"
+                          ? "Abonelik sırasında ağ hatası oluştu."
+                          : "Netzwerkfehler bei der Anmeldung."
+                      );
                     } finally {
                       setRadarSubmitting(false);
                     }
@@ -896,7 +940,13 @@ export function CareerHubClient() {
                       required
                       value={radarEmail}
                       onChange={(e) => setRadarEmail(e.target.value)}
-                      placeholder="name@beispiel.de"
+                      placeholder={
+                        locale === "en"
+                          ? "name@example.com"
+                          : locale === "tr"
+                          ? "ad@ornek.com"
+                          : "name@beispiel.de"
+                      }
                       className="flex-1 h-10 px-3 rounded-lg bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-sm focus:outline-none focus:border-[#141413]"
                     />
                     <button
@@ -1008,7 +1058,7 @@ export function CareerHubClient() {
                             {pickText(node.proofOfWorkArtifact, locale)}
                           </span>
                           <span className="text-xs font-mono text-stone-400">
-                            {node.tools.join(" · ")}
+                            {node.tools.map((tool) => localizeToolChip(tool, locale)).join(" · ")}
                           </span>
                         </div>
                         <input
@@ -1085,7 +1135,14 @@ export function CareerHubClient() {
                             error?: string;
                           };
                           if (!res.ok || !data.relativePath || !data.shareUrl) {
-                            setPublishError(data.error || "Veröffentlichung fehlgeschlagen.");
+                            setPublishError(
+                              data.error ||
+                                (locale === "en"
+                                  ? "Publishing failed."
+                                  : locale === "tr"
+                                  ? "Profil yayınlama başarısız oldu."
+                                  : "Veröffentlichung fehlgeschlagen.")
+                            );
                             return;
                           }
                           if (data.handle) setProfileHandle(data.handle);
@@ -1094,7 +1151,13 @@ export function CareerHubClient() {
                             shareUrl: data.shareUrl,
                           });
                         } catch {
-                          setPublishError("Netzwerkfehler beim Veröffentlichen.");
+                          setPublishError(
+                            locale === "en"
+                              ? "Network error while publishing."
+                              : locale === "tr"
+                              ? "Yayınlama sırasında ağ hatası oluştu."
+                              : "Netzwerkfehler beim Veröffentlichen."
+                          );
                         } finally {
                           setPublishingProfile(false);
                         }

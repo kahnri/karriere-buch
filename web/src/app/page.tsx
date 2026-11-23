@@ -15,6 +15,7 @@ import { AnalysisLoadingModal } from "@/components/landing/AnalysisLoadingModal"
 import { Footer } from "@/components/landing/Footer";
 import { LegalModal } from "@/components/landing/LegalModal";
 import { CareerHubLanding } from "@/components/career-hub/CareerHubLanding";
+import { readSavedLocale, writeSavedLocale } from "@/lib/localeStorage";
 
 import { Header } from "@/components/Header";
 import { CurriculumGraph } from "@/components/CurriculumGraph";
@@ -187,10 +188,10 @@ function MainApp() {
 
     const searchParams = new URLSearchParams(window.location.search);
 
-    // Language param (?lang=de|tr|en)
-    const langParam = searchParams.get("lang");
-    if (langParam === "de" || langParam === "tr" || langParam === "en") {
-      setLocale(langParam);
+    // Language param (?lang=de|tr|en) or persisted locale
+    const resolvedLocale = readSavedLocale();
+    if (resolvedLocale !== "de") {
+      setLocale(resolvedLocale);
     }
 
     // Google OAuth Return
@@ -947,7 +948,10 @@ function MainApp() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           currentLocale={locale}
-          onLocaleChange={setLocale}
+          onLocaleChange={(next) => {
+            setLocale(next);
+            writeSavedLocale(next);
+          }}
           t={t}
           onOpenAuth={() => setIsAuthModalOpen(true)}
           onOpenIndustryAnalysis={() => setIsIndustryModalOpen(true)}
@@ -1120,7 +1124,10 @@ function MainApp() {
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FAF9F5] dark:bg-[#121211] text-[#1C1917] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
       <CareerHubLanding
         locale={locale}
-        onLocaleChange={setLocale}
+        onLocaleChange={(next) => {
+          setLocale(next);
+          writeSavedLocale(next);
+        }}
         onOpenStudyPlanner={() => setViewMode("workspace")}
       />
 

@@ -7,6 +7,7 @@ import {
   HubLocale,
   pickText,
 } from "@/data/ai_career_roles";
+import { localizeBadge, localizeSalaryText } from "@/lib/roleLocalization";
 
 interface RoleSearchComboboxProps {
   id?: string;
@@ -52,10 +53,10 @@ export function RoleSearchCombobox({
     const q = query.trim().toLowerCase();
     if (!q) return ALL_AI_CAREER_ROLES;
     return ALL_AI_CAREER_ROLES.filter((r) => {
-      const hay = `${r.title.de} ${r.title.en} ${r.title.tr} ${r.badge} ${r.slug}`.toLowerCase();
+      const hay = `${r.title.de} ${r.title.en} ${r.title.tr} ${r.badge} ${localizeBadge(r.badge, locale)} ${r.slug}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [query]);
+  }, [query, locale]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -175,8 +176,10 @@ export function RoleSearchCombobox({
                           {pickText(role.title, locale)}
                         </span>
                         <span className="text-[11px] font-mono text-stone-400">
-                          {role.badge} · KI {role.baseAutomationRisk}% ·{" "}
-                          {role.dachSalaryAiReady}
+                          {localizeBadge(role.badge, locale)} ·{" "}
+                          {locale === "en" ? "AI" : locale === "tr" ? "AI" : "KI"}{" "}
+                          {role.baseAutomationRisk}% ·{" "}
+                          {localizeSalaryText(role.dachSalaryAiReady, locale)}
                         </span>
                       </div>
                       {isSelected && (

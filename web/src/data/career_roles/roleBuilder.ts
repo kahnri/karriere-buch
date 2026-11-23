@@ -10,51 +10,42 @@ import {
   TaskZone,
 } from "./types";
 
-export type TextInput = string | LocalizedText;
-
-function loc(input: TextInput): LocalizedText {
-  if (typeof input === "string") {
-    return { de: input, en: input, tr: input };
-  }
-  return input;
-}
-
 export interface CompactTaskSpec {
-  label: TextInput;
+  label: LocalizedText;
   zone: TaskZone;
   pct: number;
   tools: string[];
-  move: TextInput;
+  move: LocalizedText;
   selected?: boolean;
 }
 
 export interface CompactNodeSpec {
   phase: 1 | 2 | 3;
-  title: TextInput;
+  title: LocalizedText;
   hours: number;
-  impact: TextInput;
+  impact: LocalizedText;
   tools: string[];
-  mission: TextInput;
-  artifact: TextInput;
+  mission: LocalizedText;
+  artifact: LocalizedText;
   dependsOnIndex?: number[];
 }
 
 export interface CompactPivotSpec {
-  target: TextInput;
+  target: LocalizedText;
   overlap: number;
   salaryDelta: string;
   riskDrop: string;
   missing: string[];
-  timeframe: TextInput;
+  timeframe: LocalizedText;
 }
 
 export interface CompactRadarSpec {
   week: string;
   tag: string;
   level: "Kritisch" | "Hoch" | "Chance";
-  title: TextInput;
-  summary: TextInput;
-  action: TextInput;
+  title: LocalizedText;
+  summary: LocalizedText;
+  action: LocalizedText;
 }
 
 export interface CompactRoleSpec {
@@ -80,33 +71,33 @@ export function buildCareerRole(spec: CompactRoleSpec): AiCareerRole {
 
   const tasks: RoleTask[] = spec.tasks.map((t, idx) => ({
     id: `${prefix}-t${idx + 1}`,
-    label: loc(t.label),
+    label: t.label,
     zone: t.zone,
     automationPct: t.pct,
     aiTools: t.tools,
-    tacticalMove: loc(t.move),
+    tacticalMove: t.move,
     defaultSelected: t.selected ?? idx !== 3,
   }));
 
   const skillRoadmap: SkillNode[] = spec.roadmap.map((n, idx) => ({
     id: `${prefix}-n${idx + 1}`,
     phase: n.phase,
-    title: loc(n.title),
+    title: n.title,
     estimatedHours: n.hours,
-    impactLabel: loc(n.impact),
+    impactLabel: n.impact,
     dependsOn: (n.dependsOnIndex || []).map((depIdx) => `${prefix}-n${depIdx + 1}`),
     tools: n.tools,
-    microMission: loc(n.mission),
-    proofOfWorkArtifact: loc(n.artifact),
+    microMission: n.mission,
+    proofOfWorkArtifact: n.artifact,
   }));
 
   const pivotPaths: PivotPath[] = spec.pivots.map((p) => ({
-    targetRole: loc(p.target),
+    targetRole: p.target,
     overlapPct: p.overlap,
     salaryDelta: p.salaryDelta,
     riskDrop: p.riskDrop,
     missingSkills: p.missing,
-    timeframe: loc(p.timeframe),
+    timeframe: p.timeframe,
   }));
 
   const weeklyRadar: RadarItem[] = spec.radar.map((r, idx) => ({
@@ -114,9 +105,9 @@ export function buildCareerRole(spec: CompactRoleSpec): AiCareerRole {
     weekLabel: r.week,
     tag: r.tag,
     impactLevel: r.level,
-    title: loc(r.title),
-    summary: loc(r.summary),
-    action15Min: loc(r.action),
+    title: r.title,
+    summary: r.summary,
+    action15Min: r.action,
   }));
 
   return {
