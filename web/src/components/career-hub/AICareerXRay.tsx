@@ -9,6 +9,7 @@ import {
   HubLocale,
   pickText,
 } from "@/data/ai_career_roles";
+import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
 
 export type SeniorityLevel = "junior" | "mid" | "senior";
 
@@ -275,18 +276,12 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
             >
               {c.roleLabel}
             </label>
-            <select
+            <RoleSearchCombobox
               id="xray-role-select"
+              locale={locale}
               value={roleSlug}
-              onChange={(e) => setRoleSlug(e.target.value)}
-              className="w-full h-11 px-3 rounded-lg bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-sm font-medium text-[#141413] dark:text-white focus:outline-none focus:border-[#141413] dark:focus:border-stone-300 cursor-pointer"
-            >
-              {ALL_AI_CAREER_ROLES.map((role) => (
-                <option key={role.slug} value={role.slug}>
-                  {pickText(role.title, locale)}
-                </option>
-              ))}
-            </select>
+              onChange={setRoleSlug}
+            />
           </div>
 
           <div className="sm:col-span-5 space-y-1.5">

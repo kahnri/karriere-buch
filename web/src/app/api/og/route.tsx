@@ -5,19 +5,19 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
 
   const rawTitle =
-    searchParams.get("title") || "KarriereBuch — DACH Studienverlaufsplan";
+    searchParams.get("title") || "KarriereBuch — Career OS für das KI-Zeitalter";
   const rawSubtitle =
     searchParams.get("subtitle") ||
-    "Akkreditierte Curricula, ECTS-Rechner & Prüfungsordnungs-Checks";
-  const rawBadge = searchParams.get("badge") || "VERIFIZIERT";
-  const rawEcts = searchParams.get("ects") || "180 ECTS";
+    "Aufgaben-basiertes KI-Röntgen, 90-Tage-Pläne & DACH-Gehaltsbenchmarks";
+  const rawBadge = searchParams.get("badge") || "REPORT 2026";
+  const rawEcts = searchParams.get("ects") || "50 BERUFE";
   const rawCountry = searchParams.get("country") || "DACH";
 
   const title = rawTitle.slice(0, 88);
   const subtitle = rawSubtitle.slice(0, 140);
   const badge = rawBadge.slice(0, 32).toUpperCase();
-  const ects = rawEcts.slice(0, 24);
-  const country = rawCountry.slice(0, 24);
+  const metric = rawEcts.slice(0, 28);
+  const region = rawCountry.slice(0, 24);
 
   return new ImageResponse(
     (
@@ -28,78 +28,58 @@ export async function GET(req: NextRequest) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
-          background: "linear-gradient(135deg, #171412 0%, #231D1A 60%, #2F1918 100%)",
-          color: "#FAF9F5",
+          padding: "56px 68px",
+          backgroundColor: "#FAF9F6",
+          color: "#141413",
           fontFamily: "sans-serif",
+          borderTop: "6px solid #D92D20",
         }}
       >
-        {/* Top Brand + Badge Row */}
+        {/* Top Wordmark + Quiet Category Label */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
             width: "100%",
+            paddingBottom: "24px",
+            borderBottom: "1px solid #E5E2DC",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <div
-              style={{
-                width: "48px",
-                height: "48px",
-                borderRadius: "14px",
-                backgroundColor: "#E5322D",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "26px",
-                fontWeight: 900,
-                color: "#FFFFFF",
-              }}
-            >
-              K
-            </div>
-            <div style={{ display: "flex", fontSize: "28px", fontWeight: 900 }}>
-              <span>Karriere</span>
-              <span style={{ color: "#E5322D" }}>Buch</span>
-            </div>
+          <div style={{ display: "flex", fontSize: "28px", fontWeight: 700, letterSpacing: "-0.5px" }}>
+            <span>Karriere</span>
+            <span style={{ color: "#D92D20" }}>Buch</span>
           </div>
 
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              padding: "10px 22px",
-              borderRadius: "999px",
-              backgroundColor: "rgba(229, 50, 45, 0.18)",
-              border: "1px solid rgba(229, 50, 45, 0.55)",
-              color: "#FF8985",
-              fontSize: "18px",
-              fontWeight: 800,
-              letterSpacing: "1px",
+              fontSize: "16px",
+              fontWeight: 600,
+              letterSpacing: "2px",
+              color: "#78716C",
             }}
           >
             {badge}
           </div>
         </div>
 
-        {/* Center Headline & Subtitle */}
+        {/* Center Editorial Headline & Subtitle */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             gap: "20px",
-            maxWidth: "1040px",
+            maxWidth: "1020px",
           }}
         >
           <div
             style={{
-              fontSize: title.length > 52 ? "46px" : "56px",
-              fontWeight: 900,
-              lineHeight: 1.15,
-              letterSpacing: "-1px",
-              color: "#FFFFFF",
+              fontSize: title.length > 52 ? "48px" : "58px",
+              fontWeight: 600,
+              lineHeight: 1.12,
+              letterSpacing: "-1.2px",
+              color: "#141413",
             }}
           >
             {title}
@@ -107,16 +87,16 @@ export async function GET(req: NextRequest) {
           <div
             style={{
               fontSize: "24px",
-              fontWeight: 500,
+              fontWeight: 400,
               lineHeight: 1.4,
-              color: "#D6D3D1",
+              color: "#57534E",
             }}
           >
             {subtitle}
           </div>
         </div>
 
-        {/* Bottom Metadata Pills + URL */}
+        {/* Bottom Hairline Metadata Strip */}
         <div
           style={{
             display: "flex",
@@ -124,46 +104,39 @@ export async function GET(req: NextRequest) {
             justifyContent: "space-between",
             width: "100%",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(255, 255, 255, 0.14)",
+            borderTop: "1px solid #E5E2DC",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "28px" }}>
             <div
               style={{
                 display: "flex",
-                padding: "10px 20px",
-                borderRadius: "14px",
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.14)",
                 fontSize: "20px",
-                fontWeight: 700,
-                color: "#F5F5F4",
+                fontWeight: 600,
+                color: "#D92D20",
               }}
             >
-              {ects}
+              {metric}
             </div>
+            <div style={{ display: "flex", fontSize: "20px", color: "#A8A29E" }}>·</div>
             <div
               style={{
                 display: "flex",
-                padding: "10px 20px",
-                borderRadius: "14px",
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                border: "1px solid rgba(255, 255, 255, 0.14)",
                 fontSize: "20px",
-                fontWeight: 700,
-                color: "#F5F5F4",
+                fontWeight: 500,
+                color: "#57534E",
               }}
             >
-              {country}
+              {region}
             </div>
           </div>
 
           <div
             style={{
               display: "flex",
-              fontSize: "20px",
-              fontWeight: 700,
-              color: "#A8A29E",
+              fontSize: "19px",
+              fontWeight: 500,
+              color: "#78716C",
             }}
           >
             karrierebuch.app

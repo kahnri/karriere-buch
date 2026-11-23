@@ -11,6 +11,7 @@ import {
   pickText,
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
+import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
 import {
   HUB_STORAGE_KEY,
   SavedHubState,
@@ -347,18 +348,12 @@ export function CareerHubClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <select
-                aria-label="Beruf wählen"
+              <RoleSearchCombobox
+                compact
+                locale={locale}
                 value={roleSlug}
-                onChange={(e) => setRoleSlug(e.target.value)}
-                className="h-9 px-3 rounded-lg bg-white dark:bg-[#171715] border border-stone-300 dark:border-stone-700 text-xs font-medium text-[#141413] dark:text-white cursor-pointer focus:outline-none focus:border-[#141413]"
-              >
-                {ALL_AI_CAREER_ROLES.map((r) => (
-                  <option key={r.slug} value={r.slug}>
-                    {pickText(r.title, locale)}
-                  </option>
-                ))}
-              </select>
+                onChange={setRoleSlug}
+              />
 
               <Link
                 href={`/berufe/${activeRole.slug}`}

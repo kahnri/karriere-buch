@@ -63,9 +63,18 @@ export default async function BerufDetailPage({
 
   const canonicalUrl = `https://karrierebuch.app/berufe/${role.slug}`;
   const resilienceScore = 100 - role.baseAutomationRisk;
-  const relatedRoles = ALL_AI_CAREER_ROLES.filter(
-    (r) => r.slug !== role.slug
-  ).slice(0, 4);
+  const sameCategoryRoles = ALL_AI_CAREER_ROLES.filter(
+    (r) => r.slug !== role.slug && r.category === role.category
+  );
+  const relatedRoles =
+    sameCategoryRoles.length >= 4
+      ? sameCategoryRoles.slice(0, 4)
+      : [
+          ...sameCategoryRoles,
+          ...ALL_AI_CAREER_ROLES.filter(
+            (r) => r.slug !== role.slug && r.category !== role.category
+          ),
+        ].slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",

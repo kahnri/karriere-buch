@@ -61,7 +61,7 @@ export function Footer({ t, onOpenLegal }: FooterProps) {
               </li>
               <li>
                 <Link href="/berufe" className="hover:text-[#141413] dark:hover:text-white transition-colors">
-                  16 Berufe-Reports 2026
+                  50 Berufe-Reports 2026
                 </Link>
               </li>
               <li>
