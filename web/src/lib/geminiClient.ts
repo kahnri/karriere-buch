@@ -21,6 +21,13 @@ const STATIC_FLASH_MODELS = [
   "gemini-flash-latest",
 ];
 
+const FAST_JSON_FLASH_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-3.6-flash",
+  "gemini-3.8-flash",
+  "gemini-flash-latest",
+];
+
 const EXCLUDED_MODEL_RE =
   /(tts|image|audio|live|embedding|robotics|computer-use|vision|exp-03|gemini-2\.)/i;
 
@@ -101,6 +108,7 @@ export async function generateGeminiText(params: {
   apiKey: string;
   parts: Array<Record<string, unknown>>;
   jsonMode?: boolean;
+  preferFastJson?: boolean;
   temperature?: number;
   maxOutputTokens?: number;
   timeoutMs?: number;
@@ -110,9 +118,13 @@ export async function generateGeminiText(params: {
   const attempts: GeminiAttempt[] = [];
   const tried = new Set<string>();
 
+  const baseList = params.preferFastJson
+    ? FAST_JSON_FLASH_MODELS
+    : STATIC_FLASH_MODELS;
+
   const staticCandidates = Array.from(
     new Set(
-      [process.env.GEMINI_MODEL, ...STATIC_FLASH_MODELS].filter(
+      [process.env.GEMINI_MODEL, ...baseList].filter(
         (m): m is string => Boolean(m && m.trim()),
       ),
     ),

@@ -461,8 +461,9 @@ Antworte exakt in diesem JSON-Format (alle LocalizedText-Felder mit "de", "en" u
     apiKey,
     parts,
     jsonMode: true,
+    preferFastJson: true,
     temperature: 0.2,
-    timeoutMs: 18000,
+    timeoutMs: 22000,
     minimalThinking: true,
   });
 

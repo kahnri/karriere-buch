@@ -3,16 +3,31 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Check, Copy, ExternalLink, Eye, Globe, Loader2, RotateCcw } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  ExternalLink,
+  Eye,
+  FileDown,
+  Globe,
+  Loader2,
+  RotateCcw,
+  Share2,
+} from "lucide-react";
 import {
   ALL_AI_CAREER_ROLES,
   AiCareerRole,
   HubLocale,
+  RadarItem,
   SkillNode,
   pickText,
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
+import { JobMatcherPanel } from "@/components/career-hub/JobMatcherPanel";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
+import { downloadCareerDossierPdf } from "@/lib/dossierPdf";
+import type { JobMatchResult } from "@/lib/jobMatchTypes";
 import { readSavedLocale, writeSavedLocale } from "@/lib/localeStorage";
 import {
   localizeBadge,
@@ -28,7 +43,7 @@ import {
   SavedHubState,
 } from "@/components/career-hub/AICareerXRay";
 
-type HubTab = "roadmap" | "radar" | "portfolio";
+type HubTab = "roadmap" | "matcher" | "radar" | "portfolio";
 
 const PHASE_META: Record<HubLocale, Record<1 | 2 | 3, string>> = {
   de: {
@@ -91,11 +106,14 @@ const COPY: Record<
     openPublicProfile: string;
     copyPublicUrl: string;
     customSwitchHint: string;
+    dossierBtn: string;
+    shareLinkedInBtn: string;
   }
 > = {
   de: {
     tabs: {
       roadmap: "90-Tage-Plan",
+      matcher: "Stellenanzeigen-Match",
       radar: "Wochen-Radar",
       portfolio: "Proof-of-Work Profil",
     },
@@ -142,10 +160,13 @@ const COPY: Record<
     openPublicProfile: "Öffentliche Seite ansehen",
     copyPublicUrl: "Profil-Link kopieren",
     customSwitchHint: "Eigene KI-Analyse aktiv",
+    dossierBtn: "PDF-Dossier",
+    shareLinkedInBtn: "Auf LinkedIn teilen",
   },
   en: {
     tabs: {
       roadmap: "90-Day Plan",
+      matcher: "Job Match",
       radar: "Weekly Radar",
       portfolio: "Proof-of-Work Profile",
     },
@@ -192,10 +213,13 @@ const COPY: Record<
     openPublicProfile: "View public page",
     copyPublicUrl: "Copy profile link",
     customSwitchHint: "Custom AI X-Ray active",
+    dossierBtn: "PDF Dossier",
+    shareLinkedInBtn: "Share on LinkedIn",
   },
   tr: {
     tabs: {
       roadmap: "90 Günlük Plan",
+      matcher: "İlan Eşleştirme",
       radar: "Haftalık Radar",
       portfolio: "Proof-of-Work Profil",
     },
@@ -242,15 +266,22 @@ const COPY: Record<
     openPublicProfile: "Açık sayfayı gör",
     copyPublicUrl: "Profil linkini kopyala",
     customSwitchHint: "Özel AI analizi aktif",
+    dossierBtn: "PDF Dosyası İndir",
+    shareLinkedInBtn: "LinkedIn'de Paylaş",
   },
 };
 
 export function CareerHubClient() {
   const searchParams = useSearchParams();
   const queryRole = searchParams.get("role");
+  const queryTab = searchParams.get("tab");
 
   const [locale, setLocale] = useState<HubLocale>("de");
-  const [activeTab, setActiveTab] = useState<HubTab>("roadmap");
+  const [activeTab, setActiveTab] = useState<HubTab>(
+    queryTab === "matcher" || queryTab === "radar" || queryTab === "portfolio"
+      ? queryTab
+      : "roadmap"
+  );
   const [roleSlug, setRoleSlug] = useState<string>(
     queryRole && ALL_AI_CAREER_ROLES.some((r) => r.slug === queryRole)
       ? queryRole
@@ -282,10 +313,23 @@ export function CareerHubClient() {
   } | null>(null);
   const [copiedShareUrl, setCopiedShareUrl] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+  const [lastJobMatch, setLastJobMatch] = useState<JobMatchResult | null>(null);
+  const [liveRadarItems, setLiveRadarItems] = useState<RadarItem[]>([]);
   const [hydrated, setHydrated] = useState<boolean>(false);
   const hubTrackedRef = useRef<boolean>(false);
 
   const c = COPY[locale];
+
+  useEffect(() => {
+    if (
+      queryTab === "roadmap" ||
+      queryTab === "matcher" ||
+      queryTab === "radar" ||
+      queryTab === "portfolio"
+    ) {
+      setActiveTab(queryTab);
+    }
+  }, [queryTab]);
 
   useEffect(() => {
     const savedLocale = readSavedLocale();
@@ -334,6 +378,9 @@ export function CareerHubClient() {
             relativePath: parsed.publishedProfileUrl.replace(/^https?:\/\/[^/]+/, ""),
             shareUrl: parsed.publishedProfileUrl,
           });
+        }
+        if (parsed.lastJobMatch) {
+          setLastJobMatch(parsed.lastJobMatch);
         }
       }
     } catch {
@@ -392,6 +439,7 @@ export function CareerHubClient() {
         artifactLinks,
         publishedProfileHandle: profileHandle,
         publishedProfileUrl: publishedShare?.shareUrl || existing.publishedProfileUrl,
+        lastJobMatch: lastJobMatch ?? existing.lastJobMatch,
       };
       localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(next));
     } catch {
@@ -410,7 +458,31 @@ export function CareerHubClient() {
     artifactLinks,
     profileHandle,
     publishedShare,
+    lastJobMatch,
   ]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/radar/current?category=${encodeURIComponent(activeRole.category)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        if (data?.live?.items && Array.isArray(data.live.items)) {
+          setLiveRadarItems(data.live.items as RadarItem[]);
+        } else {
+          setLiveRadarItems([]);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activeRole.category]);
+
+  const combinedRadarItems = useMemo(() => {
+    if (liveRadarItems.length === 0) return activeRole.weeklyRadar;
+    return [...liveRadarItems, ...activeRole.weeklyRadar].slice(0, 4);
+  }, [liveRadarItems, activeRole.weeklyRadar]);
 
   const roleCompletedNodes = useMemo(
     () => activeRole.skillRoadmap.filter((n) => completedNodeIds.includes(n.id)),
@@ -482,6 +554,37 @@ export function CareerHubClient() {
     } catch {
       // ignore
     }
+  };
+
+  const handleDownloadDossier = (overrideMatch?: JobMatchResult | null) => {
+    trackFunnelEvent("dossier_pdf_download", activeRole.slug);
+    downloadCareerDossierPdf({
+      displayName,
+      headline,
+      profileHandle,
+      publicShareUrl: publishedShare?.shareUrl,
+      role: activeRole,
+      locale,
+      resilienceScore: liveScore,
+      completedNodeIds,
+      artifactLinks,
+      jobMatch: overrideMatch !== undefined ? overrideMatch : lastJobMatch,
+    });
+  };
+
+  const handleShareLinkedInDirect = () => {
+    trackFunnelEvent("linkedin_share_click", activeRole.slug);
+    const targetUrl =
+      publishedShare?.shareUrl ||
+      (activeRole.slug.startsWith("custom-")
+        ? `${SITE_URL}/hub`
+        : `${SITE_URL}/berufe/${activeRole.slug}`);
+    void handleCopyLinkedIn();
+    window.open(
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(targetUrl)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
@@ -572,8 +675,8 @@ export function CareerHubClient() {
           </div>
 
           {/* Understated Underline Tab Bar */}
-          <div className="flex items-center gap-6 border-b border-stone-200 dark:border-stone-800 text-sm">
-            {(["roadmap", "radar", "portfolio"] as HubTab[]).map((tab) => {
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-stone-200 dark:border-stone-800 text-sm">
+            {(["roadmap", "matcher", "radar", "portfolio"] as HubTab[]).map((tab) => {
               const active = activeTab === tab;
               return (
                 <button
@@ -755,6 +858,20 @@ export function CareerHubClient() {
           </section>
         )}
 
+        {/* TAB 1B: CV vs Job Description AI Matcher */}
+        {activeTab === "matcher" && (
+          <JobMatcherPanel
+            role={activeRole}
+            locale={locale}
+            completedArtifacts={roleCompletedNodes.map((n) =>
+              pickText(n.proofOfWorkArtifact, locale)
+            )}
+            savedMatch={lastJobMatch}
+            onMatchSaved={(m) => setLastJobMatch(m)}
+            onDownloadDossier={(m) => handleDownloadDossier(m)}
+          />
+        )}
+
         {/* TAB 2: Publication-Style Calm Weekly Radar */}
         {activeTab === "radar" && (
           <section className="max-w-3xl space-y-8">
@@ -763,7 +880,7 @@ export function CareerHubClient() {
             </p>
 
             <div className="divide-y divide-stone-200 dark:divide-stone-800 border-y border-stone-200 dark:border-stone-800">
-              {activeRole.weeklyRadar.map((item) => {
+              {combinedRadarItems.map((item) => {
                 const done = completedRadarIds.includes(item.id);
                 return (
                   <article key={item.id} className="py-6 space-y-3">
@@ -1085,11 +1202,29 @@ export function CareerHubClient() {
                     karrierebuch.app/u/{profileHandle || "karriere-profil"}
                   </span>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadDossier()}
+                      className="px-3 py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] text-xs font-medium text-[#141413] dark:text-stone-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <FileDown className="w-3.5 h-3.5" />
+                      <span>{c.dossierBtn}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleShareLinkedInDirect}
+                      className="px-3 py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] text-xs font-medium text-[#141413] dark:text-stone-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span>{c.shareLinkedInBtn}</span>
+                    </button>
+
                     <button
                       type="button"
                       onClick={handleCopyLinkedIn}
-                      className="text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white inline-flex items-center gap-1.5 px-2 py-1.5 transition-colors cursor-pointer"
                     >
                       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copied ? c.copied : c.copyLinkedIn}</span>

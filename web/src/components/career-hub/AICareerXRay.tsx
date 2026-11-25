@@ -18,6 +18,7 @@ import {
   localizeToolChip,
 } from "@/lib/roleLocalization";
 import { SITE_URL } from "@/lib/siteConfig";
+import type { JobMatchResult } from "@/lib/jobMatchTypes";
 import { trackFunnelEvent } from "@/lib/trackEvent";
 
 export type SeniorityLevel = "junior" | "mid" | "senior";
@@ -35,6 +36,7 @@ export interface SavedHubState {
   artifactLinks?: Record<string, string>;
   publishedProfileHandle?: string;
   publishedProfileUrl?: string;
+  lastJobMatch?: JobMatchResult | null;
 }
 
 export const HUB_STORAGE_KEY = "kb_ai_hub_state_v1";
@@ -359,7 +361,7 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
     }
   };
 
-  const handleLaunchHub = () => {
+  const handleLaunchHub = (initialTab?: "roadmap" | "matcher") => {
     try {
       const existingRaw = localStorage.getItem(HUB_STORAGE_KEY);
       const existing: Partial<SavedHubState> = existingRaw
@@ -384,13 +386,16 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
         artifactLinks: existing.artifactLinks,
         publishedProfileHandle: existing.publishedProfileHandle,
         publishedProfileUrl: existing.publishedProfileUrl,
+        lastJobMatch: existing.lastJobMatch,
       };
       localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(nextState));
     } catch {
       // ignore
     }
     trackFunnelEvent("hub_launch", activeRole.slug);
-    router.push(isCustomRole ? "/hub?role=custom" : `/hub?role=${activeRole.slug}`);
+    const roleParam = isCustomRole ? "custom" : activeRole.slug;
+    const tabSuffix = initialTab === "matcher" ? "&tab=matcher" : "";
+    router.push(`/hub?role=${roleParam}${tabSuffix}`);
   };
 
   // STEP 1: Calm, uncluttered input sheet
@@ -870,14 +875,27 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
         <p className="text-xs text-stone-500 dark:text-stone-400 max-w-md">
           {c.hubHint}
         </p>
-        <button
-          type="button"
-          onClick={handleLaunchHub}
-          className="px-6 py-3 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white text-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer"
-        >
-          <span>{c.launchHub}</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleLaunchHub("matcher")}
+            className="px-4 py-3 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] dark:hover:border-stone-400 text-xs sm:text-sm font-medium text-[#141413] dark:text-stone-100 transition-colors cursor-pointer"
+          >
+            {locale === "en"
+              ? "Match a job ad →"
+              : locale === "tr"
+              ? "İş ilanıyla eşleştir →"
+              : "Stellenanzeige abgleichen →"}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLaunchHub("roadmap")}
+            className="px-6 py-3 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>{c.launchHub}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </div>
   );

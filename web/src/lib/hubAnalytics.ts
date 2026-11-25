@@ -16,6 +16,9 @@ export const FUNNEL_EVENTS = [
   "profile_publish",
   "public_profile_view",
   "berufe_report_view",
+  "job_match_run",
+  "dossier_pdf_download",
+  "linkedin_share_click",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
