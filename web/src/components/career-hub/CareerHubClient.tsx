@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Check,
   Copy,
+  CreditCard,
   ExternalLink,
   Eye,
   FileDown,
@@ -14,6 +15,7 @@ import {
   Loader2,
   RotateCcw,
   Share2,
+  ShieldCheck,
 } from "lucide-react";
 import {
   ALL_AI_CAREER_ROLES,
@@ -25,8 +27,17 @@ import {
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { JobMatcherPanel } from "@/components/career-hub/JobMatcherPanel";
+import { ProUpgradeModal } from "@/components/career-hub/ProUpgradeModal";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
 import { downloadCareerDossierPdf } from "@/lib/dossierPdf";
+import {
+  FREE_JOB_MATCH_LIMIT,
+  incrementFreeUsage,
+  readFreeUsage,
+  readHubProState,
+  writeHubProState,
+  type HubProState,
+} from "@/lib/hubProClient";
 import type { JobMatchResult } from "@/lib/jobMatchTypes";
 import { readSavedLocale, writeSavedLocale } from "@/lib/localeStorage";
 import {
@@ -315,6 +326,16 @@ export function CareerHubClient() {
   const [copied, setCopied] = useState<boolean>(false);
   const [lastJobMatch, setLastJobMatch] = useState<JobMatchResult | null>(null);
   const [liveRadarItems, setLiveRadarItems] = useState<RadarItem[]>([]);
+  const [proState, setProState] = useState<HubProState>({
+    isPro: false,
+    tier: "free",
+    planName: "Free",
+    updatedAt: "",
+  });
+  const [jobMatchUsed, setJobMatchUsed] = useState<number>(0);
+  const [proModalOpen, setProModalOpen] = useState<boolean>(false);
+  const [proModalReason, setProModalReason] = useState<string | undefined>(undefined);
+  const [upgradeBanner, setUpgradeBanner] = useState<boolean>(false);
   const [hydrated, setHydrated] = useState<boolean>(false);
   const hubTrackedRef = useRef<boolean>(false);
 
@@ -336,6 +357,11 @@ export function CareerHubClient() {
     if (savedLocale !== "de") {
       setLocale(savedLocale);
     }
+    setProState(readHubProState());
+    setJobMatchUsed(readFreeUsage().jobMatchRuns);
+
+    const onProChange = () => setProState(readHubProState());
+    window.addEventListener("kb-pro-change", onProChange);
 
     try {
       const raw = localStorage.getItem(HUB_STORAGE_KEY);
@@ -387,7 +413,42 @@ export function CareerHubClient() {
       // ignore
     }
     setHydrated(true);
+    return () => window.removeEventListener("kb-pro-change", onProChange);
   }, [queryRole]);
+
+  // Verify Stripe Checkout return (?upgrade=success&session_id=...)
+  useEffect(() => {
+    const upgrade = searchParams.get("upgrade");
+    const sessionId = searchParams.get("session_id");
+    if (upgrade === "success" && sessionId) {
+      fetch(`/api/checkout/verify?session_id=${encodeURIComponent(sessionId)}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (data?.ok && data?.paid) {
+            const unlocked = writeHubProState({
+              tier: data.tier || "pro",
+              planName: data.planName || "KarriereBuch PRO",
+              email: data.customerEmail || radarEmail || undefined,
+              sessionId,
+              expiresAt: data.expiresAt,
+            });
+            setProState(unlocked);
+            setUpgradeBanner(true);
+            try {
+              const url = new URL(window.location.href);
+              url.searchParams.delete("upgrade");
+              url.searchParams.delete("session_id");
+              url.searchParams.delete("plan");
+              url.searchParams.delete("tier");
+              window.history.replaceState({}, "", url.pathname + (url.search || ""));
+            } catch {
+              // ignore
+            }
+          }
+        })
+        .catch(() => {});
+    }
+  }, [searchParams, radarEmail]);
 
   const activeRole = useMemo(() => {
     if (
@@ -568,8 +629,37 @@ export function CareerHubClient() {
       resilienceScore: liveScore,
       completedNodeIds,
       artifactLinks,
+      isPro: proState.isPro,
       jobMatch: overrideMatch !== undefined ? overrideMatch : lastJobMatch,
     });
+  };
+
+  const handleOpenBillingOrPro = async () => {
+    if (!proState.isPro) {
+      setProModalReason(undefined);
+      setProModalOpen(true);
+      return;
+    }
+    if (proState.email || proState.sessionId) {
+      try {
+        const res = await fetch("/api/billing/portal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: proState.email,
+            sessionId: proState.sessionId,
+            returnPath: "/hub",
+          }),
+        });
+        const data = await res.json();
+        if (data?.ok && data?.url) {
+          window.location.href = data.url;
+          return;
+        }
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const handleShareLinkedInDirect = () => {
@@ -596,6 +686,28 @@ export function CareerHubClient() {
       />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12 space-y-8">
+        {upgradeBanner && (
+          <div className="rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-[#171715] px-5 py-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+            <span className="inline-flex items-center gap-2 font-medium text-[#141413] dark:text-white">
+              <ShieldCheck className="w-4 h-4 text-[#D92D20] shrink-0" />
+              <span>
+                {locale === "en"
+                  ? `${proState.planName} unlocked — unlimited AI Job Matches & CV scans active.`
+                  : locale === "tr"
+                  ? `${proState.planName} aktif — sınırsız iş ilanı eşleştirme ve CV analizi açıldı.`
+                  : `${proState.planName} aktiviert – unbegrenzte Stellenabgleiche & CV-Scans freigeschaltet.`}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setUpgradeBanner(false)}
+              className="font-mono text-xs text-stone-400 hover:text-[#141413] cursor-pointer"
+            >
+              OK
+            </button>
+          </div>
+        )}
+
         {/* Clean Document Header — Zero Dashboard Bloat */}
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -625,6 +737,31 @@ export function CareerHubClient() {
                 }
                 onChange={setRoleSlug}
               />
+
+              <button
+                type="button"
+                onClick={handleOpenBillingOrPro}
+                className={`h-9 px-3 rounded-lg border text-xs font-mono inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  proState.isPro
+                    ? "border-[#141413] dark:border-stone-200 bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413] font-semibold"
+                    : "border-stone-300 dark:border-stone-700 text-[#D92D20] hover:border-[#D92D20]"
+                }`}
+              >
+                {proState.isPro ? (
+                  <>
+                    <CreditCard className="w-3.5 h-3.5" />
+                    <span>PRO</span>
+                  </>
+                ) : (
+                  <span>
+                    {locale === "en"
+                      ? "Unlock Pro"
+                      : locale === "tr"
+                      ? "Pro'yu Aç"
+                      : "Pro"}
+                  </span>
+                )}
+              </button>
 
               {!activeRole.slug.startsWith("custom-") && (
                 <Link
@@ -869,6 +1006,22 @@ export function CareerHubClient() {
             savedMatch={lastJobMatch}
             onMatchSaved={(m) => setLastJobMatch(m)}
             onDownloadDossier={(m) => handleDownloadDossier(m)}
+            isPro={proState.isPro}
+            freeRemaining={Math.max(0, FREE_JOB_MATCH_LIMIT - jobMatchUsed)}
+            onFreeRunUsed={() => {
+              const updated = incrementFreeUsage("jobMatch");
+              setJobMatchUsed(updated.jobMatchRuns);
+            }}
+            onRequirePro={() => {
+              setProModalReason(
+                locale === "en"
+                  ? `You have used your ${FREE_JOB_MATCH_LIMIT} free Job Ad Matches. Unlock unlimited matches with Pro.`
+                  : locale === "tr"
+                  ? `${FREE_JOB_MATCH_LIMIT} ücretsiz iş ilanı eşleştirme hakkını kullandın. Sınırsız eşleştirme için Pro'ya geçebilirsin.`
+                  : `Deine ${FREE_JOB_MATCH_LIMIT} kostenlosen Stellenanzeigen-Matches sind aufgebraucht – mit Pro unbegrenzt.`
+              );
+              setProModalOpen(true);
+            }}
           />
         )}
 
@@ -1260,6 +1413,7 @@ export function CareerHubClient() {
                                 proofUrl: artifactLinks[n.id]?.trim() || undefined,
                               })),
                               locale,
+                              isPro: proState.isPro,
                             }),
                           });
                           const data = (await res.json()) as {
@@ -1362,6 +1516,16 @@ export function CareerHubClient() {
           </section>
         )}
       </main>
+
+      <ProUpgradeModal
+        open={proModalOpen}
+        onClose={() => setProModalOpen(false)}
+        locale={locale}
+        returnPath="/hub"
+        initialEmail={proState.email || radarEmail}
+        triggerReason={proModalReason}
+        onUnlocked={(unlocked) => setProState(unlocked)}
+      />
     </div>
   );
 }

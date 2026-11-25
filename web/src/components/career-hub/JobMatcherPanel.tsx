@@ -21,6 +21,10 @@ interface JobMatcherPanelProps {
   savedMatch: JobMatchResult | null;
   onMatchSaved: (match: JobMatchResult) => void;
   onDownloadDossier: (match?: JobMatchResult | null) => void;
+  isPro?: boolean;
+  freeRemaining?: number;
+  onRequirePro?: () => void;
+  onFreeRunUsed?: () => void;
 }
 
 const COPY: Record<
@@ -152,6 +156,10 @@ export function JobMatcherPanel({
   savedMatch,
   onMatchSaved,
   onDownloadDossier,
+  isPro = false,
+  freeRemaining,
+  onRequirePro,
+  onFreeRunUsed,
 }: JobMatcherPanelProps) {
   const c = COPY[locale];
   const [jobText, setJobText] = useState("");
@@ -168,6 +176,10 @@ export function JobMatcherPanel({
   const handleRunMatch = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    if (!isPro && typeof freeRemaining === "number" && freeRemaining <= 0) {
+      onRequirePro?.();
+      return;
+    }
     setLoading(true);
 
     try {
@@ -207,6 +219,9 @@ export function JobMatcherPanel({
         return;
       }
 
+      if (!isPro) {
+        onFreeRunUsed?.();
+      }
       onMatchSaved(data.match);
     } catch {
       setError(c.errNetwork);
@@ -344,10 +359,27 @@ export function JobMatcherPanel({
 
         {error && <p className="text-xs text-[#D92D20] font-medium">{error}</p>}
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-stone-200 dark:border-stone-800">
-          <span className="text-xs text-stone-400">
-            {c.cvHint} ({pickText(role.title, locale)})
-          </span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-stone-200 dark:border-stone-800">
+          <div className="space-y-0.5 text-xs text-stone-400">
+            <p>
+              {c.cvHint} ({pickText(role.title, locale)})
+            </p>
+            <p className="font-mono text-[11px]">
+              {isPro
+                ? locale === "en"
+                  ? "PRO · Unlimited matches active"
+                  : locale === "tr"
+                  ? "PRO · Sınırsız eşleştirme aktif"
+                  : "PRO · Unbegrenzte Abgleiche aktiv"
+                : typeof freeRemaining === "number"
+                ? locale === "en"
+                  ? `${freeRemaining} free match(es) left · Unlimited with Pro`
+                  : locale === "tr"
+                  ? `${freeRemaining} ücretsiz eşleştirme hakkı kaldı · Pro ile sınırsız`
+                  : `Noch ${freeRemaining} kostenlose Abgleiche · Unbegrenzt mit Pro`
+                : ""}
+            </p>
+          </div>
           <button
             type="submit"
             disabled={loading}

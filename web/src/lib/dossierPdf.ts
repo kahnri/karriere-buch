@@ -22,6 +22,7 @@ export interface DossierPdfInput {
   resilienceScore: number;
   completedNodeIds: string[];
   artifactLinks: Record<string, string>;
+  isPro?: boolean;
   jobMatch?: JobMatchResult | null;
 }
 
@@ -191,7 +192,11 @@ export function downloadCareerDossierPdf(input: DossierPdfInput): void {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(7.5);
   doc.setTextColor(217, 45, 32);
-  doc.text(pdfSafe(c.eyebrow), margin, y);
+  doc.text(
+    pdfSafe(input.isPro ? `${c.eyebrow} | PRO VERIFIED` : c.eyebrow),
+    margin,
+    y,
+  );
 
   doc.setFont("helvetica", "normal");
   doc.setTextColor(120, 113, 108);

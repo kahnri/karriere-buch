@@ -1,5 +1,35 @@
+import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "crypto";
+import { recordFunnelEvent } from "@/lib/hubAnalytics";
+import {
+  saveServerProEntitlement,
+  type ProTierKey,
+} from "@/lib/proEntitlements";
+
+export const runtime = "nodejs";
+
+function verifyStripeSignature(
+  rawBody: string,
+  signature: string,
+  secret: string,
+): boolean {
+  const parts = signature.split(",");
+  const timestampPart = parts.find((p) => p.startsWith("t="));
+  const sigPart = parts.find((p) => p.startsWith("v1="));
+  if (!timestampPart || !sigPart) return false;
+
+  const timestamp = timestampPart.slice(2);
+  const expectedHex = sigPart.slice(3);
+  const computedHex = crypto
+    .createHmac("sha256", secret.trim())
+    .update(`${timestamp}.${rawBody}`, "utf8")
+    .digest("hex");
+
+  const a = Buffer.from(computedHex, "utf8");
+  const b = Buffer.from(expectedHex, "utf8");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,26 +37,15 @@ export async function POST(req: NextRequest) {
     const signature = req.headers.get("stripe-signature");
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
-    // If webhook secret is configured, verify HMAC signature
-    if (webhookSecret && signature) {
-      const parts = signature.split(",");
-      const timestampPart = parts.find((p) => p.startsWith("t="));
-      const sigPart = parts.find((p) => p.startsWith("v1="));
-
-      if (timestampPart && sigPart) {
-        const timestamp = timestampPart.slice(2);
-        const expectedSignature = sigPart.slice(3);
-        const signedPayload = `${timestamp}.${rawBody}`;
-
-        const hmac = crypto
-          .createHmac("sha256", webhookSecret.trim())
-          .update(signedPayload, "utf8")
-          .digest("hex");
-
-        if (hmac !== expectedSignature) {
-          console.warn("Invalid Stripe Webhook Signature.");
-          return NextResponse.json({ error: "Ungültige Webhook-Signatur." }, { status: 400 });
-        }
+    if (webhookSecret) {
+      if (
+        !signature ||
+        !verifyStripeSignature(rawBody, signature, webhookSecret)
+      ) {
+        return NextResponse.json(
+          { error: "Ungültige Webhook-Signatur." },
+          { status: 400 },
+        );
       }
     }
 
@@ -34,28 +53,75 @@ export async function POST(req: NextRequest) {
 
     switch (event.type) {
       case "checkout.session.completed": {
-        const session = event.data.object;
-        const plan = session.metadata?.plan || "semester";
-        const email = session.customer_email || session.customer_details?.email;
-        const userId = session.metadata?.userId;
+        const session = event.data?.object || {};
+        const rawTier = session.metadata?.tier;
+        const tier: ProTierKey =
+          rawTier === "pro_monthly" || rawTier === "sprint_90d"
+            ? rawTier
+            : "pro";
+        const planName =
+          session.metadata?.planName ||
+          (tier === "sprint_90d"
+            ? "KarriereBuch · 90-Tage Sprint"
+            : "KarriereBuch · Career OS Pro");
+        const email =
+          session.customer_details?.email || session.customer_email || "";
+        const customerId =
+          typeof session.customer === "string" ? session.customer : undefined;
 
-        console.log(`[Stripe Webhook] Payment completed! Plan: ${plan}, Email: ${email}, UserID: ${userId}`);
+        if (email) {
+          await saveServerProEntitlement({
+            email,
+            tier,
+            planName,
+            active: true,
+            sessionId: session.id,
+            customerId,
+          });
+        }
+        await recordFunnelEvent("pro_upgrade_success").catch(() => {});
         break;
       }
-      case "payment_intent.succeeded": {
-        console.log("[Stripe Webhook] Payment intent succeeded.");
+      case "invoice.paid": {
+        const invoice = event.data?.object || {};
+        const email = invoice.customer_email || "";
+        const customerId =
+          typeof invoice.customer === "string" ? invoice.customer : undefined;
+        if (email) {
+          await saveServerProEntitlement({
+            email,
+            tier: "pro_monthly",
+            planName: "KarriereBuch · Career OS Pro",
+            active: true,
+            customerId,
+            expiresAt: null,
+          });
+        }
+        break;
+      }
+      case "customer.subscription.deleted": {
+        const sub = event.data?.object || {};
+        const email = sub.metadata?.email || "";
+        if (email) {
+          await saveServerProEntitlement({
+            email,
+            tier: "pro_monthly",
+            planName: "KarriereBuch · Career OS Pro",
+            active: false,
+            expiresAt: new Date().toISOString(),
+          });
+        }
         break;
       }
       default:
-        console.log(`[Stripe Webhook] Unhandled event type: ${event.type}`);
+        break;
     }
 
     return NextResponse.json({ received: true });
-  } catch (err: any) {
-    console.error("Stripe Webhook error:", err);
+  } catch {
     return NextResponse.json(
       { error: "Webhook handler error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

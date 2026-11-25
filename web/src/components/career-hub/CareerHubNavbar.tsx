@@ -9,7 +9,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export interface CareerHubNavbarProps {
   locale: HubLocale;
   onLocaleChange?: (locale: HubLocale) => void;
-  activePath?: "/" | "/hub" | "/berufe";
+  activePath?: "/" | "/hub" | "/berufe" | "/preise";
   onOpenStudyPlanner?: () => void;
 }
 
@@ -19,6 +19,7 @@ const NAV_COPY: Record<
     xray: string;
     hub: string;
     roles: string;
+    pricing: string;
     more: string;
     planner: string;
     tools: {
@@ -36,6 +37,7 @@ const NAV_COPY: Record<
     xray: "Check",
     hub: "90-Tage-Hub",
     roles: "Berufe",
+    pricing: "Preise",
     more: "Studium & Rechner",
     planner: "PDF-Studienplaner",
     tools: {
@@ -52,6 +54,7 @@ const NAV_COPY: Record<
     xray: "Check",
     hub: "90-Day Hub",
     roles: "Roles",
+    pricing: "Pricing",
     more: "Study & Tools",
     planner: "PDF Study Planner",
     tools: {
@@ -68,6 +71,7 @@ const NAV_COPY: Record<
     xray: "Analiz",
     hub: "90 Günlük Hub",
     roles: "Meslekler",
+    pricing: "Fiyatlar",
     more: "Üniversite & Araçlar",
     planner: "PDF Ders Planlayıcı",
     tools: {
@@ -147,6 +151,17 @@ export function CareerHubNavbar({
             }`}
           >
             {c.roles}
+          </Link>
+
+          <Link
+            href="/preise"
+            className={`transition-colors ${
+              activePath === "/preise"
+                ? "text-[#141413] dark:text-white font-medium"
+                : "text-stone-500 dark:text-stone-400 hover:text-[#141413] dark:hover:text-white"
+            }`}
+          >
+            {c.pricing}
           </Link>
 
           <div className="relative" ref={moreRef}>
@@ -266,6 +281,9 @@ export function CareerHubNavbar({
             </Link>
             <Link href="/berufe" onClick={() => setIsMobileOpen(false)} className="font-medium">
               {c.roles}
+            </Link>
+            <Link href="/preise" onClick={() => setIsMobileOpen(false)} className="font-medium">
+              {c.pricing}
             </Link>
             <div className="pt-2 border-t border-stone-200 dark:border-stone-800 flex flex-wrap gap-x-4 gap-y-2 text-xs text-stone-500">
               <Link href="/gehaltsrechner" onClick={() => setIsMobileOpen(false)}>{c.tools.salary}</Link>

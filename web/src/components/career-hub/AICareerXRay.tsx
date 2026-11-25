@@ -11,6 +11,13 @@ import {
   pickText,
 } from "@/data/ai_career_roles";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
+import { ProUpgradeModal } from "@/components/career-hub/ProUpgradeModal";
+import {
+  FREE_CUSTOM_XRAY_LIMIT,
+  incrementFreeUsage,
+  readFreeUsage,
+  readHubProState,
+} from "@/lib/hubProClient";
 import {
   localizeBadge,
   localizeRiskDrop,
@@ -210,6 +217,7 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
   const [customFile, setCustomFile] = useState<File | null>(null);
   const [customLoading, setCustomLoading] = useState(false);
   const [customError, setCustomError] = useState<string | null>(null);
+  const [proModalOpen, setProModalOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const activeRole = useMemo(() => {
@@ -301,6 +309,13 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
 
   const handleCustomAnalyze = async () => {
     setCustomError(null);
+    if (
+      !readHubProState().isPro &&
+      readFreeUsage().customXrayRuns >= FREE_CUSTOM_XRAY_LIMIT
+    ) {
+      setProModalOpen(true);
+      return;
+    }
     setCustomLoading(true);
     try {
       let res: Response;
@@ -341,6 +356,9 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
         return;
       }
 
+      if (!readHubProState().isPro) {
+        incrementFreeUsage("customXray");
+      }
       setCustomRole(data.role);
       setRoleSlug(data.role.slug);
       setSelectedTaskMap((prev) => ({
@@ -661,6 +679,20 @@ export function AICareerXRay({ locale, initialRoleSlug }: AICareerXRayProps) {
             </div>
           </div>
         )}
+
+        <ProUpgradeModal
+          open={proModalOpen}
+          onClose={() => setProModalOpen(false)}
+          locale={locale}
+          returnPath="/"
+          triggerReason={
+            locale === "en"
+              ? `You have used your ${FREE_CUSTOM_XRAY_LIMIT} free custom CV scans. Unlock unlimited scans with Pro.`
+              : locale === "tr"
+              ? `${FREE_CUSTOM_XRAY_LIMIT} ücretsiz kişisel CV analiz hakkını kullandın. Sınırsız analiz için Pro'ya geçebilirsin.`
+              : `Deine ${FREE_CUSTOM_XRAY_LIMIT} kostenlosen CV-Scans sind ausgeschöpft – mit Pro unbegrenzt.`
+          }
+        />
       </div>
     );
   }

@@ -208,9 +208,16 @@ export default async function PublicProfilePage({
           <div className="p-6 sm:p-10 space-y-8">
             <header className="space-y-3 border-b border-stone-200 dark:border-stone-800 pb-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D92D20] font-medium">
-                  {c.kicker}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D92D20] font-medium">
+                    {c.kicker}
+                  </span>
+                  {profile.isPro && (
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-[#141413] dark:bg-[#F2F1ED] text-white dark:text-[#141413] font-semibold">
+                      PRO
+                    </span>
+                  )}
+                </div>
                 <span className="font-mono text-xs text-stone-500 dark:text-stone-400">
                   @{profile.handle} · {c.updatedLabel}: {formattedDate}
                 </span>

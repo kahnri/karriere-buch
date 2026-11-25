@@ -18,6 +18,7 @@ function collectAllCanonicalUrls(): string[] {
     "/",
     "/hub",
     "/berufe",
+    "/preise",
     "/studiengaenge",
     "/hochschulen",
     "/rechner",

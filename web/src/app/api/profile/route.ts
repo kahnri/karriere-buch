@@ -103,6 +103,7 @@ export async function POST(req: NextRequest) {
       totalNodes,
       artifacts,
       locale,
+      isPro: Boolean(body.isPro),
       updatedAt: new Date().toISOString(),
     };
 

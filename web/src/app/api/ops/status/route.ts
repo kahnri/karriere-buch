@@ -108,6 +108,8 @@ export async function GET(req: NextRequest) {
       kvConfigured: kvStatus.configured,
       kvReachable: kvStatus.reachable,
       resendConfigured: Boolean(process.env.RESEND_API_KEY),
+      stripeConfigured: Boolean(process.env.STRIPE_SECRET_KEY),
+      stripeWebhookConfigured: Boolean(process.env.STRIPE_WEBHOOK_SECRET),
       cronSecretConfigured: Boolean(process.env.CRON_SECRET),
       opsSecretConfigured: Boolean(process.env.OPS_SECRET),
       gscVerificationConfigured: Boolean(

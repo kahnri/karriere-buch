@@ -1,12 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAppBaseUrl } from "@/utils/url";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+function sanitizeReturnPath(raw: unknown): string {
+  if (typeof raw !== "string") return "/";
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return "/";
+  return trimmed.slice(0, 120);
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json().catch(() => ({}));
-    const { email, sessionId } = body;
+    const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const sessionId =
+      typeof body.sessionId === "string" ? body.sessionId.trim() : "";
+    const returnPath = sanitizeReturnPath(body.returnPath);
+    const sep = returnPath.includes("?") ? "&" : "?";
+
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
     const origin = getAppBaseUrl(req);
 
@@ -17,57 +30,54 @@ export async function POST(req: NextRequest) {
           error: "Stripe-Konfiguration auf dem Server nicht gefunden.",
           code: "STRIPE_NOT_CONFIGURED",
         },
-        { status: 500 }
+        { status: 503 },
       );
     }
 
     let customerId: string | null = null;
 
-    // 1. Try to find customer from checkout session if sessionId is provided
     if (sessionId && sessionId.startsWith("cs_")) {
       try {
         const sessionRes = await fetch(
-          `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId.trim())}`,
+          `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
           {
             headers: {
               Authorization: `Bearer ${stripeSecretKey.trim()}`,
             },
-          }
+          },
         );
         if (sessionRes.ok) {
           const sessionData = await sessionRes.json();
-          if (sessionData.customer) {
+          if (typeof sessionData.customer === "string") {
             customerId = sessionData.customer;
           }
         }
-      } catch (err) {
-        console.warn("Could not retrieve customer from session:", err);
+      } catch {
+        // ignore
       }
     }
 
-    // 2. If no customerId from session, lookup customer by email
     if (!customerId && email && email.includes("@")) {
       try {
         const searchRes = await fetch(
-          `https://api.stripe.com/v1/customers?email=${encodeURIComponent(email.trim())}&limit=1`,
+          `https://api.stripe.com/v1/customers?email=${encodeURIComponent(email)}&limit=1`,
           {
             headers: {
               Authorization: `Bearer ${stripeSecretKey.trim()}`,
             },
-          }
+          },
         );
         if (searchRes.ok) {
           const searchData = await searchRes.json();
-          if (searchData.data && searchData.data.length > 0) {
+          if (Array.isArray(searchData.data) && searchData.data.length > 0) {
             customerId = searchData.data[0].id;
           }
         }
-      } catch (err) {
-        console.warn("Customer search by email failed:", err);
+      } catch {
+        // ignore
       }
     }
 
-    // 3. If customer not found in Stripe, create a customer representation for them
     if (!customerId && email && email.includes("@")) {
       try {
         const createRes = await fetch("https://api.stripe.com/v1/customers", {
@@ -76,14 +86,14 @@ export async function POST(req: NextRequest) {
             Authorization: `Bearer ${stripeSecretKey.trim()}`,
             "Content-Type": "application/x-www-form-urlencoded",
           },
-          body: new URLSearchParams({ email: email.trim() }).toString(),
+          body: new URLSearchParams({ email }).toString(),
         });
         if (createRes.ok) {
           const newCust = await createRes.json();
           customerId = newCust.id;
         }
-      } catch (err) {
-        console.warn("Customer creation failed:", err);
+      } catch {
+        // ignore
       }
     }
 
@@ -93,34 +103,34 @@ export async function POST(req: NextRequest) {
           ok: false,
           error: "Für dieses Konto konnte kein Stripe-Kunde gefunden werden.",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
-    // 4. Create Stripe Billing Portal Session
     const portalParams = new URLSearchParams();
     portalParams.append("customer", customerId);
-    portalParams.append("return_url", `${origin}/?billing=closed`);
+    portalParams.append("return_url", `${origin}${returnPath}${sep}billing=closed`);
 
-    const portalRes = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${stripeSecretKey.trim()}`,
-        "Content-Type": "application/x-www-form-urlencoded",
+    const portalRes = await fetch(
+      "https://api.stripe.com/v1/billing_portal/sessions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${stripeSecretKey.trim()}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: portalParams.toString(),
       },
-      body: portalParams.toString(),
-    });
+    );
 
     const portalData = await portalRes.json();
 
     if (!portalRes.ok) {
-      // If Customer Portal is not enabled yet in Stripe Dashboard settings, provide clear guidance
-      console.warn("Stripe Customer Portal notice:", portalData);
       return NextResponse.json({
         ok: false,
         error:
           portalData.error?.message ||
-          "Das Stripe-Kundenportal ist im Stripe-Dashboard noch nicht aktiviert. Bitte aktivieren Sie es unter Dashboard > Einstellungen > Kundenportal.",
+          "Das Stripe-Kundenportal ist im Stripe-Dashboard noch nicht aktiviert.",
         code: "PORTAL_NOT_ACTIVATED",
       });
     }
@@ -129,11 +139,11 @@ export async function POST(req: NextRequest) {
       ok: true,
       url: portalData.url,
     });
-  } catch (err: any) {
-    console.error("Billing portal API error:", err);
-    return NextResponse.json(
-      { ok: false, error: err.message || "Interner Serverfehler beim Öffnen des Portals." },
-      { status: 500 }
-    );
+  } catch (err) {
+    const message =
+      err instanceof Error
+        ? err.message
+        : "Interner Serverfehler beim Öffnen des Portals.";
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }

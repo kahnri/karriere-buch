@@ -27,6 +27,7 @@ export interface PublicProfilePayload {
   totalNodes: number;
   artifacts: PublicProfileArtifact[];
   locale: HubLocale;
+  isPro?: boolean;
   updatedAt: string;
 }
 
@@ -179,6 +180,7 @@ interface CompactProfileToken {
   cc: number;
   tn: number;
   l: HubLocale;
+  p?: 1;
   u: string;
   a: Array<[string, string, 1 | 2 | 3, string?]>;
 }
@@ -196,6 +198,7 @@ export function encodeProfileSnapshot(payload: PublicProfilePayload): string {
     cc: Math.max(0, Math.min(50, Math.round(payload.completedCount))),
     tn: Math.max(1, Math.min(50, Math.round(payload.totalNodes))),
     l: payload.locale === "en" || payload.locale === "tr" ? payload.locale : "de",
+    ...(payload.isPro ? { p: 1 as const } : {}),
     u: payload.updatedAt.slice(0, 40),
     a: payload.artifacts.slice(0, 12).map((item) => {
       const safeProof = sanitizeProofUrl(item.proofUrl);
@@ -255,6 +258,7 @@ export function decodeProfileSnapshot(token?: string | null): PublicProfilePaylo
         artifacts,
         locale:
           parsed.l === "en" || parsed.l === "tr" ? parsed.l : "de",
+        isPro: parsed.p === 1,
         updatedAt: String(parsed.u || new Date().toISOString()),
       };
     }
