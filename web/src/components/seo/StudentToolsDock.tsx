@@ -60,6 +60,16 @@ export function StudentToolsDock({
 
   const tools = [
     {
+      path: "/berufe",
+      href: "/berufe",
+      badge: "KI-Röntgen 2026",
+      title: "KI-Berufsröntgen & Stellen-Matcher",
+      description:
+        "Welche Aufgaben übernimmt KI? DACH-Gehalt, CV-Abgleich & 90-Tage-Plan",
+      icon: TrendingUp,
+      cta: "Berufe & Gehalt prüfen",
+    },
+    {
       path: "/vergleich",
       href: programSlug ? `/vergleich?a=${programSlug}` : "/vergleich",
       badge: "700 Curricula",

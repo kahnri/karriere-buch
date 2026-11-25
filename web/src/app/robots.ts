@@ -20,6 +20,10 @@ export default function robots(): MetadataRoute.Robots {
     "/vorlagen",
     "/lexikon",
     "/about",
+    "/impressum",
+    "/datenschutz",
+    "/agb",
+    "/kuendigen",
     "/api/og",
     "/api/indexnow",
     "/karrierebuch2026indexnowkey.txt",
@@ -33,7 +37,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: allowedPaths,
-        disallow: ["/api/", "/_next/"],
+        disallow: ["/api/", "/_next/", "/ops"],
       },
       {
         userAgent: [

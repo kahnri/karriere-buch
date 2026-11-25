@@ -12,6 +12,14 @@ import {
   X,
 } from "lucide-react";
 import { AiCareerRole, HubLocale, pickText } from "@/data/ai_career_roles";
+import type { CoverLetterDraft } from "@/app/api/cover-letter/route";
+import { addTrackedApplication } from "@/components/career-hub/ApplicationTrackerPanel";
+import { downloadCoverLetterPdf } from "@/lib/coverLetterPdf";
+import {
+  FREE_COVER_LETTER_LIMIT,
+  incrementFreeUsage,
+  readFreeUsage,
+} from "@/lib/hubProClient";
 import type { JobMatchResult } from "@/lib/jobMatchTypes";
 
 interface JobMatcherPanelProps {
@@ -25,6 +33,9 @@ interface JobMatcherPanelProps {
   freeRemaining?: number;
   onRequirePro?: () => void;
   onFreeRunUsed?: () => void;
+  senderName?: string;
+  senderEmail?: string;
+  onSavedToBoard?: () => void;
 }
 
 const COPY: Record<
@@ -160,6 +171,9 @@ export function JobMatcherPanel({
   freeRemaining,
   onRequirePro,
   onFreeRunUsed,
+  senderName,
+  senderEmail,
+  onSavedToBoard,
 }: JobMatcherPanelProps) {
   const c = COPY[locale];
   const [jobText, setJobText] = useState("");
@@ -169,6 +183,12 @@ export function JobMatcherPanel({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [companyName, setCompanyName] = useState("");
+  const [letterLang, setLetterLang] = useState<"de" | "en">("de");
+  const [letterLoading, setLetterLoading] = useState(false);
+  const [coverLetter, setCoverLetter] = useState<CoverLetterDraft | null>(null);
+  const [copiedLetter, setCopiedLetter] = useState(false);
+  const [savedBoardToast, setSavedBoardToast] = useState(false);
 
   const jobFileRef = useRef<HTMLInputElement | null>(null);
   const cvFileRef = useRef<HTMLInputElement | null>(null);
@@ -424,14 +444,48 @@ export function JobMatcherPanel({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onDownloadDossier(savedMatch)}
-                className="shrink-0 px-3.5 py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] text-xs font-medium text-[#141413] dark:text-stone-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <FileDown className="w-3.5 h-3.5" />
-                <span>{c.downloadPdfBtn}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    addTrackedApplication({
+                      roleTitle: savedMatch.roleDetected,
+                      company: companyName.trim() || "DACH Arbeitgeber",
+                      matchScore: savedMatch.matchScore,
+                      salaryBand: savedMatch.salaryNegotiationBand,
+                      status: "saved",
+                    });
+                    setSavedBoardToast(true);
+                    window.setTimeout(() => setSavedBoardToast(false), 2000);
+                    onSavedToBoard?.();
+                  }}
+                  className="px-3 py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] text-xs font-medium text-[#141413] dark:text-stone-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Check className="w-3.5 h-3.5 text-[#D92D20]" />
+                  <span>
+                    {savedBoardToast
+                      ? locale === "tr"
+                        ? "Panoya eklendi"
+                        : locale === "en"
+                        ? "Saved to board"
+                        : "Im Board gespeichert"
+                      : locale === "tr"
+                      ? "Başvuru Panosuna Kaydet"
+                      : locale === "en"
+                      ? "Save to Tracker"
+                      : "Ins Bewerbungs-Board"}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onDownloadDossier(savedMatch)}
+                  className="px-3.5 py-2 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] text-xs font-medium text-[#141413] dark:text-stone-100 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>{c.downloadPdfBtn}</span>
+                </button>
+              </div>
             </header>
 
             {/* Salary Negotiation Band */}
@@ -563,6 +617,172 @@ export function JobMatcherPanel({
                 </div>
               </div>
             )}
+
+            {/* 04 · 1-Click DIN-5008 Cover Letter Generator (Zero AI Clichés) */}
+            <div className="pt-5 border-t border-stone-200 dark:border-stone-800 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-xs font-mono uppercase tracking-wider text-[#D92D20]">
+                    {locale === "tr"
+                      ? "04 · DIN-5008 Ön Yazı (Anschreiben) Üretici"
+                      : locale === "en"
+                      ? "04 · 1-Click DIN-5008 Cover Letter (Zero Clichés)"
+                      : "04 · 1-Klick DIN-5008 Anschreiben (ohne KI-Floskeln)"}
+                  </h3>
+                  <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                    {locale === "tr"
+                      ? "İlana ve Proof-of-Work çıktına göre klişesiz Almanca veya İngilizce başvuru mektubu oluştur."
+                      : locale === "en"
+                      ? "Generate a calm, credible German or English DACH cover letter anchored on your Proof-of-Work."
+                      : "Erstellt ein ruhiges, glaubwürdiges DACH-Anschreiben auf Basis deiner Stärken & deines Praxis-Nachweises."}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder={
+                      locale === "tr"
+                        ? "Şirket adı (opsiyonel)"
+                        : locale === "en"
+                        ? "Company (optional)"
+                        : "Unternehmen (optional)"
+                    }
+                    className="h-8 px-2.5 rounded-md bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-xs w-40 focus:outline-none focus:border-[#141413]"
+                  />
+                  <select
+                    value={letterLang}
+                    onChange={(e) => setLetterLang(e.target.value === "en" ? "en" : "de")}
+                    className="h-8 px-2 rounded-md bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-300 dark:border-stone-700 text-xs font-mono"
+                  >
+                    <option value="de">Anschreiben (DE)</option>
+                    <option value="en">Cover Letter (EN)</option>
+                  </select>
+                  <button
+                    type="button"
+                    disabled={letterLoading}
+                    onClick={async () => {
+                      const used = readFreeUsage().coverLetterRuns;
+                      if (!isPro && used >= FREE_COVER_LETTER_LIMIT) {
+                        onRequirePro?.();
+                        return;
+                      }
+                      setLetterLoading(true);
+                      try {
+                        const res = await fetch("/api/cover-letter", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            language: letterLang,
+                            roleSlug: role.slug,
+                            jobTitle: savedMatch.roleDetected,
+                            companyName: companyName.trim(),
+                            jobText: jobText.trim(),
+                            cvText: cvText.trim(),
+                            matchedStrengths: savedMatch.matchedStrengths,
+                            proofArtifact: savedMatch.aiEraGaps[0]?.proofArtifact,
+                          }),
+                        });
+                        const data = (await res.json()) as {
+                          ok?: boolean;
+                          draft?: CoverLetterDraft;
+                        };
+                        if (res.ok && data.draft) {
+                          if (!isPro) incrementFreeUsage("coverLetter");
+                          setCoverLetter(data.draft);
+                        }
+                      } finally {
+                        setLetterLoading(false);
+                      }
+                    }}
+                    className="h-8 px-3.5 rounded-md bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    {letterLoading ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <FileText className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {locale === "tr"
+                        ? "Ön Yazı Oluştur"
+                        : locale === "en"
+                        ? "Generate Letter"
+                        : "Anschreiben erstellen"}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {coverLetter && (
+                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#10100F] border border-stone-200 dark:border-stone-800 p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-3">
+                    <p className="font-semibold text-sm text-[#141413] dark:text-white">
+                      {coverLetter.subjectLine}
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const full = [
+                            coverLetter.subjectLine,
+                            "",
+                            coverLetter.salutation,
+                            "",
+                            ...coverLetter.paragraphs.flatMap((p) => [p, ""]),
+                            coverLetter.closing,
+                            senderName || "",
+                            coverLetter.postScriptProof ? `\n${coverLetter.postScriptProof}` : "",
+                          ]
+                            .join("\n")
+                            .trim();
+                          await navigator.clipboard.writeText(full).catch(() => {});
+                          setCopiedLetter(true);
+                          window.setTimeout(() => setCopiedLetter(false), 1800);
+                        }}
+                        className="px-2.5 py-1 rounded border border-stone-300 dark:border-stone-700 text-xs font-mono inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        {copiedLetter ? (
+                          <Check className="w-3.5 h-3.5 text-[#D92D20]" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                        <span>{copiedLetter ? c.copiedBtn : c.copyBtn}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadCoverLetterPdf({
+                            draft: coverLetter,
+                            senderName,
+                            senderEmail,
+                            companyName: companyName.trim() || undefined,
+                          })
+                        }
+                        className="px-2.5 py-1 rounded bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413] text-xs font-mono inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <FileDown className="w-3.5 h-3.5" />
+                        <span>DIN-5008 PDF</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                    <p>{coverLetter.salutation}</p>
+                    {coverLetter.paragraphs.map((p, idx) => (
+                      <p key={idx}>{p}</p>
+                    ))}
+                    <p className="whitespace-pre-line pt-1">{coverLetter.closing}</p>
+                    {coverLetter.postScriptProof && (
+                      <p className="font-mono text-xs text-stone-500 pt-2 border-t border-stone-200 dark:border-stone-800">
+                        {coverLetter.postScriptProof}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </article>
       )}

@@ -11,6 +11,12 @@ import {
   pickText,
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
+import {
+  JOB_TYPE_FILTERS,
+  getPrimaryJobTypeLabel,
+  getRoleJobTypes,
+  type JobTypeId,
+} from "@/lib/jobTypeClassifier";
 import { readSavedLocale, writeSavedLocale } from "@/lib/localeStorage";
 import { localizeBadge, localizeSalaryText } from "@/lib/roleLocalization";
 
@@ -107,6 +113,7 @@ const COPY: Record<
 export function BerufeDirectoryClient({ roles }: BerufeDirectoryClientProps) {
   const [locale, setLocale] = useState<HubLocale>("de");
   const [category, setCategory] = useState<RoleCategoryId | "all">("all");
+  const [jobType, setJobType] = useState<JobTypeId>("all");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("default");
 
@@ -128,8 +135,9 @@ export function BerufeDirectoryClient({ roles }: BerufeDirectoryClientProps) {
     const q = query.trim().toLowerCase();
     const list = roles.filter((r) => {
       if (category !== "all" && r.category !== category) return false;
+      if (jobType !== "all" && !getRoleJobTypes(r).includes(jobType)) return false;
       if (!q) return true;
-      const hay = `${r.title.de} ${r.title.en} ${r.title.tr} ${r.shortSummary.de} ${r.shortSummary.en} ${r.shortSummary.tr} ${r.badge} ${localizeBadge(r.badge, locale)} ${r.slug}`.toLowerCase();
+      const hay = `${r.title.de} ${r.title.en} ${r.title.tr} ${r.shortSummary.de} ${r.shortSummary.en} ${r.shortSummary.tr} ${r.badge} ${localizeBadge(r.badge, locale)} ${getPrimaryJobTypeLabel(r, locale)} ${r.slug}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -140,7 +148,7 @@ export function BerufeDirectoryClient({ roles }: BerufeDirectoryClientProps) {
       return [...list].sort((a, b) => a.baseAutomationRisk - b.baseAutomationRisk);
     }
     return list;
-  }, [roles, category, query, sortBy, locale]);
+  }, [roles, category, jobType, query, sortBy, locale]);
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] text-[#141413] dark:text-[#F2F1ED] font-sans">
@@ -241,6 +249,36 @@ export function BerufeDirectoryClient({ roles }: BerufeDirectoryClientProps) {
                 );
               })}
             </div>
+
+            {/* JobTyp Filter Pills (Vollzeit, Werkstudent, Trainee, IHK/Dual, Lead, Freelance) */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400 mr-1.5">
+                {locale === "tr" ? "Çalışma Tipi:" : locale === "en" ? "Job Type:" : "JobTyp:"}
+              </span>
+              {JOB_TYPE_FILTERS.map((jt) => {
+                const id = jt.id;
+                const active = jobType === id;
+                const count =
+                  id === "all"
+                    ? roles.length
+                    : roles.filter((r) => getRoleJobTypes(r).includes(id)).length;
+                return (
+                  <button
+                    key={jt.id}
+                    type="button"
+                    onClick={() => setJobType(jt.id)}
+                    className={`px-2.5 py-1 rounded-md text-xs border transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#141413] dark:bg-stone-100 text-white dark:text-[#141413] border-[#141413] dark:border-stone-100 font-medium"
+                        : "bg-white dark:bg-[#171715] border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:border-stone-400"
+                    }`}
+                  >
+                    {pickText(jt.label, locale)}{" "}
+                    <span className="font-mono text-[10px] opacity-70">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Crisp Financial-Times Style Role Index Table */}
@@ -261,6 +299,7 @@ export function BerufeDirectoryClient({ roles }: BerufeDirectoryClientProps) {
                   onClick={() => {
                     setQuery("");
                     setCategory("all");
+                    setJobType("all");
                   }}
                   className="text-[#D92D20] underline underline-offset-4 ml-1 cursor-pointer"
                 >
@@ -275,9 +314,14 @@ export function BerufeDirectoryClient({ roles }: BerufeDirectoryClientProps) {
                   className="group py-4 md:grid md:grid-cols-12 gap-4 items-center flex flex-col md:flex-row hover:bg-stone-100/70 dark:hover:bg-stone-900/50 -mx-3 px-3 rounded-lg transition-colors"
                 >
                   <div className="md:col-span-5 space-y-0.5 w-full">
-                    <h2 className="text-sm font-medium text-[#141413] dark:text-white group-hover:text-[#D92D20] transition-colors">
-                      {pickText(role.title, locale)}
-                    </h2>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-sm font-medium text-[#141413] dark:text-white group-hover:text-[#D92D20] transition-colors">
+                        {pickText(role.title, locale)}
+                      </h2>
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-900 text-stone-500">
+                        {getPrimaryJobTypeLabel(role, locale)}
+                      </span>
+                    </div>
                     <p className="text-xs text-stone-500 dark:text-stone-400 line-clamp-1">
                       {pickText(role.shortSummary, locale)}
                     </p>

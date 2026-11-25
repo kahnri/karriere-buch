@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { GlobalLegalFooter } from "@/components/navigation/GlobalLegalFooter";
 import { SITE_URL, buildOgImageUrl } from "@/lib/siteConfig";
 
 const inter = Inter({
@@ -26,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 const rootOgImage = buildOgImageUrl({
   title: "KarriereBuch — Career OS für das KI-Zeitalter",
   subtitle:
-    "50 DACH-Berufe im Aufgaben-Röntgen · CV-Scanner · 90-Tage Skill-Hub",
+    "100 DACH-Berufe im Aufgaben-Röntgen · CV-Scanner · 90-Tage Skill-Hub",
   badge: "CAREER OS · DACH 2026",
-  ects: "50 Berufe · Free",
+  ects: "100 Berufe · Free",
   country: "DACH",
 });
 
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     template: "%s | KarriereBuch",
   },
   description:
-    "Steuere deine Karriere aktiv im KI-Zeitalter: Aufgaben-basiertes KI-Röntgen für 50 DACH-Berufe & deinen CV, interaktive 90-Tage Skill-Roadmaps, wöchentlicher Radar & Proof-of-Work Profil.",
+    "Steuere deine Karriere aktiv im KI-Zeitalter: Aufgaben-basiertes KI-Röntgen für 100 DACH-Berufe & deinen CV, interaktive 90-Tage Skill-Roadmaps, Stellen-Matcher & Proof-of-Work Profil.",
   keywords: [
     "KarriereBuch",
     "Karrierebuch",
@@ -293,7 +294,8 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[#FAF9F5] text-[#1C1917] dark:bg-[#141312] dark:text-[#F5F5F4] font-sans selection:bg-[#E5322D] selection:text-white transition-colors">
         <ThemeProvider>
-          {children}
+          <div className="flex-1 flex flex-col">{children}</div>
+          <GlobalLegalFooter />
         </ThemeProvider>
       </body>
     </html>

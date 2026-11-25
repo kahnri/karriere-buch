@@ -20,7 +20,7 @@ export async function generateMetadata({
     return { title: "Berufs-Report nicht gefunden | KarriereBuch" };
   }
 
-  const title = `Ersetzt KI ${role.title.de} 2026? Aufgaben-Röntgen, Gehalt & 90-Tage-Plan | KarriereBuch`;
+  const title = `Ersetzt KI ${role.title.de} 2026? Aufgaben-Röntgen, Gehalt & 90-Tage-Plan`;
   const description = `${role.shortSummary.de} DACH-Gehalt AI-Ready: ${role.dachSalaryAiReady} (${role.salaryUpliftPct}). Interaktive 90-Tage-Skill-Roadmap & Karriere-Pivots.`;
   const canonicalUrl = `${SITE_URL}/berufe/${role.slug}`;
   const ogImageUrl = buildOgImageUrl({
@@ -84,6 +84,16 @@ export default async function BerufDetailPage({
           { "@type": "ListItem", position: 2, name: "Berufe 2026", item: `${SITE_URL}/berufe` },
           { "@type": "ListItem", position: 3, name: role.title.de, item: canonicalUrl },
         ],
+      },
+      {
+        "@type": "Occupation",
+        name: role.title.de,
+        description: role.shortSummary.de,
+        occupationLocation: {
+          "@type": "Country",
+          name: "Deutschland, Österreich, Schweiz (DACH)",
+        },
+        skills: role.skillRoadmap.map((s) => s.title.de).join(", "),
       },
       {
         "@type": "FAQPage",

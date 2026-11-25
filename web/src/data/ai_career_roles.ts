@@ -2,6 +2,9 @@ import { AiCareerRole } from "./career_roles/types";
 import { TECH_ENGINEERING_ROLES } from "./career_roles/tech_engineering_roles";
 import { FINANCE_BUSINESS_ROLES } from "./career_roles/finance_business_roles";
 import { HEALTH_EDUCATION_ROLES } from "./career_roles/health_education_roles";
+import { EXPANDED_TECH_AI_ROLES } from "./career_roles/expanded_tech_ai_roles";
+import { EXPANDED_BUSINESS_PUBLIC_ROLES } from "./career_roles/expanded_business_public_roles";
+import { EXPANDED_JOBTYPES_ENTRY_ROLES } from "./career_roles/expanded_jobtypes_entry_roles";
 
 export * from "./career_roles/types";
 
@@ -3442,6 +3445,9 @@ export const ALL_AI_CAREER_ROLES: AiCareerRole[] = [
   ...TECH_ENGINEERING_ROLES,
   ...FINANCE_BUSINESS_ROLES,
   ...HEALTH_EDUCATION_ROLES,
+  ...EXPANDED_TECH_AI_ROLES,
+  ...EXPANDED_BUSINESS_PUBLIC_ROLES,
+  ...EXPANDED_JOBTYPES_ENTRY_ROLES,
 ];
 
 export function getAiRoleBySlug(slug: string): AiCareerRole | undefined {

@@ -26,6 +26,7 @@ import {
   pickText,
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
+import { ApplicationTrackerPanel } from "@/components/career-hub/ApplicationTrackerPanel";
 import { JobMatcherPanel } from "@/components/career-hub/JobMatcherPanel";
 import { ProUpgradeModal } from "@/components/career-hub/ProUpgradeModal";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
@@ -54,7 +55,7 @@ import {
   SavedHubState,
 } from "@/components/career-hub/AICareerXRay";
 
-type HubTab = "roadmap" | "matcher" | "radar" | "portfolio";
+type HubTab = "roadmap" | "matcher" | "tracker" | "radar" | "portfolio";
 
 const PHASE_META: Record<HubLocale, Record<1 | 2 | 3, string>> = {
   de: {
@@ -125,6 +126,7 @@ const COPY: Record<
     tabs: {
       roadmap: "90-Tage-Plan",
       matcher: "Stellenanzeigen-Match",
+      tracker: "Bewerbungs-Board",
       radar: "Wochen-Radar",
       portfolio: "Proof-of-Work Profil",
     },
@@ -178,6 +180,7 @@ const COPY: Record<
     tabs: {
       roadmap: "90-Day Plan",
       matcher: "Job Match",
+      tracker: "Applications",
       radar: "Weekly Radar",
       portfolio: "Proof-of-Work Profile",
     },
@@ -231,6 +234,7 @@ const COPY: Record<
     tabs: {
       roadmap: "90 Günlük Plan",
       matcher: "İlan Eşleştirme",
+      tracker: "Başvuru Panosu",
       radar: "Haftalık Radar",
       portfolio: "Proof-of-Work Profil",
     },
@@ -289,7 +293,10 @@ export function CareerHubClient() {
 
   const [locale, setLocale] = useState<HubLocale>("de");
   const [activeTab, setActiveTab] = useState<HubTab>(
-    queryTab === "matcher" || queryTab === "radar" || queryTab === "portfolio"
+    queryTab === "matcher" ||
+      queryTab === "tracker" ||
+      queryTab === "radar" ||
+      queryTab === "portfolio"
       ? queryTab
       : "roadmap"
   );
@@ -345,6 +352,7 @@ export function CareerHubClient() {
     if (
       queryTab === "roadmap" ||
       queryTab === "matcher" ||
+      queryTab === "tracker" ||
       queryTab === "radar" ||
       queryTab === "portfolio"
     ) {
@@ -813,7 +821,7 @@ export function CareerHubClient() {
 
           {/* Understated Underline Tab Bar */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-stone-200 dark:border-stone-800 text-sm">
-            {(["roadmap", "matcher", "radar", "portfolio"] as HubTab[]).map((tab) => {
+            {(["roadmap", "matcher", "tracker", "radar", "portfolio"] as HubTab[]).map((tab) => {
               const active = activeTab === tab;
               return (
                 <button
@@ -1008,6 +1016,8 @@ export function CareerHubClient() {
             onDownloadDossier={(m) => handleDownloadDossier(m)}
             isPro={proState.isPro}
             freeRemaining={Math.max(0, FREE_JOB_MATCH_LIMIT - jobMatchUsed)}
+            senderName={displayName}
+            senderEmail={proState.email || radarEmail || undefined}
             onFreeRunUsed={() => {
               const updated = incrementFreeUsage("jobMatch");
               setJobMatchUsed(updated.jobMatchRuns);
@@ -1015,15 +1025,18 @@ export function CareerHubClient() {
             onRequirePro={() => {
               setProModalReason(
                 locale === "en"
-                  ? `You have used your ${FREE_JOB_MATCH_LIMIT} free Job Ad Matches. Unlock unlimited matches with Pro.`
+                  ? `Free preview limit reached. Unlock unlimited Job Ad Matches & DIN-5008 Cover Letters with Pro.`
                   : locale === "tr"
-                  ? `${FREE_JOB_MATCH_LIMIT} ücretsiz iş ilanı eşleştirme hakkını kullandın. Sınırsız eşleştirme için Pro'ya geçebilirsin.`
-                  : `Deine ${FREE_JOB_MATCH_LIMIT} kostenlosen Stellenanzeigen-Matches sind aufgebraucht – mit Pro unbegrenzt.`
+                  ? `Ücretsiz önizleme hakkın doldu. Sınırsız ilan eşleştirme ve DIN-5008 ön yazı için Pro'ya geçebilirsin.`
+                  : `Kostenloses Kontingent erreicht – schalte unbegrenzte Stellen-Matches & DIN-5008 Anschreiben mit Pro frei.`
               );
               setProModalOpen(true);
             }}
           />
         )}
+
+        {/* TAB 1C: Calm Application Pipeline Board */}
+        {activeTab === "tracker" && <ApplicationTrackerPanel locale={locale} />}
 
         {/* TAB 2: Publication-Style Calm Weekly Radar */}
         {activeTab === "radar" && (

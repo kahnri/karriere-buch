@@ -12,9 +12,9 @@ const preiseOg = buildOgImageUrl({
 });
 
 export const metadata: Metadata = {
-  title: "Preise: 90-Tage Karriere-Sprint & Career OS Pro | KarriereBuch",
+  title: "Preise: 90-Tage Karriere-Sprint & Career OS Pro",
   description:
-    "Alle 50 DACH-Berufe und Studienrechner kostenlos. Schalte mit dem 90-Tage-Sprint (29 € einmalig) oder Career OS Pro (12 €/Monat) unbegrenzte KI-Stellenanzeigen-Matches & CV-Analysen frei.",
+    "Alle DACH-Berufe und Studienrechner kostenlos. Schalte mit dem 90-Tage-Sprint (29 € einmalig) oder Career OS Pro (12 €/Monat) unbegrenzte KI-Stellenanzeigen-Matches, Anschreiben & CV-Analysen frei.",
   alternates: {
     canonical: `${SITE_URL}/preise`,
   },
@@ -35,16 +35,57 @@ export const metadata: Metadata = {
   },
 };
 
+const pricingJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "KarriereBuch Career OS & 90-Tage Karriere-Sprint",
+  description:
+    "KI-gestütztes Aufgaben-Röntgen, Stellenanzeigen-Matcher, Anschreiben-Generator und 90-Tage-Karriereplan für den DACH-Raum.",
+  brand: { "@type": "Brand", name: "KarriereBuch" },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "KarriereBuch Free",
+      price: "0.00",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/preise`,
+    },
+    {
+      "@type": "Offer",
+      name: "90-Tage Karriere-Sprint (Einmalzahlung)",
+      price: "29.00",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/preise`,
+    },
+    {
+      "@type": "Offer",
+      name: "Career OS Pro (Monatsabo)",
+      price: "12.00",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/preise`,
+    },
+  ],
+};
+
 export default function PreisePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] flex items-center justify-center text-xs font-mono text-stone-400">
-          Preise werden geladen…
-        </div>
-      }
-    >
-      <PreiseClient />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }}
+      />
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] flex items-center justify-center text-xs font-mono text-stone-400">
+            Preise werden geladen…
+          </div>
+        }
+      >
+        <PreiseClient />
+      </Suspense>
+    </>
   );
 }

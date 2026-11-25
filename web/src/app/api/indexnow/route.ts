@@ -31,6 +31,10 @@ function collectAllCanonicalUrls(): string[] {
     "/vorlagen",
     "/lexikon",
     "/about",
+    "/impressum",
+    "/datenschutz",
+    "/agb",
+    "/kuendigen",
     "/llms.txt",
     "/llms-full.txt",
   ];

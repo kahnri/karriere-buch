@@ -24,9 +24,12 @@ import {
   getVerifiedProgramsForSeoSlug,
 } from "@/data/curricula_catalog";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { AiCareerBridgeSection } from "@/components/seo/AiCareerBridgeSection";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 import { ViralShareBar } from "@/components/seo/ViralShareBar";
 import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
+import { matchCareerRolesForStudy } from "@/lib/studyCareerBridge";
+import { SITE_URL } from "@/lib/siteConfig";
 
 export function generateStaticParams() {
   return SEO_UNIVERSITIES.map((uni) => ({
@@ -62,7 +65,7 @@ export async function generateMetadata({
     title: uni.metaTitle,
     description: uni.metaDescription,
     alternates: {
-      canonical: `https://karrierebuch.app/hochschulen/${uni.slug}`,
+      canonical: `${SITE_URL}/hochschulen/${uni.slug}`,
     },
     openGraph: {
       title: uni.metaTitle,
@@ -441,6 +444,15 @@ export default async function UniversityDetailPage({
             ))}
           </div>
         </div>
+
+        <AiCareerBridgeSection
+          contextTitle={`${uni.program} (${uni.shortUni})`}
+          roles={matchCareerRolesForStudy(
+            `${uni.program} ${uni.slug}`,
+            matchedPrograms[0]?.category,
+            3,
+          )}
+        />
 
         <StudentToolsDock
           programSlug={matchedPrograms[0]?.slug}

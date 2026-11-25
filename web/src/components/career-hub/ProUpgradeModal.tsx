@@ -453,20 +453,61 @@ export function ProUpgradeModal({
             </div>
           )}
 
-          {/* Tax Note & Restore Access */}
-          <div className="pt-3 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-500">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-stone-400" />
-              <span>{c.taxNote}</span>
-            </span>
+          {/* Tax Note, Digital Content Withdrawal Consent & Restore Access */}
+          <div className="pt-3 border-t border-stone-200 dark:border-stone-800 space-y-2 text-xs text-stone-500">
+            <p className="text-[11px] leading-relaxed text-stone-500 dark:text-stone-400">
+              {locale === "tr" ? (
+                <>
+                  Ödeme adımına geçerek dijital Pro özelliklerinin cayma süresi dolmadan hemen başlatılmasını kabul eder,{" "}
+                  <a href="/agb" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    Kullanım Şartları & Cayma Bilgilendirmesi
+                  </a>{" "}
+                  ile{" "}
+                  <a href="/datenschutz" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    Gizlilik Politikasını
+                  </a>{" "}
+                  onaylarsınız.
+                </>
+              ) : locale === "en" ? (
+                <>
+                  By continuing to checkout, you request immediate activation of digital Pro access prior to the end of the withdrawal period (§ 356(5) BGB) and acknowledge our{" "}
+                  <a href="/agb" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    Terms & Withdrawal Notice
+                  </a>{" "}
+                  and{" "}
+                  <a href="/datenschutz" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    Privacy Policy
+                  </a>
+                  .
+                </>
+              ) : (
+                <>
+                  Mit Weiterleitung zum Checkout verlangst du ausdrücklich die sofortige Freischaltung der digitalen Inhalte vor Ablauf der Widerrufsfrist (§ 356 Abs. 5 BGB) und nimmst{" "}
+                  <a href="/agb" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    AGB & Widerrufsbelehrung
+                  </a>{" "}
+                  sowie{" "}
+                  <a href="/datenschutz" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    Datenschutzerklärung
+                  </a>{" "}
+                  zur Kenntnis.
+                </>
+              )}
+            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-stone-400" />
+                <span>{c.taxNote}</span>
+              </span>
 
-            <button
-              type="button"
-              onClick={() => setShowRestore((p) => !p)}
-              className="underline underline-offset-4 hover:text-[#141413] dark:hover:text-white shrink-0 cursor-pointer text-left"
-            >
-              {c.restoreToggle}
-            </button>
+              <button
+                type="button"
+                onClick={() => setShowRestore((p) => !p)}
+                className="underline underline-offset-4 hover:text-[#141413] dark:hover:text-white shrink-0 cursor-pointer text-left"
+              >
+                {c.restoreToggle}
+              </button>
+            </div>
           </div>
 
           {showRestore && (

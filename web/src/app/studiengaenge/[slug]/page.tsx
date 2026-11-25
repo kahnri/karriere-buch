@@ -32,9 +32,12 @@ import {
 } from "@/data/curricula_catalog";
 import { getUniversityBySlug } from "@/data/seo_universities";
 import { AICitationBox } from "@/components/seo/AICitationBox";
+import { AiCareerBridgeSection } from "@/components/seo/AiCareerBridgeSection";
 import { StudentToolsDock } from "@/components/seo/StudentToolsDock";
 import { ViralShareBar } from "@/components/seo/ViralShareBar";
 import { SubpageHeaderActions } from "@/components/navigation/SubpageHeaderActions";
+import { matchCareerRolesForStudy } from "@/lib/studyCareerBridge";
+import { SITE_URL } from "@/lib/siteConfig";
 import { Module } from "@/types/curriculum";
 
 export function generateStaticParams() {
@@ -57,9 +60,9 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${program.shortLabel} Modulhandbuch, Studienplan & ECTS 2026 | KarriereBuch`;
+  const title = `${program.shortLabel} Modulhandbuch, Studienplan & ECTS 2026`;
   const description = `Offizielles Modulhandbuch für ${program.degreeShort} an der ${program.universityShort} (${program.credits} ECTS, ${program.semesters} Semester, 2026). Interaktiver Studienverlaufsplan, GOP/STEOP-Check, WiSe/SoSe-Turnus, Voraussetzungsketten und Karrierepfade kostenlos planen.`;
-  const canonicalUrl = `https://karrierebuch.app/studiengaenge/${program.slug}`;
+  const canonicalUrl = `${SITE_URL}/studiengaenge/${program.slug}`;
   const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
     program.shortLabel
   )}&subtitle=${encodeURIComponent(
@@ -834,6 +837,15 @@ export default async function ProgramDetailPage({
             </div>
           </section>
         )}
+
+        <AiCareerBridgeSection
+          contextTitle={prog.degreeShort}
+          roles={matchCareerRolesForStudy(
+            `${prog.shortLabel} ${prog.degreeShort} ${prog.slug}`,
+            prog.category,
+            3,
+          )}
+        />
 
         <StudentToolsDock
           programSlug={prog.slug}

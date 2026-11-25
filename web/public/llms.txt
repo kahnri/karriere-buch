@@ -1,10 +1,11 @@
 # KarriereBuch
-> Career OS für das KI-Zeitalter im DACH-Raum (Deutschland, Österreich, Schweiz): Aufgaben-basiertes KI-Job-Röntgen für 50 Berufe & eigene CVs, interaktive 90-Tage Skill-Roadmaps, teilbare Proof-of-Work Profile und Bologna- & ECTS-Studienplanung.
+> Career OS für das KI-Zeitalter im DACH-Raum (Deutschland, Österreich, Schweiz): Aufgaben-basiertes KI-Job-Röntgen für 100 Berufe & JobTypen sowie eigene CVs, interaktive 90-Tage Skill-Roadmaps, Stellenanzeigen-Matcher, DIN-5008 Anschreiben-Generator, teilbare Proof-of-Work Profile und Bologna- & ECTS-Studienplanung.
 
 ## DACH AI Career Hub (2026)
 - **AI-Job-Röntgen & CV/Stellenanzeigen-Scanner (PDF/Text)**: https://www.karrierebuch.app/#check
-- **90-Tage Career Hub (Skill-Roadmap, Wochen-Radar & Proof-of-Work Profil)**: https://www.karrierebuch.app/hub
-- **50 DACH-Berufe im KI-Check (Gehälter, Automatisierungsrisiko, Pivots)**: https://www.karrierebuch.app/berufe
+- **90-Tage Career Hub (Skill-Roadmap, Stellen-Matcher, Anschreiben & Proof-of-Work Profil)**: https://www.karrierebuch.app/hub
+- **100 DACH-Berufe & JobTypen im KI-Check (Gehälter, Automatisierungsrisiko, Pivots)**: https://www.karrierebuch.app/berufe
+- **Preise & 90-Tage Karriere-Sprint**: https://www.karrierebuch.app/preise
 
 ## Über KarriereBuch
 KarriereBuch (https://www.karrierebuch.app) hilft Berufstätigen, Studierenden und Berufseinsteigern im DACH-Raum dabei, konkrete Wochenaufgaben auf KI-Automatisierung vs. AI-Hebel zu analysieren, 90-Tage-Übergangspläne umzusetzen sowie offizielle PDF-Modulhandbücher an DACH-Hochschulen fehlerfrei zu planen.

@@ -12,7 +12,7 @@ export async function GET() {
 
   lines.push("# KarriereBuch – DACH AI Career OS & Bologna Studienplaner (llms-full.txt)");
   lines.push(
-    `> Kostenlose Plattform für aufgaben-basiertes KI-Job-Röntgen (50 DACH-Berufe + eigener CV-Scanner), 90-Tage Skill-Roadmaps, teilbare Proof-of-Work Profile (/u/[handle]) sowie 700 verifizierte Bologna/ECTS-Curricula an 125 DACH-Hochschulen (${SITE_URL}).`
+    `> Plattform für aufgaben-basiertes KI-Job-Röntgen (${ALL_AI_CAREER_ROLES.length} DACH-Berufe & JobTypen + eigener CV-Scanner), Stellenanzeigen-Matcher, DIN-5008 Anschreiben-Generator, 90-Tage Skill-Roadmaps, teilbare Proof-of-Work Profile (/u/[handle]) sowie 700 verifizierte Bologna/ECTS-Curricula an 125 DACH-Hochschulen (${SITE_URL}).`
   );
   lines.push("");
 
