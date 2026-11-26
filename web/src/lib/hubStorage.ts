@@ -57,6 +57,8 @@ const RESERVED_HANDLES = new Set([
   "berufe",
   "berufe-vergleich",
   "brutto-netto",
+  "staedte",
+  "visum-check",
   "preise",
   "impressum",
   "datenschutz",

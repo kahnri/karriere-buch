@@ -8,6 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     "/berufe",
     "/berufe-vergleich",
     "/brutto-netto",
+    "/staedte",
+    "/visum-check",
     "/preise",
     "/u/",
     "/hochschulen",

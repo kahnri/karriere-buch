@@ -27,12 +27,14 @@ import {
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { ApplicationTrackerPanel } from "@/components/career-hub/ApplicationTrackerPanel";
+import { CvBuilderPanel } from "@/components/career-hub/CvBuilderPanel";
 import { InterviewCoachPanel } from "@/components/career-hub/InterviewCoachPanel";
 import { JobMatcherPanel } from "@/components/career-hub/JobMatcherPanel";
 import { ProUpgradeModal } from "@/components/career-hub/ProUpgradeModal";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
 import { downloadCareerDossierPdf } from "@/lib/dossierPdf";
 import {
+  FREE_CV_BUILDER_LIMIT,
   FREE_INTERVIEW_COACH_LIMIT,
   FREE_JOB_MATCH_LIMIT,
   incrementFreeUsage,
@@ -57,7 +59,14 @@ import {
   SavedHubState,
 } from "@/components/career-hub/AICareerXRay";
 
-type HubTab = "roadmap" | "matcher" | "coach" | "tracker" | "radar" | "portfolio";
+type HubTab =
+  | "roadmap"
+  | "matcher"
+  | "cv"
+  | "coach"
+  | "tracker"
+  | "radar"
+  | "portfolio";
 
 const PHASE_META: Record<HubLocale, Record<1 | 2 | 3, string>> = {
   de: {
@@ -127,11 +136,12 @@ const COPY: Record<
   de: {
     tabs: {
       roadmap: "90-Tage-Plan",
-      matcher: "Stellenanzeigen-Match",
+      matcher: "Stellen-Match",
+      cv: "DACH-Lebenslauf",
       coach: "Interview & Gehalt",
-      tracker: "Bewerbungs-Board",
+      tracker: "Bewerbungen",
       radar: "Wochen-Radar",
-      portfolio: "Proof-of-Work Profil",
+      portfolio: "Proof-Profil",
     },
     readiness: "Resilienz",
     missions: "erledigt",
@@ -183,10 +193,11 @@ const COPY: Record<
     tabs: {
       roadmap: "90-Day Plan",
       matcher: "Job Match",
-      coach: "Interview & Pay Coach",
+      cv: "ATS Resume",
+      coach: "Interview Coach",
       tracker: "Applications",
       radar: "Weekly Radar",
-      portfolio: "Proof-of-Work Profile",
+      portfolio: "Proof Profile",
     },
     readiness: "Resilience",
     missions: "done",
@@ -238,10 +249,11 @@ const COPY: Record<
     tabs: {
       roadmap: "90 Günlük Plan",
       matcher: "İlan Eşleştirme",
-      coach: "Mülakat & Maaş Koçu",
-      tracker: "Başvuru Panosu",
+      cv: "ATS Lebenslauf",
+      coach: "Mülakat Koçu",
+      tracker: "Başvurular",
       radar: "Haftalık Radar",
-      portfolio: "Proof-of-Work Profil",
+      portfolio: "Kanıt Profili",
     },
     readiness: "Dayanıklılık",
     missions: "tamamlandı",
@@ -299,6 +311,7 @@ export function CareerHubClient() {
   const [locale, setLocale] = useState<HubLocale>("de");
   const [activeTab, setActiveTab] = useState<HubTab>(
     queryTab === "matcher" ||
+      queryTab === "cv" ||
       queryTab === "coach" ||
       queryTab === "tracker" ||
       queryTab === "radar" ||
@@ -347,6 +360,7 @@ export function CareerHubClient() {
   });
   const [jobMatchUsed, setJobMatchUsed] = useState<number>(0);
   const [coachUsed, setCoachUsed] = useState<number>(0);
+  const [cvUsed, setCvUsed] = useState<number>(0);
   const [proModalOpen, setProModalOpen] = useState<boolean>(false);
   const [proModalReason, setProModalReason] = useState<string | undefined>(undefined);
   const [upgradeBanner, setUpgradeBanner] = useState<boolean>(false);
@@ -359,6 +373,7 @@ export function CareerHubClient() {
     if (
       queryTab === "roadmap" ||
       queryTab === "matcher" ||
+      queryTab === "cv" ||
       queryTab === "coach" ||
       queryTab === "tracker" ||
       queryTab === "radar" ||
@@ -377,6 +392,7 @@ export function CareerHubClient() {
     const usage = readFreeUsage();
     setJobMatchUsed(usage.jobMatchRuns);
     setCoachUsed(usage.interviewCoachRuns);
+    setCvUsed(usage.cvBuilderRuns);
 
     const onProChange = () => setProState(readHubProState());
     window.addEventListener("kb-pro-change", onProChange);
@@ -830,8 +846,8 @@ export function CareerHubClient() {
           </div>
 
           {/* Understated Underline Tab Bar */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-stone-200 dark:border-stone-800 text-sm">
-            {(["roadmap", "matcher", "coach", "tracker", "radar", "portfolio"] as HubTab[]).map((tab) => {
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-stone-200 dark:border-stone-800 text-sm">
+            {(["roadmap", "matcher", "cv", "coach", "tracker", "radar", "portfolio"] as HubTab[]).map((tab) => {
               const active = activeTab === tab;
               return (
                 <button
@@ -1039,6 +1055,36 @@ export function CareerHubClient() {
                   : locale === "tr"
                   ? `Ücretsiz önizleme hakkın doldu. Sınırsız ilan eşleştirme ve DIN-5008 ön yazı için Pro'ya geçebilirsin.`
                   : `Kostenloses Kontingent erreicht – schalte unbegrenzte Stellen-Matches & DIN-5008 Anschreiben mit Pro frei.`
+              );
+              setProModalOpen(true);
+            }}
+          />
+        )}
+
+        {/* TAB 1B-1: DACH ATS Lebenslauf / Resume Builder */}
+        {activeTab === "cv" && (
+          <CvBuilderPanel
+            role={activeRole}
+            locale={locale}
+            defaultName={displayName}
+            email={proState.email || radarEmail || undefined}
+            portfolioUrl={publishedShare?.shareUrl}
+            completedArtifacts={roleCompletedNodes.map((n) =>
+              pickText(n.proofOfWorkArtifact, locale)
+            )}
+            isPro={proState.isPro}
+            freeRemaining={Math.max(0, FREE_CV_BUILDER_LIMIT - cvUsed)}
+            onFreeRunUsed={() => {
+              const updated = incrementFreeUsage("cvBuilder");
+              setCvUsed(updated.cvBuilderRuns);
+            }}
+            onRequirePro={() => {
+              setProModalReason(
+                locale === "en"
+                  ? `You have used your free ATS Resume build. Unlock unlimited job-tailored CVs & PDFs with Pro.`
+                  : locale === "tr"
+                  ? `Ücretsiz ATS Lebenslauf hakkını kullandın. İlanlara özel sınırsız CV ve PDF için Pro'ya geçebilirsin.`
+                  : `Dein kostenloser DACH-Lebenslauf ist aufgebraucht – erstelle mit Pro unbegrenzt stellenbezogene Lebensläufe als A4-PDF.`
               );
               setProModalOpen(true);
             }}

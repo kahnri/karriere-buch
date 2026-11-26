@@ -3,6 +3,7 @@ import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
 import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
+import { DACH_CITIES } from "@/data/dachCities";
 import { SITE_HOST, SITE_URL } from "@/lib/siteConfig";
 
 export const runtime = "nodejs";
@@ -20,6 +21,8 @@ function collectAllCanonicalUrls(): string[] {
     "/berufe",
     "/berufe-vergleich",
     "/brutto-netto",
+    "/staedte",
+    "/visum-check",
     "/preise",
     "/studiengaenge",
     "/hochschulen",
@@ -47,6 +50,9 @@ function collectAllCanonicalUrls(): string[] {
 
   for (const role of ALL_AI_CAREER_ROLES) {
     urls.add(`${BASE_URL}/berufe/${role.slug}`);
+  }
+  for (const city of DACH_CITIES) {
+    urls.add(`${BASE_URL}/staedte/${city.slug}`);
   }
   for (const prog of VERIFIED_PROGRAMS) {
     urls.add(`${BASE_URL}/studiengaenge/${prog.slug}`);

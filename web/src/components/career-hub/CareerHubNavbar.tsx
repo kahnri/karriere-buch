@@ -200,6 +200,24 @@ export function CareerHubNavbar({
                         ? "Compare 100 Roles"
                         : "100 Berufe vergleichen",
                   },
+                  {
+                    href: "/staedte",
+                    label:
+                      locale === "tr"
+                        ? "20 DACH Şehri & Kira/Net"
+                        : locale === "en"
+                        ? "20 DACH Cities & Net Surplus"
+                        : "20 DACH-Städte & Kaufkraft",
+                  },
+                  {
+                    href: "/visum-check",
+                    label:
+                      locale === "tr"
+                        ? "Blue Card & Chancenkarte"
+                        : locale === "en"
+                        ? "Blue Card & Opportunity Card"
+                        : "Blue Card & Chancenkarte",
+                  },
                   { href: "/gehaltsrechner", label: c.tools.salary },
                   { href: "/studiengaenge", label: c.tools.programs },
                   { href: "/hochschulen", label: c.tools.universities },

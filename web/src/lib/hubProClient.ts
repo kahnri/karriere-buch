@@ -17,12 +17,14 @@ export interface FreeUsageState {
   jobMatchRuns: number;
   coverLetterRuns: number;
   interviewCoachRuns: number;
+  cvBuilderRuns: number;
 }
 
 export const FREE_CUSTOM_XRAY_LIMIT = 2;
 export const FREE_JOB_MATCH_LIMIT = 2;
 export const FREE_COVER_LETTER_LIMIT = 1;
 export const FREE_INTERVIEW_COACH_LIMIT = 2;
+export const FREE_CV_BUILDER_LIMIT = 1;
 
 const HUB_PRO_STORAGE_KEY = "kb_hub_pro_state_v1";
 const HUB_USAGE_STORAGE_KEY = "kb_hub_free_usage_v1";
@@ -138,12 +140,24 @@ export function writeHubProState(next: {
 
 export function readFreeUsage(): FreeUsageState {
   if (typeof window === "undefined") {
-    return { customXrayRuns: 0, jobMatchRuns: 0, coverLetterRuns: 0, interviewCoachRuns: 0 };
+    return {
+      customXrayRuns: 0,
+      jobMatchRuns: 0,
+      coverLetterRuns: 0,
+      interviewCoachRuns: 0,
+      cvBuilderRuns: 0,
+    };
   }
   try {
     const raw = window.localStorage.getItem(HUB_USAGE_STORAGE_KEY);
     if (!raw) {
-      return { customXrayRuns: 0, jobMatchRuns: 0, coverLetterRuns: 0, interviewCoachRuns: 0 };
+      return {
+        customXrayRuns: 0,
+        jobMatchRuns: 0,
+        coverLetterRuns: 0,
+        interviewCoachRuns: 0,
+        cvBuilderRuns: 0,
+      };
     }
     const parsed = JSON.parse(raw) as Partial<FreeUsageState>;
     return {
@@ -151,14 +165,21 @@ export function readFreeUsage(): FreeUsageState {
       jobMatchRuns: Number(parsed.jobMatchRuns) || 0,
       coverLetterRuns: Number(parsed.coverLetterRuns) || 0,
       interviewCoachRuns: Number(parsed.interviewCoachRuns) || 0,
+      cvBuilderRuns: Number(parsed.cvBuilderRuns) || 0,
     };
   } catch {
-    return { customXrayRuns: 0, jobMatchRuns: 0, coverLetterRuns: 0, interviewCoachRuns: 0 };
+    return {
+      customXrayRuns: 0,
+      jobMatchRuns: 0,
+      coverLetterRuns: 0,
+      interviewCoachRuns: 0,
+      cvBuilderRuns: 0,
+    };
   }
 }
 
 export function incrementFreeUsage(
-  kind: "customXray" | "jobMatch" | "coverLetter" | "interviewCoach",
+  kind: "customXray" | "jobMatch" | "coverLetter" | "interviewCoach" | "cvBuilder",
 ): FreeUsageState {
   const current = readFreeUsage();
   const next: FreeUsageState = {
@@ -172,6 +193,8 @@ export function incrementFreeUsage(
       kind === "interviewCoach"
         ? current.interviewCoachRuns + 1
         : current.interviewCoachRuns,
+    cvBuilderRuns:
+      kind === "cvBuilder" ? current.cvBuilderRuns + 1 : current.cvBuilderRuns,
   };
   if (typeof window !== "undefined") {
     try {

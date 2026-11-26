@@ -5,6 +5,10 @@
 - **AI-Job-Röntgen & CV/Stellenanzeigen-Scanner (PDF/Text)**: https://www.karrierebuch.app/#check
 - **90-Tage Career Hub (Skill-Roadmap, Stellen-Matcher, Anschreiben & Proof-of-Work Profil)**: https://www.karrierebuch.app/hub
 - **100 DACH-Berufe & JobTypen im KI-Check (Gehälter, Automatisierungsrisiko, Pivots)**: https://www.karrierebuch.app/berufe
+- **Direktvergleich aller 100 DACH-Berufe**: https://www.karrierebuch.app/berufe-vergleich
+- **DACH Brutto-Netto & AI-Gehaltssprung Rechner (DE/AT/CH)**: https://www.karrierebuch.app/brutto-netto
+- **20 DACH-Städte: Gehalt, Miete & Netto-Kaufkraft**: https://www.karrierebuch.app/staedte
+- **EU Blue Card & Chancenkarte Punkte-Rechner 2026**: https://www.karrierebuch.app/visum-check
 - **Preise & 90-Tage Karriere-Sprint**: https://www.karrierebuch.app/preise
 
 ## Über KarriereBuch

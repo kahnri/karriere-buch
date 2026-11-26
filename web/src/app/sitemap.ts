@@ -3,6 +3,7 @@ import { SEO_UNIVERSITIES } from "@/data/seo_universities";
 import { LEXIKON_TERMS } from "@/data/lexikon_terms";
 import { VERIFIED_PROGRAMS } from "@/data/curricula_catalog";
 import { ALL_AI_CAREER_ROLES } from "@/data/ai_career_roles";
+import { DACH_CITIES } from "@/data/dachCities";
 import { SITE_URL } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -46,6 +47,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.96,
+    },
+    {
+      url: `${baseUrl}/staedte`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/visum-check`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/preise`,
@@ -170,6 +183,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.95,
   }));
 
+  const cityRoutes: MetadataRoute.Sitemap = DACH_CITIES.map((city) => ({
+    url: `${baseUrl}/staedte/${city.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "weekly",
+    priority: 0.92,
+  }));
+
   const programRoutes: MetadataRoute.Sitemap = VERIFIED_PROGRAMS.map((prog) => ({
     url: `${baseUrl}/studiengaenge/${prog.slug}`,
     lastModified: currentDate,
@@ -194,6 +214,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...aiRoleRoutes,
+    ...cityRoutes,
     ...programRoutes,
     ...universityRoutes,
     ...lexikonRoutes,

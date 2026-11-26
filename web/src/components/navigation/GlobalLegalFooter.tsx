@@ -140,6 +140,24 @@ export function GlobalLegalFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/staedte" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  {locale === "tr"
+                    ? "20 DACH Şehri & Alım Gücü"
+                    : locale === "en"
+                    ? "20 DACH Cities"
+                    : "20 DACH-Städte"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/visum-check" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  {locale === "tr"
+                    ? "EU Blue Card & Chancenkarte"
+                    : locale === "en"
+                    ? "Blue Card & Chancenkarte"
+                    : "Blue Card & Chancenkarte"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/hub" className="hover:text-[#141413] dark:hover:text-white transition-colors">
                   {c.hub}
                 </Link>
