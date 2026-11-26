@@ -26,13 +26,13 @@ export const metadata: Metadata = {
   description:
     "Durchsuche 700 Bologna-akkreditierte Bachelor- und Master-Studiengänge an 125 Universitäten in Deutschland, Österreich und der Schweiz. Interaktive Studienverlaufspläne, ECTS-Kataloge und Voraussetzungsgraphen in 0 Sekunden.",
   alternates: {
-    canonical: "https://karrierebuch.app/studiengaenge",
+    canonical: "https://www.karrierebuch.app/studiengaenge",
   },
   openGraph: {
     title: "700 Verifizierte Studiengänge & Modulhandbücher | KarriereBuch",
     description:
       "0-Sekunden Direktstart für 700 Studiengänge an 125 DACH-Hochschulen: BWL/VWL, Wirtschaftsrecht, Psychologie, Architektur, Informatik, AI, Biomedizin, Maschinenbau, Elektrotechnik, Aerospace & Data Science.",
-    url: "https://karrierebuch.app/studiengaenge",
+    url: "https://www.karrierebuch.app/studiengaenge",
     type: "website",
   },
 };
@@ -69,7 +69,7 @@ export default function StudiengaengeDirectoryPage() {
           "@type": "ListItem",
           position: index + 1,
           name: prog.shortLabel,
-          url: `https://karrierebuch.app/studiengaenge/${prog.slug}`,
+          url: `https://www.karrierebuch.app/studiengaenge/${prog.slug}`,
         })),
       },
       {
@@ -79,13 +79,13 @@ export default function StudiengaengeDirectoryPage() {
             "@type": "ListItem",
             position: 1,
             name: "KarriereBuch",
-            item: "https://karrierebuch.app",
+            item: "https://www.karrierebuch.app",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Studiengänge",
-            item: "https://karrierebuch.app/studiengaenge",
+            item: "https://www.karrierebuch.app/studiengaenge",
           },
         ],
       },

@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     "Endnote Studium berechnen",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/abschlussnoten-rechner",
+    canonical: "https://www.karrierebuch.app/abschlussnoten-rechner",
   },
   openGraph: {
     title:
       "Abschlussnoten-Rechner & Wunschnoten-Simulator | KarriereBuch",
     description:
       "Berechne in Echtzeit, welchen Schnitt du in deinen restlichen Semestern und der Abschlussarbeit benötigst, um deine Wunsch-Abschlussnote im Studium zu erreichen.",
-    url: "https://karrierebuch.app/abschlussnoten-rechner",
+    url: "https://www.karrierebuch.app/abschlussnoten-rechner",
     type: "website",
   },
 };
@@ -53,7 +53,7 @@ export default function AbschlussnotenRechnerPage() {
         name: "KarriereBuch Abschlussnoten-Rechner & Wunschnoten-Simulator",
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
-        url: "https://karrierebuch.app/abschlussnoten-rechner",
+        url: "https://www.karrierebuch.app/abschlussnoten-rechner",
         offers: {
           "@type": "Offer",
           price: "0",

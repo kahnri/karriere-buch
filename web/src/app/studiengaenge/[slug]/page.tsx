@@ -63,7 +63,7 @@ export async function generateMetadata({
   const title = `${program.shortLabel} Modulhandbuch, Studienplan & ECTS 2026`;
   const description = `Offizielles Modulhandbuch für ${program.degreeShort} an der ${program.universityShort} (${program.credits} ECTS, ${program.semesters} Semester, 2026). Interaktiver Studienverlaufsplan, GOP/STEOP-Check, WiSe/SoSe-Turnus, Voraussetzungsketten und Karrierepfade kostenlos planen.`;
   const canonicalUrl = `${SITE_URL}/studiengaenge/${program.slug}`;
-  const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
+  const ogImageUrl = `https://www.karrierebuch.app/api/og?title=${encodeURIComponent(
     program.shortLabel
   )}&subtitle=${encodeURIComponent(
     `${program.universityShort} · Modulhandbuch & Studienverlaufsplan`
@@ -117,7 +117,7 @@ export default async function ProgramDetailPage({
   const ds = prog.dataset;
   const uniSlug = prog.seoSlugs[0];
   const uni = uniSlug ? getUniversityBySlug(uniSlug) : undefined;
-  const canonicalUrl = `https://karrierebuch.app/studiengaenge/${prog.slug}`;
+  const canonicalUrl = `https://www.karrierebuch.app/studiengaenge/${prog.slug}`;
 
   // Collect all modules
   const allModules: Module[] = [
@@ -250,13 +250,13 @@ export default async function ProgramDetailPage({
             "@type": "ListItem",
             position: 1,
             name: "KarriereBuch",
-            item: "https://karrierebuch.app",
+            item: "https://www.karrierebuch.app",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Studiengänge",
-            item: "https://karrierebuch.app/studiengaenge",
+            item: "https://www.karrierebuch.app/studiengaenge",
           },
           {
             "@type": "ListItem",

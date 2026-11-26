@@ -39,12 +39,12 @@ export async function generateMetadata({
     title: item.metaTitle,
     description: item.metaDescription,
     alternates: {
-      canonical: `https://karrierebuch.app/lexikon/${item.slug}`,
+      canonical: `https://www.karrierebuch.app/lexikon/${item.slug}`,
     },
     openGraph: {
       title: item.metaTitle,
       description: item.metaDescription,
-      url: `https://karrierebuch.app/lexikon/${item.slug}`,
+      url: `https://www.karrierebuch.app/lexikon/${item.slug}`,
       type: "article",
     },
   };
@@ -67,7 +67,7 @@ export default async function LexikonDetailPage({
     5
   );
 
-  const canonicalUrl = `https://karrierebuch.app/lexikon/${item.slug}`;
+  const canonicalUrl = `https://www.karrierebuch.app/lexikon/${item.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,7 +77,7 @@ export default async function LexikonDetailPage({
         name: item.term,
         description: item.definitionSummary,
         url: canonicalUrl,
-        inDefinedTermSet: "https://karrierebuch.app/lexikon",
+        inDefinedTermSet: "https://www.karrierebuch.app/lexikon",
       },
       {
         "@type": "FAQPage",

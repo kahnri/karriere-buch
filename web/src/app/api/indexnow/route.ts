@@ -18,6 +18,8 @@ function collectAllCanonicalUrls(): string[] {
     "/",
     "/hub",
     "/berufe",
+    "/berufe-vergleich",
+    "/brutto-netto",
     "/preise",
     "/studiengaenge",
     "/hochschulen",

@@ -26,13 +26,13 @@ export const metadata: Metadata = {
   description:
     "Übersicht von 125 führenden DACH-Hochschulen mit 700 sofort startbaren, verifizierten Studiengängen (Informatik, AI, Elektrotechnik, Maschinenbau, Aerospace, BWL/VWL, Jura LL.B./LL.M., Psychologie & Life Sciences) + KI-PDF-Analyse.",
   alternates: {
-    canonical: "https://karrierebuch.app/hochschulen",
+    canonical: "https://www.karrierebuch.app/hochschulen",
   },
   openGraph: {
     title: "125 DACH Hochschulen & 700 Verifizierte Modulhandbücher | KarriereBuch",
     description:
       "Starte in 0 Sekunden ohne PDF-Upload: 700 verifizierte Curricula an 125 Spitzenuniversitäten in Deutschland, Österreich und der Schweiz (TUM, RWTH, KIT, ETH Zürich, EPFL, TU Wien, HPI, LMU, UZH, WU Wien).",
-    url: "https://karrierebuch.app/hochschulen",
+    url: "https://www.karrierebuch.app/hochschulen",
   },
 };
 
@@ -95,13 +95,13 @@ export default function HochschulenDirectoryPage() {
             "@type": "ListItem",
             position: 1,
             name: "KarriereBuch",
-            item: "https://karrierebuch.app",
+            item: "https://www.karrierebuch.app",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "125 DACH-Hochschulen",
-            item: "https://karrierebuch.app/hochschulen",
+            item: "https://www.karrierebuch.app/hochschulen",
           },
         ],
       },
@@ -113,7 +113,7 @@ export default function HochschulenDirectoryPage() {
           "@type": "ListItem",
           position: idx + 1,
           name: `${uni.shortUni} – ${uni.program}`,
-          url: `https://karrierebuch.app/hochschulen/${uni.slug}`,
+          url: `https://www.karrierebuch.app/hochschulen/${uni.slug}`,
         })),
       },
     ],

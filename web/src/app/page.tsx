@@ -696,7 +696,7 @@ function MainApp() {
   const currentSelectorValue = activeProgramSlug ? `verified:${activeProgramSlug}` : `custom:${datasetStorageKey}`;
 
   const currentShareUrl = useMemo(() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://karrierebuch.app";
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://www.karrierebuch.app";
     return activeProgramSlug ? `${origin}/?program=${activeProgramSlug}` : origin;
   }, [activeProgramSlug]);
 

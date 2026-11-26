@@ -31,19 +31,19 @@ export const metadata: Metadata = {
     "Türkische Noten in deutsche Note umrechnen",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/notenumrechner",
+    canonical: "https://www.karrierebuch.app/notenumrechner",
   },
   openGraph: {
     title: "Auslandsnoten- & Bayerische Formel-Rechner (KMK) | KarriereBuch",
     description:
       "14 Länder-Notensysteme (CH, AT, US, UK, TR, FR, NL, IT, ES, PL, IN, CN) + Erasmus-Transkriptrechner exakt nach Modifizierter Bayerischer Formel.",
-    url: "https://karrierebuch.app/notenumrechner",
+    url: "https://www.karrierebuch.app/notenumrechner",
     type: "website",
   },
 };
 
 export default function NotenumrechnerPage() {
-  const canonicalUrl = "https://karrierebuch.app/notenumrechner";
+  const canonicalUrl = "https://www.karrierebuch.app/notenumrechner";
 
   const faqs = [
     {

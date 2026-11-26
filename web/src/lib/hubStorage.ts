@@ -55,6 +55,8 @@ const RESERVED_HANDLES = new Set([
   "api",
   "hub",
   "berufe",
+  "berufe-vergleich",
+  "brutto-netto",
   "preise",
   "impressum",
   "datenschutz",

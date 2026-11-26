@@ -31,14 +31,14 @@ export const metadata: Metadata = {
     "Industrial Data Scientist Gehalt",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/gehaltsrechner",
+    canonical: "https://www.karrierebuch.app/gehaltsrechner",
   },
   openGraph: {
     title:
       "IG Metall & DACH Einstiegsgehalt-Rechner (Bachelor vs. Master) | KarriereBuch",
     description:
       "Berechne dein Einstiegsgehalt nach IG Metall Tarif (NRW, Bayern, BaWü, AT, CH) und finde heraus, welche Wahlmodule im Studium den höchsten Gehaltssprung bringen.",
-    url: "https://karrierebuch.app/gehaltsrechner",
+    url: "https://www.karrierebuch.app/gehaltsrechner",
     type: "website",
   },
 };
@@ -52,7 +52,7 @@ export default function GehaltsrechnerPage() {
         name: "KarriereBuch IG Metall & DACH Einstiegsgehalt-Rechner",
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
-        url: "https://karrierebuch.app/gehaltsrechner",
+        url: "https://www.karrierebuch.app/gehaltsrechner",
         offers: {
           "@type": "Offer",
           price: "0",

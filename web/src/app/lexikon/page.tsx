@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     "SWS in ECTS umrechnen",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/lexikon",
+    canonical: "https://www.karrierebuch.app/lexikon",
   },
   openGraph: {
     title: "Bologna, ECTS & Prüfungsordnungs-Lexikon | KarriereBuch",
     description:
       "Alle wichtigen Begriffe aus Prüfungsordnung und Modulhandbuch verständlich für Studierende erklärt.",
-    url: "https://karrierebuch.app/lexikon",
+    url: "https://www.karrierebuch.app/lexikon",
     type: "website",
   },
 };

@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     "Bachelor Master Gesamtnote berechnen",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/rechner",
+    canonical: "https://www.karrierebuch.app/rechner",
   },
   openGraph: {
     title:
       "ECTS-Rechner & Notendurchschnitt im Studium berechnen | KarriereBuch",
     description:
       "Berechne deinen ECTS-gewichteten Notenschnitt, deinen wöchentlichen Semester-Workload mit Werkstudentenjob und prüfe die 300-ECTS Bologna-Regel.",
-    url: "https://karrierebuch.app/rechner",
+    url: "https://www.karrierebuch.app/rechner",
     type: "website",
   },
 };
@@ -53,7 +53,7 @@ export default function RechnerPage() {
         name: "KarriereBuch ECTS- & Studiennoten-Rechner",
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
-        url: "https://karrierebuch.app/rechner",
+        url: "https://www.karrierebuch.app/rechner",
         offers: {
           "@type": "Offer",
           price: "0",

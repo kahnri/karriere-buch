@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     "Modulhandbuch Vergleich ECTS",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/vergleich",
+    canonical: "https://www.karrierebuch.app/vergleich",
   },
   openGraph: {
     title: "DACH Studiengangs- & Hochschul-Vergleich | KarriereBuch",
     description:
       "700 akkreditierte Curricula direkt vergleichen: Pflicht- vs. Wahlmodule, Voraussetzungsketten, GOP/STEOP und Einstiegsgehälter.",
-    url: "https://karrierebuch.app/vergleich",
+    url: "https://www.karrierebuch.app/vergleich",
     type: "website",
   },
 };
@@ -144,7 +144,7 @@ function computeComparisonItems(): ComparisonProgramItem[] {
 
 export default function VergleichPage() {
   const comparisonPrograms = computeComparisonItems();
-  const canonicalUrl = "https://karrierebuch.app/vergleich";
+  const canonicalUrl = "https://www.karrierebuch.app/vergleich";
 
   const faqs = [
     {

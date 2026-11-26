@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     "Master ohne Auflagen DACH",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/master-check",
+    canonical: "https://www.karrierebuch.app/master-check",
   },
   openGraph: {
     title: "Master-Zulassungs- & 300-ECTS-Simulator | KarriereBuch",
     description:
       "Prüfe sofort, ob dein Bachelor (180 vs. 210 ECTS) für Top-Master wie TUM, ETH, RWTH, LMU oder HSG reicht und welche Auflagen drohen.",
-    url: "https://karrierebuch.app/master-check",
+    url: "https://www.karrierebuch.app/master-check",
     type: "website",
   },
 };
@@ -134,7 +134,7 @@ function computeBachelorSummaries(): BachelorProgramSummary[] {
 
 export default function MasterCheckPage() {
   const bachelorPrograms = computeBachelorSummaries();
-  const canonicalUrl = "https://karrierebuch.app/master-check";
+  const canonicalUrl = "https://www.karrierebuch.app/master-check";
 
   const faqs = [
     {

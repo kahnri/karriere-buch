@@ -122,6 +122,24 @@ export function GlobalLegalFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/berufe-vergleich" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  {locale === "tr"
+                    ? "Meslek Karşılaştırma"
+                    : locale === "en"
+                    ? "Compare Roles"
+                    : "Berufe-Vergleich"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/brutto-netto" className="hover:text-[#141413] dark:hover:text-white transition-colors">
+                  {locale === "tr"
+                    ? "DACH Brüt-Net Hesaplayıcı"
+                    : locale === "en"
+                    ? "DACH Net Pay"
+                    : "Brutto-Netto-Rechner"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/hub" className="hover:text-[#141413] dark:hover:text-white transition-colors">
                   {c.hub}
                 </Link>

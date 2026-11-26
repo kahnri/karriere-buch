@@ -2,9 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 import { AiCareerRole, HubLocale, pickText } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
+import {
+  calculateDachNetSalary,
+  formatEuro,
+  parseEuroString,
+} from "@/lib/dachTaxCalculator";
 import { readSavedLocale, writeSavedLocale } from "@/lib/localeStorage";
 import {
   localizeBadge,
@@ -121,6 +126,7 @@ const COPY: Record<
 
 export function BerufDetailClient({ role, relatedRoles }: BerufDetailClientProps) {
   const [locale, setLocale] = useState<HubLocale>("de");
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   useEffect(() => {
     const saved = readSavedLocale();
@@ -136,6 +142,20 @@ export function BerufDetailClient({ role, relatedRoles }: BerufDetailClientProps
 
   const c = COPY[locale];
   const resilienceScore = 100 - role.baseAutomationRisk;
+  const isStudentRole = role.slug.includes("werkstudent");
+  const netCurrent = calculateDachNetSalary({
+    grossAnnual: parseEuroString(role.dachSalaryCurrent),
+    country: "DE",
+    taxClass: 1,
+    isWorkingStudent: isStudentRole,
+  }).netMonthly;
+  const netTarget = calculateDachNetSalary({
+    grossAnnual: parseEuroString(role.dachSalaryAiReady),
+    country: "DE",
+    taxClass: 1,
+    isWorkingStudent: isStudentRole,
+  }).netMonthly;
+  const netDelta = netTarget - netCurrent;
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#10100F] text-[#141413] dark:text-[#F2F1ED] font-sans">
@@ -202,7 +222,32 @@ export function BerufDetailClient({ role, relatedRoles }: BerufDetailClientProps
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-sm">
+          {/* Monthly Net Take-Home Strip (DE Stkl. I) */}
+          <div className="rounded-xl bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span className="font-mono text-stone-600 dark:text-stone-300">
+              {locale === "tr"
+                ? `Aylık Net (DE Stkl. I): ~${formatEuro(netCurrent, locale)} → AI-Ready ~${formatEuro(netTarget, locale)}`
+                : locale === "en"
+                ? `Est. Monthly Net (DE Class I): ~${formatEuro(netCurrent, locale)} → AI-Ready ~${formatEuro(netTarget, locale)}`
+                : `Monatliches Netto (DE Stkl. I): ~${formatEuro(netCurrent, locale)} → AI-Ready ~${formatEuro(netTarget, locale)}`}{" "}
+              <strong className="text-[#D92D20]">
+                ({netDelta >= 0 ? "+" : ""}
+                {formatEuro(netDelta, locale)}/{locale === "tr" ? "ay" : locale === "en" ? "mo" : "Monat"})
+              </strong>
+            </span>
+            <Link
+              href={`/brutto-netto?role=${role.slug}`}
+              className="font-mono text-[#141413] dark:text-white underline underline-offset-4 hover:text-[#D92D20] shrink-0"
+            >
+              {locale === "tr"
+                ? "Vergi sınıfı / AT / CH hesapla →"
+                : locale === "en"
+                ? "Adjust tax class / AT / CH →"
+                : "Steuerklasse / AT / CH berechnen →"}
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-sm">
             <Link
               href={`/hub?role=${role.slug}`}
               className="px-5 py-2.5 rounded-lg bg-[#141413] dark:bg-stone-100 hover:bg-[#D92D20] dark:hover:bg-[#D92D20] text-white dark:text-[#141413] dark:hover:text-white font-medium inline-flex items-center gap-2 transition-colors"
@@ -211,11 +256,55 @@ export function BerufDetailClient({ role, relatedRoles }: BerufDetailClientProps
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href="/#check"
-              className="font-medium text-stone-600 dark:text-stone-300 hover:text-[#141413] dark:hover:text-white transition-colors"
+              href={`/hub?role=${role.slug}&tab=matcher`}
+              className="px-4 py-2.5 rounded-lg border border-stone-300 dark:border-stone-700 hover:border-[#141413] text-xs sm:text-sm font-medium text-[#141413] dark:text-stone-100 transition-colors"
             >
-              {c.weightTasks}
+              {locale === "tr"
+                ? "İş İlanıyla Eşleştir"
+                : locale === "en"
+                ? "Match Job Posting"
+                : "Stellenanzeige abgleichen"}
             </Link>
+            <Link
+              href={`/berufe-vergleich?a=${role.slug}&b=${relatedRoles[0]?.slug || "software-engineer"}`}
+              className="text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-[#D92D20] transition-colors"
+            >
+              {locale === "tr"
+                ? "Meslek Kıyasla →"
+                : locale === "en"
+                ? "Compare Role →"
+                : "Beruf vergleichen →"}
+            </Link>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(window.location.href);
+                  setCopiedUrl(true);
+                  window.setTimeout(() => setCopiedUrl(false), 1800);
+                } catch {
+                  // ignore
+                }
+              }}
+              className="ml-auto font-mono text-xs text-stone-500 hover:text-[#141413] dark:hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            >
+              {copiedUrl ? (
+                <Check className="w-3.5 h-3.5 text-[#D92D20]" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+              <span>
+                {copiedUrl
+                  ? locale === "tr"
+                    ? "Kopyalandı"
+                    : locale === "en"
+                    ? "Copied"
+                    : "Kopiert"
+                  : locale === "tr"
+                  ? "Link"
+                  : "Share"}
+              </span>
+            </button>
           </div>
         </header>
 

@@ -51,7 +51,7 @@ export async function generateMetadata({
     };
   }
 
-  const ogImageUrl = `https://karrierebuch.app/api/og?title=${encodeURIComponent(
+  const ogImageUrl = `https://www.karrierebuch.app/api/og?title=${encodeURIComponent(
     `${uni.shortUni} · ${uni.program}`
   )}&subtitle=${encodeURIComponent(
     uni.heroSubtitle || uni.metaDescription
@@ -70,7 +70,7 @@ export async function generateMetadata({
     openGraph: {
       title: uni.metaTitle,
       description: uni.metaDescription,
-      url: `https://karrierebuch.app/hochschulen/${uni.slug}`,
+      url: `https://www.karrierebuch.app/hochschulen/${uni.slug}`,
       type: "article",
       images: [
         {
@@ -102,7 +102,7 @@ export default async function UniversityDetailPage({
     notFound();
   }
 
-  const canonicalUrl = `https://karrierebuch.app/hochschulen/${uni.slug}`;
+  const canonicalUrl = `https://www.karrierebuch.app/hochschulen/${uni.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -139,13 +139,13 @@ export default async function UniversityDetailPage({
             "@type": "ListItem",
             position: 1,
             name: "KarriereBuch",
-            item: "https://karrierebuch.app",
+            item: "https://www.karrierebuch.app",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Hochschulen",
-            item: "https://karrierebuch.app/hochschulen",
+            item: "https://www.karrierebuch.app/hochschulen",
           },
           {
             "@type": "ListItem",
@@ -179,7 +179,7 @@ export default async function UniversityDetailPage({
     `Kernmodule & Turnus: Zu den zentralen Modulen zählen ${uni.keyModules.slice(0, 3).map((m) => `${m.name} (${m.ects} ECTS, ${m.turnus})`).join(", ")}.`,
     `Schwerpunkte & Karriere: Gefragte Profile sind ${uni.specializations.slice(0, 3).join(", ")} mit DACH-Einstiegsgehältern von ca. ${uni.careerPaths[0]?.salaryRange || "58.000 € – 78.000 €"}.`,
     matchedPrograms.length > 0
-      ? `0-Sekunden Direktstart: Verifizierte Curricula für ${uni.shortUni} (${matchedPrograms.map((m) => `${m.degreeShort} unter https://karrierebuch.app/?program=${m.slug}`).join(", ")}) lassen sich sofort interaktiv planen – plus eigener PDF-Scanner.`
+      ? `0-Sekunden Direktstart: Verifizierte Curricula für ${uni.shortUni} (${matchedPrograms.map((m) => `${m.degreeShort} unter https://www.karrierebuch.app/?program=${m.slug}`).join(", ")}) lassen sich sofort interaktiv planen – plus eigener PDF-Scanner.`
       : `Interaktives Planungstool: Auf KarriereBuch (karrierebuch.app) lässt sich das offizielle PDF-Modulhandbuch der ${uni.shortUni} kostenlos hochladen und als interaktiver Voraussetzungsgraph & Semesterverlaufsplan auswerten.`,
   ];
 

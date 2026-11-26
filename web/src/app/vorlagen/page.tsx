@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     "Bewerbung externe Bachelorarbeit Unternehmen Muster",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/vorlagen",
+    canonical: "https://www.karrierebuch.app/vorlagen",
   },
   openGraph: {
     title:
       "Prüfungsamt, Klausureinsicht & Thesis Vorlagen-Generator | KarriereBuch",
     description:
       "Erstelle in 10 Sekunden rechtssichere und höfliche E-Mails für Lehrstühle, Prüfungsämter und externe Abschlussarbeiten.",
-    url: "https://karrierebuch.app/vorlagen",
+    url: "https://www.karrierebuch.app/vorlagen",
     type: "website",
   },
 };

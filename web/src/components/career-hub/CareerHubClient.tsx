@@ -27,11 +27,13 @@ import {
 } from "@/data/ai_career_roles";
 import { CareerHubNavbar } from "@/components/career-hub/CareerHubNavbar";
 import { ApplicationTrackerPanel } from "@/components/career-hub/ApplicationTrackerPanel";
+import { InterviewCoachPanel } from "@/components/career-hub/InterviewCoachPanel";
 import { JobMatcherPanel } from "@/components/career-hub/JobMatcherPanel";
 import { ProUpgradeModal } from "@/components/career-hub/ProUpgradeModal";
 import { RoleSearchCombobox } from "@/components/career-hub/RoleSearchCombobox";
 import { downloadCareerDossierPdf } from "@/lib/dossierPdf";
 import {
+  FREE_INTERVIEW_COACH_LIMIT,
   FREE_JOB_MATCH_LIMIT,
   incrementFreeUsage,
   readFreeUsage,
@@ -55,7 +57,7 @@ import {
   SavedHubState,
 } from "@/components/career-hub/AICareerXRay";
 
-type HubTab = "roadmap" | "matcher" | "tracker" | "radar" | "portfolio";
+type HubTab = "roadmap" | "matcher" | "coach" | "tracker" | "radar" | "portfolio";
 
 const PHASE_META: Record<HubLocale, Record<1 | 2 | 3, string>> = {
   de: {
@@ -126,6 +128,7 @@ const COPY: Record<
     tabs: {
       roadmap: "90-Tage-Plan",
       matcher: "Stellenanzeigen-Match",
+      coach: "Interview & Gehalt",
       tracker: "Bewerbungs-Board",
       radar: "Wochen-Radar",
       portfolio: "Proof-of-Work Profil",
@@ -180,6 +183,7 @@ const COPY: Record<
     tabs: {
       roadmap: "90-Day Plan",
       matcher: "Job Match",
+      coach: "Interview & Pay Coach",
       tracker: "Applications",
       radar: "Weekly Radar",
       portfolio: "Proof-of-Work Profile",
@@ -234,6 +238,7 @@ const COPY: Record<
     tabs: {
       roadmap: "90 Günlük Plan",
       matcher: "İlan Eşleştirme",
+      coach: "Mülakat & Maaş Koçu",
       tracker: "Başvuru Panosu",
       radar: "Haftalık Radar",
       portfolio: "Proof-of-Work Profil",
@@ -294,6 +299,7 @@ export function CareerHubClient() {
   const [locale, setLocale] = useState<HubLocale>("de");
   const [activeTab, setActiveTab] = useState<HubTab>(
     queryTab === "matcher" ||
+      queryTab === "coach" ||
       queryTab === "tracker" ||
       queryTab === "radar" ||
       queryTab === "portfolio"
@@ -340,6 +346,7 @@ export function CareerHubClient() {
     updatedAt: "",
   });
   const [jobMatchUsed, setJobMatchUsed] = useState<number>(0);
+  const [coachUsed, setCoachUsed] = useState<number>(0);
   const [proModalOpen, setProModalOpen] = useState<boolean>(false);
   const [proModalReason, setProModalReason] = useState<string | undefined>(undefined);
   const [upgradeBanner, setUpgradeBanner] = useState<boolean>(false);
@@ -352,6 +359,7 @@ export function CareerHubClient() {
     if (
       queryTab === "roadmap" ||
       queryTab === "matcher" ||
+      queryTab === "coach" ||
       queryTab === "tracker" ||
       queryTab === "radar" ||
       queryTab === "portfolio"
@@ -366,7 +374,9 @@ export function CareerHubClient() {
       setLocale(savedLocale);
     }
     setProState(readHubProState());
-    setJobMatchUsed(readFreeUsage().jobMatchRuns);
+    const usage = readFreeUsage();
+    setJobMatchUsed(usage.jobMatchRuns);
+    setCoachUsed(usage.interviewCoachRuns);
 
     const onProChange = () => setProState(readHubProState());
     window.addEventListener("kb-pro-change", onProChange);
@@ -821,7 +831,7 @@ export function CareerHubClient() {
 
           {/* Understated Underline Tab Bar */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-stone-200 dark:border-stone-800 text-sm">
-            {(["roadmap", "matcher", "tracker", "radar", "portfolio"] as HubTab[]).map((tab) => {
+            {(["roadmap", "matcher", "coach", "tracker", "radar", "portfolio"] as HubTab[]).map((tab) => {
               const active = activeTab === tab;
               return (
                 <button
@@ -1029,6 +1039,30 @@ export function CareerHubClient() {
                   : locale === "tr"
                   ? `Ücretsiz önizleme hakkın doldu. Sınırsız ilan eşleştirme ve DIN-5008 ön yazı için Pro'ya geçebilirsin.`
                   : `Kostenloses Kontingent erreicht – schalte unbegrenzte Stellen-Matches & DIN-5008 Anschreiben mit Pro frei.`
+              );
+              setProModalOpen(true);
+            }}
+          />
+        )}
+
+        {/* TAB 1B-2: Interactive DACH Interview & Salary Coach */}
+        {activeTab === "coach" && (
+          <InterviewCoachPanel
+            role={activeRole}
+            locale={locale}
+            isPro={proState.isPro}
+            freeRemaining={Math.max(0, FREE_INTERVIEW_COACH_LIMIT - coachUsed)}
+            onFreeRunUsed={() => {
+              const updated = incrementFreeUsage("interviewCoach");
+              setCoachUsed(updated.interviewCoachRuns);
+            }}
+            onRequirePro={() => {
+              setProModalReason(
+                locale === "en"
+                  ? `You have used your ${FREE_INTERVIEW_COACH_LIMIT} free Interview & Salary Coach runs. Unlock unlimited practice with Pro.`
+                  : locale === "tr"
+                  ? `${FREE_INTERVIEW_COACH_LIMIT} ücretsiz Mülakat & Maaş Koçu hakkını kullandın. Sınırsız pratik için Pro'ya geçebilirsin.`
+                  : `Deine ${FREE_INTERVIEW_COACH_LIMIT} kostenlosen Interview- & Gehalts-Coachings sind aufgebraucht – mit Pro unbegrenzt trainieren.`
               );
               setProModalOpen(true);
             }}

@@ -30,19 +30,19 @@ export const metadata: Metadata = {
     "Studentische Krankenversicherung Altersgrenze 25 30",
   ],
   alternates: {
-    canonical: "https://karrierebuch.app/bafoeg-check",
+    canonical: "https://www.karrierebuch.app/bafoeg-check",
   },
   openGraph: {
     title: "BAföG Formblatt 5, Flexibilitätssemester & Werkstudent Check | KarriereBuch",
     description:
       "Interaktiver Rechner für ECTS-Frist nach dem 4. Semester, § 15 Verlängerungsgründe, Flexibilitätssemester und 20h-/556€-Nebenjob-Regeln.",
-    url: "https://karrierebuch.app/bafoeg-check",
+    url: "https://www.karrierebuch.app/bafoeg-check",
     type: "website",
   },
 };
 
 export default function BafoegCheckPage() {
-  const canonicalUrl = "https://karrierebuch.app/bafoeg-check";
+  const canonicalUrl = "https://www.karrierebuch.app/bafoeg-check";
 
   const faqs = [
     {

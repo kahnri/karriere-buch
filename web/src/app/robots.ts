@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     "/",
     "/hub",
     "/berufe",
+    "/berufe-vergleich",
+    "/brutto-netto",
     "/preise",
     "/u/",
     "/hochschulen",

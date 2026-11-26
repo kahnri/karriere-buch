@@ -182,6 +182,24 @@ export function CareerHubNavbar({
             {isMoreOpen && (
               <div className="absolute right-0 mt-2.5 w-60 rounded-lg bg-white dark:bg-[#171715] border border-stone-200 dark:border-stone-800 shadow-lg py-1.5 z-50 text-[13px]">
                 {[
+                  {
+                    href: "/brutto-netto",
+                    label:
+                      locale === "tr"
+                        ? "Brüt-Net & AI Maaş Farkı"
+                        : locale === "en"
+                        ? "DACH Net Pay Calculator"
+                        : "Brutto-Netto & AI-Sprung",
+                  },
+                  {
+                    href: "/berufe-vergleich",
+                    label:
+                      locale === "tr"
+                        ? "100 Meslek Karşılaştırma"
+                        : locale === "en"
+                        ? "Compare 100 Roles"
+                        : "100 Berufe vergleichen",
+                  },
                   { href: "/gehaltsrechner", label: c.tools.salary },
                   { href: "/studiengaenge", label: c.tools.programs },
                   { href: "/hochschulen", label: c.tools.universities },
