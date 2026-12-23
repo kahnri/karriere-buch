@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>KarriereBuch — Under Construction</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FAF9F6;
+      --fg: #141413;
+      --muted: #78716C;
+      --border: #E7E5E4;
+      --accent: #D92D20;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10100F;
+        --fg: #F2F1ED;
+        --muted: #A8A29E;
+        --border: #292524;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { width: 100%; max-width: 560px; }
+    header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .domain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+    h1 span { color: var(--accent); }
+    .row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      width: 32px;
+      flex-shrink: 0;
+    }
+    .title { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+    .sub { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="domain">karrierebuch.app</p>
+      <h1>Karriere<span>Buch</span></h1>
+    </header>
+    <div class="row">
+      <span class="code">TR</span>
+      <div>
+        <p class="title">Yapım Aşamasında</p>
+        <p class="sub">Bu sayfa şu anda yapım aşamasındadır.</p>
+      </div>
+    </div>
+    <div class="row">
+      <span class="code">DE</span>
+      <div>
+        <p class="title">Im Aufbau</p>
+        <p class="sub">Diese Seite befindet sich derzeit im Aufbau.</p>
+      </div>
+    </div>
+    <div class="row">
+      <span class="code">EN</span>
+      <div>
+        <p class="title">Under Construction</p>
+        <p class="sub">This page is currently under construction.</p>
+      </div>
+    </div>
+    <div class="row">
+      <span class="code">FR</span>
+      <div>
+        <p class="title">En construction</p>
+        <p class="sub">Ce site est actuellement en cours de construction.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
