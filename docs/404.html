@@ -67,6 +67,24 @@
     }
     .title { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
     .sub { font-size: 13px; color: var(--muted); }
+    footer {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.15s ease;
+    }
+    footer a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -103,6 +121,10 @@
         <p class="sub">Ce site est actuellement en cours de construction.</p>
       </div>
     </div>
+    <footer>
+      <span>Developer · Geliştirici · Entwickler</span>
+      <a href="https://kaganbagdemir.de" target="_blank" rel="noopener noreferrer">kaganbagdemir.de ↗</a>
+    </footer>
   </main>
 </body>
 </html>

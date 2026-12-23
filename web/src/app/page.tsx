@@ -54,6 +54,18 @@ export default function UnderConstructionPage() {
             </div>
           ))}
         </div>
+
+        <footer className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-stone-500">
+          <span>Developer · Geliştirici · Entwickler</span>
+          <a
+            href="https://kaganbagdemir.de"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#141413] dark:text-stone-200 underline underline-offset-4 hover:text-[#D92D20] transition-colors"
+          >
+            kaganbagdemir.de ↗
+          </a>
+        </footer>
       </div>
     </main>
   );
